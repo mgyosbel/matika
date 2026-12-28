@@ -155,7 +155,7 @@ const MIX: StoryType[] = ['join', 'separate', 'part', 'compare', 'more', 'less',
 
 /** Fresh problems for the S9 Unit Check-in (UI: Reto): one story of each type, the trap ones twice, answered in a sentence. */
 export function checkInS9(seed = Date.now()): ProblemsProblem[] {
-	return checkInProblems(problems, (s, i) => generateProblem(s, 'solve', MIX[i % MIX.length]), seed, CHECK_IN_SIZE);
+	return checkInProblems<ProblemsProblem>(problems, (s, i) => generateProblem(s, 'solve', MIX[i % MIX.length]), seed, CHECK_IN_SIZE);
 }
 
 export const s9 = defineUnit({ activity: problems, unit: unitS9, checkIn: checkInS9 });

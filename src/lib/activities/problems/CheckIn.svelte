@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { ProblemsProblem } from './activity';
+	import type { AnyProblemsProblem } from './activity';
 	import Practice from './Practice.svelte';
 
-	let { problem, answer = $bindable(null) }: { problem: ProblemsProblem; answer?: number | null } = $props();
+	let { problem, answer = $bindable(null) }: { problem: AnyProblemsProblem; answer?: number | null } = $props();
 </script>
 
 <Practice {problem} support="independent" bind:answer />

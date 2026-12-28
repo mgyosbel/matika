@@ -7,14 +7,16 @@
 	 * A hand-drawn bar model, roughly to scale. Part–part–whole: the whole bar on top and its two parts below, lined
 	 * up. Comparison: each bar named on its left, the shorter one followed by the difference, dashed, so both rows
 	 * end together. Every bar carries its number, a ?, or (for `blank`) an empty box with `filled` typed in it.
+	 * The result of step 1 of a two-step story (role m) shows `mid`.
 	 */
 	let {
 		model,
 		reveal = false,
 		blank = null,
 		filled = null,
-		seed = 1
-	}: { model: BarModel; reveal?: boolean; blank?: 'x' | 'y' | null; filled?: number | null; seed?: number } = $props();
+		seed = 1,
+		mid = '?'
+	}: { model: BarModel; reveal?: boolean; blank?: 'x' | 'y' | null; filled?: number | null; seed?: number; mid?: string } = $props();
 
 	const W = 440;
 	const ROW = 50;
@@ -51,7 +53,8 @@
 		boxes.flatMap((b, i) => (b.dashed ? [] : sketchRect(b.x, b.y, b.w, ROW, { seed: seed + i, stroke: 'var(--ink)', strokeWidth: 2.5 })))
 	);
 
-	const label = (c: Cell) => (c.role === 'q' ? (reveal ? String(c.value) : '?') : c.role === blank ? null : String(c.value));
+	const label = (c: Cell) =>
+		c.role === 'q' ? (reveal ? String(c.value) : '?') : c.role === 'm' ? (reveal ? String(c.value) : mid) : c.role === blank ? null : String(c.value);
 	const describe = $derived(
 		boxes.map((b) => label(b.cell) ?? 'hueco').join(', ')
 	);
@@ -73,7 +76,7 @@
 			<rect class="blank" x={b.x + b.w / 2 - 30} y={b.y + 7} width="60" height={ROW - 14} rx="6" />
 			<text class="num" x={b.x + b.w / 2} y={b.y + ROW / 2}>{reveal ? b.cell.value : (filled ?? '')}</text>
 		{:else}
-			<text class={['num', { q: t === '?' }]} x={b.x + b.w / 2} y={b.y + ROW / 2}>{t}</text>
+			<text class={['num', { q: t === '?', tag: !/^[\d?]+$/.test(t) }]} x={b.x + b.w / 2} y={b.y + ROW / 2}>{t}</text>
 		{/if}
 	{/each}
 </svg>
@@ -97,6 +100,11 @@
 	}
 	.q {
 		font-size: 32px;
+	}
+	.tag {
+		font-family: inherit;
+		font-size: 18px;
+		font-weight: 400;
 	}
 	.name {
 		font-size: 20px;
