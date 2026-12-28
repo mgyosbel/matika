@@ -49,13 +49,14 @@ function open(name: string, factory: IDBFactory): Promise<IDBDatabase> {
 		// v4: Learner settings get their defaults on read; the PIN lives in its own store.
 		if (e.oldVersion < 4) db.createObjectStore(SETTINGS);
 		// v5: answers may be any JSON value (ADR 0004). Whole numbers stay as they are; an answer that
-		// isn't JSON-safe can't be in a Backup, so its Attempt is dropped.
+		// isn't JSON-safe can't be in a Backup, so it becomes null and the rest of its Attempt is kept.
 		if (e.oldVersion >= 1 && e.oldVersion < 5) {
 			const cursor = r.transaction!.objectStore('attempts').openCursor();
 			cursor.onsuccess = () => {
 				const c = cursor.result;
 				if (!c) return;
-				if (!isAnswer((c.value as { answer?: unknown }).answer)) c.delete();
+				const a = c.value as { answer?: unknown };
+				if (!isAnswer(a.answer)) c.update({ ...a, answer: null });
 				c.continue();
 			};
 		}

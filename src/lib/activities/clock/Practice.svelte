@@ -55,6 +55,7 @@
 						onclick={() => (answer = o.hands)}
 					>
 						{#if o.label}{o.label}{:else}<ClockFace hands={o.hands} size="var(--face, min(11rem, 27cqi, 58cqb))" label="reloj {i + 1}" />{/if}
+						{#if answer !== null && sameHands(answer, o.hands)}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
 					</button>
 				{/each}
 			</div>
@@ -134,8 +135,36 @@
 		border-color: #ffe27a;
 		background: #263238;
 	}
+	/* Picked shows by more than colour: a thick border, bold words and a tick. */
 	.picked {
 		background: #ffe27a;
+		border-width: 4px;
+		font-weight: 700;
+	}
+	.choice {
+		position: relative;
+	}
+	.tick {
+		margin-left: 0.4rem;
+		font-family: inherit;
+		font-weight: 700;
+		color: var(--ink, #222);
+	}
+	.lcd .tick {
+		color: #ffe27a;
+	}
+	.face .tick {
+		position: absolute;
+		top: -0.2rem;
+		right: -0.2rem;
+		margin: 0;
+		background: #ffe27a;
+		border: 2px solid var(--ink, #222);
+		border-radius: 50%;
+		width: 1.8rem;
+		height: 1.8rem;
+		line-height: 1.6rem;
+		text-align: center;
 	}
 	/* Upright phones: the clock to read fills the width; to set one, the question comes first. */
 	@media (orientation: portrait) and (max-width: 600px) {
