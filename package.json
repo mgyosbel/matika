@@ -11,7 +11,9 @@
 		"test": "vitest run",
 		"test:offline": "node scripts/offline-check.mjs",
 		"test:layout": "node scripts/layout-check.mjs",
-		"icons": "node scripts/icons.mjs"
+		"icons": "node scripts/icons.mjs",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^3.0.8",
@@ -19,6 +21,8 @@
 		"@sveltejs/vite-plugin-svelte": "^5.0.3",
 		"fake-indexeddb": "^6.2.9",
 		"playwright": "^1.66.1",
+		"prettier": "^3.10.3",
+		"prettier-plugin-svelte": "^4.2.0",
 		"svelte": "^5.25.0",
 		"svelte-check": "^4.1.5",
 		"typescript": "^5.8.2",
