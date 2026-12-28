@@ -9,19 +9,19 @@ const MAX_TRIES = 200;
  */
 export function checkInProblems<P>(
 	activity: Pick<Activity<P>, 'key'>,
-	generate: (seed: number) => P,
+	generate: (seed: number, index: number) => P,
 	seed: number,
 	size: number
 ): P[] {
 	const out: P[] = [];
 	const seen = new Set<string>();
 	for (let i = 0; out.length < size && i < MAX_TRIES; i++) {
-		const p = generate(seed + i);
+		const p = generate(seed + i, i);
 		if (!seen.has(activity.key(p))) {
 			seen.add(activity.key(p));
 			out.push(p);
 		}
 	}
-	for (let i = 0; out.length < size; i++) out.push(out.length ? out[i % out.length] : generate(seed + i));
+	for (let i = 0; out.length < size; i++) out.push(out.length ? out[i % out.length] : generate(seed + i, i));
 	return out;
 }

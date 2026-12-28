@@ -98,6 +98,18 @@ _Avoid_: Jumping, sequences
 A number is even when its objects make pairs with none left over, and odd when one is left over. Even numbers end in 0, 2, 4, 6 or 8.
 _Avoid_: Pair number
 
+**Ten-frame** (UI: marco de diez):
+Two rows of five boxes. A sum within 10 fills it in two colours; its empty boxes show what is missing to make 10.
+_Avoid_: Ten grid
+
+**Counting on** (UI: contar hacia delante):
+Adding by starting at the bigger number, without counting it again, and counting the other one forward (2 + 7: 8, 9).
+_Avoid_: Counting up
+
+**Number bond of 10** (UI: amigos del 10):
+Two numbers that make 10 together (3 and 7). Found as the empty boxes of a Ten-frame.
+_Avoid_: Friends of ten, complements
+
 **Side / vertex** (UI: lado / vértice):
 A side is a straight edge of a flat shape; a vertex is a corner where two sides meet (children call it a pico). A polygon has as many vertices as sides; a circle and an oval have none.
 _Avoid_: Edge, corner, esquina (for the vertex)
