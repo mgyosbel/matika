@@ -43,7 +43,7 @@ describe('skillTree', () => {
 
 	it('returns nothing to play, with the next Reto time, when only locked Lessons are left', async () => {
 		const store = memoryStore();
-		await completeUnits(store, ['n1', 's6']);
+		await completeUnits(store, ['n1', 's6', 'g2']);
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.next).toBeNull();
 		expect(map.nextCheckInAt).toBe(1000 + DAY);
@@ -55,6 +55,10 @@ describe('skillTree', () => {
 		await completeUnits(store, ['n1', 's6']);
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.next).toEqual({ kind: 'lesson', unitId: 's7a', lessonId: 's7a-l1' });
+	});
+
+	it('opens G2 to a new Learner: it has no Prerequisites', async () => {
+		expect((await skillTree(memoryStore(), 'a', 0)).statuses.g2).toBe('available');
 	});
 
 	it('shows a new Learner S6 as available', async () => {
