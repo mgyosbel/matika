@@ -65,7 +65,7 @@
 
 <style>
 	.col {
-		--coin: clamp(2.6rem, min(9cqi, 18cqb), 4.4rem);
+		--coin: clamp(2.75rem, min(9cqi, 18cqb), 4.4rem);
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;

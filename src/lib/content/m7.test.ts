@@ -59,6 +59,14 @@ describe('unitM7', () => {
 		expect(shops).toEqual(new Set([0, 1, 2]));
 	});
 
+	it('says when to count up and when to use columns, and never sends stories to columns', () => {
+		const texts = unitM7(1).lessons.flatMap((l) => l.steps.map((s) => s.text));
+		expect(texts.some((t) => /pagas con un billete, cuenta desde el precio: es más fácil que restar/.test(t))).toBe(true);
+		const column = unitM7(1).lessons[2].steps[0].text;
+		expect(column).toMatch(/Restamos en columna cuando el precio son euros justos, o cuando lo que pagas también tiene céntimos/);
+		for (const l of [unitM7(1).lessons[3]]) for (const s of l.steps) expect(s.text).not.toMatch(/columna/);
+	});
+
 	it('keeps every amount with its € or céntimos on one line, with a no-break space', () => {
 		for (const l of unitM7(1).lessons) for (const s of l.steps) expect(s.text).not.toMatch(/\d (€|céntimo)/);
 	});
@@ -140,8 +148,8 @@ describe('unitM7', () => {
 	});
 
 	it('writes the column with whole euros, or with céntimos when there are any', () => {
-		expect(columnText(2300, 5000)).toEqual({ top: '50', bottom: '23', result: '27', unit: '€' });
-		expect(columnText(340, 875)).toEqual({ top: '8,75', bottom: '3,40', result: '5,35', unit: '€' });
+		expect(columnText(2300, 5000)).toEqual({ top: '50', bottom: '23', result: '27' });
+		expect(columnText(340, 875)).toEqual({ top: '8,75', bottom: '3,40', result: '5,35' });
 		expect(columnSteps(2300, 5000)).toEqual(['0 − 3 no se puede: tacha la cifra de la izquierda y quita 1. Ahora 10 − 3 = 7.', 'El 5 se queda en 4. 4 − 2 = 2.']);
 		expect(columnSteps(340, 875)).toEqual(['5 − 0 = 5.', '7 − 4 = 3.', '8 − 3 = 5.']);
 		const p: MoneyProblem = { type: 'change', price: 340, paid: 875, options: [535, 500], method: 'column' };

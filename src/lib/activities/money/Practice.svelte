@@ -118,7 +118,7 @@
 
 <style>
 	.practice {
-		--coin: clamp(2.6rem, min(10cqi, 22cqb), 5rem);
+		--coin: clamp(2.75rem, min(10cqi, 22cqb), 5rem);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -238,7 +238,7 @@
 	}
 	/* M7: notes in the tray too, so smaller pieces wrapped in rows, and the counting-up line above «La vuelta». */
 	.paying {
-		--coin: clamp(2.6rem, min(8cqi, 16cqb), 4.2rem);
+		--coin: clamp(2.75rem, min(8cqi, 16cqb), 4.2rem);
 	}
 	.paying .side {
 		flex-grow: 1.4;
@@ -270,7 +270,7 @@
 	}
 	@media (orientation: portrait) and (max-width: 600px) {
 		.practice {
-			--coin: clamp(2.6rem, 12vw, 3.4rem);
+			--coin: clamp(2.75rem, 12vw, 3.4rem);
 			--one: min(7rem, 30vh);
 		}
 		.make .main {

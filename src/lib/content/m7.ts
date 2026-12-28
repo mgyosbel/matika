@@ -37,7 +37,7 @@ const COLUMN_TEXT: Texts = {
 const STORY_TEXT: Texts = {
 	guided: 'Cuenta desde el precio hasta lo que pagas: eso es la vuelta.',
 	independent: 'Lee bien el problema: ¿qué cuesta y con cuánto pagas?',
-	paper: 'Resuelve el problema en tu cuaderno: cuenta desde el precio o resta en columna. Luego elige aquí.'
+	paper: 'Resuelve el problema en tu cuaderno: cuenta desde el precio hasta lo que pagas. Luego elige aquí.'
 };
 
 const textOf = (spec: MoneySpec): Texts => {
@@ -101,7 +101,7 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l2',
 				title: 'Contar la vuelta',
 				steps: [
-					explore('Cuesta 3,40 € y pagas con 5 €. Para dar la vuelta, cuenta desde 3,40 € hasta 5 €. Toca «Siguiente».', { type: 'count-up', price: 340, paid: 500 }),
+					explore('Cuesta 3,40 € y pagas con 5 €. Si el precio tiene céntimos y pagas con un billete, cuenta desde el precio: es más fácil que restar. Para dar la vuelta, cuenta desde 3,40 € hasta 5 €. Toca «Siguiente».', { type: 'count-up', price: 340, paid: 500 }),
 					explore('Ahora con 5 céntimos: cuesta 7,45 € y pagas con 10 €. Toca «Siguiente».', { type: 'count-up', price: 745, paid: 1000 }),
 					practiceOf(COUNT_UP_SMALL)(s(11), 'guided'),
 					practiceOf(COUNT_UP)(s(12), 'guided'),
@@ -115,7 +115,7 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l3',
 				title: 'La vuelta con una resta',
 				steps: [
-					explore('Si todo son euros justos, resta los euros en columna: 50 € − 23 €. Toca «Siguiente».', { type: 'column', price: 2300, paid: 5000 }),
+					explore('Restamos en columna cuando el precio son euros justos, o cuando lo que pagas también tiene céntimos. Si todo son euros justos, resta los euros: 50 € − 23 €. Toca «Siguiente».', { type: 'column', price: 2300, paid: 5000 }),
 					explore('Si hay céntimos, escríbelos detrás de la coma, con la coma debajo de la coma: 8,75 € − 3,40 €. Toca «Siguiente».', {
 						type: 'column',
 						price: 340,

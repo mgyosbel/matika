@@ -96,7 +96,7 @@ const euroDigits = (c: number, cents: boolean) => (cents ? `${Math.floor(c / 100
 /** paid − price as written in columns: «8,75» − «3,40» = «5,35», or «50» − «23» = «27», in euros. */
 export function columnText(price: number, paid: number) {
 	const cents = withCents(price, paid);
-	return { top: euroDigits(paid, cents), bottom: euroDigits(price, cents), result: euroDigits(paid - price, cents), unit: '€' };
+	return { top: euroDigits(paid, cents), bottom: euroDigits(price, cents), result: euroDigits(paid - price, cents) };
 }
 
 /** One sentence per column, from the right, as S7a works them: borrow from the column to the left when the top is smaller. */
