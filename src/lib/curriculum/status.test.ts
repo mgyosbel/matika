@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { UnitMastery } from '$lib/progress/mastery';
 import { startedMastery, topicSummary, unitStatuses } from './status';
 
-const m = (status: UnitMastery['status']): UnitMastery => ({ status, retoReady: false, retoAt: null });
+const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 
 describe('startedMastery', () => {
 	it('shows a not-started Unit as in progress when it has a resumable Bookmark', () => {

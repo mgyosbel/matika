@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { memoryStore } from '$lib/progress/memory-store';
-import { lessonPath, learnerMap, retoPath, unitPath } from './map';
+import { lessonPath, learnerMap, checkInPath, unitPath } from './map';
 
 describe('learnerMap', () => {
 	it('shows S6 as started from a fresh Bookmark, and S7a locked behind it', async () => {
@@ -21,6 +21,6 @@ describe('paths', () => {
 	it('nests Lessons and the Reto under their Topic and Unit', () => {
 		expect(unitPath('s7a')).toBe('/tema/suma-y-resta/s7a');
 		expect(lessonPath('s6', 's6-l1')).toBe('/tema/suma-y-resta/s6/l1');
-		expect(retoPath('s6')).toBe('/tema/suma-y-resta/s6/reto');
+		expect(checkInPath('s6')).toBe('/tema/suma-y-resta/s6/reto');
 	});
 });

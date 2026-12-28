@@ -1,16 +1,22 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
-	import { checkInS6, unitS6 } from '$lib/content/s6';
+	import { BUILT } from '$lib/content/built';
+	import { unitPath } from '$lib/curriculum/map';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
 	import { currentLearnerId, progressStore } from '$lib/progress/device';
+	import BackButton from '$lib/theme/BackButton.svelte';
 	import { speak } from '$lib/theme/narration';
 	import PaperAnswer from '$lib/widgets/PaperAnswer.svelte';
 
+	let { data } = $props();
+
 	const learnerId = currentLearnerId();
 	const store = progressStore();
-	const unitId = unitS6(0).id;
-	const problems = checkInS6();
+	// svelte-ignore state_referenced_locally
+	const { unitId } = data;
+	const built = BUILT[unitId];
+	const problems = built.checkIn!();
 
 	let index = $state(0);
 	let correct = $state(0);
@@ -44,10 +50,10 @@
 </script>
 
 <main>
-	<a class="back btn" href="{base}/">← Mapa</a>
+	<BackButton href={unitPath(unitId)} label="Lecciones" />
 	{#await ready then r}
 		{#if r}
-			<h1>Reto: {unitS6(0).title}</h1>
+			<h1>Reto: {built.unit(0).title}</h1>
 			{#if result}
 				<div class="result">
 					{#if result.passed}
@@ -56,7 +62,7 @@
 					{:else}
 						<p>Has acertado {correct} de {problems.length}. Casi. Repasa un poco y vuelve a intentarlo mañana.</p>
 					{/if}
-					<a class="btn primary" href="{base}/">Volver al mapa</a>
+					<a class="btn primary" href="{base}{unitPath(unitId)}">Volver a las lecciones</a>
 				</div>
 			{:else}
 				<p class="count">{index + 1} de {problems.length}</p>
@@ -80,12 +86,6 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 1rem;
-	}
-	.back {
-		position: fixed;
-		top: 1rem;
-		left: 1rem;
-		text-decoration: none;
 	}
 	.count {
 		opacity: 0.7;

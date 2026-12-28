@@ -25,4 +25,4 @@ export async function learnerMap(store: ProgressStore, learnerId: string, now: n
 export const topicPath = (slug: string) => `/tema/${slug}`;
 export const unitPath = (unitId: string) => `/tema/${topicOf(unitId)?.slug}/${unitId}`;
 export const lessonPath = (unitId: string, lessonId: string) => `${unitPath(unitId)}/${lessonSlug(unitId, lessonId)}`;
-export const retoPath = (unitId: string) => `${unitPath(unitId)}/reto`;
+export const checkInPath = (unitId: string) => `${unitPath(unitId)}/reto`;
