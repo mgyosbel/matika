@@ -160,6 +160,18 @@ The Activity for S3. It hands each problem to `add` or `sub10`, so it has no Dia
 The Activity for S4: a two-digit number plus or minus a one- or two-digit number, written units under units under a D / U header, and answered units first. In S4 no column needs Regrouping (sin llevar). S5 (Sumas llevando) reuses it for sums whose units Carry, with a carry row above the tens and its own Diagnosed mistakes (`column:forgot-carry`, `column:units-two-digits`, `column:carry-wrong-column`).
 _Avoid_: Vertical sum
 
+**Mental calculation** (Activity `mental`, UI: Cálculo mental, calcula de cabeza):
+The Activity for S8: sums and differences within 100 worked without columns, each by a named strategy (tens, bridging through a ten, Compensation, doubles and halves, splitting, Counting on to a difference). Each strategy is drawn as Jumps on an Empty number line. No timers.
+_Avoid_: Quick maths, speed drill
+
+**Empty number line / jump** (UI: recta vacía, salto):
+A number line with only the numbers a calculation lands on, and an arrowed arc for each jump labelled with its signed size (+2, −1). A jump that turns back (Compensation) is drawn below the line.
+_Avoid_: Hops, arrows
+
+**Compensation** (UI: sumar 10 y quitar 1):
+Adding or subtracting 9, 19 or 29 by using the next ten and then putting 1 right: 47 + 9 = 47 + 10 − 1, and 53 − 9 = 53 − 10 + 1. Compensating the wrong way (`mental:compensate-wrong-way`) is 47 + 9 → 57 + 1.
+_Avoid_: Rounding (that is N6)
+
 **Misaligned columns** (Diagnosed mistake `column:misaligned`):
 Writing a one-digit number under the tens (34 + 5 = 84), or a whole ten's digit under the units (34 + 20 = 36).
 
