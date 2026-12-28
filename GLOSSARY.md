@@ -253,6 +253,14 @@ _Avoid_: Scale, weighing machine
 A container (botella, jarra, cubo) and how much water it holds, counted as the equal vasos it fills.
 _Avoid_: Volume (for M1), vessel
 
+**Mass** (Activity `mass`, UI: Masa y capacidad; kilo, gramo, litro):
+The Activity for M8: heavier or lighter on a balanza, 1 kg = 1000 g, medio kilo and cuarto de kilo, reading a Báscula, choosing g or kg, then litros with medio and cuarto de litro on a marked jarra and cubo. Which thing is heavier comes only from its weight, never from how big it is drawn. No ml (M9).
+_Avoid_: Weight (as the Activity name), volume
+
+**Báscula** (UI: báscula):
+A kitchen scale with a needle. Its gram dial has a mark every 100 g up to 1000 g, numbered at 0, 500 and 1000; its kilo dial a mark every medio kilo up to 5 kg, numbered at each kilo. The reading is the mark the needle's angle points at, computed, never typed by hand.
+_Avoid_: Scale (in the UI), weighing machine
+
 **Chance** (Activity `chance`, UI: seguro, posible, imposible; más probable, menos probable):
 The Activity for E4. Everyday events come from a small reviewed list, never generated text. Drawing one ball from a bag without looking: seguro only when every ball has the colour, imposible only when none does, otherwise posible. «Más/menos probable» compares two colours in one bag whose counts differ by 2 or more. Balls carry a letter and a fill pattern as well as a colour. No numeric probabilities (E5).
 _Avoid_: Probability, likely (as a number), random
