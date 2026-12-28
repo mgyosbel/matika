@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+import type { UnitMastery } from '$lib/progress/mastery';
+import { startedMastery, topicSummary, unitStatuses } from './status';
+
+const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
+
+describe('startedMastery', () => {
+	it('shows a not-started Unit as in progress when it has a resumable Bookmark', () => {
+		expect(startedMastery(m('not-started'), true).status).toBe('in-progress');
+		expect(startedMastery(m('not-started'), false).status).toBe('not-started');
+		expect(startedMastery(m('completed'), true).status).toBe('completed');
+	});
+});
+
+describe('unitStatuses', () => {
+	const built = new Set(['s6', 's7a']);
+
+	it('shows Units without content as coming soon', () => {
+		expect(unitStatuses(built, {}).s7b).toBe('coming-soon');
+	});
+
+	it('treats unbuilt Prerequisites as met, so a built Unit is available', () => {
+		expect(unitStatuses(built, {}).s6).toBe('available');
+	});
+
+	it('locks a Unit until its ★ Prerequisite is Mastered', () => {
+		expect(unitStatuses(built, { s6: m('completed') }).s7a).toBe('locked');
+		expect(unitStatuses(built, { s6: m('mastered') }).s7a).toBe('available');
+		// Needs review never re-locks what was already unlocked.
+		expect(unitStatuses(built, { s6: m('needs-review') }).s7a).toBe('available');
+	});
+
+	it('accepts Completed for a plain Prerequisite', () => {
+		const b = new Set(['s5', 's6']);
+		expect(unitStatuses(b, { s5: m('in-progress') }).s6).toBe('locked');
+		expect(unitStatuses(b, { s5: m('completed') }).s6).toBe('available');
+	});
+
+	it('reports progress statuses of unlocked Units', () => {
+		const s = unitStatuses(built, { s6: m('mastered'), s7a: m('in-progress') });
+		expect(s.s6).toBe('mastered');
+		expect(s.s7a).toBe('in-progress');
+	});
+});
+
+describe('topicSummary', () => {
+	it('counts built, Completed and Mastered Units in a Topic', () => {
+		const s = unitStatuses(new Set(['s6', 's7a']), { s6: m('mastered') });
+		expect(topicSummary('suma-y-resta', s)).toEqual({ total: 11, built: 2, completed: 1, mastered: 1 });
+		expect(topicSummary('numeros', s)).toEqual({ total: 9, built: 0, completed: 0, mastered: 0 });
+	});
+
+	it('counts Needs review as Completed but not Mastered', () => {
+		const s = unitStatuses(new Set(['s6']), { s6: m('needs-review') });
+		expect(topicSummary('suma-y-resta', s)).toMatchObject({ completed: 1, mastered: 0 });
+	});
+});

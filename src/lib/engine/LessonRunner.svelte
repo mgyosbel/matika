@@ -12,12 +12,15 @@
 
 	let {
 		lesson,
+		exit,
 		start = 0,
 		oncomplete,
 		onstep = () => {},
 		onattempt = () => {}
 	}: {
 		lesson: Lesson;
+		/** Where the end screen returns to (the Lesson's Unit), without base. */
+		exit: string;
 		/** Step index (in lesson.steps) to resume at. */
 		start?: number;
 		oncomplete: () => void;
@@ -103,7 +106,7 @@
 		<div class="end">
 			<div class="sticker">⭐</div>
 			<h2>¡Lección completada!</h2>
-			<a class="btn primary" href="{base}/">Volver al mapa</a>
+			<a class="btn primary" href="{base}{exit}">Volver a las lecciones</a>
 		</div>
 	{:else}
 		<p class="prompt">

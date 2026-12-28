@@ -1,36 +1,15 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { unitS6 } from '$lib/content/s6';
-	import { unitS7a } from '$lib/content/s7a';
+	import { TOPICS } from '$lib/curriculum/catalogue';
+	import { learnerMap, lessonPath, checkInPath, topicPath, type LearnerMap } from '$lib/curriculum/map';
+	import { topicSummary } from '$lib/curriculum/status';
 	import { adultChallenge } from '$lib/progress/adult-check';
 	import { parseBackup, toBackup, type BackupError } from '$lib/progress/backup';
-	import { resumeStep, type Learner } from '$lib/progress/progress';
-	import { DEFAULT_PASS_MARK, continueTarget, unitMastery, type ContinueTarget, type MasteryStatus, type UnitMastery } from '$lib/progress/mastery';
+	import type { Learner } from '$lib/progress/progress';
+	import { DEFAULT_PASS_MARK } from '$lib/progress/mastery';
 	import { currentLearnerId, progressStore, setCurrentLearner } from '$lib/progress/device';
 
 	const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐢', '🐧', '🐝', '🐳', '🦖', '🐱'];
-	const unit6 = unitS6(0);
-	const units = [
-		{ id: 'n2', title: 'Decenas y unidades', available: false },
-		{ id: 's5', title: 'Sumas llevando', available: false },
-		{ id: 's6', title: unit6.title, available: true },
-		{ id: 's7a', title: unitS7a().title, available: true },
-		{ id: 's7b', title: 'Llevar con ceros', available: false }
-	];
-	const STATUS: Record<MasteryStatus, string> = {
-		'not-started': '',
-		'in-progress': '✏️',
-		completed: '⭐',
-		mastered: '🏅',
-		'needs-review': '🔁'
-	};
-	const STATUS_LABEL: Record<MasteryStatus, string> = {
-		'not-started': '',
-		'in-progress': 'empezada',
-		completed: 'completada',
-		mastered: 'dominada',
-		'needs-review': 'para repasar'
-	};
 	const BACKUP_ERRORS: Record<BackupError, string> = {
 		'not-json': 'Ese archivo no es una copia de Matika.',
 		'not-matika': 'Ese archivo no es una copia de Matika.',
@@ -44,8 +23,7 @@
 	let creating = $state(false);
 	let name = $state('');
 	let avatar = $state(AVATARS[0]);
-	let s6 = $state<UnitMastery | null>(null);
-	let next = $state<ContinueTarget>(null);
+	let map = $state<LearnerMap | null>(null);
 	let message = $state('');
 	// Adult check before import: TEMPORARY stand-in for the Zona de mayores PIN.
 	let gate = $state<ReturnType<typeof adultChallenge> | null>(null);
@@ -77,15 +55,7 @@
 		current = l;
 		setCurrentLearner(l?.id ?? null);
 		if (!l) return;
-		const lessonId = unit6.lessons[0].id;
-		const bookmark = await store.bookmark({ learnerId: l.id, unitId: unit6.id, lessonId });
-		const completions = await store.completions(l.id);
-		const m = unitMastery(unit6, completions, await store.checkIns(l.id), Date.now());
-		// A fresh Bookmark shows the Unit as started before any Lesson is Completed.
-		if (m.status === 'not-started' && resumeStep(bookmark, Date.now())) m.status = 'in-progress';
-		s6 = m;
-		// Only S6 has the mastery loop for now; S7a joins later.
-		next = continueTarget([unit6], { [unit6.id]: m }, completions);
+		map = await learnerMap(store, l.id, Date.now());
 	}
 
 	async function create() {
@@ -156,31 +126,26 @@
 		<button class="who btn" onclick={() => choose(null)} aria-label="cambiar de jugador">
 			{current.avatar} {current.name}
 		</button>
-		{#if next}
-			<a class="continue btn primary" href={next.kind === 'check-in' ? `${base}/learn/${next.unitId}/reto` : `${base}/learn/${next.unitId}`}>
-				{next.kind === 'check-in' ? '▶ Seguir: ¡Reto!' : '▶ Seguir'}
-			</a>
+		{#if map?.next?.kind === 'check-in'}
+			<a class="continue btn primary" href="{base}{checkInPath(map.next.unitId)}">▶ Seguir: ¡Reto!</a>
+		{:else if map?.next}
+			<a class="continue btn primary" href="{base}{lessonPath(map.next.unitId, map.next.lessonId)}">▶ Seguir</a>
 		{/if}
-		<h2>Tema: Suma y resta</h2>
-		<div class="path">
-			{#each units as u (u.id)}
-				{#if u.available}
-					<a class="unit btn primary" href="{base}/learn/{u.id}">
-						{u.title}
-						{#if u.id === 's6' && s6 && STATUS[s6.status]}<span aria-label={STATUS_LABEL[s6.status]}>{STATUS[s6.status]}</span>{/if}
-					</a>
-					{#if u.id === 's6' && s6}
-						{#if s6.checkInReady}
-							<a class="reto btn" href="{base}/learn/s6/reto">¡Reto!</a>
-						{:else if s6.status !== 'mastered'}
-							<a class="reto btn" href="{base}/learn/s6/reto">Pruébalo</a>
-						{/if}
+		{#if map}
+			<h2>Temas</h2>
+			<div class="path">
+				{#each TOPICS.map((t) => ({ ...t, sum: topicSummary(t.slug, map!.statuses) })) as { slug, name, sum } (slug)}
+					{#if sum.built > 0}
+						<a class="unit btn primary" href="{base}{topicPath(slug)}">
+							{name}
+							<small>{sum.completed} de {sum.total} completadas{sum.mastered ? ` · ${sum.mastered} 🏅` : ''}</small>
+						</a>
+					{:else}
+						<span class="unit btn locked">{name} <small>Próximamente</small></span>
 					{/if}
-				{:else}
-					<span class="unit btn locked">🔒 {u.title}</span>
-				{/if}
-			{/each}
-		</div>
+				{/each}
+			</div>
+		{/if}
 	{/if}
 
 	{#if loaded}
@@ -236,9 +201,9 @@
 		font-size: 1.5rem;
 		text-decoration: none;
 	}
-	.reto {
-		margin-top: -1rem;
-		text-decoration: none;
+	.unit small {
+		display: block;
+		font-size: 0.8rem;
 	}
 	.locked {
 		opacity: 0.5;
