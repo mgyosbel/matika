@@ -2,7 +2,7 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1; pictograms and bar charts, E2) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4), the scenes of Posición y orientación (G1) and the pictures folded in Simetría (G5) use them. The G5 pictures use only absolute
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4), the scenes of Posición y orientación (G1) and the pictures folded in Simetría (G5) and the everyday angles of Ángulos (G7) use them. The G5 pictures use only absolute
  * M, L, C and Z commands, so their symmetry can be checked from the drawing itself.
  */
 
@@ -56,6 +56,10 @@ export const ICON_IDS = [
 	'perro',
 	'arbol',
 	'nino',
+	'reloj',
+	'reloj-cinco',
+	'reloj-seis',
+	'puerta',
 	'galleta',
 	'huevo',
 	'silla'
@@ -89,6 +93,26 @@ const both = (d: string, fill?: string, solid?: boolean): IconPart[] => [
 	{ d, fill, solid },
 	{ d: mirror(d), fill, solid }
 ];
+
+/** A clock face like Hora y reloj's (M3): 12 ticks, the long thin hand at twelve (M50 50 L50 18) and a short, thick hour hand from the centre to (x, y). */
+const clock = (x: number, y: number): IconPart[] => {
+	const ticks = Array.from({ length: 12 }, (_, i) => {
+		const a = (i * Math.PI) / 6;
+		const [r1, r2] = [42, i % 3 ? 37 : 34];
+		const p = (r: number) => `${Math.round((50 + r * Math.sin(a)) * 10) / 10} ${Math.round((50 - r * Math.cos(a)) * 10) / 10}`;
+		return `M${p(r1)} L${p(r2)}`;
+	}).join(' ');
+	const l = Math.hypot(x - 50, y - 50);
+	const [nx, ny] = [(-(y - 50) / l) * 3, ((x - 50) / l) * 3];
+	return [
+		{ d: ell(50, 50, 46, 46), fill: '#fffdf4', solid: true },
+		{ d: ticks },
+		{ d: 'M50 50 L50 18' },
+		{ d: `M50 50 L${x} ${y}` },
+		{ d: `M${50 + nx} ${50 + ny} L${x + nx} ${y + ny} L${x - nx} ${y - ny} L${50 - nx} ${50 - ny} Z`, fill: INK, solid: true },
+		{ d: dot(50, 50, 3.5), fill: INK, solid: true }
+	];
+};
 
 export const ICONS: Record<IconId, IconPart[]> = {
 	manzana: [
@@ -355,6 +379,15 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M34 40 L66 40 L64 70 L36 70 Z', fill: '#1f5fd6', solid: true },
 		{ d: 'M34 42 L16 64 M66 42 L84 64' },
 		{ d: 'M36 70 L34 74 L42 96 M64 70 L66 74 L58 96' }
+	],
+	reloj: clock(74, 50),
+	'reloj-cinco': clock(62, 70.785),
+	'reloj-seis': clock(50, 74),
+	puerta: [
+		{ d: 'M4 70 L30 70 M78 70 L98 70' },
+		{ d: 'M30 70 L30 20' },
+		{ d: 'M27 70 L27 20 L31 20 L31 70 Z', fill: '#c45a24' },
+		{ d: 'M30 20 C56 20 78 42 78 70' }
 	],
 	galleta: [
 		{ d: oval(50, 50, 40, 40), fill: '#d9a35b' },

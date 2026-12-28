@@ -1,6 +1,7 @@
 import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
+import { anglesEntry } from './angles';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
 import { clockEntry } from './clock';
@@ -36,6 +37,7 @@ export const ACTIVITIES = {
 	solids: solidsEntry,
 	lines: linesEntry,
 	symmetry: symmetryEntry,
+	angles: anglesEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
