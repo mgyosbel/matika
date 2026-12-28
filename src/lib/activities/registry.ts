@@ -23,6 +23,7 @@ import { longMultiplicationEntry } from './long-multiplication';
 import { powersOfTenEntry } from './powers-of-ten';
 import { powersEntry } from './powers';
 import { mentalEntry } from './mental';
+import { muldivEntry } from './muldiv';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
 import { roundEntry } from './round';
@@ -80,7 +81,11 @@ export const ACTIVITIES = {
 	mass: massEntry,
 	duration: durationEntry,
 	divisibility: divisibilityEntry,
+<<<<<<< HEAD
 	powers: powersEntry
+=======
+	muldiv: muldivEntry
+>>>>>>> origin/epic/multiplicacion-y-division
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
