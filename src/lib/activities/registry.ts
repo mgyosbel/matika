@@ -1,10 +1,11 @@
 import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
+import { additionEntry } from './addition';
 import { countingEntry } from './counting';
 import { subtractionEntry } from './subtraction';
 
 /** Every shipped Activity with its view, by id. Registering a new Activity is one line here. */
-export const ACTIVITIES = { subtraction: subtractionEntry, count: countingEntry };
+export const ACTIVITIES = { subtraction: subtractionEntry, count: countingEntry, add: additionEntry };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
