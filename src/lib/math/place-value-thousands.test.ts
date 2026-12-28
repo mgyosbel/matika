@@ -11,6 +11,8 @@ import {
 	generatePlace4,
 	generateSplit4,
 	generateWord4,
+	MAX_BLOCKS,
+	MAX_LOOSE_FLATS,
 	nameChoices,
 	numberWord,
 	placesOf,
@@ -122,6 +124,18 @@ describe('thousands generators', () => {
 	const four = (n: number) => n >= 1000 && n <= 9999;
 	const distinct = (n: number) => new Set(String(n)).size === 4 && !String(n).includes('0');
 
+	it('caps the thousands at 3 when blocks are shown, and the loose flats at 13', () => {
+		for (const s of seeds) {
+			expect(generateCount4(s, 'blocks', 1, 9).n).toBeLessThan(MAX_BLOCKS);
+			expect(generateCount4(s, 'blocks', 5, 9).n).toBeLessThan(MAX_BLOCKS);
+			expect(generatePlace4(s, 'blocks').n).toBeLessThan(MAX_BLOCKS);
+			expect(answerOf(generateCompose4(s))).toBeLessThan(MAX_BLOCKS);
+			expect(Math.floor(generateCount4(s, 'loose', 1, 1).n / 100)).toBeLessThanOrEqual(MAX_LOOSE_FLATS);
+		}
+		expect(MAX_BLOCKS).toBe(4000);
+		expect(MAX_LOOSE_FLATS).toBe(13);
+	});
+
 	it('counts use four distinct non-zero digits, kept small for blocks', () => {
 		for (const s of seeds) {
 			const c = generateCount4(s, 'blocks', 1, 3);
@@ -141,6 +155,7 @@ describe('thousands generators', () => {
 	});
 
 	it('composes four places, with a zero when asked', () => {
+		expect(new Set(seeds.map((s) => digitAt(answerOf(generateCompose4(s)), 3)))).toEqual(new Set([1, 2, 3]));
 		for (const s of seeds) {
 			expect(generateCompose4(s).parts).toHaveLength(4);
 			expect(generateCompose4(s).parts.every((x) => x > 0)).toBe(true);

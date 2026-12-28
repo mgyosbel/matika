@@ -46,14 +46,14 @@ export function unitN5(seed = Date.now()): Unit<PlaceProblem, PlaceDemo> {
 				title: 'Millares, centenas, decenas y unidades',
 				steps: [
 					explore(
-						'El cubo grande es un millar, la placa es una centena, la barra es una decena y el cubo pequeño es una unidad. Los millares se escriben a la izquierda de las centenas.',
+						'El cubo grande es un millar, la placa es una centena, la barra es una decena y el cubo pequeño es una unidad. Los millares son las unidades de millar (UM): se escriben a la izquierda de las centenas.',
 						{ type: 'blocks', n: 2153 }
 					),
 					explore('Con 3 millares tenemos el 3000, «tres mil». Así seguimos hasta el 9000, «nueve mil».', { type: 'blocks', n: 3000 }),
 					step('Cuenta los cubos grandes.', 'guided', { type: 'place', n: 2314, place: 3, show: 'blocks' }),
-					step('La cifra de los millares es la primera por la izquierda.', 'guided', generatePlace4(seed + 10, 'digits', 3)),
-					step('Las centenas van justo después de los millares.', 'guided', generatePlace4(seed + 11, 'digits', 2)),
-					step('¿Qué número es? Primero los millares.', 'guided', generateCount4(seed + 12, 'blocks', 1, 3)),
+					step('La cifra de las unidades de millar es la primera por la izquierda.', 'guided', generatePlace4(seed + 10, 'digits', 3)),
+					step('Las centenas van justo después de las unidades de millar.', 'guided', generatePlace4(seed + 11, 'digits', 2)),
+					step('¿Qué número es? Primero las unidades de millar.', 'guided', generateCount4(seed + 12, 'blocks', 1, 3)),
 					step('Mira bien el lugar de cada cifra.', 'independent', generatePlace4(seed + 13, 'digits')),
 					step('Mira bien el lugar de cada cifra.', 'independent', generatePlace4(seed + 14, 'digits', 3)),
 					step(BLOCKS, 'independent', generateCount4(seed + 15, 'blocks', 1, 3)),
@@ -64,13 +64,13 @@ export function unitN5(seed = Date.now()): Unit<PlaceProblem, PlaceDemo> {
 				id: 'n5-l3',
 				title: 'Escribir y leer hasta 9999',
 				steps: [
-					explore('4 millares, 7 centenas, 2 decenas y 5 unidades es el 4725. Se lee «cuatro mil setecientos veinticinco».', { type: 'blocks', n: 4725 }),
+					explore('3 unidades de millar, 7 centenas, 2 decenas y 5 unidades es el 3725. Se lee «tres mil setecientos veinticinco».', { type: 'blocks', n: 3725 }),
 					explore('El 1000 se lee «mil», nunca «un mil». El 1205 es «mil doscientos cinco».', { type: 'blocks', n: 1205 }),
 					explore('El 3040 no tiene centenas ni unidades: el 0 guarda su sitio. Se lee «tres mil cuarenta».', { type: 'blocks', n: 3040 }),
 					explore(
 						`Con 10 millares se hace el ${formatNumber(10000)}, «diez mil». Desde las cinco cifras se deja un espacio pequeño: ${formatNumber(25000)}. Con cuatro cifras, no: 9999.`
 					),
-					step('¿Qué número es? Primero los millares.', 'guided', { type: 'compose', parts: [5, 2, 7, 4] }),
+					step('¿Qué número es? Primero las unidades de millar.', 'guided', { type: 'compose', parts: [5, 2, 7, 3] }),
 					step('¿Qué número es? Si un lugar tiene 0, escribe el 0.', 'guided', generateCompose4(seed + 20, 2)),
 					step('Escribe el número con cifras.', 'guided', generateWord4(seed + 21, 'mil')),
 					step('Escribe el número con cifras.', 'guided', { type: 'word', n: 3040 }),
@@ -86,7 +86,7 @@ export function unitN5(seed = Date.now()): Unit<PlaceProblem, PlaceDemo> {
 				id: 'n5-l4',
 				title: 'Descomponer',
 				steps: [
-					explore('3507 = 3000 + 500 + 7. También son 3 millares y 507 unidades, o 35 centenas y 7 unidades.', { type: 'blocks', n: 3507 }),
+					explore('3507 = 3000 + 500 + 7. También son 3 unidades de millar y 507 unidades, o 35 centenas y 7 unidades.', { type: 'blocks', n: 3507 }),
 					step('¿Qué número falta?', 'guided', { type: 'split', n: 3507, parts: [7, 0, null, 3000], form: 'sum' }),
 					step('Cada centena vale 100 unidades. ¿Qué número falta?', 'guided', { type: 'split', n: 3507, parts: [null, 0, 0, 3], form: 'places' }),
 					step('Cada millar vale 10 centenas. ¿Qué número falta?', 'guided', { type: 'split', n: 4725, parts: [5, 2, null], form: 'places' }),
@@ -94,6 +94,7 @@ export function unitN5(seed = Date.now()): Unit<PlaceProblem, PlaceDemo> {
 					step('¿Qué número falta?', 'independent', generateSplit4(seed + 31, 'sum')),
 					step('¿Qué número falta?', 'independent', generateSplit4(seed + 32, 'thousands')),
 					step('¿Qué número falta?', 'independent', generateSplit4(seed + 33, 'hundreds')),
+					step('¿Qué número falta?', 'independent', generateSplit4(seed + 35, 'thousands')),
 					step('Copia en tu cuaderno y completa.', 'paper', generateSplit4(seed + 34, 'sum'))
 				]
 			}

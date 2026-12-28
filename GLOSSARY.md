@@ -26,8 +26,8 @@ _Avoid_: Subject, course
 A coherent skill within a Topic; the unit of mastery.
 _Avoid_: Module, chapter, skill
 
-**Place** (UI: unidades, decenas, centenas, millares):
-A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit.
+**Place** (UI: unidades, decenas, centenas, unidades de millar):
+A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit. The thousands place is «unidades de millar» (UM), as in Spanish textbooks: feminine like the others («¿Cuántas unidades de millar…?»). «Millar» names the block (a thousand cube, «hacer un millar»), not the place. Column subtraction still says «millares».
 _Avoid_: Column (except in written column work)
 
 **Lesson** (UI: Lección):

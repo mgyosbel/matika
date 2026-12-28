@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hasPicture, placeValue } from '$lib/activities/place-value/activity';
-import { answerOf, placesOf, type PlaceProblem } from '$lib/math/place-value';
+import { answerOf, MAX_BLOCKS, MAX_LOOSE_FLATS, placesOf, type PlaceProblem } from '$lib/math/place-value';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { BUILT } from './built';
 import { checkInN5, CHECK_IN_SIZE, unitN5 } from './n5';
@@ -56,6 +56,32 @@ describe('unitN5', () => {
 		expect(has((p) => p.type === 'split' && p.form === 'sum' && p.n === 3507)).toBe(true);
 		expect(has((p) => p.type === 'split' && p.form === 'places' && p.parts.length === 4)).toBe(true);
 		expect(has((p) => p.type === 'split' && p.form === 'places' && p.parts.length === 3)).toBe(true);
+	});
+
+	it('keeps every blocks picture countable: at most 3 thousands, and at most 13 loose flats', () => {
+		for (const seed of [1, 42, 777, 12345, 99999]) {
+			const all = unitN5(seed).lessons.flatMap((l) => l.steps);
+			for (const s of all) {
+				if (s.kind === 'explore' && s.widget) {
+					expect(s.widget.n).toBeLessThan(MAX_BLOCKS);
+					if (s.widget.type === 'bundle') expect(Math.floor(s.widget.n / 100)).toBeLessThanOrEqual(MAX_LOOSE_FLATS);
+				}
+				if (s.kind !== 'practice') continue;
+				const p = s.problem;
+				if (hasPicture(p, s.support) && p.type !== 'compose') expect((p as { n: number }).n).toBeLessThan(MAX_BLOCKS);
+				if (p.type === 'compose' && s.support === 'guided') expect(answerOf(p)).toBeLessThan(MAX_BLOCKS);
+				if (p.type === 'count' && p.show === 'loose') expect(Math.floor(p.n / 100)).toBeLessThanOrEqual(MAX_LOOSE_FLATS);
+				const r = placeValue.refuerzo!(p);
+				if (r?.kind === 'explore' && r.widget) expect(r.widget.n).toBeLessThan(MAX_BLOCKS);
+			}
+			for (const p of checkInN5(seed)) if (p.type === 'count' || (p.type === 'place' && p.show === 'blocks')) expect(p.n).toBeLessThan(MAX_BLOCKS);
+		}
+	});
+
+	it('names the place «unidades de millar», keeping «millar» for the block', () => {
+		const text = steps.map((s) => s.text).join(' ');
+		expect(text).toContain('unidades de millar');
+		expect(text).not.toMatch(/cuántos millares|cifra de los millares|primero los millares/i);
 	});
 
 	it('writes numbers of five digits or more with a narrow no-break space, never a dot', () => {

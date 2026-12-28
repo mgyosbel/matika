@@ -3,6 +3,7 @@ import {
 	diagnosePlace,
 	digitAt,
 	digitsOf,
+	MAX_BLOCKS,
 	numberWord,
 	PLACE_MISTAKES,
 	placeCount,
@@ -38,10 +39,11 @@ export function placesText(parts: number[]): string {
 	return out.length > 1 ? `${out.slice(0, -1).join(', ')} y ${out.at(-1)}` : (out[0] ?? '0 unidades');
 }
 
-/** "las centenas", "los millares". */
-export const thePlace = (i: number) => `${i === 3 ? 'los' : 'las'} ${PLACE_NAMES[i]}`;
-/** "una centena", "un millar". */
-const aPlace = (i: number) => `${i === 3 ? 'un' : 'una'} ${PLACE_NAME[i]}`;
+/** "las centenas", "las unidades de millar": every place name is feminine. */
+export const thePlace = (i: number) => `las ${PLACE_NAMES[i]}`;
+/** "una centena", "una unidad de millar". */
+const aPlace = (i: number) => `una ${PLACE_NAME[i]}`;
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** "a, b y c". */
 const listY = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
 /** "las centenas, luego las decenas y al final las unidades". */
@@ -51,12 +53,17 @@ export const order = (k: number) =>
 /** Every place of a number, zeros included: "3 centenas, 0 decenas y 5 unidades". */
 export const placesFull = (n: number, k = Math.max(3, digitsOf(n))) => listY(placesDown(k).map((q) => placeCount(digitAt(n, q), q)));
 
-/** The pieces that draw each place, singular and plural with article. */
-const PIECE = ['cubo', 'barra', 'placa', 'cubo grande'];
-const PIECES = ['cubos', 'barras', 'placas', 'cubos grandes'];
-const THE_PIECES = ['los cubos', 'las barras', 'las placas', 'los cubos grandes'];
-/** The top place's piece in the blocks hint ("placa grande" sets the flat apart from a rod). */
-const BIG_PIECE = ['cubo', 'barra', 'placa grande', 'cubo grande'];
+/**
+ * The block that draws each place, with its gender baked in: the piece (singular, plural, with article;
+ * `top` when it is the biggest piece shown, «placa grande» sets the flat apart from a rod) and the block
+ * that ten of the place below make («una centena», «un millar»).
+ */
+export const BLOCKS = [
+	{ piece: 'cubo', pieces: 'cubos', the: 'los cubos', top: 'cubo', made: 'una unidad', madeMany: 'unidades' },
+	{ piece: 'barra', pieces: 'barras', the: 'las barras', top: 'barra', made: 'una decena', madeMany: 'decenas' },
+	{ piece: 'placa', pieces: 'placas', the: 'las placas', top: 'placa grande', made: 'una centena', madeMany: 'centenas' },
+	{ piece: 'cubo grande', pieces: 'cubos grandes', the: 'los cubos grandes', top: 'cubo grande', made: 'un millar', madeMany: 'millares' }
+];
 /** How each place sounds in a number word. */
 const SOUNDS = ['', '', ' (ciento, doscientos…)', ' (mil, dos mil…)'];
 
@@ -95,28 +102,30 @@ function bigHint(p: PlaceProblem, mistake: PlaceMistake, support: Support, k: nu
 		case 'place:reversed':
 		case 'place:swapped':
 			return p.type === 'name'
-				? `Esa palabra es de otro número, con las mismas cifras en otro orden. Mira qué cifra hay en ${listY(down.map((q) => `en ${thePlace(q)}`)).slice(3)}.`
+				? `Esa palabra es de otro número, con las mismas cifras en otro orden. Mira qué cifra hay ${listY(down.map((q) => `en ${thePlace(q)}`))}.`
 				: `Has cambiado las cifras de sitio. Primero se escriben ${order(k)}.`;
 		case 'place:tens-as-units': {
 			if (!hasPicture(p, support))
 				return `Cuidado: ${listY(down.slice(0, -1).map((q) => `${aPlace(q)} vale ${10 ** q}`))}. Mira qué cifra está en cada lugar.`;
 			const q = k - 2;
 			if (p.type === 'count' && p.show === 'loose')
-				return `Cada ${PIECE[q]} es ${aPlace(q)}: vale ${10 ** q}, no 1. Con 10 ${PIECES[q]} se hace ${aPlace(k - 1)}, que vale ${10 ** (k - 1)}.`;
-			const each = down.slice(0, -1).map((q) => `cada ${q === k - 1 ? BIG_PIECE[q] : PIECE[q]} es ${aPlace(q)} y vale ${10 ** q}`).join('; ');
-			return `C${each.slice(1)}. Cuenta ${listY(down.slice(0, -1).map((q) => `${THE_PIECES[q]} de ${10 ** q} en ${10 ** q}`))}.`;
+				return `Cada ${BLOCKS[q].piece} es ${aPlace(q)}: vale ${10 ** q}, no 1. Con 10 ${BLOCKS[q].pieces} se hace ${BLOCKS[k - 1].made}, que vale ${10 ** (k - 1)}.`;
+			// Leave out flats and cubes the picture lacks (3040 has no flats); rods stay, as the step from 1 to 10.
+			const shown = down.slice(0, -1).filter((q) => q < 2 || digitAt(n, q) > 0);
+			const each = shown.map((q) => `cada ${q === k - 1 ? BLOCKS[q].top : BLOCKS[q].piece} es ${aPlace(q)} y vale ${10 ** q}`).join('; ');
+			return `${cap(each)}. Cuenta ${listY(shown.map((q) => `${BLOCKS[q].the} de ${10 ** q} en ${10 ** q}`))}.`;
 		}
 		case 'place:wrong-place':
-			return k === 3
-				? 'Esa cifra está en otro lugar. Las centenas van a la izquierda, las decenas en el medio y las unidades a la derecha.'
-				: `Esa cifra está en otro lugar. De izquierda a derecha van ${listY(down.map((q) => thePlace(q)))}.`;
+			return `Esa cifra está en otro lugar. ${cap(
+				listY(down.map((q) => `${thePlace(q)} ${q === k - 1 ? 'van a la izquierda' : q === 0 ? 'a la derecha' : q === 1 ? 'en el medio' : 'después'}`))
+			)}.`;
 		case 'place:teen-ty':
 			return 'Los números del 11 al 19 tienen solo 1 decena; veinte, treinta, cuarenta… tienen muchas decenas.';
 		case 'place:split-ten':
 			return 'Si rompes una decena, se convierte en 10 unidades. Esas 10 unidades se suman a las que ya había.';
 		case 'place:value-not-count':
 			if (p.type === 'place' && p.place === k - 1)
-				return `Te pregunto ${p.place === 3 ? 'cuántos' : 'cuántas'} ${PLACE_NAMES[p.place]}, no cuánto valen. Mira la cifra de ${thePlace(p.place)}.`;
+				return `Te pregunto cuántas ${PLACE_NAMES[p.place]}, no cuánto valen. Mira la cifra de ${thePlace(p.place)}.`;
 			if (p.type === 'place') return `Te pregunto qué cifra está en ${thePlace(p.place)}, no cuánto vale. Escribe solo esa cifra.`;
 			return 'Te pregunto cuántas hay, no cuánto valen. Cuéntalas: una, dos, tres…';
 		case 'place:unregrouped':
@@ -154,7 +163,9 @@ function workedBig(p: PlaceProblem, k: number): string {
 			.join(' + ');
 	switch (p.type) {
 		case 'count':
-			return `Hay ${placesFull(p.n, k)}: ${sumOf(p.n)} = ${p.n}. ¡Es el ${p.n}, ${numberWord(p.n)}!`;
+			return sumOf(p.n) === String(p.n)
+				? `Hay ${placesFull(p.n, k)}. ¡Es el ${p.n}, ${numberWord(p.n)}!`
+				: `Hay ${placesFull(p.n, k)}: ${sumOf(p.n)} = ${p.n}. ¡Es el ${p.n}, ${numberWord(p.n)}!`;
 		case 'place':
 			return p.place === k - 1
 				? `${p.n} tiene ${placesFull(p.n, k)}. Tiene ${placeCount(c, p.place)}.`
@@ -263,11 +274,13 @@ export const placeValue: Activity<PlaceProblem, PlaceDemo, null> = {
 			if (p.type === 'count' && p.show === 'loose')
 				return {
 					kind: 'explore',
-					text: `Vamos a hacer ${PLACE_NAMES[k - 1]} con ${Math.floor(n / 10 ** q)} ${PIECES[q]} de ${PLACE_NAME[q]}. Toca «Hacer ${aPlace(k - 1)}».`,
+					text: `Vamos a hacer ${BLOCKS[k - 1].madeMany} con ${Math.floor(n / 10 ** q)} ${BLOCKS[q].pieces} de ${PLACE_NAME[q]}. Toca «Hacer ${BLOCKS[k - 1].made}».`,
 					widget: { type: 'bundle', n }
 				};
-			const said = p.type === 'word' || p.type === 'name' ? `«${numberWord(n)}» es el ${n}` : `Mira el ${n} con bloques`;
-			return { kind: 'explore', text: `${said}: ${placesFull(n, k)}.`, widget: { type: 'blocks', n } };
+			// Blocks only while they stay countable on a phone: up to 3 thousands.
+			const blocks = n < MAX_BLOCKS;
+			const said = p.type === 'word' || p.type === 'name' ? `«${numberWord(n)}» es el ${n}` : `Mira el ${n}${blocks ? ' con bloques' : ''}`;
+			return { kind: 'explore', text: `${said}: ${placesFull(n, k)}.`, widget: blocks ? { type: 'blocks', n } : undefined };
 		}
 		if (p.type === 'count' && p.show === 'loose')
 			return { kind: 'explore', text: `Vamos a hacer decenas con ${n} cubos. Toca «Hacer una decena».`, widget: { type: 'group', n } };

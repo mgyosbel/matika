@@ -13,11 +13,7 @@ export type SubtractionMistake =
 
 const digits = (n: number) => String(n).split('').reverse().map(Number);
 
-/** RAE: no separator up to 4 digits (5024); a narrow no-break space from 5 digits (12\u202f345). */
-export function formatNumber(n: number): string {
-	const s = String(n);
-	return s.length <= 4 ? s : s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
-}
+export { formatNumber } from './format';
 
 /** 2-digit minus 2-digit where the units column needs Regrouping. */
 export function generateRegroupingSubtraction(seed: number): SubtractionProblem {

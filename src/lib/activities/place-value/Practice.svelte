@@ -43,11 +43,12 @@
 	const CLASS = ['units', 'tens', 'hundreds', 'thousands'];
 	const LETTER = ['U', 'D', 'C', 'UM'];
 	/** n as blocks with its top place undone, to group: 125 as 12 rods, 1234 as 12 flats. */
-	const undone = (n: number) => ({
-		hundreds: k > 3 ? Math.floor(n / 100) : 0,
-		tens: k > 3 ? digitAt(n, 1) : Math.floor(n / 10),
-		units: n % 10
-	});
+	const undone = (n: number) => {
+		const g = [0, 1, 2, 3].map((q) => digitAt(n, q));
+		g[k - 2] += g[k - 1] * 10;
+		g[k - 1] = 0;
+		return { thousands: g[3], hundreds: g[2], tens: g[1], units: g[0] };
+	};
 	/** The parts of a split, highest place first: the missing one and every non-zero one. */
 	const shown = $derived(
 		p.type === 'split'
@@ -69,7 +70,7 @@
 
 {#snippet blocks(n: number, mode: 'show' | 'bundle' = 'show', labels = reveal)}
 	<PlaceBlocks
-		thousands={k > 3 ? digitAt(n, 3) : 0}
+		thousands={digitAt(n, 3)}
 		hundreds={digitAt(n, 2)}
 		tens={digitAt(n, 1)}
 		units={n % 10}
@@ -105,7 +106,7 @@
 				{#if p.show === 'blocks'}{@render blocks(p.n)}{:else}{@render coloredBig(p.n)}{/if}
 				<p class="ask">
 					{#if p.place === top}
-						¿{top === 3 ? 'Cuántos' : 'Cuántas'} <b class={CLASS[top]}>{PLACE_NAMES[top]}</b> tiene el {p.n}?
+						¿Cuántas <b class={CLASS[top]}>{PLACE_NAMES[top]}</b> tiene el {p.n}?
 					{:else}
 						¿Qué cifra está en las <b class={CLASS[p.place]}>{PLACE_NAMES[p.place]}</b> del {p.n}?
 					{/if}

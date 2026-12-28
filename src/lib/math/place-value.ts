@@ -45,8 +45,9 @@ export const PLACE_MISTAKES = [
 
 export type PlaceMistake = (typeof PLACE_MISTAKES)[number];
 
-export const PLACE_NAMES = ['unidades', 'decenas', 'centenas', 'millares'];
-export const PLACE_NAME = ['unidad', 'decena', 'centena', 'millar'];
+/** The places as Spanish textbooks name them (UM = unidades de millar). All are feminine: «las», «una», «¿cuántas?». */
+export const PLACE_NAMES = ['unidades', 'decenas', 'centenas', 'unidades de millar'];
+export const PLACE_NAME = ['unidad', 'decena', 'centena', 'unidad de millar'];
 
 /** "1 decena", "3 decenas". */
 export const placeCount = (x: number, place: number) => `${x} ${(x === 1 ? PLACE_NAME : PLACE_NAMES)[place]}`;
@@ -339,20 +340,36 @@ export function generateSplit3(seed: number, form: 'hundreds' | 'tens' | 'sum'):
 	return { type: 'split', n, parts, form: 'sum' };
 }
 
-/** A thousands count with lo to hi thousands and the other digits to 5, so the picture stays countable. */
+/** Blocks pictures stay below this, so a phone can show every cube: at most 3 thousands. */
+export const MAX_BLOCKS = 4000;
+/** At most this many loose flats to group into thousands. */
+export const MAX_LOOSE_FLATS = 13;
+
+/**
+ * A thousands count with lo to hi thousands (at most 3) and the other digits to 5, so the picture stays countable;
+ * `loose` keeps the flats to group to MAX_LOOSE_FLATS.
+ */
 export function generateCount4(seed: number, show: Exclude<Show, 'digits'>, lo: number, hi: number): Extract<PlaceProblem, { type: 'count' }> {
-	return { type: 'count', n: kDigit(rng(seed), 4, lo, hi, 5), show };
+	const r = rng(seed);
+	const top = Math.min(hi, MAX_BLOCKS / 1000 - 1);
+	for (;;) {
+		const n = kDigit(r, 4, Math.min(lo, top), top, 5);
+		if (show === 'blocks' || Math.floor(n / 100) <= MAX_LOOSE_FLATS) return { type: 'count', n, show };
+	}
 }
 
 /** How many thousands (place 3), or which digit is in another place, of a four-digit number. */
 export function generatePlace4(seed: number, show: Show, place?: number): Extract<PlaceProblem, { type: 'place' }> {
 	const r = rng(seed);
-	return { type: 'place', n: kDigit(r, 4, 1, 9, show === 'blocks' ? 5 : 9), place: place ?? between(r, 0, 3), show };
+	return { type: 'place', n: show === 'blocks' ? kDigit(r, 4, 1, 3, 5) : kDigit(r, 4, 1, 9), place: place ?? between(r, 0, 3), show };
 }
 
-/** Thousands, hundreds, tens and units to put together; `zero` empties that place (3 millares, 0 centenas…). */
+/**
+ * Thousands, hundreds, tens and units to put together; `zero` empties that place (3 unidades de millar, 0 centenas…).
+ * At most 3 thousands, as guided Steps draw them as blocks.
+ */
 export function generateCompose4(seed: number, zero?: 0 | 1 | 2): Extract<PlaceProblem, { type: 'compose' }> {
-	const n = kDigit(rng(seed), 4, 1, 9);
+	const n = kDigit(rng(seed), 4, 1, MAX_BLOCKS / 1000 - 1);
 	const parts = [0, 1, 2, 3].map((i) => digitAt(n, i));
 	if (zero !== undefined) parts[zero] = 0;
 	return { type: 'compose', parts };
@@ -380,7 +397,7 @@ export function generateName4(seed: number): Extract<PlaceProblem, { type: 'name
 }
 
 /**
- * Split a four-digit number with one part missing: `thousands` 3507 = 3 millares y _ unidades,
+ * Split a four-digit number with one part missing: `thousands` 3507 = 3 unidades de millar y _ unidades,
  * `hundreds` 4725 = _ centenas, 2 decenas y 5 unidades, `sum` 3507 = 3000 + 500 + 7 with one addend missing.
  * Thousands and sums often have a zero, as in 3507.
  */

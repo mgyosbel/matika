@@ -1,4 +1,3 @@
-import { placeCount, PLACE_NAMES } from '$lib/math/place-value';
 import {
 	checkMarks,
 	lendingZeros,
@@ -93,6 +92,10 @@ export function guideFor(problem: SubtractionProblem, check: MarksCheck): string
 	return '3. Ahora resta, empezando por las unidades.';
 }
 
+// Column subtraction names the thousands column «millares», as on paper; place value (N5) says «unidades de millar».
+const PLACE_NAMES = ['unidades', 'decenas', 'centenas', 'millares'];
+const PLACE_NAME = ['unidad', 'decena', 'centena', 'millar'];
+const placeCount = (x: number, i: number) => `${x} ${(x === 1 ? PLACE_NAME : PLACE_NAMES)[i]}`;
 const THE = ['las unidades', 'las decenas', 'las centenas', 'los millares'];
 const ONE = ['una unidad', 'una decena', 'una centena', 'un millar'];
 
