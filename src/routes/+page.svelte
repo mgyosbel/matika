@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { TOPICS } from '$lib/curriculum/catalogue';
-	import { learnerMap, lessonPath, checkInPath, topicPath, type LearnerMap } from '$lib/curriculum/map';
+	import { skillTree, lessonPath, checkInPath, topicPath, type SkillTree } from '$lib/curriculum/map';
 	import { topicSummary } from '$lib/curriculum/status';
 	import { adultChallenge } from '$lib/progress/adult-check';
 	import { parseBackup, toBackup, type BackupError } from '$lib/progress/backup';
@@ -23,7 +23,7 @@
 	let creating = $state(false);
 	let name = $state('');
 	let avatar = $state(AVATARS[0]);
-	let map = $state<LearnerMap | null>(null);
+	let map = $state<SkillTree | null>(null);
 	let message = $state('');
 	// Adult check before import: TEMPORARY stand-in for the Zona de mayores PIN.
 	let gate = $state<ReturnType<typeof adultChallenge> | null>(null);
@@ -55,7 +55,7 @@
 		current = l;
 		setCurrentLearner(l?.id ?? null);
 		if (!l) return;
-		map = await learnerMap(store, l.id, Date.now());
+		map = await skillTree(store, l.id, Date.now());
 	}
 
 	async function create() {
