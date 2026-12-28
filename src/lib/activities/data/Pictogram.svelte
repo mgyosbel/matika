@@ -13,8 +13,9 @@
 		scale,
 		labels = false,
 		edit = null,
+		title = true,
 		compact = false
-	}: { table: DataTable; scale: 1 | 2; labels?: boolean; edit?: { row: number; value: number } | null; compact?: boolean } = $props();
+	}: { table: DataTable; scale: 1 | 2; labels?: boolean; edit?: { row: number; value: number } | null; title?: boolean; compact?: boolean } = $props();
 
 	const survey = $derived(SURVEYS[table.survey]);
 	const keyIcon = $derived(survey.categories[table.rows[0].category].icon);
@@ -29,13 +30,13 @@
 </script>
 
 <figure class={['pict', { compact }]}>
-	<figcaption>{survey.title}</figcaption>
+	{#if title}<figcaption>{survey.title}</figcaption>{/if}
 	<table>
 		<tbody>
 			{#each table.rows as row, i (row.category)}
 				{@const c = survey.categories[row.category]}
 				<tr class={{ editing: edit?.row === i }}>
-					<th scope="row"><span class="name"><Icon id={c.icon} size={compact ? '1.8rem' : '2.2rem'} /> {c.many}</span></th>
+					<th scope="row"><span class="name"><Icon id={c.icon} size={compact ? '1.5rem' : '1.7rem'} /> {c.many}</span></th>
 					<td>
 						<span class="icons" role="img" aria-label="{c.many}: {cells(i, row.count).length} dibujos">
 							{#each cells(i, row.count) as cell, k (k)}
@@ -71,7 +72,7 @@
 		padding: 0.5rem 0.75rem;
 		max-width: 100%;
 		box-sizing: border-box;
-		font-size: clamp(1rem, 3.5cqi, 1.25rem);
+		font-size: clamp(0.95rem, 3cqi, 1.15rem);
 	}
 	figcaption {
 		font-weight: 700;
@@ -84,7 +85,7 @@
 	th,
 	td {
 		border-bottom: 2px solid var(--grid);
-		padding: 0.2rem 0.4rem;
+		padding: 0.15rem 0.4rem;
 		text-align: left;
 		vertical-align: middle;
 	}
@@ -99,7 +100,7 @@
 		white-space: nowrap;
 	}
 	td {
-		min-width: clamp(6rem, 40cqi, 17rem);
+		min-width: clamp(4rem, 16cqi, 10rem);
 	}
 	.icons {
 		display: flex;
@@ -114,17 +115,17 @@
 	}
 	.pic {
 		display: inline-block;
-		width: clamp(1.6rem, 5cqi, 2rem);
-		height: clamp(1.6rem, 5cqi, 2rem);
+		width: clamp(1.2rem, 3.2cqi, 1.6rem);
+		height: clamp(1.2rem, 3.2cqi, 1.6rem);
 		overflow: hidden;
 		flex: none;
 	}
 	.pic :global(svg) {
-		width: clamp(1.6rem, 5cqi, 2rem) !important;
-		height: clamp(1.6rem, 5cqi, 2rem) !important;
+		width: clamp(1.2rem, 3.2cqi, 1.6rem) !important;
+		height: clamp(1.2rem, 3.2cqi, 1.6rem) !important;
 	}
 	.pic.half {
-		width: calc(clamp(1.6rem, 5cqi, 2rem) / 2);
+		width: calc(clamp(1.2rem, 3.2cqi, 1.6rem) / 2);
 		border-right: 2px dashed var(--ink, #222);
 	}
 	.pic.small,
@@ -138,8 +139,9 @@
 	}
 	.label {
 		align-self: center;
+		line-height: 1;
 		font-family: var(--digits);
-		font-size: 0.95rem;
+		font-size: 0.85rem;
 		font-weight: 700;
 		color: var(--warn);
 	}

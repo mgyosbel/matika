@@ -154,18 +154,19 @@ export function hintChart(p: ChartProblem, mistake: DataMistake): string {
 	}
 }
 
-export type ChartDemo = { type: 'chart'; chart: Chart; table: DataTable };
+/** A chart drawn from its tally table one thing at a time, or (`byRow`, for long Refuerzos) one whole row at a time. */
+export type ChartDemo = { type: 'chart'; chart: Chart; table: DataTable; byRow?: boolean };
 
 export function refuerzoChart(p: ChartProblem): { kind: 'explore'; text: string; widget: ChartDemo } {
 	const chart: Chart = p.type === 'chart' ? p.chart : p.type === 'build-pictogram' ? { kind: 'pictogram', scale: p.scale } : { kind: 'bars', labels: 1 };
 	const table = p.type === 'chart' ? p.question.table : p.table;
 	const text =
 		chart.kind === 'bars'
-			? 'Toca «Otro» y mira cómo sube cada barra desde el 0, línea a línea.'
+			? 'Toca «Otro» y mira cómo sube cada barra desde el 0 hasta el número de su fila.'
 			: chart.scale === 2
-				? 'Toca «Otro» y mira cómo crece cada fila: medio dibujo es 1, un dibujo entero es 2.'
-				: 'Toca «Otro» y mira cómo crece cada fila: un dibujo por cada uno.';
-	return { kind: 'explore', text, widget: { type: 'chart', chart, table } };
+				? 'Toca «Otro» y mira cómo se llena cada fila: un dibujo entero por cada 2 y medio dibujo por 1.'
+				: 'Toca «Otro» y mira cómo se llena cada fila: un dibujo por cada uno.';
+	return { kind: 'explore', text, widget: { type: 'chart', chart, table, byRow: true } };
 }
 
 export const surveyOf = (p: ChartProblem): SurveyId => (p.type === 'chart' ? p.question.table.survey : p.table.survey);

@@ -103,7 +103,7 @@ describe('generators', () => {
 						const cs = p.question.table.rows.map((r) => r.count);
 						expect(new Set(cs).size).toBe(cs.length);
 						for (const c of cs) expect(c).toBeGreaterThanOrEqual(1);
-						if (chart.kind === 'pictogram') for (const c of cs) expect(iconsOf(c, chart.scale).whole).toBeLessThanOrEqual(8);
+						if (chart.kind === 'pictogram') for (const c of cs) expect(iconsOf(c, chart.scale).whole).toBeLessThanOrEqual(7);
 						else expect(Math.max(...cs)).toBeLessThanOrEqual(chart.labels === 1 ? 10 : 16);
 						if (p.question.type === 'difference') expect(answerOfChart(p)).toBeGreaterThan(0);
 						if (p.question.type === 'total') expect(answerOfChart(p)).toBeLessThanOrEqual(30);
@@ -119,7 +119,7 @@ describe('generators', () => {
 		for (let seed = 0; seed < 200; seed++) {
 			const p = generateBuildPictogram(seed, 'granja', 2);
 			for (const r of p.table.rows) expect(r.count % 2).toBe(0);
-			expect(answerOfChart(p)).toBeLessThanOrEqual(8);
+			expect(answerOfChart(p)).toBeLessThanOrEqual(7);
 		}
 	});
 	it('builds bars that fit the axis', () => {

@@ -44,12 +44,12 @@ const ask = (seed: number, support: Support, survey: SurveyId, chart: Chart, typ
 
 const BUILD_PICT: Record<1 | 2, Record<Support, string>> = {
 	1: {
-		guided: 'Pon un dibujo por cada palote. Debajo de cada dibujo ves cuántos llevas.',
+		guided: 'Toca + para poner un dibujo por cada palote. Debajo de cada dibujo ves cuántos llevas.',
 		independent: 'Dibuja la fila que te preguntan: un dibujo por cada uno.',
 		paper: 'En tu cuaderno, dibuja el pictograma de la tabla: un dibujo por cada uno. Luego responde.'
 	},
 	2: {
-		guided: 'Cada dibujo vale 2: pon un dibujo por cada 2 palotes. Debajo de cada dibujo ves cuántos llevas.',
+		guided: 'Cada dibujo vale 2: toca + para poner un dibujo por cada 2 palotes. Debajo de cada dibujo ves cuántos llevas.',
 		independent: 'Dibuja la fila que te preguntan. Cada dibujo vale 2.',
 		paper: 'En tu cuaderno, dibuja el pictograma de la tabla: cada dibujo vale 2. Luego responde.'
 	}
@@ -57,7 +57,7 @@ const BUILD_PICT: Record<1 | 2, Record<Support, string>> = {
 const buildPict = (seed: number, support: Support, survey: SurveyId, scale: 1 | 2) => step(BUILD_PICT[scale][support], support, generateBuildPictogram(seed, survey, scale));
 
 const BUILD_BAR: Record<Support, string> = {
-	guided: 'Cuenta los palotes de la fila. Toca «Sube» hasta que la barra llegue a la línea de ese número.',
+	guided: 'Cuenta los palotes de la fila. Toca + hasta que la barra llegue a la línea de ese número.',
 	independent: 'Haz la barra que te preguntan: empieza en el 0.',
 	paper: 'En tu cuaderno, en papel cuadriculado, dibuja el gráfico de barras de la tabla. Empieza en el 0. Luego responde.'
 };

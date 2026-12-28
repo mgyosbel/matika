@@ -32,8 +32,8 @@
 	const step = (d: number) => {
 		if (!locked) answer = Math.max(0, Math.min(MAX, value + d));
 	};
-	const more = $derived(p.type === 'build-bar' ? 'Sube' : 'Pon un dibujo');
-	const less = $derived(p.type === 'build-bar' ? 'Baja' : 'Quita un dibujo');
+	const more = $derived(p.type === 'build-bar' ? 'Sube la barra' : 'Pon un dibujo');
+	const less = $derived(p.type === 'build-bar' ? 'Baja la barra' : 'Quita un dibujo');
 </script>
 
 <div class={['practice', { compact }]}>
@@ -46,14 +46,20 @@
 					<BarChart {table} labels={p.chart.labels} guide={(guided && p.question.type === 'how-many') || reveal} {compact} />
 				{/if}
 			{:else}
-				<TallyTable {table} numbers={guided || reveal} {compact} />
+				<TallyTable {table} numbers={guided || reveal} compact={compact || building} />
 				{#if building}
 					{@const edit = { row: p.row, value: reveal ? c : value }}
-					{#if p.type === 'build-pictogram'}
-						<Pictogram {table} scale={p.scale} {edit} labels={guided} {compact} />
-					{:else}
-						<BarChart {table} {edit} guide={guided} {compact} />
-					{/if}
+					<div class="built">
+						{#if p.type === 'build-pictogram'}
+							<Pictogram {table} scale={p.scale} {edit} labels={guided} title={false} {compact} />
+						{:else}
+							<BarChart {table} {edit} guide={guided} title={false} {compact} />
+						{/if}
+						<div class="build">
+							<button class="btn" aria-label={more} disabled={locked || value >= MAX} onclick={() => step(1)}>+</button>
+							<button class="btn" aria-label={less} disabled={locked || value <= 0} onclick={() => step(-1)}>−</button>
+						</div>
+					</div>
 				{/if}
 			{/if}
 		</div>
@@ -75,15 +81,7 @@
 				</button>
 			{/each}
 		</div>
-	{:else if building}
-		<div class="build">
-			<button class="btn" disabled={locked || value >= MAX} onclick={() => step(1)}>{more}</button>
-			<button class="btn" disabled={locked || value <= 0} onclick={() => step(-1)}>{less}</button>
-			{#if p.type === 'build-pictogram'}
-				<p class="count">{value === 1 ? '1 dibujo' : `${value} dibujos`}</p>
-			{/if}
-		</div>
-	{:else}
+	{:else if !building}
 		<NumberEntry {note} text="" maxLength={2} bind:answer {locked} />
 	{/if}
 </div>
@@ -116,21 +114,39 @@
 		margin: 0;
 		font-size: 1.4rem;
 		text-align: center;
+		max-width: 20rem;
 	}
 	.options {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.75rem;
-		max-width: 22rem;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.6rem;
+	}
+	@container (max-width: 600px) {
+		.options {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+	}
+	.built {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		max-width: 100%;
 	}
 	.build {
 		display: flex;
 		flex-direction: column;
-		align-items: stretch;
 		gap: 0.75rem;
 	}
-	.build .btn,
+	.build .btn {
+		width: 3.2rem;
+		height: 3.2rem;
+		padding: 0;
+		font-size: 2rem;
+		line-height: 1;
+	}
 	.pick {
 		min-height: 44px;
 		min-width: 44px;
@@ -141,13 +157,6 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-	}
-	.count {
-		margin: 0;
-		text-align: center;
-		font-family: var(--digits);
-		font-size: 1.4rem;
-		font-weight: 700;
 	}
 	.picked {
 		background: #ffe27a;
@@ -161,10 +170,6 @@
 		}
 		.picture {
 			gap: 0.3rem;
-		}
-		.build {
-			flex-direction: row;
-			flex-wrap: wrap;
 		}
 	}
 </style>

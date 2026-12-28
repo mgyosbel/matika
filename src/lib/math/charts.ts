@@ -80,9 +80,9 @@ export function diagnoseChart(p: ChartProblem, answer: number): DataMistake {
 	}
 }
 
-/** The counts a chart can draw: at most 8 icons in a row, at most 10 (or 16 when labelled every 2) on an axis. */
+/** The counts a chart can draw: at most 7 icons in a row, at most 10 (or 16 when labelled every 2) on an axis. */
 function range(chart: Chart): [number, number] {
-	if (chart.kind === 'pictogram') return chart.scale === 1 ? [1, 8] : [1, 16];
+	if (chart.kind === 'pictogram') return chart.scale === 1 ? [1, 7] : [1, 14];
 	return chart.labels === 1 ? [1, 10] : [2, 16];
 }
 
@@ -108,7 +108,7 @@ export function generateChartQuestion(seed: number, survey: SurveyId, chart: Cha
 /** A tally table to draw as a pictogram, one row at a time; with 1 icon = 2 every count is even, so no half icons. */
 export function generateBuildPictogram(seed: number, survey: SurveyId, scale: 1 | 2, size = 3): Extract<ChartProblem, { type: 'build-pictogram' }> {
 	const r = rng(seed);
-	const t = makeTable(r, survey, size, 1, 8);
+	const t = makeTable(r, survey, size, 1, 7);
 	return { type: 'build-pictogram', scale, table: mapCounts(t, (n) => n * scale), row: between(r, 0, size - 1) };
 }
 

@@ -126,7 +126,7 @@ describe('data Activity on charts', () => {
 	it('offers a chart Refuerzo demo', () => {
 		expect(data.refuerzo?.({ type: 'chart', chart: pict2, question: { type: 'total', table: fruit } })).toMatchObject({
 			kind: 'explore',
-			widget: { type: 'chart', chart: pict2, table: fruit }
+			widget: { type: 'chart', chart: pict2, table: fruit, byRow: true }
 		});
 		expect(data.refuerzo?.({ type: 'build-bar', table: fruit, row: 0 })).toMatchObject({ widget: { type: 'chart', chart: bars } });
 	});

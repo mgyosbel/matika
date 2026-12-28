@@ -16,12 +16,15 @@
 		guide = false,
 		edit = null,
 		max,
+		title = true,
 		compact = false
 	}: {
 		table: DataTable;
 		labels?: 1 | 2;
 		guide?: boolean;
 		edit?: { row: number; value: number } | null;
+		/** Whether to write the survey's title above the chart (off when a tally table next to it already has it). */
+		title?: boolean;
 		/** The tallest bar the axis must reach, when the bars are still growing. */
 		max?: number;
 		compact?: boolean;
@@ -83,8 +86,8 @@
 </script>
 
 <figure class={['bars', { compact }]}>
-	<figcaption>{survey.title}</figcaption>
-	<svg viewBox="0 0 {width} {TOP + height + FOOT}" role="img" aria-label="{survey.title}: gráfico de barras">
+	{#if title}<figcaption>{survey.title}</figcaption>{/if}
+	<svg viewBox="0 0 {width} {TOP + height + FOOT}" style:--k={width / 294} role="img" aria-label="{survey.title}: gráfico de barras">
 		{#each grid as g (g.n)}
 			<line x1={AXIS} x2={width - 4} y1={g.y} y2={g.y} class={['gridline', { labelled: g.labelled }]} />
 			{#if g.labelled}<text x={AXIS - 6} y={g.y} class="tick">{g.n}</text>{/if}
@@ -127,14 +130,14 @@
 	}
 	svg {
 		display: block;
-		width: clamp(14rem, 50cqi, 22rem);
+		width: calc(var(--k) * clamp(12rem, 34cqi, 20rem));
 		max-width: 100%;
 		height: auto;
-		max-height: min(60vh, 26rem);
+		max-height: min(40vh, 22rem);
 	}
 	.compact svg {
-		width: clamp(13rem, 45cqi, 18rem);
-		max-height: min(50vh, 20rem);
+		width: calc(var(--k) * clamp(12rem, 40cqi, 17rem));
+		max-height: min(34vh, 18rem);
 	}
 	.gridline {
 		stroke: var(--grid);
@@ -146,7 +149,7 @@
 	}
 	.tick {
 		font-family: var(--digits);
-		font-size: 15px;
+		font-size: 16px;
 		font-weight: 700;
 		text-anchor: end;
 		dominant-baseline: middle;
@@ -154,7 +157,7 @@
 	}
 	.name {
 		font-family: var(--hand);
-		font-size: 16px;
+		font-size: 18px;
 		text-anchor: middle;
 		fill: var(--ink);
 	}
@@ -170,8 +173,12 @@
 		stroke-dasharray: 6 4;
 	}
 	@media (max-height: 500px) {
-		svg {
-			max-height: 62vh;
+		figcaption {
+			font-size: 0.95rem;
+		}
+		svg,
+		.compact svg {
+			max-height: 52vh;
 		}
 	}
 </style>

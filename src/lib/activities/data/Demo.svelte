@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { speak } from '$lib/theme/narration';
 	import { SURVEYS, type DataTable } from '$lib/math/data';
-	import { type DataDemo } from './activity';
+	import { categoryCount, type DataDemo } from './activity';
 	import Icon from '$lib/widgets/Icon.svelte';
 	import Tally from './Tally.svelte';
 	import TallyTable from './TallyTable.svelte';
@@ -12,12 +12,12 @@
 
 	let shown = $state(0);
 	const total = $derived(
-		widget.type === 'build' ? widget.items.length : widget.type === 'tally' ? widget.total : widget.table.rows.reduce((a, r) => a + r.count, 0)
+		widget.type === 'build' ? widget.items.length : widget.type === 'tally' ? widget.total : widget.byRow ? widget.table.rows.length : widget.table.rows.reduce((a, r) => a + r.count, 0)
 	);
 	/** A chart demo fills its rows in order, one thing at a time. */
 	const partial = $derived.by((): DataTable | null => {
 		if (widget.type !== 'chart') return null;
-		let left = shown;
+		let left = widget.byRow ? widget.table.rows.slice(0, shown).reduce((a, r) => a + r.count, 0) : shown;
 		return {
 			...widget.table,
 			rows: widget.table.rows.map((r) => {
@@ -30,6 +30,7 @@
 	/** How many the row being filled has now, read aloud. */
 	const current = $derived.by(() => {
 		if (widget.type !== 'chart') return null;
+		if (widget.byRow) return shown > 0 ? widget.table.rows[shown - 1].count : null;
 		let left = shown;
 		for (const r of widget.table.rows) {
 			if (left <= r.count) return left;
@@ -51,7 +52,10 @@
 		if (done) return;
 		shown += 1;
 		if (widget.type === 'build') speak(SURVEYS[widget.survey].categories[widget.items[shown - 1]].one);
-		else if (widget.type === 'chart') speak(String(current ?? shown));
+		else if (widget.type === 'chart' && widget.byRow) {
+			const row = widget.table.rows[shown - 1];
+			speak(categoryCount(widget.table.survey, row.category, row.count));
+		} else if (widget.type === 'chart') speak(String(current ?? shown));
 		else speak(String(shown));
 		if (shown >= total) ondone();
 	}
@@ -71,9 +75,9 @@
 		<div class="charts">
 			<TallyTable table={widget.table} numbers />
 			{#if widget.chart.kind === 'pictogram'}
-				<Pictogram table={partial} scale={widget.chart.scale} labels />
+				<Pictogram table={partial} scale={widget.chart.scale} labels title={false} />
 			{:else}
-				<BarChart table={partial} max={Math.max(...widget.table.rows.map((r) => r.count))} labels={widget.chart.labels} guide />
+				<BarChart table={partial} max={Math.max(...widget.table.rows.map((r) => r.count))} labels={widget.chart.labels} guide title={false} />
 			{/if}
 		</div>
 		<button class="btn primary" disabled={done} onclick={more}>Otro</button>
