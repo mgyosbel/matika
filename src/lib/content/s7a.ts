@@ -72,7 +72,7 @@ export function unitS7a(seed = Date.now()): Unit {
 					},
 					{
 						kind: 'explore',
-						text: 'En el cuaderno: el 3 de las decenas se queda en 2. Luego rompemos una centena y ese 2 se convierte en 12.',
+						text: 'En el cuaderno: el 3 de las decenas se queda en 2. Luego rompemos una centena: ese 2 recibe diez y vale 12, pero arriba solo escribimos el 2.',
 						widget: { type: 'column-demo', minuend: 432, subtrahend: 178 }
 					},
 					{
@@ -80,7 +80,7 @@ export function unitS7a(seed = Date.now()): Unit {
 						text: 'Otra: 543 − 267. Primero las unidades, luego las decenas.',
 						widget: { type: 'column-demo', minuend: 543, subtrahend: 267 }
 					},
-					story('Ahora tú, paso a paso. Encima de las decenas tendrás que escribir un número de dos cifras.', 643, 275, 'guided'),
+					story('Ahora tú, paso a paso. Tacha cada cifra que rompas y escribe encima solo una cifra: la que queda. Si luego esa cifra recibe diez, no hace falta escribirlo.', 643, 275, 'guided'),
 					practice('two-regroupings', seed + 11, 'guided'),
 					practice('two-regroupings', seed + 12, 'guided'),
 					story('Un álbum tiene 432 cromos y ya tienes 178. ¿Cuántos te faltan?', 432, 178, 'independent'),

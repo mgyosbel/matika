@@ -67,7 +67,7 @@ Exchanging one unit of a place value for ten of the next lower one, written by c
 _Avoid_: Borrowing by compensation, pedir prestado
 
 **Multiple regrouping** (UI: varias llevadas):
-Regrouping in more than one column of the same subtraction. A column may lend and then receive ten, so its reduced digit gains ten (432 − 178: the 3 becomes 2, then 12).
+Regrouping in more than one column of the same subtraction. A column may lend and then receive ten. Only the single reduced digit is written; the received ten is implied (432 − 178: the 3 is crossed and 2 written above; it works as 12).
 _Avoid_: Double borrow, carry twice
 
 **Place-value colours**:

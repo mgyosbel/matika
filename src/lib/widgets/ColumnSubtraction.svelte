@@ -96,12 +96,7 @@
 			row[cursor.i] = '';
 			return;
 		}
-		if (cursor.row === 'reduced') {
-			// A column that lends and also receives ten ends with two digits (e.g. 12).
-			const max = i > 0 && crossed[i - 1] ? 2 : 1;
-			reduced[i] = reduced[i].length < max ? reduced[i] + k : k;
-			if (reduced[i].length < max && reduced[i] === '1') return;
-		} else row[i] = k;
+		row[i] = k;
 		if (cursor.row === 'reduced') cursor = { row: 'answer', i: typed.lastIndexOf('') === -1 ? width - 1 : typed.lastIndexOf('') };
 		else if (i > 0) cursor = { row: 'answer', i: i - 1 };
 	}
