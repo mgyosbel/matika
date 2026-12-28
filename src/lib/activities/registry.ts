@@ -9,6 +9,7 @@ import { patternEntry } from './pattern';
 import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
 import { shapesEntry } from './shapes';
+import { solidsEntry } from './solids';
 import { subtractionEntry } from './subtraction';
 
 /** Every shipped Activity with its view, by id. Registering a new Activity is one line here. */
@@ -17,6 +18,7 @@ export const ACTIVITIES = {
 	count: countingEntry,
 	add: additionEntry,
 	shapes: shapesEntry,
+	solids: solidsEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
