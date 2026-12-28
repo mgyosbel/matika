@@ -1,4 +1,4 @@
-import { answerOf, diagnoseSub, feminine, SUB10_MISTAKES, type SubMistake, type SubProblem, type Thing } from '$lib/math/subtraction10';
+import { answerOf, crossTen, diagnoseSub, feminine, SUB10_MISTAKES, type SubMistake, type SubProblem, type Thing } from '$lib/math/subtraction10';
 import type { Activity, Step, Support } from '$lib/engine/types';
 
 /**
@@ -32,7 +32,27 @@ function smaller(p: SubProblem): string {
 	}
 }
 
+/** Crossing back through ten (S3). Never refers to a picture, so it holds at every support level. */
+function crossHint(p: Extract<SubProblem, { type: 'cross' }>, mistake: SubMistake): string {
+	const { a, b } = p;
+	const { down } = crossTen(p);
+	const first = `Primero baja al 10: ${a} − ${down} = 10.`;
+	switch (mistake) {
+		case 'sub10:ignored-ten':
+			return `No te olvides de la decena: ${a} es 10 y ${down}. ${first} Luego quita lo que queda del ${b}.`;
+		case 'sub10:wrong-split':
+			return `Cuidado: para bajar al 10 se usan ${down} del ${b}. Desde el 10 quita solo lo que queda del ${b}.`;
+		case 'sub10:added':
+			return `Parece que has sumado. ${smaller(p)}`;
+		case 'sub10:off-by-one':
+			return `Casi. ${first} Luego quita lo que queda del ${b}.`;
+		default:
+			return `${first} Luego quita lo que queda del ${b}.`;
+	}
+}
+
 function hintFor(p: SubProblem, mistake: SubMistake, support: Support): string {
+	if (p.type === 'cross') return crossHint(p, mistake);
 	const { a, b } = p;
 	const f = feminine(p);
 	const los = f ? 'las' : 'los';
@@ -75,6 +95,10 @@ export function workedSub(p: SubProblem): string {
 	const c = answerOf(p);
 	const eq = `${a} − ${b} = ${c}.`;
 	switch (p.type) {
+		case 'cross': {
+			const { down, rest } = crossTen(p);
+			return `Bajamos al 10: ${a} − ${down} = 10. Del ${b} ${rest === 1 ? 'queda' : 'quedan'} ${rest} por quitar: 10 − ${rest} = ${c}. Así que ${eq}`;
+		}
 		case 'take':
 			return `Había ${a} y quitamos ${b}: quedan ${c}. ${eq}`;
 		case 'missing':
@@ -88,7 +112,7 @@ export function workedSub(p: SubProblem): string {
 	}
 }
 
-/** Subtracting within 10 (S2). No written work. */
+/** Subtracting within 10 (S2) and within 20 (S3). No written work. */
 export const subtraction10: Activity<SubProblem, SubDemo, null> = {
 	id: 'sub10',
 	mistakes: SUB10_MISTAKES,
