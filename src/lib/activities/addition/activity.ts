@@ -84,7 +84,7 @@ function hintFor(p: AddProblem, mistake: AddMistake, support: Support): string {
 export function workedAdd(p: AddProblem): string {
 	const c = answerOf(p);
 	if (p.type === 'bond')
-		return `Desde ${p.part} hasta ${p.whole} faltan ${c}: ${upFrom(p.part, c)}. Son amigos: ${p.part} + ${c} = ${p.whole}.`;
+		return `Desde ${p.part} hasta ${p.whole} ${c === 1 ? 'falta' : 'faltan'} ${c}: ${upFrom(p.part, c)}. Son amigos: ${p.part} + ${c} = ${p.whole}.`;
 	if (p.type === 'make-ten') {
 		const { big, small, need, rest } = makeTen(p);
 		return `Completamos la decena: ${big} + ${need} = 10. Del ${small} ${rest === 1 ? 'queda' : 'quedan'} ${rest}: 10 + ${rest} = ${c}. Así que ${p.a} + ${p.b} = ${c}.`;

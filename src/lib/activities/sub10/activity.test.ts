@@ -128,3 +128,11 @@ describe('subtraction10 to 20 (S3)', () => {
 		);
 	});
 });
+
+describe('number agreement with 1', () => {
+	it('says «falta 1» and «queda 1» in worked examples', () => {
+		expect(subtraction10.worked({ type: 'missing', a: 8, b: 7 })).toMatch(/^Desde 7 hasta 8 falta 1:/);
+		expect(subtraction10.worked({ type: 'take', a: 5, b: 4, thing: 'canica' })).toMatch(/^Había 5 y quitamos 4: queda 1\./);
+		expect(subtraction10.worked({ type: 'take', a: 5, b: 3, thing: 'canica' })).toMatch(/quedan 2\./);
+	});
+});

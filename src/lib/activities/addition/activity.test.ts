@@ -128,3 +128,10 @@ describe('addition to 20 (S3)', () => {
 		});
 	});
 });
+
+describe('number agreement with 1', () => {
+	it('says «falta 1» in the amigos del 10 worked example', () => {
+		expect(addition.worked({ type: 'bond', part: 9, whole: 10 })).toMatch(/^Desde 9 hasta 10 falta 1:/);
+		expect(addition.worked({ type: 'bond', part: 8, whole: 10 })).toMatch(/^Desde 8 hasta 10 faltan 2:/);
+	});
+});
