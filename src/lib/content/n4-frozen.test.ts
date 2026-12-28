@@ -26,7 +26,7 @@ describe('N4 stays unchanged', () => {
 	it('keeps the same words and options to 999', () => {
 		expect(Array.from({ length: 1000 }, (_, n) => numberWord(n))).toMatchSnapshot();
 		expect(Array.from({ length: 900 }, (_, i) => nameChoices(i + 100))).toMatchSnapshot();
-		expect([305, 472, 100, 999].map(placesFull)).toMatchSnapshot();
+		expect([305, 472, 100, 999].map((n) => placesFull(n))).toMatchSnapshot();
 		expect([[2, 0, 4], [0, 0, 1], [5, 1, 3]].map(placesText)).toMatchSnapshot();
 	});
 

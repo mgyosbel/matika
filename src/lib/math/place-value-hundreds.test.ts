@@ -10,7 +10,7 @@ import {
 	generatePlace3,
 	generateSplit3,
 	generateWord3,
-	isHundreds,
+	placesOf,
 	nameChoices,
 	numberWord,
 	valueOf,
@@ -63,13 +63,13 @@ describe('numberWord to 999', () => {
 	});
 });
 
-describe('isHundreds', () => {
+describe('placesOf', () => {
 	it('tells N4 problems from N2 ones', () => {
-		expect(isHundreds({ type: 'word', n: 99 })).toBe(false);
-		expect(isHundreds({ type: 'word', n: 100 })).toBe(true);
-		expect(isHundreds({ type: 'compose', parts: [7, 4] })).toBe(false);
-		expect(isHundreds({ type: 'compose', parts: [5, 0, 3] })).toBe(true);
-		expect(isHundreds({ type: 'split', n: 472, parts: [2, null], form: 'places' })).toBe(true);
+		expect(placesOf({ type: 'word', n: 99 })).toBe(2);
+		expect(placesOf({ type: 'word', n: 100 })).toBe(3);
+		expect(placesOf({ type: 'compose', parts: [7, 4] })).toBe(2);
+		expect(placesOf({ type: 'compose', parts: [5, 0, 3] })).toBe(3);
+		expect(placesOf({ type: 'split', n: 472, parts: [2, null], form: 'places' })).toBe(3);
 	});
 });
 
@@ -208,6 +208,6 @@ describe('hundreds generators', () => {
 
 	it('keeps N2 numbers out of hundreds problems', () => {
 		const ps: PlaceProblem[] = seeds.flatMap((s) => [generateCount3(s, 'blocks', 1, 9), generateWord3(s), generateName3(s), generateSplit3(s, 'sum')]);
-		for (const p of ps) expect(isHundreds(p)).toBe(true);
+		for (const p of ps) expect(placesOf(p)).toBe(3);
 	});
 });

@@ -1,9 +1,9 @@
 import { between, rng } from './random';
 
 /**
- * Place value: tens and units (N2) and hundreds (N4). Places are indexed from the units
- * (0 = units, 1 = tens, 2 = hundreds). A problem about a number of 100 or more, or with three parts,
- * is a hundreds problem (`isHundreds`); N2's two-place problems keep their own diagnosis and text.
+ * Place value: tens and units (N2), hundreds (N4) and thousands (N5). Places are indexed from the units
+ * (0 = units, 1 = tens, 2 = hundreds, 3 = thousands). `placesOf` says how many places a problem works with;
+ * N2's two-place problems keep their own diagnosis and text, three places and more share theirs.
  */
 
 /** How a quantity is drawn: loose cubes to group, base-ten blocks, or just the digits. */
@@ -39,7 +39,8 @@ export const PLACE_MISTAKES = [
 	'place:unknown',
 	'place:swapped',
 	'place:cien',
-	'place:digit-not-total'
+	'place:digit-not-total',
+	'place:un-mil'
 ] as const;
 
 export type PlaceMistake = (typeof PLACE_MISTAKES)[number];
@@ -104,10 +105,14 @@ export function answerOf(p: PlaceProblem): number {
 /** The whole number a problem asks for, or null when the answer is only a part of it. */
 const targetOf = (p: PlaceProblem) => (p.type === 'place' || p.type === 'split' ? null : answerOf(p));
 
-/** True for N4 problems: a number of 100 or more, or three parts. */
-export function isHundreds(p: PlaceProblem): boolean {
-	if (p.type === 'compose') return p.parts.length > 2 || valueOf(p.parts) >= 100;
-	return p.n >= 100;
+/** How many digits n has (at least 1). */
+export const digitsOf = (n: number) => String(Math.max(0, n)).length;
+
+/** How many places a problem works with: 2 (N2, to 99), 3 (N4, to 999) or 4 (N5, to 9999). */
+export function placesOf(p: PlaceProblem): number {
+	if (p.type === 'compose') return Math.max(2, p.parts.length, digitsOf(valueOf(p.parts)));
+	if (p.type === 'split') return Math.max(2, p.parts.length, digitsOf(p.n));
+	return Math.max(2, digitsOf(p.n));
 }
 
 /** The answer value of the misspelt cien/ciento option for n («cien cinco», «ciento»): never a real number. */
@@ -130,29 +135,34 @@ export function droppedZeros(n: number): number[] {
 	return [...out];
 }
 
-/** The other orders of n's digits that are still three-digit numbers: 472 → 247, 274, 427, 724, 742. */
+/** The other orders of n's digits with as many digits as n: 472 → 247, 274, 427, 724, 742. */
 export function swaps(n: number): number[] {
-	const d = String(n).split('');
-	const perms = new Set<number>();
-	for (const [a, b, c] of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]])
-		if (d[a] !== '0') perms.add(Number(d[a] + d[b] + d[c]));
-	perms.delete(n);
-	return [...perms].sort((x, y) => x - y);
+	const perms = new Set<string>();
+	const go = (left: string, out: string) => {
+		if (!left) return void perms.add(out);
+		for (let i = 0; i < left.length; i++) go(left.slice(0, i) + left.slice(i + 1), out + left[i]);
+	};
+	go(String(n), '');
+	const out = [...perms].filter((d) => d[0] !== '0').map(Number);
+	return out.filter((x) => x !== n).sort((x, y) => x - y);
 }
 
-function diagnoseHundreds(p: PlaceProblem, answer: number, c: number): PlaceMistake {
+/** The places of a k-place number, highest first: 3 → [2, 1, 0]. */
+export const placesDown = (k: number) => Array.from({ length: k }, (_, i) => k - 1 - i);
+
+function diagnoseBig(p: PlaceProblem, answer: number, c: number, k: number): PlaceMistake {
 	const n = targetOf(p);
-	if (p.type === 'name' && answer === CIEN_SLIP(p.n)) return 'place:cien';
+	if (p.type === 'name' && answer === CIEN_SLIP(p.n)) return p.n >= 1000 ? 'place:un-mil' : 'place:cien';
 	if (n !== null) {
 		if (droppedZeros(n).includes(answer)) return 'place:missing-zero';
-		if (n >= 100 && swaps(n).includes(answer)) return 'place:swapped';
-		const parts = p.type === 'compose' ? p.parts : [0, 1, 2].map((i) => digitAt(n, i));
+		if (n >= 10 ** (k - 1) && swaps(n).includes(answer)) return 'place:swapped';
+		const parts = p.type === 'compose' ? p.parts : placesDown(k).reverse().map((i) => digitAt(n, i));
 		if (p.type !== 'word' && p.type !== 'name' && parts.slice(1).some((x) => x > 0) && answer === parts.reduce((s, x) => s + x, 0))
 			return 'place:tens-as-units';
 	}
 	if (p.type === 'place') {
 		if (p.place > 0 && (answer === p.n || answer === c * 10 ** p.place)) return 'place:value-not-count';
-		if ([0, 1, 2].some((q) => q !== p.place && digitAt(p.n, q) === answer)) return 'place:wrong-place';
+		if (placesDown(k).some((q) => q !== p.place && digitAt(p.n, q) === answer)) return 'place:wrong-place';
 	}
 	if (p.type === 'split' && p.form === 'places' && answer === digitAt(p.n, p.parts.indexOf(null))) return 'place:digit-not-total';
 	if (Math.abs(answer - c) === 1) return 'place:off-by-one';
@@ -162,7 +172,8 @@ function diagnoseHundreds(p: PlaceProblem, answer: number, c: number): PlaceMist
 export function diagnosePlace(p: PlaceProblem, answer: number): PlaceMistake {
 	const c = answerOf(p);
 	if (answer === c) return 'place:unknown';
-	if (isHundreds(p)) return diagnoseHundreds(p, answer, c);
+	const k = placesOf(p);
+	if (k > 2) return diagnoseBig(p, answer, c, k);
 	const n = targetOf(p);
 	if (n !== null) {
 		if ((p.type === 'word' || p.type === 'name') && teenTy(n) === answer) return 'place:teen-ty';
