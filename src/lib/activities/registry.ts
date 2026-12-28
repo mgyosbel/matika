@@ -17,6 +17,7 @@ import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
 import { shapesEntry } from './shapes';
 import { solidsEntry } from './solids';
+import { symmetryEntry } from './symmetry';
 import { subtractionEntry } from './subtraction';
 import { subtraction10Entry } from './sub10';
 import { to20Entry } from './to20';
@@ -29,6 +30,7 @@ export const ACTIVITIES = {
 	shapes: shapesEntry,
 	solids: solidsEntry,
 	lines: linesEntry,
+	symmetry: symmetryEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
