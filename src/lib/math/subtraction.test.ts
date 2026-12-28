@@ -174,12 +174,12 @@ describe('diagnoseSubtraction with 3–4 digits', () => {
 	it('spots reducing the wrong column', () => {
 		// 463 - 127 = 336. Units regrouped, but the hundreds reduced instead of the tens: 6, 6-2=4, 3-1=2 → 246
 		expect(diagnoseSubtraction(463, 127, 246)).toBe('wrong-column');
-		// 5 342 - 1 126 = 4 216: the tens should lend; reduced the hundreds instead → 4 126
+		// 5342 - 1126 = 4216: the tens should lend; reduced the hundreds instead → 4126
 		expect(diagnoseSubtraction(5342, 1126, 4126)).toBe('wrong-column');
 	});
 
 	it('works with 4 digits', () => {
-		// 5 324 - 1 186 = 4 138
+		// 5324 - 1186 = 4138
 		expect(diagnoseSubtraction(5324, 1186, 4138)).toBe('correct');
 		expect(diagnoseSubtraction(5324, 1186, 4262)).toBe('smaller-from-larger');
 		expect(diagnoseSubtraction(5324, 1186, 4248)).toBe('forgot-to-reduce');
@@ -194,9 +194,11 @@ describe('expectedReduced with two Regroupings', () => {
 });
 
 describe('formatNumber', () => {
-	it('uses a thin space as the thousands separator', () => {
-		expect(formatNumber(5024)).toBe('5\u202f024');
+	it('uses no separator up to 4 digits and a narrow no-break space from 5', () => {
+		expect(formatNumber(5024)).toBe('5024');
+		expect(formatNumber(1000)).toBe('1000');
 		expect(formatNumber(432)).toBe('432');
 		expect(formatNumber(12345)).toBe('12\u202f345');
+		expect(formatNumber(1234567)).toBe('1\u202f234\u202f567');
 	});
 });

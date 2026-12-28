@@ -17,9 +17,10 @@ function rng(seed: number) {
 
 const digits = (n: number) => String(n).split('').reverse().map(Number);
 
-/** Spain notation: a narrow no-break (thin) space between thousands, e.g. 5 024. */
+/** RAE: no separator up to 4 digits (5024); a narrow no-break space from 5 digits (12\u202f345). */
 export function formatNumber(n: number): string {
-	return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+	const s = String(n);
+	return s.length <= 4 ? s : s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 }
 
 /** 2-digit minus 2-digit where the units column needs Regrouping. */
