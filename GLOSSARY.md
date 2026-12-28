@@ -131,7 +131,7 @@ One graded answer to a Practice Step, logged with its Learner, Unit, Lesson, Ste
 _Avoid_: Try, submission, event
 
 **Bookmark**:
-Where a Learner left a Lesson mid-way. Resumes at the same Step within 24 hours; after that the Lesson restarts.
+Where a Learner left a Lesson mid-way, saved from their first Attempt on. Resumes at the same Step within 24 hours (a Refuerzo Step resumes at the Practice Step it reinforces); after that the Lesson restarts.
 _Avoid_: Save, checkpoint, session
 
 **Backup** (UI: copia):

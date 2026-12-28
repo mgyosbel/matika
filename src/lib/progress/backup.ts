@@ -1,3 +1,4 @@
+import { DIAGNOSED_MISTAKES } from '$lib/engine/types';
 import type { Attempt, Bookmark, Learner, LessonCompletion } from './progress';
 
 export const BACKUP_VERSION = 1;
@@ -16,9 +17,12 @@ export function toBackup(data: ProgressData, now: number): string {
 	return JSON.stringify({ app: 'matika', version: BACKUP_VERSION, exportedAt: now, ...data }, null, 1);
 }
 
-type Shape = Record<string, 'string' | 'number' | 'boolean' | 'string|null'>;
+type Kind = 'string' | 'number' | 'boolean' | 'mistake';
+/** One Kind per field; mapped from the record type so a new field can't be forgotten here. */
+type ShapeOf<T> = { [K in keyof T]-?: Kind };
+type Shape = Record<string, Kind>;
 
-const SHAPES: Record<keyof ProgressData, Shape> = {
+const SHAPES: { [K in keyof ProgressData]: ShapeOf<ProgressData[K][number]> } = {
 	learners: { id: 'string', name: 'string', avatar: 'string', createdAt: 'number' },
 	attempts: {
 		learnerId: 'string',
@@ -27,20 +31,22 @@ const SHAPES: Record<keyof ProgressData, Shape> = {
 		step: 'number',
 		answer: 'number',
 		correct: 'boolean',
-		mistake: 'string|null',
+		mistake: 'mistake',
 		at: 'number'
 	},
 	completions: { learnerId: 'string', unitId: 'string', lessonId: 'string', at: 'number' },
 	bookmarks: { learnerId: 'string', unitId: 'string', lessonId: 'string', step: 'number', seed: 'number', savedAt: 'number' }
 };
 
+const isKind = (v: unknown, kind: Kind) =>
+	kind === 'mistake' ? v === null || (DIAGNOSED_MISTAKES as readonly unknown[]).includes(v) : typeof v === kind;
+
 function pick(value: unknown, shape: Shape): Record<string, unknown> | null {
 	if (typeof value !== 'object' || value === null) return null;
 	const v = value as Record<string, unknown>;
 	const out: Record<string, unknown> = {};
 	for (const [key, type] of Object.entries(shape)) {
-		const ok = type === 'string|null' ? v[key] === null || typeof v[key] === 'string' : typeof v[key] === type;
-		if (!ok) return null;
+		if (!isKind(v[key], type)) return null;
 		out[key] = v[key];
 	}
 	return out;
@@ -61,7 +67,7 @@ export function parseBackup(text: string): { ok: true; data: ProgressData } | { 
 	for (const key of Object.keys(SHAPES) as (keyof ProgressData)[]) {
 		const list = r[key];
 		if (!Array.isArray(list)) return { ok: false, error: 'invalid' };
-		const records = list.map((x) => pick(x, SHAPES[key]));
+		const records = list.map((x) => pick(x, SHAPES[key] as Shape));
 		if (records.some((x) => x === null)) return { ok: false, error: 'invalid' };
 		data[key] = records;
 	}

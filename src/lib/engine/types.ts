@@ -19,8 +19,18 @@ export type Unit = { id: string; title: string; lessons: Lesson[] };
 export type Feedback =
 	| { kind: 'correct' }
 	| { kind: 'marks'; check: Exclude<MarksCheck, 'ok'>; text: string }
-	| { kind: 'hint'; mistake: Exclude<SubtractionMistake, 'correct'> | 'wrong-reduced'; text: string }
+	| { kind: 'hint'; mistake: DiagnosedMistake; text: string }
 	| { kind: 'worked'; text: string };
 
+/** A Diagnosed mistake, as named in hints and the Attempt log. */
+export type DiagnosedMistake = Exclude<SubtractionMistake, 'correct'> | 'wrong-reduced';
+
+export const DIAGNOSED_MISTAKES = [
+	'smaller-from-larger',
+	'forgot-to-reduce',
+	'unknown',
+	'wrong-reduced'
+] as const satisfies readonly DiagnosedMistake[];
+
 /** A graded Practice Step answer as reported by the LessonRunner; `step` indexes lesson.steps. */
-export type AttemptResult = { step: number; answer: number; correct: boolean; mistake: string | null };
+export type AttemptResult = { step: number; answer: number; correct: boolean; mistake: DiagnosedMistake | null };

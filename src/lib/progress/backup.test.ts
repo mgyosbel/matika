@@ -33,6 +33,11 @@ describe('backup', () => {
 		bad.attempts[0].correct = 'yes';
 		expect(parseBackup(JSON.stringify(bad))).toEqual({ ok: false, error: 'invalid' });
 	});
+	it('rejects unknown Diagnosed mistakes', () => {
+		const bad = JSON.parse(toBackup(data, 1));
+		bad.attempts[0].mistake = 'made-up';
+		expect(parseBackup(JSON.stringify(bad))).toEqual({ ok: false, error: 'invalid' });
+	});
 	it('rejects records pointing at unknown Learners', () => {
 		const bad = JSON.parse(toBackup(data, 1));
 		bad.completions[0].learnerId = 'ghost';

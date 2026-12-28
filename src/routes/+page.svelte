@@ -5,7 +5,7 @@
 	import { adultChallenge } from '$lib/progress/adult-check';
 	import { parseBackup, toBackup, type BackupError } from '$lib/progress/backup';
 	import { unitStatus, type Learner, type UnitStatus } from '$lib/progress/progress';
-	import { currentLearnerId, progressStore, setCurrentLearner } from '$lib/progress/session';
+	import { currentLearnerId, progressStore, setCurrentLearner } from '$lib/progress/device';
 
 	const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐢', '🐧', '🐝', '🐳', '🦖', '🐱'];
 	const s6 = unitS6(0);
@@ -63,7 +63,7 @@
 		setCurrentLearner(l?.id ?? null);
 		if (!l) return;
 		const lessonId = s6.lessons[0].id;
-		const bookmark = await store.bookmark(l.id, s6.id, lessonId);
+		const bookmark = await store.bookmark({ learnerId: l.id, unitId: s6.id, lessonId });
 		s6Status = unitStatus(s6, await store.completions(l.id), bookmark ? [bookmark] : [], Date.now());
 	}
 

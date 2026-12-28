@@ -13,8 +13,7 @@ export function memoryStore(): ProgressStore {
 			d.completions.push(clone(c));
 			d.bookmarks = d.bookmarks.filter((b) => bookmarkKey(b) !== bookmarkKey(c));
 		},
-		bookmark: async (learnerId, unitId, lessonId) =>
-			clone(d.bookmarks.find((b) => bookmarkKey(b) === bookmarkKey({ learnerId, unitId, lessonId }))),
+		bookmark: async (ref) => clone(d.bookmarks.find((b) => bookmarkKey(b) === bookmarkKey(ref))),
 		saveBookmark: async (b) => {
 			d.bookmarks = [...d.bookmarks.filter((x) => bookmarkKey(x) !== bookmarkKey(b)), clone(b)];
 		},

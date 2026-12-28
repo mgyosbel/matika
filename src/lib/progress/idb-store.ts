@@ -52,10 +52,7 @@ export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): Prog
 				tx.objectStore('completions').add(c);
 				tx.objectStore('bookmarks').delete(bookmarkKey(c));
 			}),
-		bookmark: (learnerId, unitId, lessonId) =>
-			run(['bookmarks'], 'readonly', (tx) =>
-				req(tx.objectStore('bookmarks').get(bookmarkKey({ learnerId, unitId, lessonId })))
-			),
+		bookmark: (ref) => run(['bookmarks'], 'readonly', (tx) => req(tx.objectStore('bookmarks').get(bookmarkKey(ref)))),
 		saveBookmark: (b) => run(['bookmarks'], 'readwrite', (tx) => void tx.objectStore('bookmarks').put(b, bookmarkKey(b))),
 		exportAll: async () => {
 			const [learners, attempts, completions, bookmarks] = await Promise.all(STORES.map((s) => all(s)));

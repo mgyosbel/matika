@@ -1,29 +1,18 @@
+import type { AttemptResult } from '$lib/engine/types';
+
+/** A Lesson as seen by one Learner: the key shared by Attempts, completions and Bookmarks. */
+export type LessonRef = { learnerId: string; unitId: string; lessonId: string };
+
 /** A Learner profile: a name and an avatar, no password (ADR 0002: local only). */
 export type Learner = { id: string; name: string; avatar: string; createdAt: number };
 
 /** One graded answer on a Practice Step. */
-export type Attempt = {
-	learnerId: string;
-	unitId: string;
-	lessonId: string;
-	step: number;
-	answer: number;
-	correct: boolean;
-	mistake: string | null;
-	at: number;
-};
+export type Attempt = LessonRef & AttemptResult & { at: number };
 
-export type LessonCompletion = { learnerId: string; unitId: string; lessonId: string; at: number };
+export type LessonCompletion = LessonRef & { at: number };
 
 /** Where a Learner left a Lesson mid-way; `seed` regenerates the same problems. */
-export type Bookmark = {
-	learnerId: string;
-	unitId: string;
-	lessonId: string;
-	step: number;
-	seed: number;
-	savedAt: number;
-};
+export type Bookmark = LessonRef & { step: number; seed: number; savedAt: number };
 
 export type UnitStatus = 'not-started' | 'in-progress' | 'completed';
 

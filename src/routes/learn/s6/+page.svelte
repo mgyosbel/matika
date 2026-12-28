@@ -4,7 +4,7 @@
 	import { unitS6 } from '$lib/content/s6';
 	import LessonRunner from '$lib/engine/LessonRunner.svelte';
 	import { resumeStep } from '$lib/progress/progress';
-	import { currentLearnerId, progressStore } from '$lib/progress/session';
+	import { currentLearnerId, progressStore } from '$lib/progress/device';
 
 	const learnerId = currentLearnerId();
 	const store = progressStore();
@@ -17,7 +17,7 @@
 			return null;
 		}
 		const lessonId = unitS6(0).lessons[0].id;
-		const resume = resumeStep(await store.bookmark(learnerId, 's6', lessonId), Date.now());
+		const resume = resumeStep(await store.bookmark({ learnerId, unitId: 's6', lessonId }), Date.now());
 		const seed = resume?.seed ?? Date.now();
 		bookmarking = resume !== null;
 		return { unit: unitS6(seed), seed, start: resume?.step ?? 0 };
