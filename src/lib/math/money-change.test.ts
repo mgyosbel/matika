@@ -49,7 +49,7 @@ describe('fewestPieces', () => {
 	});
 
 	it('agrees with greedy for every amount up to 50 € with euro coins and notes', () => {
-		for (let c = 1; c <= 5000; c++) expect(fewestPieces(c).length, `${c}`).toBe(greedy(c, PIECES).length);
+		for (let c = 1; c <= 5000; c++) expect(fewestPieces(c)!.length, `${c}`).toBe(greedy(c, PIECES).length);
 	});
 
 	it('uses only the pieces given, and returns null when they cannot make the amount', () => {
@@ -205,7 +205,7 @@ describe('counting up the change with coins', () => {
 });
 
 describe('change as a subtraction', () => {
-	const p: MoneyProblem = { type: 'change', price: 340, paid: 875, options: [535, 500, 340] };
+	const p: MoneyProblem = { type: 'change', price: 340, paid: 875, options: [535, 500, 340], method: 'column' };
 
 	it('is right only for paid minus price', () => {
 		expect(rightAnswer(p)).toBe(535);
@@ -219,7 +219,7 @@ describe('change as a subtraction', () => {
 		expect(diagnoseMoney(p, 875)).toBe('money:wrong-amount');
 		expect(diagnoseMoney(p, 1215)).toBe('money:wrong-amount');
 		expect(diagnoseMoney(p, 545)).toBe('money:miscount');
-		const note: MoneyProblem = { type: 'change', price: 340, paid: 1000, options: [660, 160, 700] };
+		const note: MoneyProblem = { type: 'change', price: 340, paid: 1000, options: [660, 160, 700], method: 'story' };
 		// Paid with 5 € instead of 10 €.
 		expect(diagnoseMoney(note, 160)).toBe('money:wrong-amount');
 		// 10 € − 3 € = 7 €.
@@ -267,7 +267,7 @@ describe('generateMoney for M7', () => {
 					for (const o of p.options) expect(o).toBeGreaterThan(0);
 					if (p.method === 'column') {
 						expect(fitsColumn(p.paid, p.price)).toBe(true);
-						expect(p.price % 100 === 0 && p.paid % 100 === 0).toBe(spec.type === 'change' && !spec.cents);
+						expect(p.price % 100 === 0 && p.paid % 100 === 0).toBe('cents' in spec && !spec.cents);
 					} else expect(p.story).toBeDefined();
 				}
 			}

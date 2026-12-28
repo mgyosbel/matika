@@ -9,6 +9,8 @@ import { between, rng } from './random';
  */
 
 export const COINS = [1, 2, 5, 10, 20, 50, 100, 200] as const;
+/** The céntimo coins. */
+export const CENTS = COINS.slice(0, 6);
 export const NOTES = [500, 1000, 2000, 5000] as const;
 export const PIECES: readonly number[] = [...COINS, ...NOTES];
 
@@ -432,8 +434,9 @@ export function generateMoney(seed: number, spec: MoneySpec): MoneyProblem {
 					({ story, price } = storyIn(r));
 					paid = payWith(r, price);
 				} else if (spec.cents) {
-					paid = priceIn(r, 255, 4995, 5);
-					price = priceIn(r, 105, paid - 105, 5);
+					// Paying a little over the price, with céntimos too: 3,25 € with 5,50 €.
+					price = priceIn(r, 105, 3995, 5);
+					paid = price + priceIn(r, 105, 995, 5);
 					if (paid % 100 === 0 || price % 100 === 0) continue;
 				} else {
 					paid = [2000, 5000][between(r, 0, 1)];

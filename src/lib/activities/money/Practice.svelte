@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { formatMoney, makeExample, pieceName, total, type MoneyProblem } from '$lib/math/money';
-	import { options, question, sorted } from './activity';
+	import { formatMoney, pieceName, total, type MoneyAnswer, type MoneyProblem } from '$lib/math/money';
+	import { examplePieces, options, question, sorted, tapsPieces } from './activity';
+	import ColumnSum from './ColumnSum.svelte';
+	import MoneyLine from './MoneyLine.svelte';
 	import Piece from './Piece.svelte';
 	import Purse from './Purse.svelte';
 
@@ -11,7 +13,7 @@
 		answer = $bindable(null),
 		reveal = false,
 		locked = false
-	}: { problem: MoneyProblem; support: Support; answer?: number | null; reveal?: boolean; locked?: boolean } = $props();
+	}: { problem: MoneyProblem; support: Support; answer?: MoneyAnswer | null; reveal?: boolean; locked?: boolean } = $props();
 
 	const MAX_PIECES = 15;
 
@@ -20,43 +22,72 @@
 	const choices = $derived(options(p));
 
 	let placed = $state<number[]>([]);
-	const shown = $derived(reveal && p.type === 'make' ? makeExample(p.target, p.tray) : placed);
+	const taps = $derived(p.type === 'make' || tapsPieces(p));
+	const shown = $derived(reveal ? examplePieces(p) : placed);
+	const tray = $derived(p.type === 'make' || p.type === 'pay' || p.type === 'count-up' ? p.tray : []);
+
+	/** M6 grades the total of the coins; M7 the pieces themselves (it may ask for the fewest). */
+	const answerOf = (xs: number[]) => (!xs.length ? null : p.type === 'make' ? total(xs) : [...xs]);
 
 	function add(v: number) {
 		if (locked || placed.length >= MAX_PIECES) return;
 		placed = [...placed, v];
-		answer = total(placed);
+		answer = answerOf(placed);
 	}
 	function remove(i: number) {
 		if (locked) return;
 		placed = placed.filter((_, j) => j !== i);
-		answer = placed.length ? total(placed) : null;
+		answer = answerOf(placed);
 	}
 </script>
 
-<div class="practice money-step" class:make={p.type === 'make'} class:compare={p.type === 'compare'}>
+<div class="practice money-step" class:make={taps} class:compare={p.type === 'compare'}>
 	{#if p.type === 'name'}
 		<div class="side one"><Piece value={p.value} unit="var(--one, min(8rem, 30cqi, 46cqb))" /></div>
 	{:else if p.type === 'count'}
 		<div class="side"><Purse values={guided ? sorted(p.pieces) : p.pieces} /></div>
-	{:else if p.type === 'make'}
+	{:else if p.type === 'enough'}
+		<div class="side">
+			<p class="price">Precio: <strong>{formatMoney(p.price)}</strong></p>
+			<Purse values={guided ? sorted(p.purse) : p.purse} label="monedero" />
+		</div>
+	{:else if p.type === 'change'}
+		<div class="side">
+			{#if p.method === 'column'}
+				<ColumnSum price={p.price} paid={p.paid} shown={reveal ? Infinity : 0} />
+			{:else}
+				<p class="price">Precio: <strong>{formatMoney(p.price)}</strong></p>
+				<p class="price">Pagas con:</p>
+				<Purse values={[p.paid]} label="pagas con {formatMoney(p.paid)}" />
+			{/if}
+		</div>
+	{:else if taps}
 		<div class="side hand">
-			<p class="label">Tu dinero{#if guided || reveal}: <strong>{formatMoney(total(shown))}</strong>{/if}</p>
-			<div class="placed" role="group" aria-label="tu dinero">
-				{#each shown as v, i (i)}
-					<button class="btn coin" disabled={locked} aria-label="quitar {pieceName(v)}" onclick={() => remove(i)}><Piece value={v} /></button>
+			{#if p.type === 'count-up'}
+				<MoneyLine price={p.price} paid={p.paid} coins={shown} landings={guided || reveal} />
+			{/if}
+			<p class="label">
+				{p.type === 'count-up' ? 'La vuelta' : 'Tu dinero'}{#if guided || reveal}: <strong>{formatMoney(total(shown))}</strong>{/if}
+			</p>
+			<div class="placed" role="group" aria-label={p.type === 'count-up' ? 'la vuelta' : 'tu dinero'}>
+				{#if reveal}
+					{#each shown as v, i (i)}<Piece value={v} />{/each}
 				{:else}
-					<span class="empty">Toca las monedas para ponerlas aquí.</span>
-				{/each}
+					{#each shown as v, i (i)}
+						<button class="btn coin" disabled={locked} aria-label="quitar {pieceName(v)}" onclick={() => remove(i)}><Piece value={v} /></button>
+					{:else}
+						<span class="empty">{p.type === 'make' ? 'Toca las monedas para ponerlas aquí.' : 'Toca el dinero para ponerlo aquí.'}</span>
+					{/each}
+				{/if}
 			</div>
 		</div>
 	{/if}
 	<div class="main">
 		<p class="ask">{question(p)}</p>
 		{#if note}<p class="note">{note}</p>{/if}
-		{#if p.type === 'make'}
-			<div class="tray" role="group" aria-label="monedas">
-				{#each p.tray as v (v)}
+		{#if taps}
+			<div class="tray" role="group" aria-label="monedas y billetes">
+				{#each tray as v (v)}
 					<button class="btn coin" disabled={locked} aria-label="poner {pieceName(v)}" onclick={() => add(v)}><Piece value={v} /></button>
 				{/each}
 			</div>
@@ -126,8 +157,12 @@
 	.ask {
 		font-size: clamp(1.15rem, 3cqi, 1.4rem);
 	}
-	.label {
+	.label,
+	.price {
 		font-size: 1.1rem;
+	}
+	.price {
+		margin: 0 0 0.3rem;
 	}
 	.choices {
 		display: flex;
