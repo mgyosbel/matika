@@ -25,14 +25,14 @@
 		grid-template-columns: repeat(3, minmax(0, 5.4rem));
 		justify-content: center;
 		gap: 0.3rem;
-		width: min(100%, 17.5rem);
+		width: min(17.5rem, 92cqi);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.wide {
 		grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-		width: min(100%, 32rem);
+		width: min(32rem, 92cqi);
 	}
 	.month {
 		display: flex;
@@ -55,16 +55,5 @@
 	.marked {
 		border-width: 4px;
 		background: #ffe27a;
-	}
-	/* Short landscape phones: two rows of six. */
-	@media (max-height: 500px) {
-		.months {
-			grid-template-columns: repeat(6, minmax(0, 4rem));
-			width: min(100%, 25.5rem);
-			gap: 0.25rem;
-		}
-		.month {
-			padding: 0 0.15rem;
-		}
 	}
 </style>

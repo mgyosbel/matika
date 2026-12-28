@@ -20,7 +20,7 @@
 		grid-template-columns: repeat(2, minmax(0, 10rem));
 		justify-content: center;
 		gap: 0.4rem;
-		width: min(100%, 21rem);
+		width: min(21rem, 92cqi);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -42,12 +42,5 @@
 	}
 	.hidden {
 		visibility: hidden;
-	}
-	/* Short landscape phones: the four in one row. */
-	@media (max-height: 500px) {
-		.seasons {
-			grid-template-columns: repeat(4, minmax(0, 8rem));
-			width: min(100%, 34rem);
-		}
 	}
 </style>

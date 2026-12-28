@@ -35,23 +35,23 @@
 
 <style>
 	.grid {
-		width: min(17rem, 92cqi);
+		/* Half the stage, beside the answer, and capped by its height (the calendar is about 0.8 as tall as it is wide). */
+		width: min(19rem, 52cqi, 115cqb);
 		background: #fff;
 		border: 2px solid var(--ink, #222);
 		border-radius: 1rem;
 		padding: 0.3rem 0.5rem;
 		box-sizing: border-box;
 	}
-	/* Upright phones: the calendar fills the width. */
-	@media (orientation: portrait) {
-		.grid {
-			width: min(24rem, 92cqi);
-		}
-	}
-	/* Sideways phones: as tall as fits beside the answer. */
 	@media (max-height: 500px) {
 		.grid {
-			width: min(19rem, 66vh);
+			width: min(46cqi, 115cqb);
+		}
+	}
+	/* Phones held upright: the calendar has the whole width to itself. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.grid {
+			width: min(92cqi, 115cqb);
 		}
 	}
 </style>

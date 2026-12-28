@@ -23,14 +23,14 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		width: min(100%, 17.5rem);
+		width: min(17.5rem, 92cqi);
 	}
 	.day {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		min-height: clamp(2rem, 7vh, 2.6rem);
+		min-height: 2.4rem;
 		padding: 0.2rem 0.3rem;
 		background: #fff;
 		border: 2px solid var(--ink, #222);
@@ -48,12 +48,5 @@
 	.mark {
 		font-size: 0.85em;
 		font-weight: 700;
-	}
-	/* Short landscape phones: the whole week in one row. */
-	@media (max-height: 500px) {
-		.week {
-			grid-template-columns: repeat(7, minmax(0, 4.1rem));
-			width: min(100%, 30rem);
-		}
 	}
 </style>
