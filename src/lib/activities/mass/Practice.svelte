@@ -16,7 +16,6 @@
 		problem: MassProblem;
 		support: Support;
 		answer?: number | null;
-		reveal?: boolean;
 		locked?: boolean;
 		/** Smaller pictures, for the narrower Check-in page. */
 		compact?: boolean;
@@ -27,7 +26,7 @@
 	const maxLength = $derived(p.type === 'convert' && p.what === 'kg-g' ? 4 : 3);
 </script>
 
-<div class={['practice', { compact }]}>
+<div class={['practice', { compact, paper: !!note }]}>
 	<div class="side">
 		<Picture problem={p} guided={support === 'guided'} />
 		<p class="ask">{question(p)}</p>
@@ -86,6 +85,12 @@
 		min-height: 44px;
 		min-width: 44px;
 		padding: 0.5rem 1rem;
+	}
+	/* Upright phones: the «En tu cuaderno» note pushes the Keypad down, so the picture gives up height. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.paper :global(.picture.scale) {
+			width: min(100%, (100cqb - 19rem) * 0.8);
+		}
 	}
 	.note {
 		margin: 0;

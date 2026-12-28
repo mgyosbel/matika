@@ -25,7 +25,7 @@
 			<span class="name">{MASS_THINGS[p.thing].one}</span>
 		</div>
 	{:else if p.type === 'convert'}
-		<div class="thing" role="img" aria-label={p.what.endsWith('-l') ? 'jarra' : 'báscula'}>
+		<div class="thing" role="img" aria-label={p.what.endsWith('-l') ? 'jarra' : 'caja'}>
 			<span class="icon"><Icon id={p.what.endsWith('-l') ? 'jarra' : 'caja'} size="100%" /></span>
 		</div>
 	{/if}
@@ -55,7 +55,11 @@
 	/* Upright phones stack the Keypad under the picture. */
 	@media (orientation: portrait) and (max-width: 600px) {
 		.scale {
-			width: min(100%, 22vh * 0.8);
+			width: min(100%, 17rem, (100cqb - 15.5rem) * 0.8);
+		}
+		.jug,
+		.bucket {
+			width: min(100%, (100cqb - 15.5rem) * 1.2);
 		}
 	}
 	.unit,

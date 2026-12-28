@@ -30,8 +30,8 @@
 		{@const b = at(m.angle, R - (m.major ? 13 : 8))}
 		<line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class={['mark', { major: m.major }]} />
 		{#if m.major || (numbers && dial === 'g')}
-			{@const t = at(m.angle, R - (m.major ? 25 : 22))}
-			<text x={t.x} y={t.y + 4} text-anchor="middle" class={['num', { minor: !m.major }]}>{label(m.value)}</text>
+			{@const t = at(m.angle, R - (m.major ? 29 : 22))}
+			<text x={t.x} y={t.y + (m.major ? 7 : 4)} text-anchor="middle" class={['num', { minor: !m.major }]}>{label(m.value)}</text>
 		{/if}
 	{/each}
 	<text x={C.x} y={C.y + 40} text-anchor="middle" class="unit">{dial}</text>
@@ -67,13 +67,19 @@
 	}
 	.num {
 		font-family: var(--digits);
-		font-size: 13px;
+		font-size: 19px;
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}
 	.num.minor {
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 400;
+	}
+	/* Upright phones draw the dial small: only the numbered marks keep their numbers. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.num.minor {
+			display: none;
+		}
 	}
 	.unit {
 		font-size: 16px;

@@ -25,7 +25,7 @@ const heavier = (seed: number, support: Support, ask: 'heavy' | 'light', trap = 
 
 const SCALE_TEXT: Record<'g' | 'kg', Record<Support, string>> = {
 	g: {
-		guided: 'Cada rayita son 100 g, y aquí todas tienen su número. Mira el número donde apunta la aguja.',
+		guided: 'Cada rayita son 100 g. Cuenta de 100 en 100 desde el 0 hasta la aguja: 100, 200, 300…',
 		independent: 'Cada rayita son 100 g. Cuenta de 100 en 100 desde el 0 hasta la aguja.',
 		paper: 'Escribe en tu cuaderno cuánto pesa. Cada rayita son 100 g.'
 	},
