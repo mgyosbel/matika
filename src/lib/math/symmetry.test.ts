@@ -22,6 +22,7 @@ import {
 	slideMask,
 	symmetryAxes,
 	turnCells,
+	motionCells,
 	flipCells,
 	sameCells,
 	cellsOf,
@@ -115,6 +116,12 @@ describe('generators', () => {
 			const sl = generateSlide(s);
 			expect(slideMask(sl.cells, sl.dx, sl.dy)).not.toBeNull();
 			const pk = generatePick(s);
+			const slid = motionCells(pk, 'slide');
+			expect(sameCells(motionCells(pk, 'turn'), slid)).toBe(false);
+			expect(sameCells(motionCells(pk, 'flip'), slid)).toBe(false);
+			expect(sameCells(motionCells(pk, 'turn'), motionCells(pk, 'flip'))).toBe(false);
+			expect(diagnoseSymmetry(pk, pk.options.indexOf('turn'))).toBe('symmetry:turned');
+			expect(diagnoseSymmetry(pk, pk.options.indexOf('flip'))).toBe('symmetry:flipped');
 			expect(pk.options.filter((o) => o === 'slide')).toHaveLength(1);
 			const d = generateDraw(s);
 			expect(completeOptions(d).filter((a) => isCorrectSymmetry(d, a))).toHaveLength(1);

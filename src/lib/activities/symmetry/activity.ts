@@ -8,7 +8,7 @@ import {
 	SYMMETRY_MISTAKES,
 	diagnoseSymmetry,
 	isCorrectSymmetry,
-	throughCorner,
+	isDiagonalFold,
 	type Cell,
 	type Figure,
 	type FigShape,
@@ -30,15 +30,13 @@ export type SymmetryDemo =
 
 export type SymmetryStep = Step<SymmetryProblem, SymmetryDemo>;
 
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+export const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** «4 ejes de simetría», «1 eje de simetría», «ningún eje de simetría». */
 export const axesWords = (n: number) => (n === 0 ? 'ningún eje de simetría' : n === 1 ? '1 eje de simetría' : `${n} ejes de simetría`);
 
 export const figureName = (f: Figure) => (f.kind === 'shape' ? FIG_NAME[f.id].the : ICON_NAME[f.id]);
 
-const isDiagonal = (p: SymmetryProblem) =>
-	p.type === 'fold' && p.figure.kind === 'shape' && (p.figure.id === 'rectangulo' || p.figure.id === 'paralelogramo') && throughCorner(p.figure.id, p.axis);
 
 function hintFor(p: SymmetryProblem, mistake: SymmetryMistake): string {
 	switch (mistake) {
@@ -60,7 +58,9 @@ function hintFor(p: SymmetryProblem, mistake: SymmetryMistake): string {
 		case 'symmetry:wrong-way':
 			return p.type === 'slide' ? `Fíjate bien hacia dónde hay que moverla: ${moveWords(p.dx, p.dy)}.` : 'Fíjate bien hacia dónde hay que moverla.';
 		case 'symmetry:turned':
-			return 'Al deslizar, la figura no gira ni se da la vuelta: queda mirando igual, solo cambia de sitio.';
+			return 'Esa figura está girada. Al deslizar, la figura no gira: queda mirando igual, solo cambia de sitio.';
+		case 'symmetry:flipped':
+			return 'Esa figura está dada la vuelta, como en un espejo. Al deslizar, la figura no se da la vuelta: queda mirando igual, solo cambia de sitio.';
 		case 'symmetry:miscount':
 			return p.type === 'slide'
 				? `La forma está bien, pero cuenta otra vez: hay que moverla ${moveWords(p.dx, p.dy)}. Cuenta desde un mismo cuadro de la figura.`
@@ -79,7 +79,7 @@ export function workedSymmetry(p: SymmetryProblem): string {
 	switch (p.type) {
 		case 'fold':
 			if (answerOf(p) === 0) return `Sí. Si doblas ${figureName(p.figure)} por la raya de puntos, las dos mitades coinciden: es un eje de simetría.`;
-			if (isDiagonal(p)) return `No. Es una diagonal: si doblas ${figureName(p.figure)} por ella, las mitades no coinciden. No es un eje de simetría.`;
+			if (isDiagonalFold(p)) return `No. Es una diagonal: si doblas ${figureName(p.figure)} por ella, las mitades no coinciden. No es un eje de simetría.`;
 			return `No. Si doblas ${figureName(p.figure)} por la raya de puntos, las dos mitades no coinciden.`;
 		case 'count': {
 			const n = answerOf(p);

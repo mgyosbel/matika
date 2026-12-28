@@ -2,7 +2,7 @@
 	import type { Support } from '$lib/engine/types';
 	import { answerOf, cellsOf, completeOptions, COUNT_OPTIONS, GRID, maskOf, motionCells, moveWords, symmetryAxes, type SymmetryProblem } from '$lib/math/symmetry';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
-	import { figureName } from './activity';
+	import { cap, figureName } from './activity';
 	import Paper from './Paper.svelte';
 	import Picture from './Picture.svelte';
 	import TapPaper from './TapPaper.svelte';
@@ -24,7 +24,7 @@
 		compact?: boolean;
 	} = $props();
 
-	const size = $derived(compact ? 'min(clamp(9rem, 38cqi, 15rem), 38dvh)' : 'min(clamp(10rem, 44cqi, 20rem), 70cqb)');
+	const size = $derived(compact ? 'min(clamp(9rem, 38cqi, 15rem), 55cqb)' : 'min(clamp(10rem, 44cqi, 20rem), 70cqb)');
 	const YES_NO = [
 		{ label: 'Sí', value: 0 },
 		{ label: 'No', value: 1 }
@@ -82,10 +82,10 @@
 	{:else}
 		<div class="picture">
 			{#if p.type === 'draw'}
-				<Paper solid={cellsOf(p.half)} axis size={compact ? 'min(clamp(10rem, 40cqi, 16rem), 30dvh * 1.5)' : undefined} />
+				<Paper solid={cellsOf(p.half)} axis size={compact ? 'min(clamp(10rem, 40cqi, 16rem), 45cqb * 1.5)' : undefined} />
 			{:else if p.type === 'fold'}
 				<Picture figure={p.figure} axes={[p.axis]} folded={reveal} {seed} {size} />
-				<p class="ask">{figureName(p.figure)[0].toUpperCase() + figureName(p.figure).slice(1)}</p>
+				<p class="ask">{cap(figureName(p.figure))}</p>
 			{:else}
 				<Picture figure={{ kind: 'shape', id: p.shape }} axes={reveal ? symmetryAxes(p.shape) : []} {seed} {size} />
 			{/if}

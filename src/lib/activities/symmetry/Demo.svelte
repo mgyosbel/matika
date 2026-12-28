@@ -1,13 +1,12 @@
 <script lang="ts">
 	import { cellsOf, mirrorMask, moveCells, symmetryAxes } from '$lib/math/symmetry';
-	import { axesWords, figureName, type SymmetryDemo } from './activity';
+	import { axesWords, cap, figureName, type SymmetryDemo } from './activity';
 	import { answerOf } from '$lib/math/symmetry';
 	import Paper from './Paper.svelte';
 	import Picture from './Picture.svelte';
 
 	let { widget }: { widget: SymmetryDemo; ondone: () => void } = $props();
 
-	const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 	const sized = 'min(clamp(9rem, 38cqi, 18rem), 60cqb)';
 	const paperSize = 'min(clamp(12rem, 50cqi, 24rem), 60cqb * 1.5)';
 </script>

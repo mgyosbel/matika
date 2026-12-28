@@ -70,6 +70,7 @@ export const SYMMETRY_MISTAKES = [
 	'symmetry:half-only',
 	'symmetry:wrong-way',
 	'symmetry:turned',
+	'symmetry:flipped',
 	'symmetry:miscount',
 	'symmetry:unknown'
 ] as const;
@@ -166,6 +167,10 @@ export function throughCorner(s: FigShape, deg: number): boolean {
 	});
 }
 
+/** True when a fold is a diagonal of the rectangle or the romboide, the lines often taken for lines of symmetry. */
+export const isDiagonalFold = (p: Extract<SymmetryProblem, { type: 'fold' }>) =>
+	p.figure.kind === 'shape' && (p.figure.id === 'rectangulo' || p.figure.id === 'paralelogramo') && throughCorner(p.figure.id, p.axis);
+
 // ——— Everyday pictures ———
 
 /** Every point of a part's path data (absolute M, L, C and Z commands only). */
@@ -227,16 +232,18 @@ export const turnCells = (cells: Cell[]) => normalCells(cells.map(([c, r]) => [-
 /** The figure flipped over, as in a mirror. */
 export const flipCells = (cells: Cell[]) => normalCells(cells.map(([c, r]) => [-c, r] as Cell));
 
-/** The figure every way it can be turned or flipped. */
-const allWays = (cells: Cell[]) => {
+/** The figure turned a quarter, half and three-quarter turn. */
+const turnsOf = (cells: Cell[]) => {
 	const out: Cell[][] = [];
-	let k = normalCells(cells);
-	for (let i = 0; i < 4; i++) {
-		out.push(k, flipCells(k));
+	let k = turnCells(cells);
+	for (let i = 0; i < 3; i++) {
+		out.push(k);
 		k = turnCells(k);
 	}
 	return out;
 };
+/** The figure flipped over, then turned any way. */
+const flipsOf = (cells: Cell[]) => [flipCells(cells), ...turnsOf(flipCells(cells))];
 
 /** The figure as a pick option shows it: placed where the slide puts its top-left corner. */
 export function motionCells(p: Extract<SymmetryProblem, { type: 'pick' }>, m: Motion): Cell[] {
@@ -293,7 +300,7 @@ export function diagnoseSymmetry(p: SymmetryProblem, answer: number): SymmetryMi
 	switch (p.type) {
 		case 'fold':
 			if (answer === 1) return 'symmetry:missed-axis';
-			return p.figure.kind === 'shape' && (p.figure.id === 'rectangulo' || p.figure.id === 'paralelogramo') && throughCorner(p.figure.id, p.axis)
+			return isDiagonalFold(p)
 				? 'symmetry:diagonal'
 				: 'symmetry:halves-differ';
 		case 'count':
@@ -319,12 +326,13 @@ export function diagnoseSymmetry(p: SymmetryProblem, answer: number): SymmetryMi
 			const got = cellsOf(answer);
 			if (got.length === p.cells.length) {
 				if (sameCells(got, p.cells)) return 'symmetry:miscount';
-				if (allWays(p.cells).some((w) => sameCells(w, got))) return 'symmetry:turned';
+				if (turnsOf(p.cells).some((w) => sameCells(w, got))) return 'symmetry:turned';
+				if (flipsOf(p.cells).some((w) => sameCells(w, got))) return 'symmetry:flipped';
 			}
 			return 'symmetry:cells';
 		}
 		case 'pick':
-			return p.options[answer] ? 'symmetry:turned' : 'symmetry:unknown';
+			return p.options[answer] === 'turn' ? 'symmetry:turned' : p.options[answer] === 'flip' ? 'symmetry:flipped' : 'symmetry:unknown';
 	}
 }
 
