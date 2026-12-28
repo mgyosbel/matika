@@ -61,7 +61,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 1.5rem 2rem;
+		gap: clamp(0.5rem, 3cqi, 1.5rem) 2rem;
 		width: 100%;
 	}
 	.picture {
@@ -91,6 +91,20 @@
 		font-family: inherit;
 		font-size: 0.6em;
 		font-weight: 400;
+	}
+	.picture :global(.sum) {
+		font-size: clamp(1.6rem, 8cqi, 3rem);
+	}
+	@media (max-height: 500px) {
+		.practice {
+			gap: 0.5rem 1rem;
+		}
+		.picture {
+			gap: 0.4rem;
+		}
+		.picture :global(.sum) {
+			font-size: 1.8rem;
+		}
 	}
 	.tens {
 		color: var(--tens);

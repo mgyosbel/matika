@@ -82,9 +82,13 @@
 		gap: 0.75rem;
 		max-width: 100%;
 	}
+	/* Small enough that both numbers stay on one row, and short screens keep the Keypad in view. */
+	.join :global(.place-blocks.compact) {
+		--u: min(0.75px, 0.14cqi, 0.12vh);
+	}
 	.row {
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem 1.5rem;
@@ -98,7 +102,8 @@
 	}
 	.label {
 		margin: 0;
-		font-size: 1.05rem;
+		font-size: clamp(0.9rem, 3.5cqi, 1.05rem);
+		line-height: 1.2;
 		text-align: center;
 	}
 	.tens {
