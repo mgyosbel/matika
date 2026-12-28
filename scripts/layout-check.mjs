@@ -192,7 +192,7 @@ async function shot(page, size, name) {
 
 async function settle(page) {
 	await page.evaluate(() => document.fonts.ready);
-	await page.waitForTimeout(150);
+	await page.waitForTimeout(300);
 }
 
 async function walkSize(browser, [w, h]) {
