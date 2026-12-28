@@ -30,7 +30,9 @@ export function unitStatuses(
 				(p) => !built.has(p.unit) || (p.mastered ? MET_MASTERED : MET_COMPLETED).includes(status(p.unit))
 			);
 			const s = status(u.id);
-			return [u.id, !unlocked ? 'locked' : s === 'not-started' ? 'available' : s];
+			// A passed Reto (test-out) shows even when the Prerequisites are not met.
+			const shown: UnitStatus = s === 'not-started' ? 'available' : s;
+			return [u.id, !unlocked && !MET_MASTERED.includes(s) ? 'locked' : shown];
 		})
 	);
 }

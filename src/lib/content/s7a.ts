@@ -1,5 +1,6 @@
 import { formatNumber as f, generateSubtraction, type SubtractionTemplate } from '$lib/math/subtraction';
 import { subtraction, type SubtractionDemo, type SubtractionStep } from '$lib/activities/subtraction/activity';
+import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import type { SubtractionProblem } from '$lib/math/subtraction';
 import { defineUnit } from './unit';
@@ -127,5 +128,18 @@ export function unitS7a(seed = Date.now()): Unit<SubtractionProblem, Subtraction
 	};
 }
 
-// Not wired to progress yet (#16).
-export const s7a = defineUnit({ activity: subtraction, unit: unitS7a, tracked: false });
+export const CHECK_IN_SIZE = 8;
+
+const CHECK_IN_TEMPLATES: SubtractionTemplate[] = ['one-regrouping', 'two-regroupings', 'four-digits'];
+
+/** Fresh problems for the S7a Unit Check-in (UI: Reto): answer only, cycling through the three S7a templates. */
+export function checkInS7a(seed = Date.now()): SubtractionProblem[] {
+	return checkInProblems(
+		subtraction,
+		(s) => generateSubtraction(CHECK_IN_TEMPLATES[(((s - seed) % 3) + 3) % 3], s),
+		seed,
+		CHECK_IN_SIZE
+	);
+}
+
+export const s7a = defineUnit({ activity: subtraction, unit: unitS7a, checkIn: checkInS7a, tracked: true });
