@@ -42,7 +42,7 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 ### Tema: Números (continued)
 
 - **N7 Números romanos** (I to M; centuries and chapters) ← N4
-- **N8 Grandes números** (millions; reading and writing with thin-space groups) ← N5★
+- **N8 Grandes números** (millions; reading and writing with narrow-space groups) ← N5★
 - **N9 Números negativos** (thermometer, sea level, the number line) ← N3, S4
 
 ### Tema: Multiplicación y división
