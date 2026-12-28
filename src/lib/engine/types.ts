@@ -21,3 +21,6 @@ export type Feedback =
 	| { kind: 'marks'; check: Exclude<MarksCheck, 'ok'>; text: string }
 	| { kind: 'hint'; mistake: Exclude<SubtractionMistake, 'correct'> | 'wrong-reduced'; text: string }
 	| { kind: 'worked'; text: string };
+
+/** A graded Practice Step answer as reported by the LessonRunner; `step` indexes lesson.steps. */
+export type AttemptResult = { step: number; answer: number; correct: boolean; mistake: string | null };

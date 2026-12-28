@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { feedbackFor, guideFor, REFUERZO_AFTER_WORKED } from './feedback';
-	import type { Feedback, Lesson, Step } from './types';
+	import type { AttemptResult, Feedback, Lesson, Step } from './types';
 	import { speak } from '$lib/theme/narration';
 	import { chime } from '$lib/theme/sound';
 	import BaseTenBlocks from '$lib/widgets/BaseTenBlocks.svelte';
@@ -9,10 +9,28 @@
 	import PaperAnswer from '$lib/widgets/PaperAnswer.svelte';
 	import { checkMarks, type RegroupingMarks } from '$lib/math/subtraction';
 
-	let { lesson, oncomplete }: { lesson: Lesson; oncomplete: () => void } = $props();
+	let {
+		lesson,
+		start = 0,
+		oncomplete,
+		onstep = () => {},
+		onattempt = () => {}
+	}: {
+		lesson: Lesson;
+		/** Step index (in lesson.steps) to resume at. */
+		start?: number;
+		oncomplete: () => void;
+		/** Called on entering a Step, with its index in lesson.steps. */
+		onstep?: (step: number) => void;
+		onattempt?: (attempt: AttemptResult) => void;
+	} = $props();
 
 	let steps: Step[] = $state([...lesson.steps]);
-	let index = $state(0);
+	// svelte-ignore state_referenced_locally
+	let index = $state(Math.min(Math.max(start, 0), lesson.steps.length - 1));
+	/** Positions of Refuerzo Steps inserted into `steps`, so progress maps back to lesson.steps. */
+	let inserted: number[] = [];
+	let lessonStep = $derived(index - inserted.filter((p) => p < index).length);
 	let attempt = $state(0);
 	let feedback = $state<Feedback | null>(null);
 	let answer = $state<number | null>(null);
@@ -33,6 +51,7 @@
 	);
 
 	$effect(() => speak(steps[index].text));
+	$effect(() => onstep(lessonStep));
 
 	function check() {
 		if (step.kind !== 'practice' || answer === null) return;
@@ -40,11 +59,18 @@
 		feedback = next;
 		if (next.kind === 'marks') return speak(next.text);
 		attempt++;
+		onattempt({
+			step: lessonStep,
+			answer,
+			correct: next.kind === 'correct',
+			mistake: next.kind === 'hint' ? next.mistake : null
+		});
 		if (feedback.kind === 'correct') chime();
 		else speak(feedback.text);
 		if (feedback.kind === 'worked' && step.problem.minuend < 1000 && ++workedCount >= REFUERZO_AFTER_WORKED) {
 			workedCount = 0;
 			const { minuend, subtrahend } = step.problem;
+			inserted.push(index + 1);
 			steps.splice(index + 1, 0, {
 				kind: 'explore',
 				text: `Vamos a verlo con cubitos. Tenemos ${minuend} y quitamos ${subtrahend}.`,
