@@ -1,25 +1,27 @@
 <script lang="ts">
-	import { numberWord } from '$lib/math/place-value';
+	import { digitAt, digitsOf, numberWord, placesDown } from '$lib/math/place-value';
 	import type { PlaceDemo } from './activity';
 	import PlaceBlocks from './PlaceBlocks.svelte';
 
 	let { widget, ondone }: { widget: PlaceDemo; ondone: () => void } = $props();
 
-	const [h, t, u] = $derived([Math.floor(widget.n / 100), Math.floor(widget.n / 10) % 10, widget.n % 10]);
+	const [m, h, t, u] = $derived([3, 2, 1, 0].map((q) => digitAt(widget.n, q)));
 	const wide = $derived(widget.n >= 100 || widget.type === 'bundle');
+	const CLASS = ['units', 'tens', 'hundreds', 'thousands'];
+	const LETTER = ['U', 'D', 'C', 'UM'];
 </script>
 
 <div class="demo">
 	{#key widget}
 		{#if wide}
-			<PlaceBlocks hundreds={h} tens={t} units={u} mode={widget.type === 'blocks' ? 'show' : widget.type} {ondone} />
+			<PlaceBlocks thousands={m} hundreds={h} tens={t} units={u} mode={widget.type === 'blocks' ? 'show' : widget.type} {ondone} />
 		{:else}
 			<PlaceBlocks tens={Math.floor(widget.n / 10)} units={u} mode={widget.type === 'blocks' ? 'show' : widget.type} {ondone} />
 		{/if}
 	{/key}
 	{#if widget.type === 'blocks' && wide}
 		<p class="number">
-			<span class="hundreds">{h}<small>C</small></span><span class="tens">{t}<small>D</small></span><span class="units">{u}<small>U</small></span>
+			{#each placesDown(Math.max(3, digitsOf(widget.n))) as q (q)}<span class={CLASS[q]}>{digitAt(widget.n, q)}<small>{LETTER[q]}</small></span>{/each}
 		</p>
 		<p class="word">«{numberWord(widget.n)}»</p>
 	{:else if widget.type === 'blocks'}
@@ -54,6 +56,9 @@
 	.word {
 		margin: 0;
 		font-size: 1.6rem;
+	}
+	.thousands {
+		color: var(--thousands);
 	}
 	.hundreds {
 		color: var(--hundreds);

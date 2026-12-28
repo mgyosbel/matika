@@ -45,7 +45,7 @@ const aPlace = (i: number) => `${i === 3 ? 'un' : 'una'} ${PLACE_NAME[i]}`;
 /** "a, b y c". */
 const listY = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
 /** "las centenas, luego las decenas y al final las unidades". */
-const order = (k: number) =>
+export const order = (k: number) =>
 	[thePlace(k - 1), ...placesDown(k).slice(1, -1).map((q) => `luego ${thePlace(q)}`)].join(', ') + ' y al final las unidades';
 
 /** Every place of a number, zeros included: "3 centenas, 0 decenas y 5 unidades". */
