@@ -8,6 +8,8 @@ import { checkInM4, CHECK_IN_SIZE, unitM4 } from './m4';
 const EMOJI = /\p{Extended_Pictographic}/u;
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const NEW_MISTAKES = ['clock:menos-as-y', 'clock:hour-past-half', 'clock:number-as-minutes'];
+/** Fired since M4's review split `clock:hour-past-half` by direction; the old id stays for old Attempts. */
+const SPLIT_MISTAKES = ['clock:hour-past-half-next', 'clock:hour-past-half-prev'];
 const practiceOf = (seed: number) => unitM4(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
 const BAD_WORDS = /undefined|NaN|las una|la (dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\b|\b1 minutos|\bun minutos|\d minuto\b/;
 
@@ -28,7 +30,7 @@ describe('unitM4', () => {
 	});
 
 	it('appends its mistake ids after M3’s', () => {
-		expect(CLOCK_MISTAKES.slice(-3)).toEqual(NEW_MISTAKES);
+		expect(CLOCK_MISTAKES.slice(6)).toEqual([...NEW_MISTAKES, ...SPLIT_MISTAKES]);
 	});
 
 	it('has 4 Lessons of 8–15 Steps', () => {
@@ -80,7 +82,7 @@ describe('unitM4', () => {
 					}
 				}
 			}
-		for (const m of NEW_MISTAKES) expect(seen).toContain(m);
+		for (const m of [...NEW_MISTAKES.filter((m) => m !== 'clock:hour-past-half'), ...SPLIT_MISTAKES]) expect(seen).toContain(m);
 	});
 
 	it('mentions the blue minutes only where they show: guided reading Steps', () => {

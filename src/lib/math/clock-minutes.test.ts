@@ -71,10 +71,16 @@ describe('diagnosing minutes', () => {
 		expect(diagnoseClock(read(3, 10), handsOf(t(2, 50)))).toBe('clock:menos-as-y');
 		expect(diagnoseClock(read(3, 45), handsOf(t(4, 15)))).toBe('clock:menos-as-y');
 	});
-	it('spots the hour read from the wrong number past y media', () => {
-		expect(diagnoseClock(read(3, 50), handsOf(t(4, 50)))).toBe('clock:hour-past-half');
-		expect(diagnoseClock(read(3, 50), handsOf(t(2, 50)))).toBe('clock:hour-past-half');
-		expect(diagnoseClock(read(12, 35), handsOf(t(1, 35)))).toBe('clock:hour-past-half');
+	it('spots the hour read from the wrong number past y media, by direction', () => {
+		// The number coming up, as on a digital clock: 3:50 read as 4:50.
+		expect(diagnoseClock(read(3, 50), handsOf(t(4, 50)))).toBe('clock:hour-past-half-next');
+		expect(diagnoseClock(read(12, 35), handsOf(t(1, 35)))).toBe('clock:hour-past-half-next');
+		// The hour gone by said with «menos»: 3:50 «las cuatro menos diez» said as «las tres menos diez».
+		expect(diagnoseClock(read(3, 50), handsOf(t(2, 50)))).toBe('clock:hour-past-half-prev');
+	});
+	it('keeps the old hour-past-half id for old Attempts, and appends the split ones', () => {
+		expect(CLOCK_MISTAKES.slice(-3)).toEqual(['clock:number-as-minutes', 'clock:hour-past-half-next', 'clock:hour-past-half-prev']);
+		expect(CLOCK_MISTAKES).toContain('clock:hour-past-half');
 	});
 	it('spots the number the long hand points at read as the minutes', () => {
 		expect(diagnoseClock(read(3, 15), handsOf(t(3, 3)))).toBe('clock:number-as-minutes');
