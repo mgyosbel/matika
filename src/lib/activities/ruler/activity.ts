@@ -6,6 +6,7 @@ import {
 	isCorrectLength,
 	LENGTH_MISTAKES,
 	thingName,
+	tolerance,
 	UNIT_THINGS,
 	type LengthMistake,
 	type LengthProblem
@@ -36,6 +37,8 @@ export function question(p: LengthProblem): string {
 			return `¿Quién tiene el palmo más ${p.ask === 'more' ? 'grande' : 'pequeño'}?`;
 		case 'read':
 			return `¿Cuántos centímetros mide ${theThing(p.thing)}?`;
+		case 'estimate':
+			return `¿Cuántos centímetros crees que mide ${theThing(p.thing)}?`;
 		case 'draw':
 			return '¿En qué número de la regla acaba tu raya?';
 		case 'metre':
@@ -85,6 +88,8 @@ function hintFor(p: LengthProblem, mistake: LengthMistake): string {
 			return 'Un centímetro es muy pequeño, como el ancho de una uña. Un metro es como un paso muy largo.';
 		case 'ruler:strips-not-cm':
 			return 'Has contado tiras. Cada tira mide 10 centímetros: cuenta de 10 en 10.';
+		case 'ruler:estimate-far':
+			return 'Mira el trocito de 1 cm. ¿Cuántos trocitos así cabrían, más o menos, a lo largo?';
 		case 'ruler:sum-for-diff':
 			return 'Te preguntan cuánto más largo es uno, no cuánto miden juntos. Mira cuánto sobresale el más largo.';
 	}
@@ -93,6 +98,8 @@ function hintFor(p: LengthProblem, mistake: LengthMistake): string {
 			return 'Cuenta los palmos de cada uno. Cuanto más grande es el palmo, menos veces cabe.';
 		case 'read':
 			return p.start === 0 ? 'Empieza en el 0. Mira el número justo donde acaba.' : `Empieza en el ${p.start}. Cuenta los centímetros hasta donde acaba.`;
+		case 'estimate':
+			return 'Mira el trocito de 1 cm y piensa cuántos cabrían a lo largo.';
 		case 'draw':
 			return 'Empieza la raya en el 0 de la regla y acábala en el número de centímetros que te piden.';
 		case 'metre':
@@ -117,6 +124,10 @@ export function workedLength(p: LengthProblem): string {
 			const t = cap(theThing(p.thing));
 			if (p.start === 0) return `${t} empieza en el 0 y acaba en el ${end}. Mide ${cm(p.length)}.`;
 			return `${t} empieza en el ${p.start} y acaba en el ${end}. Del ${p.start} al ${end} hay ${p.length} espacios: ${end} − ${p.start} = ${p.length}. Mide ${cm(p.length)}.`;
+		}
+		case 'estimate': {
+			const t = tolerance(p.length);
+			return `${cap(theThing(p.thing))} mide ${cm(p.length)}. Cualquier número del ${Math.max(1, p.length - t)} al ${p.length + t} es una buena estimación. Ahora lo medimos con la regla.`;
 		}
 		case 'draw':
 			return `Pones el 0 de la regla donde empieza la raya y la trazas hasta el ${p.cm}. La raya mide ${cm(p.cm)} y acaba en el ${p.cm}.`;

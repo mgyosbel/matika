@@ -5,6 +5,8 @@ import {
 	diagnoseLength,
 	generateCombine,
 	generateDraw,
+	generateEstimate,
+	isCorrectLength,
 	generateMetre,
 	generatePalmos,
 	generateRead,
@@ -81,6 +83,27 @@ describe('diagnoseLength on a ruler', () => {
 	});
 });
 
+describe('estimate', () => {
+	it('is the same thing and length as the read Step that follows it, from 0', () => {
+		for (const s of seeds) {
+			const e = generateEstimate(s);
+			expect(e.type).toBe('estimate');
+			const r = generateRead(s);
+			expect([e.thing, e.length]).toEqual([r.thing, r.length]);
+		}
+	});
+
+	it('accepts any reasonable estimate, and diagnoses far ones', () => {
+		const p = { type: 'estimate', thing: 'lapiz', length: 10 } as const;
+		for (const a of [7, 8, 10, 12, 13]) expect(isCorrectLength(p, a)).toBe(true);
+		for (const a of [6, 14, 1, 30]) expect(isCorrectLength(p, a)).toBe(false);
+		expect(diagnoseLength(p, 30)).toBe('ruler:estimate-far');
+		const small = { type: 'estimate', thing: 'lapiz', length: 4 } as const;
+		for (const a of [2, 3, 4, 5, 6]) expect(isCorrectLength(small, a)).toBe(true);
+		expect(isCorrectLength(small, 7)).toBe(false);
+	});
+});
+
 describe('generateDraw', () => {
 	it('asks for a line of 3 to 12 cm; starting at 1 ends one further', () => {
 		for (const s of seeds) {
@@ -89,6 +112,8 @@ describe('generateDraw', () => {
 			expect(p.cm).toBeLessThanOrEqual(12);
 			expect(answerOfLength(p)).toBe(p.cm);
 			expect(diagnoseLength(p, p.cm + 1)).toBe('ruler:from-one');
+			// Counting ticks from the 0 tick as 1 ends the line one cm short.
+			expect(diagnoseLength(p, p.cm - 1)).toBe('ruler:counted-ticks');
 		}
 	});
 });

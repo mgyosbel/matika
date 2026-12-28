@@ -5,6 +5,7 @@ import {
 	cm,
 	generateCombine,
 	generateDraw,
+	generateEstimate,
 	generateMetre,
 	generatePalmos,
 	generateRead,
@@ -30,8 +31,13 @@ const READ_TEXT: Record<Support, string> = {
 };
 const read = (seed: number, support: Support, max?: number) => step(READ_TEXT[support], support, generateRead(seed, false, max));
 
-const ESTIMATE_TEXT = 'Antes de leer los números, piensa: ¿cuánto medirá? Luego lee la regla para comprobarlo.';
-const estimate = (seed: number, support: Support) => step(ESTIMATE_TEXT, support, generateRead(seed));
+const ESTIMATE_TEXT = 'Primero estima, sin regla: mira el trocito de 1 cm y piensa cuántos cabrían. No hace falta acertar justo.';
+const MEASURE_TEXT = 'Ahora mídelo con la regla. Empieza en el 0. ¿Te has acercado?';
+/** An estimate, then the same thing measured on the ruler from 0. */
+const estimate = (seed: number, support: Support) => [
+	step(ESTIMATE_TEXT, support, generateEstimate(seed)),
+	step(MEASURE_TEXT, support, generateRead(seed))
+];
 
 const SHIFTED_TEXT: Record<Support, string> = {
 	guided: '¡Más difícil! No empieza en el 0. Mira los dos números rojos: donde empieza y donde acaba. Cuenta los centímetros de en medio.',
@@ -107,10 +113,10 @@ export function unitM2(seed = Date.now()): Unit<LengthProblem, LengthDemo> {
 						length: 9
 					}),
 					read(seed + 20, 'guided'),
-					estimate(seed + 21, 'guided'),
+					...estimate(seed + 21, 'guided'),
 					shifted(seed + 22, 'guided'),
 					read(seed + 23, 'independent'),
-					estimate(seed + 24, 'independent'),
+					...estimate(seed + 24, 'independent'),
 					read(seed + 25, 'independent'),
 					shifted(seed + 26, 'independent'),
 					shifted(seed + 27, 'independent'),
@@ -142,7 +148,7 @@ export function unitM2(seed = Date.now()): Unit<LengthProblem, LengthDemo> {
 					combine(seed + 61, 'guided', 'diff'),
 					combine(seed + 62, 'independent', 'sum'),
 					combine(seed + 63, 'independent', 'diff'),
-					estimate(seed + 64, 'independent'),
+					...estimate(seed + 64, 'independent'),
 					combine(seed + 65, 'independent', 'diff'),
 					combine(seed + 66, 'independent', 'sum'),
 					combine(seed + 67, 'paper', 'diff')
