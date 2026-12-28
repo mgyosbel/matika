@@ -146,6 +146,22 @@ _Avoid_: Item, element, token
 How much a number series changes from each number to the next, with its direction: +2 goes up by 2 and −1 goes down by 1. Finding the Step is finding the rule. Not to be confused with a Lesson Step.
 _Avoid_: Jump size, increment, rule (in code)
 
+**Measure** (Activity `measure`, UI: Medir y comparar):
+The Activity for comparing and measuring without standard units (M1): longer/shorter, taller/shorter, heavier/lighter and holds more/less. Lengths compared by eye always start at a common start line, except on the Steps that teach exactly that mistake.
+_Avoid_: Measurement game, size activity
+
+**Measuring unit** (UI: unidad de medida: clip, cubito, palmo, paso):
+An everyday thing used to measure a length by laying copies end to end, without gaps or overlaps, and counting them. In code it is `MeasuringUnit`, never "unit" alone, which means a Unit of the curriculum. Smaller measuring units need more copies.
+_Avoid_: Unit (alone), measure
+
+**Balanza** (UI: balanza):
+A two-pan balance: the pan that goes down holds the heavier thing. Weight is compared only with a balanza, never by how big a thing looks.
+_Avoid_: Scale, weighing machine
+
+**Container / capacity** (UI: recipiente; cabe más / cabe menos):
+A container (botella, jarra, cubo) and how much water it holds, counted as the equal vasos it fills.
+_Avoid_: Volume (for M1), vessel
+
 ## Progression
 
 **Prerequisite**:
