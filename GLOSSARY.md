@@ -81,11 +81,11 @@ _Avoid_: Double borrow, borrowing across zero
 ## Progression
 
 **Prerequisite**:
-A Unit that must be Completed (or Mastered, where marked) before another Unit unlocks.
+A Unit that must be Completed (or Mastered, where marked) before another Unit unlocks. For now, a Prerequisite whose Unit is not built yet counts as met, so built Units can unlock.
 _Avoid_: Dependency, requirement
 
 **Skill tree**:
-The map of all Units and their Prerequisites.
+The map of all Units and their Prerequisites. In code, `skillTree()` derives one Learner's view of it: each Unit's status and what to do next.
 _Avoid_: Roadmap, course map
 
 **Completed**:

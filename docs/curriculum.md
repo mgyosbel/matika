@@ -2,6 +2,8 @@
 
 Units, their Prerequisites (← ), and ★ where the Prerequisite must be Mastered rather than Completed. Order comes from Prerequisites, not school year.
 
+Temporary rule: until every Unit has content, a Prerequisite on a Unit that is not built yet counts as met. Otherwise nothing built would unlock.
+
 v1 covers the Números and Suma y resta Topics. The later Topics aim to cover most of Spanish primary maths (the LOMLOE sentidos: numérico, medida, espacial, algebraico, estocástico). Their Units are a draft: scope and Prerequisites will be refined when each Topic is designed.
 
 Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fracciones y decimales, M Medida, G Geometría, P Patrones y álgebra, E Estadística y probabilidad.
