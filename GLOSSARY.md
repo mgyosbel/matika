@@ -362,6 +362,9 @@ A harder table worked out from known ones, drawn by splitting each group in its 
 
 **Division** (UI: dividir, «12 : 3», read «12 entre 3»):
 Exact division, written with «:» (ADR 0001), never «÷». It has two meanings, Sharing and Grouping, always named and kept apart (X5). The link to the tables follows Equal groups: 12 : 3 = 4 because 4 × 3 = 12 (4 grupos de 3). No remainders until X6.
+
+**Remainder** (UI: resto, «sobran»):
+What is left over when a division is not exact (X6): too few to go round again, so always less than the divisor. Written in words, «17 : 5 = 3 y sobran 2» («sobra 1»), never «R». Its parts are the dividendo (17), divisor (5), cociente (3) and resto (2), checked as divisor × cociente + resto = dividendo (5 × 3 + 2 = 17). When everything must be kept, one more container holds the remainder (17 huevos en cajas de 5 → hacen falta 4 cajas).
 _Avoid_: ÷, «dividido por» as the main reading
 
 **Sharing** (UI: reparto, repartir):

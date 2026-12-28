@@ -1,5 +1,5 @@
 import type { IconId } from '$lib/widgets/icons';
-import { between, rng } from './random';
+import { between, pick, rng } from './random';
 
 /**
  * Exact division (X5), written «12 : 3» and read «12 entre 3» (ADR 0001). It has two meanings, kept apart:
@@ -163,7 +163,6 @@ function diagnoseRemainder(p: ShareProblem, a: number): ShareMistake {
 	return a === T ? 'share:total' : 'share:other';
 }
 
-const pick = <T>(r: () => number, xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
 
 /** A divisor from `divisors` and a quotient from 2 so the dividend stays within `max`. */
 function division(r: () => number, divisors: readonly number[], max: number): { total: number; divisor: number } {

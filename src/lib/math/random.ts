@@ -9,3 +9,6 @@ export function rng(seed: number) {
 
 /** A whole number from lo to hi, both included. */
 export const between = (r: () => number, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
+
+/** One of `xs`, chosen with `r`. */
+export const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
