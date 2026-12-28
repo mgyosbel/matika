@@ -251,7 +251,9 @@ export const PROBLEMS_MISTAKES = [
 	/** Two steps: added where the step takes away, or the other way round, in one step. */
 	'problems:wrong-op-step',
 	/** Two steps: chose the question at the end of the story, not the one to answer first. */
-	'problems:final-first'
+	'problems:final-first',
+	/** Two steps, answered one at a time: the result of step 1 is wrong. */
+	'problems:step-one-wrong'
 ] as const;
 
 export type ProblemsMistake = (typeof PROBLEMS_MISTAKES)[number];

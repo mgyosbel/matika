@@ -100,7 +100,7 @@ describe('unitS10', () => {
 			}
 	});
 
-	it('diagnoses each task, checks step 1 first, and keeps hints true without bars', () => {
+	it('diagnoses each task, checks step 1, and keeps hints true without bars', () => {
 		for (let seed = 0; seed < 20; seed++)
 			for (const { problem: p, support } of practice(seed)) {
 				const d = (answer: number) => problems.diagnose(p, { answer, support, work: null });
@@ -115,8 +115,10 @@ describe('unitS10', () => {
 				const prompt = (work: number | null) => problems.prompt!(p, { support, work });
 				if (p.task === 'steps') {
 					expect(prompt(null)).toMatch(/Primero/);
-					expect(prompt(midOf(p.story) + 1)).toMatch(/Revisa el paso 1/);
 					expect(prompt(midOf(p.story))).toBeNull();
+					const wrongMid = problems.diagnose(p, { answer: answerOf(p) + 1, support, work: midOf(p.story) + 1 });
+					expect(wrongMid).toBe('problems:step-one-wrong');
+					expect(problems.hint(p, wrongMid, support)).toMatch(new RegExp(`Revisa el paso 1.*${p.story.a} . ${p.story.b}`));
 				} else expect(prompt(null)).toBeNull();
 			}
 	});

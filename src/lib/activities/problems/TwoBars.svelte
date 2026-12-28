@@ -14,31 +14,38 @@
 <div class="two">
 	<figure>
 		<figcaption>Paso 1</figcaption>
-		<BarModel model={models[0]} mid={mid === null ? '?' : String(mid)} {reveal} seed={3} />
+		<BarModel model={models[0]} mid={mid === null ? '?' : String(mid)} {reveal} seed={3} width={300} />
 	</figure>
 	<figure>
 		<figcaption>Paso 2</figcaption>
-		<BarModel model={models[1]} mid={mid === null ? 'paso 1' : String(mid)} {reveal} seed={17} />
+		<BarModel model={models[1]} mid={mid === null ? 'paso 1' : String(mid)} {reveal} seed={17} width={300} />
 	</figure>
 </div>
 
 <style>
 	.two {
 		display: flex;
-		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.3rem 1rem;
+		gap: 0.6rem;
 		width: 100%;
 	}
 	figure {
 		margin: 0;
-		flex: 1 1 12rem;
-		max-width: 20rem;
+		flex: 1 1 0;
+		max-width: 17rem;
 		min-width: 0;
 	}
 	figcaption {
 		font-weight: 700;
 		font-size: 1rem;
 		text-align: center;
+	}
+	@media (max-height: 500px) {
+		figure {
+			max-width: 10rem;
+		}
+		figcaption {
+			font-size: 0.85rem;
+		}
 	}
 </style>

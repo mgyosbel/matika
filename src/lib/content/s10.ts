@@ -21,8 +21,8 @@ const HIDDEN_TEXT: Record<Exclude<Support, 'paper'>, string> = {
 	independent: '¿Qué hay que averiguar primero?'
 };
 const STEPS_TEXT: Record<Exclude<Support, 'paper'>, string> = {
-	guided: 'Mira las barras. Contesta primero el paso 1 y luego el paso 2. Toca un hueco para escribir en él.',
-	independent: 'Contesta el paso 1 y luego el paso 2. Toca un hueco para escribir en él.'
+	guided: 'Mira las barras. Toca un hueco y escribe: primero el paso 1, luego el paso 2.',
+	independent: 'Toca un hueco y escribe: primero el paso 1, luego el paso 2.'
 };
 const TWO_TEXT: Record<Exclude<Support, 'paper'>, string> = {
 	guided: 'Mira las barras: haz los dos pasos y escribe la respuesta.',

@@ -34,6 +34,12 @@
 	.wide {
 		max-width: 40rem;
 	}
+	@media (max-height: 500px) {
+		.wide .story {
+			font-size: 1rem;
+			line-height: 1.25;
+		}
+	}
 	.story {
 		margin: 0;
 		font-size: clamp(1.1rem, 4.5cqi, 1.4rem);

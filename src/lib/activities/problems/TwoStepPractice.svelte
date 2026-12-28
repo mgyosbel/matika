@@ -41,6 +41,7 @@
 		const at = p.task === 'steps' ? active : 'ans';
 		if (k === '⌫') typed[at] = typed[at].slice(0, -1);
 		else if (typed[at].length < 2) typed[at] += k;
+		if (at === 'mid' && typed.mid.length === 2) active = 'ans';
 	}
 	const shownMid = $derived(reveal ? String(midOf(p.story)) : typed.mid);
 	const shownAns = $derived(reveal ? String(c) : typed.ans);
@@ -164,7 +165,7 @@
 	.frame {
 		margin: 0;
 		font-size: clamp(1.05rem, 4.3cqi, 1.4rem);
-		line-height: 1.5;
+		line-height: 1.3;
 		text-align: center;
 	}
 	.step {
@@ -174,7 +175,6 @@
 		display: inline-block;
 		vertical-align: middle;
 		min-width: 2.6em;
-		min-height: 44px;
 		padding: 0 0.3em;
 		background: none;
 		border: none;
@@ -186,6 +186,7 @@
 		text-align: center;
 	}
 	button.box {
+		min-height: 44px;
 		border: 3px dashed var(--ink);
 		border-radius: 8px;
 		cursor: pointer;

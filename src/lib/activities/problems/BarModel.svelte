@@ -15,10 +15,20 @@
 		blank = null,
 		filled = null,
 		seed = 1,
-		mid = '?'
-	}: { model: BarModel; reveal?: boolean; blank?: 'x' | 'y' | null; filled?: number | null; seed?: number; mid?: string } = $props();
+		mid = '?',
+		width = 440
+	}: {
+		model: BarModel;
+		reveal?: boolean;
+		blank?: 'x' | 'y' | null;
+		filled?: number | null;
+		seed?: number;
+		mid?: string;
+		/** The drawing's width: narrower for two bar models side by side, so their numbers stay big. */
+		width?: number;
+	} = $props();
 
-	const W = 440;
+	const W = $derived(width);
 	const ROW = 50;
 	const GAP = 16;
 	const MIN = 70;
@@ -103,7 +113,7 @@
 	}
 	.tag {
 		font-family: inherit;
-		font-size: 18px;
+		font-size: 22px;
 		font-weight: 400;
 	}
 	.name {

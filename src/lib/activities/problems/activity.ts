@@ -245,6 +245,8 @@ function twoStepHint(p: TwoStepProblem, mistake: ProblemsMistake): string {
 			: 'Esa pregunta ya tiene respuesta: su número está en el problema. Busca lo que hay que saber antes de contestar.';
 	const step1 = `Primero: «${t.hidden}» ${t.why[0]}: ${stepCalc(s, 1)}.`;
 	switch (mistake) {
+		case 'problems:step-one-wrong':
+			return `Revisa el paso 1. ${step1}`;
 		case 'problems:step-one-only':
 			return `Ese número contesta la primera pregunta, «${t.hidden}», pero el problema sigue. ${t.why[1]}.`;
 		case 'problems:wrong-number':
@@ -292,11 +294,12 @@ export const problems: Activity<AnyProblemsProblem, AnyProblemsDemo, number | nu
 		return p.task === 'label' ? `${base}:${p.blank}` : base;
 	},
 	isCorrect: (p, answer) => answer === answerOf(p),
-	diagnose: (p, { answer }) => {
+	diagnose: (p, { answer, work }) => {
 		switch (p.task) {
 			case 'hidden':
 				return p.order[answer] === 1 ? 'problems:final-first' : 'problems:known-question';
 			case 'steps':
+				return work !== null && work !== midOf(p.story) ? 'problems:step-one-wrong' : diagnoseTwoStep(p.story, answer);
 			case 'two':
 				return diagnoseTwoStep(p.story, answer);
 			case 'question':
@@ -314,9 +317,7 @@ export const problems: Activity<AnyProblemsProblem, AnyProblemsDemo, number | nu
 	prompt: (p, { work }) => {
 		if (p.task !== 'steps') return null;
 		const t = twoStepParts(p.story);
-		if (work === null) return `Primero contesta la pregunta escondida: «${t.hidden}»`;
-		if (work !== midOf(p.story)) return `Revisa el paso 1: «${t.hidden}» ${t.why[0]}.`;
-		return null;
+		return work === null ? `Primero contesta el paso 1, la pregunta escondida: «${t.hidden}»` : null;
 	},
 	refuerzo: (p) =>
 		isTwoStep(p)
