@@ -36,6 +36,13 @@ describe('unitStatuses', () => {
 		expect(unitStatuses(b, { s5: m('completed') }).s6).toBe('available');
 	});
 
+	it('locks a Unit with several Prerequisites until all of them are met', () => {
+		const b = new Set(['n3', 'n4', 'n6']);
+		expect(unitStatuses(b, { n3: m('completed') }).n6).toBe('locked');
+		expect(unitStatuses(b, { n4: m('completed') }).n6).toBe('locked');
+		expect(unitStatuses(b, { n3: m('completed'), n4: m('completed') }).n6).toBe('available');
+	});
+
 	it('reports progress statuses of unlocked Units', () => {
 		const s = unitStatuses(built, { s6: m('mastered'), s7a: m('in-progress') });
 		expect(s.s6).toBe('mastered');

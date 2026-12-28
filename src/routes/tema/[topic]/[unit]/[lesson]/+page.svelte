@@ -5,7 +5,7 @@
 	import { unitPath } from '$lib/curriculum/map';
 	import LessonRunner from '$lib/engine/LessonRunner.svelte';
 	import { resumeStep, type LessonRef } from '$lib/progress/progress';
-	import { currentLearnerId, progressStore } from '$lib/progress/device';
+	import { progressStore, requireLearner } from '$lib/progress/device';
 	import BackButton from '$lib/theme/BackButton.svelte';
 
 	let { data } = $props();
@@ -15,11 +15,8 @@
 	let bookmarking = false;
 
 	const load = async (unitId: string, lessonId: string, index: number) => {
-		const learnerId = currentLearnerId();
-		if (!learnerId) {
-			await goto(`${base}/`, { replaceState: true });
-			return null;
-		}
+		const learnerId = await requireLearner();
+		if (!learnerId) return null;
 		const built = BUILT[unitId];
 		// Untracked Units (S7a, #16) play without saving progress.
 		if (!built.tracked) return { ref: null, lesson: built.unit().lessons[index], seed: 0, start: 0 };

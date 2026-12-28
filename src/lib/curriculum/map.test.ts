@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { memoryStore } from '$lib/progress/memory-store';
-import { lessonPath, learnerMap, checkInPath, unitPath } from './map';
+import { lessonPath, skillTree, checkInPath, unitPath } from './map';
 
-describe('learnerMap', () => {
+describe('skillTree', () => {
 	it('shows S6 as started from a fresh Bookmark, and S7a locked behind it', async () => {
 		const store = memoryStore();
 		await store.saveBookmark({ learnerId: 'a', unitId: 's6', lessonId: 's6-l1', step: 2, seed: 1, savedAt: 1000 });
-		const map = await learnerMap(store, 'a', 2000);
+		const map = await skillTree(store, 'a', 2000);
 		expect(map.statuses.s6).toBe('in-progress');
 		expect(map.statuses.s7a).toBe('locked');
 		expect(map.next).toEqual({ kind: 'lesson', unitId: 's6', lessonId: 's6-l1' });
 	});
 
 	it('shows a new Learner S6 as available', async () => {
-		expect((await learnerMap(memoryStore(), 'a', 0)).statuses.s6).toBe('available');
+		expect((await skillTree(memoryStore(), 'a', 0)).statuses.s6).toBe('available');
 	});
 });
 

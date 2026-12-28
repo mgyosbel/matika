@@ -1,18 +1,17 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
 	import { unitsOf } from '$lib/curriculum/catalogue';
 	import { STATUS_ICON, STATUS_LABEL } from '$lib/curriculum/labels';
-	import { learnerMap, unitPath } from '$lib/curriculum/map';
-	import { currentLearnerId, progressStore } from '$lib/progress/device';
+	import { skillTree, unitPath } from '$lib/curriculum/map';
+	import { progressStore, requireLearner } from '$lib/progress/device';
 	import BackButton from '$lib/theme/BackButton.svelte';
 
 	let { data } = $props();
 
 	async function load() {
-		const learnerId = currentLearnerId();
-		if (!learnerId) return void (await goto(`${base}/`, { replaceState: true }));
-		return learnerMap(progressStore(), learnerId, Date.now());
+		const learnerId = await requireLearner();
+		if (!learnerId) return;
+		return skillTree(progressStore(), learnerId, Date.now());
 	}
 	const ready = load();
 </script>

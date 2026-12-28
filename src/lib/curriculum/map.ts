@@ -5,10 +5,10 @@ import type { ProgressStore } from '$lib/progress/store';
 import { lessonSlug, topicOf } from './catalogue';
 import { startedMastery, unitStatuses, type UnitStatus } from './status';
 
-export type LearnerMap = { mastery: Record<string, UnitMastery>; statuses: Record<string, UnitStatus>; next: ContinueTarget };
+export type SkillTree = { mastery: Record<string, UnitMastery>; statuses: Record<string, UnitStatus>; next: ContinueTarget };
 
 /** Reads one Learner's progress and derives every Unit's status. */
-export async function learnerMap(store: ProgressStore, learnerId: string, now: number): Promise<LearnerMap> {
+export async function skillTree(store: ProgressStore, learnerId: string, now: number): Promise<SkillTree> {
 	const [completions, checkIns] = await Promise.all([store.completions(learnerId), store.checkIns(learnerId)]);
 	const tracked = Object.entries(BUILT)
 		.filter(([, b]) => b.tracked)
