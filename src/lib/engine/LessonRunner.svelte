@@ -236,6 +236,29 @@
 			min-height: 0;
 		}
 	}
+	/* Phones held upright: less space around the Widget. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.runner {
+			padding-block: 0.6rem;
+			gap: 0.6rem;
+		}
+		.prompt {
+			margin: 0;
+			line-height: 1.3;
+		}
+		.footer {
+			min-height: 0;
+			gap: 0.6rem;
+		}
+		.bubble {
+			padding: 0.4rem 0.7rem;
+			font-size: 0.95rem;
+			line-height: 1.3;
+		}
+		.mascot {
+			font-size: 1.1rem;
+		}
+	}
 	/* Landscape: the feedback and button sit in a column beside the Widget, which gets their height. */
 	@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
 		.runner {
@@ -273,14 +296,21 @@
 	@media (max-height: 500px) and (orientation: landscape) {
 		.runner {
 			display: grid;
-			grid-template: 'stage top' auto 'stage prompt' auto 'stage footer' minmax(0, 1fr) / minmax(0, 1fr) 15rem;
+			grid-template: 'stage top' auto 'stage prompt' minmax(0, 1fr) 'stage footer' auto / minmax(0, 1fr) 9rem;
 			column-gap: 1rem;
 		}
 		.runner > :global(.top-bar) {
 			grid-area: top;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+		}
+		.runner > :global(.top-bar .progress) {
+			flex-basis: 100%;
 		}
 		.prompt {
 			grid-area: prompt;
+			/* A long explanation scrolls in its column rather than pushing the button off screen. */
+			overflow-y: auto;
 			font-size: 1.05rem;
 		}
 		.runner > :global(.fit) {

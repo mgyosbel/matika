@@ -81,6 +81,17 @@
 	.content > :global(.practice) {
 		width: 100%;
 	}
+	/* Short landscape phones: the picture and the answer controls stay side by side, the picture
+	   giving up width (most pictures size to 100% of their box). */
+	@media (max-height: 500px) {
+		.content > :global(.practice) {
+			flex-wrap: nowrap;
+		}
+		.content > :global(.practice > :not(.paper)) {
+			min-width: 0;
+			flex-shrink: 1;
+		}
+	}
 	.more {
 		position: sticky;
 		bottom: 0;

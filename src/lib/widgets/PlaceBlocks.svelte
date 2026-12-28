@@ -173,6 +173,36 @@
 	.wide.compact {
 		--u: min(0.4px, 0.12cqi);
 	}
+	/* Phones held upright: tall but narrow, so the height caps the pieces too. */
+	@media (orientation: portrait) {
+		.place-blocks {
+			--u: min(1.1px, 0.3cqi, 0.075vh);
+		}
+		.compact {
+			--u: min(0.75px, 0.2cqi, 0.07vh);
+		}
+		.wide {
+			--u: min(0.6px, 0.16cqi, 0.03vh);
+		}
+		.wide.compact {
+			--u: min(0.4px, 0.12cqi, 0.025vh);
+		}
+	}
+	/* Short landscape phones: the height caps the pieces too. */
+	@media (max-height: 500px) {
+		.place-blocks {
+			--u: min(1.1px, 0.3cqi, 0.18vh);
+		}
+		.compact {
+			--u: min(0.75px, 0.2cqi, 0.12vh);
+		}
+		.wide {
+			--u: min(0.6px, 0.16cqi, 0.07vh);
+		}
+		.wide.compact {
+			--u: min(0.4px, 0.12cqi, 0.055vh);
+		}
+	}
 	.pieces,
 	.group {
 		display: flex;

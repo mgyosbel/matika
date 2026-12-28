@@ -4,7 +4,7 @@
 	import Sketch from '$lib/theme/Sketch.svelte';
 
 	/** An everyday object drawn by hand, built on its flat shape. */
-	let { object, size = 'clamp(9rem, 45cqi, 15rem)' }: { object: ObjectId; size?: string } = $props();
+	let { object, size = 'min(clamp(9rem, 45cqi, 15rem), 50vh)' }: { object: ObjectId; size?: string } = $props();
 
 	const ink = { stroke: 'var(--ink)', strokeWidth: 3 };
 	const solid = (fill: string, seed: number) => ({ ...ink, seed, fill, fillStyle: 'solid' as const });

@@ -12,7 +12,7 @@
 		shape,
 		seed = 1,
 		fill = '#9fd4a8',
-		size = 'clamp(11rem, 45cqi, 15rem)',
+		size = 'min(clamp(11rem, 45cqi, 15rem), 50vh)',
 		mark,
 		dots = false,
 		solid = false,

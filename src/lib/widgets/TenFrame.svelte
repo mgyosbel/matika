@@ -98,6 +98,12 @@
 		gap: 0.5rem;
 		width: min(100%, 26rem);
 	}
+	/* Short landscape phones: the height limits the frame too. */
+	@media (max-height: 500px) {
+		.ten-frame {
+			width: min(100%, 26rem, 70vh);
+		}
+	}
 	svg {
 		width: 100%;
 		height: auto;

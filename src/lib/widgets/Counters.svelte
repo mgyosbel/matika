@@ -96,6 +96,24 @@
 		justify-content: center;
 		max-width: calc(var(--frame) * 2 + 16px);
 	}
+	/* Short landscape phones: always two frames a row, as the height is what runs out. */
+	@media (max-height: 500px) {
+		.frames {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
+			max-width: calc(var(--frame) * 2 + 16px);
+		}
+		.counters {
+			gap: 0.2rem;
+		}
+		.counter {
+			font-size: 1.1rem;
+		}
+		.counter b {
+			font-size: 1.4rem;
+		}
+	}
 	.frame {
 		position: relative;
 	}

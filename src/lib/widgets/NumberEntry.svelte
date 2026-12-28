@@ -70,6 +70,12 @@
 			font-size: 1.6rem;
 		}
 	}
+	/* Phones held upright: the box fits beside the four-column Keypad. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.paper {
+			column-gap: 1rem;
+		}
+	}
 	.box {
 		display: inline-block;
 		min-width: 2.4em;

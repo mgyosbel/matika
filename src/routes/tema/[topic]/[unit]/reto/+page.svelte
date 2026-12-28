@@ -116,7 +116,7 @@
 	@media (max-height: 500px) and (orientation: landscape) {
 		main {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) 15rem;
+			grid-template-columns: minmax(0, 1fr) 9rem;
 			grid-template-rows: auto auto auto minmax(0, 1fr);
 			column-gap: 1rem;
 			align-items: start;
