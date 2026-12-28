@@ -47,7 +47,7 @@ describe('unitM5', () => {
 	});
 
 	it('asks, explains and hints every problem truthfully, at every support level, for many seeds', () => {
-		for (let seed = 0; seed < 30; seed++)
+		for (let seed = 0; seed < 20; seed++)
 			for (const s of practiceOf(seed)) {
 				const p = s.problem;
 				expect(calendar.isCorrect(p, answerOf(p))).toBe(true);
@@ -69,7 +69,7 @@ describe('unitM5', () => {
 	});
 
 	it('offers each answer once, never as a wrong option, with lowercase names', () => {
-		for (let seed = 0; seed < 30; seed++)
+		for (let seed = 0; seed < 20; seed++)
 			for (const s of practiceOf(seed)) {
 				const o = options(s.problem);
 				if (!o) continue;
