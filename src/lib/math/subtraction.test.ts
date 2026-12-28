@@ -6,6 +6,10 @@ import {
 	forgotToReduce,
 	formatNumber,
 	generateRegroupingSubtraction,
+	generateZeroSubtraction,
+	lendingZeros,
+	skippedHundred,
+	tenInsteadOfNine,
 	generateSubtraction,
 	regroupingColumns,
 	smallerFromLarger
@@ -206,5 +210,68 @@ describe('formatNumber', () => {
 		expect(formatNumber(432)).toBe('432');
 		expect(formatNumber(12345)).toBe('12\u202f345');
 		expect(formatNumber(1234567)).toBe('1\u202f234\u202f567');
+	});
+});
+
+describe('Chained regrouping across zeros', () => {
+	it('a 0 that lends becomes 9 and the digit past it is reduced', () => {
+		expect(expectedReduced(403, 158)).toEqual(new Map([[1, 9], [2, 3]]));
+		expect(expectedReduced(1000, 267)).toEqual(new Map([[1, 9], [2, 9], [3, 0]]));
+		expect(expectedReduced(5004, 1386)).toEqual(new Map([[1, 9], [2, 9], [3, 4]]));
+		expect(checkMarks(403, 158, { crossed: [1, 2], reduced: { 1: 9, 2: 3 } })).toBe('ok');
+		expect(checkMarks(403, 158, { crossed: [1], reduced: { 1: 9 } })).toBe('missing-cross');
+	});
+
+	it('skipping the hundred: the zeros become 9 but the digit past them is not reduced', () => {
+		expect(skippedHundred(403, 158)).toBe(345);
+		expect(skippedHundred(5004, 1386)).toBe(4618);
+		expect(skippedHundred(1000, 267)).toBe(1733);
+	});
+
+	it('writing 10 instead of 9: a 0 that lends is still taken as 10', () => {
+		expect(tenInsteadOfNine(403, 158)).toBe(255);
+		expect(tenInsteadOfNine(5004, 1386)).toBe(3728);
+		expect(tenInsteadOfNine(1000, 267)).toBe(843);
+	});
+
+	it('diagnoses both mistakes', () => {
+		expect(diagnoseSubtraction(403, 158, 245)).toBe('correct');
+		expect(diagnoseSubtraction(403, 158, 345)).toBe('subtraction:skipped-hundred');
+		expect(diagnoseSubtraction(403, 158, 255)).toBe('subtraction:ten-not-nine');
+		expect(diagnoseSubtraction(5004, 1386, 4618)).toBe('subtraction:skipped-hundred');
+		expect(diagnoseSubtraction(5004, 1386, 3728)).toBe('subtraction:ten-not-nine');
+		expect(diagnoseSubtraction(1000, 267, 843)).toBe('subtraction:ten-not-nine');
+	});
+
+	it('finds the lending zeros', () => {
+		expect(lendingZeros(403, 158)).toEqual(new Set([1]));
+		expect(lendingZeros(5004, 1386)).toEqual(new Set([1, 2]));
+		expect(lendingZeros(1000, 267)).toEqual(new Set([1, 2]));
+		expect(lendingZeros(432, 178)).toEqual(new Set());
+		expect(lendingZeros(302, 150)).toEqual(new Set());
+	});
+
+	it('leaves problems without a lending zero alone', () => {
+		expect(skippedHundred(432, 178)).toBe(432 - 178);
+		expect(tenInsteadOfNine(432, 178)).toBe(432 - 178);
+		expect(diagnoseSubtraction(432, 178, 364)).toBe('forgot-to-reduce');
+	});
+
+	it('generates chains across one zero (3 digits) and two zeros (4 digits) with distinct mistakes', () => {
+		for (let seed = 0; seed < 200; seed++) {
+			const one = generateZeroSubtraction('one-zero', seed);
+			expect(one.minuend).toBeGreaterThanOrEqual(100);
+			expect(one.minuend).toBeLessThan(1000);
+			expect(Math.floor(one.minuend / 10) % 10).toBe(0);
+			const two = generateZeroSubtraction('two-zeros', seed);
+			expect(two.minuend).toBeGreaterThanOrEqual(1000);
+			expect(Math.floor(two.minuend / 10) % 100).toBe(0);
+			for (const { minuend: m, subtrahend: s } of [one, two]) {
+				expect(regroupingColumns(m, s).slice(0, 2)).toEqual([0, 1]);
+				expect(m - s).toBeGreaterThanOrEqual(m >= 1000 ? 100 : 10);
+				expect(diagnoseSubtraction(m, s, skippedHundred(m, s))).toBe('subtraction:skipped-hundred');
+				expect(diagnoseSubtraction(m, s, tenInsteadOfNine(m, s))).toBe('subtraction:ten-not-nine');
+			}
+		}
 	});
 });
