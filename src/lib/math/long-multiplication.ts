@@ -275,7 +275,7 @@ export const STORIES: ((a: number, b: number) => string)[] = [
 	(a, b) => `Marta camina ${a} metros cada día. ¿Cuántos metros camina en ${b} días?`
 ];
 
-export const storyText = (p: Extract<LongMulProblem, { type: 'story' }>) => STORIES[p.story](p.a, p.b);
+export const storyText = (p: Extract<LongMulProblem, { type: 'story' | 'long-story' }>) => STORIES[p.story](p.a, p.b);
 
 const carriesSomewhere = (a: number, b: number) => columnSteps(a, b).some((s) => s.carryOut > 0);
 
