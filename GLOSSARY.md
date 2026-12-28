@@ -356,3 +356,15 @@ _Avoid_: Sets, lots of, «multiplicado por» as the main reading
 **Table** (UI: tabla, «la tabla del 5»):
 The products of one number from ×1 to ×10, written as equal groups of it: the table of 5 is 1 × 5, 2 × 5 … 10 × 5 (X2). ×0 is explained, not practised, in X2.
 _Avoid_: Times table drills, speed rounds
+
+**Division** (UI: dividir, «12 : 3», read «12 entre 3»):
+Exact division, written with «:» (ADR 0001), never «÷». It has two meanings, Sharing and Grouping, always named and kept apart (X5). The link to the tables follows Equal groups: 12 : 3 = 4 because 4 × 3 = 12 (4 grupos de 3). No remainders until X6.
+_Avoid_: ÷, «dividido por» as the main reading
+
+**Sharing** (UI: reparto, repartir):
+The number of shares is known and we find how many each gets (12 galletas entre 3 niños → 4 para cada niño). Dealt one at a time, by turns; 3 niños con 4 cada uno is 3 × 4.
+_Avoid_: Partition (in the UI)
+
+**Grouping** (UI: agrupamiento, hacer grupos):
+The size of each group is known and we find how many groups (12 huevos en cajas de 3 → 4 cajas), 4 × 3. Gives the same number as Sharing with the same numbers.
+_Avoid_: Quotition, measurement division (in the UI)
