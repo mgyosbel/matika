@@ -1,6 +1,9 @@
 import {
 	answerOf,
 	diagnoseShapes,
+	isCorrectShapes,
+	isTilted,
+	SHAPE_INFO,
 	OBJECTS,
 	SHAPE_NAME,
 	SHAPES_MISTAKES,
@@ -36,9 +39,9 @@ export function describeShape(k: ShapeKind): string {
 		case 'cuadrado':
 			return 'El cuadrado tiene 4 lados iguales y 4 vértices.';
 		case 'rectangulo':
-			return 'El rectángulo tiene 4 lados y 4 vértices: dos lados largos y dos cortos.';
+			return 'El rectángulo tiene 4 lados y 4 vértices, y sus esquinas son rectas. Este tiene dos lados largos y dos cortos.';
 		case 'rombo':
-			return 'El rombo tiene 4 lados iguales, pero está aplastado: sus vértices no son como las esquinas de un cuadrado.';
+			return 'El rombo tiene 4 lados iguales. Este está aplastado, como una cometa.';
 		default:
 			return `El ${SHAPE_NAME[k]} tiene ${sidesOf(k)} lados y ${sidesOf(k)} vértices.`;
 	}
@@ -50,7 +53,7 @@ const kindOf = (p: ShapeProblem): ShapeKind | null =>
 function hintFor(p: ShapeProblem, mistake: ShapesMistake, support: Support): string {
 	switch (mistake) {
 		case 'shapes:square-rectangle':
-			return 'Mira los lados. Si los 4 lados son iguales, es un cuadrado. Si dos son largos y dos cortos, es un rectángulo.';
+			return 'Mira los lados. Para ser un cuadrado, sus 4 lados tienen que ser iguales. Si hay dos largos y dos cortos, no es un cuadrado: es un rectángulo.';
 		case 'shapes:tilted-square':
 			return p.type === 'odd'
 				? 'Aunque una figura esté girada, sigue siendo la misma figura. Busca la que tiene otra forma.'
@@ -71,7 +74,7 @@ function hintFor(p: ShapeProblem, mistake: ShapesMistake, support: Support): str
 export function workedShapes(p: ShapeProblem): string {
 	switch (p.type) {
 		case 'name':
-			return `Es ${aShape(p.shape.kind)}. ${describeShape(p.shape.kind)}${p.shape.kind === 'cuadrado' && p.shape.rot % 90 !== 0 ? ' Aunque esté girado, sigue siendo un cuadrado.' : ''}`;
+			return `Es ${aShape(p.shape.kind)}. ${describeShape(p.shape.kind)}${isTilted(p.shape) ? ' Aunque esté girado, sigue siendo un cuadrado.' : ''}`;
 		case 'count': {
 			const n = sidesOf(p.shape.kind);
 			return `Es ${aShape(p.shape.kind)}: tiene ${n} lados y ${n} vértices. Una figura tiene tantos vértices como lados.`;
@@ -80,7 +83,7 @@ export function workedShapes(p: ShapeProblem): string {
 			const i = answerOf(p);
 			const odd = p.shapes[i].kind;
 			const same = p.shapes[(i + 1) % p.shapes.length].kind;
-			return `Tres son ${SHAPE_NAME[same]}s y la ${['primera', 'segunda', 'tercera', 'cuarta'][i]} es ${aShape(odd)}. ${describeShape(odd)}`;
+			return `Tres son ${SHAPE_INFO[same].plural} y la ${['primera', 'segunda', 'tercera', 'cuarta'][i]} es ${aShape(odd)}. ${describeShape(odd)}`;
 		}
 		case 'object': {
 			const o = OBJECTS[p.object];
@@ -89,7 +92,7 @@ export function workedShapes(p: ShapeProblem): string {
 	}
 }
 
-const LEVEL = (kind: ShapeKind): ShapeDraw => ({ kind, w: 0.9, h: kind === 'rectangulo' || kind === 'ovalo' ? 0.5 : kind === 'rombo' ? 0.55 : 0.9, rot: 0 });
+const LEVEL = (kind: ShapeKind): ShapeDraw => ({ kind, w: 0.9, h: SHAPE_INFO[kind].long ? 0.5 : 0.9, rot: 0 });
 
 /** Flat shapes (G2). Answers are shape codes, counts or positions. No written work. */
 export const shapes: Activity<ShapeProblem, ShapeDemo, null> = {
@@ -97,7 +100,7 @@ export const shapes: Activity<ShapeProblem, ShapeDemo, null> = {
 	mistakes: SHAPES_MISTAKES,
 	initialWork: () => null,
 	key: (p) => JSON.stringify(p),
-	isCorrect: (p, answer) => answer === answerOf(p),
+	isCorrect: isCorrectShapes,
 	diagnose: (p, { answer }) => diagnoseShapes(p, answer),
 	hint: (p, mistake, support) => hintFor(p, mistake as ShapesMistake, support),
 	worked: workedShapes,
@@ -108,7 +111,7 @@ export const shapes: Activity<ShapeProblem, ShapeDemo, null> = {
 			return { kind: 'explore', text: 'Toca cada figura y escucha su nombre. ¿En qué se parecen y en qué no?', widget: { type: 'meet', shapes: kinds.map(LEVEL) } };
 		}
 		const k = kindOf(p)!;
-		if (k === 'cuadrado' && p.type === 'name' && p.shape.rot % 90 !== 0)
+		if (p.type === 'name' && isTilted(p.shape))
 			return { kind: 'explore', text: 'Gira el cuadrado. ¿Deja de ser un cuadrado?', widget: { type: 'turn', shape: LEVEL('cuadrado') } };
 		if (sidesOf(k)) return { kind: 'explore', text: `Vamos a contar los lados de ${aShape(k)}. Toca cada lado.`, widget: { type: 'count', shape: LEVEL(k), what: 'lados' } };
 		return { kind: 'explore', text: 'Toca cada figura y escucha su nombre.', widget: { type: 'meet', shapes: [LEVEL('circulo'), LEVEL('ovalo')] } };

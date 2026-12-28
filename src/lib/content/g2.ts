@@ -117,7 +117,7 @@ export function unitG2(seed = Date.now()): Unit<ShapeProblem, ShapeDemo> {
 				id: 'g2-l3',
 				title: '¿Cuál es distinta?',
 				steps: [
-					explore('El cuadrado tiene 4 lados iguales. El rectángulo tiene dos lados largos y dos cortos. Tócalos.', {
+					explore('El cuadrado tiene 4 lados iguales. Este rectángulo tiene dos lados largos y dos cortos, así que no es un cuadrado. Tócalos.', {
 						type: 'meet',
 						shapes: [level('cuadrado', 0.8, 0.8), level('rectangulo', 0.95, 0.5), { kind: 'cuadrado', w: 0.7, h: 0.7, rot: 45 }]
 					}),
@@ -138,7 +138,7 @@ export function unitG2(seed = Date.now()): Unit<ShapeProblem, ShapeDemo> {
 				steps: [
 					explore('Las figuras están por todas partes. Mira esta pizza: es un círculo.', { type: 'object', object: 'pizza' }),
 					explore('Y esta señal de tráfico, ¿la has visto en la calle? Es un triángulo.', { type: 'object', object: 'ceda' }),
-					step(OBJECT_TEXT.guided, 'guided', { type: 'object', object: 'ventana', options: ['cuadrado', 'rectangulo', 'rombo'] }),
+					step(OBJECT_TEXT.guided, 'guided', { type: 'object', object: 'ventana', options: ['circulo', 'cuadrado', 'rectangulo'] }),
 					object(seed + 30, 'guided'),
 					object(seed + 31, 'guided'),
 					object(seed + 32, 'independent'),

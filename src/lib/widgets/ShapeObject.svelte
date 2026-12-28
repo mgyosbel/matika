@@ -36,9 +36,9 @@
 				return sketchEllipse(0, 0, 130, 190, solid('#fbf3df', 17));
 			case 'ventana':
 				return [
-					...sketchRect(-90, -90, 180, 180, solid('#a8d8f0', 18)),
-					...sketchLine(0, -90, 0, 90, { ...ink, seed: 19 }),
-					...sketchLine(-90, 0, 90, 0, { ...ink, seed: 20 })
+					...sketchRect(-60, -100, 120, 200, solid('#a8d8f0', 18)),
+					...sketchLine(0, -100, 0, 100, { ...ink, seed: 19 }),
+					...sketchLine(-60, 0, 60, 0, { ...ink, seed: 20 })
 				];
 			case 'servilleta':
 				return [

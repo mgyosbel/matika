@@ -7,9 +7,11 @@ import {
 	generateName,
 	generateObject,
 	generateOdd,
+	isCorrectShapes,
 	isTilted,
 	OBJECTS,
 	shapeCode,
+	SHAPE_INFO,
 	SHAPES,
 	sidesOf,
 	type ShapeDraw
@@ -48,6 +50,17 @@ describe('isTilted', () => {
 		expect(isTilted(sq(90))).toBe(false);
 		expect(isTilted(sq(45))).toBe(true);
 	});
+
+	it('handles negative turns', () => {
+		expect(isTilted(sq(-45))).toBe(true);
+		expect(isTilted(sq(-90))).toBe(false);
+		expect(isTilted(sq(-180))).toBe(false);
+	});
+
+	it('is only about squares', () => {
+		expect(isTilted({ kind: 'rectangulo', w: 1, h: 0.5, rot: 30 })).toBe(false);
+		expect(isTilted({ kind: 'rombo', w: 0.5, h: 1, rot: 20 })).toBe(false);
+	});
 });
 
 describe('answerOf', () => {
@@ -62,13 +75,16 @@ describe('answerOf', () => {
 describe('diagnoseShapes', () => {
 	const rect: ShapeDraw = { kind: 'rectangulo', w: 1, h: 0.5, rot: 0 };
 	it('spots square and rectangle mixed up', () => {
-		expect(diagnoseShapes({ type: 'name', shape: sq(), options: [] }, shapeCode('rectangulo'))).toBe('shapes:square-rectangle');
 		expect(diagnoseShapes({ type: 'name', shape: rect, options: [] }, shapeCode('cuadrado'))).toBe('shapes:square-rectangle');
 		expect(diagnoseShapes({ type: 'odd', shapes: [sq(), sq(), rect, sq()] }, 0)).toBe('shapes:square-rectangle');
 	});
 
-	it('spots a tilted square read as a rombo, or picked as the odd one', () => {
-		expect(diagnoseShapes({ type: 'name', shape: sq(45), options: [] }, shapeCode('rombo'))).toBe('shapes:tilted-square');
+	it('accepts a name that is also true: a square is a rectangle and a rombo', () => {
+		for (const k of ['cuadrado', 'rectangulo', 'rombo'] as const) expect(isCorrectShapes({ type: 'name', shape: sq(45), options: [] }, shapeCode(k))).toBe(true);
+		expect(isCorrectShapes({ type: 'name', shape: rect, options: [] }, shapeCode('cuadrado'))).toBe(false);
+	});
+
+	it('spots a tilted square picked as the odd one', () => {
 		const tri: ShapeDraw = { kind: 'triangulo', w: 1, h: 1, rot: 0 };
 		expect(diagnoseShapes({ type: 'odd', shapes: [sq(), sq(45), tri, sq()] }, 1)).toBe('shapes:tilted-square');
 	});
@@ -93,10 +109,17 @@ describe('generators', () => {
 		}
 	});
 
-	it('name: offers rombo next to a tilted square, so the trap is real', () => {
-		const p = generateName(1, ['cuadrado'], { tilt: true });
-		expect(isTilted(p.shape)).toBe(true);
-		expect(p.options).toContain('rombo');
+	it('name: tilts a square on request', () => {
+		expect(isTilted(generateName(1, ['cuadrado'], { tilt: true }).shape)).toBe(true);
+	});
+
+	it('never offers as a wrong option a name that is also true of the shape', () => {
+		for (const s of seeds) {
+			for (const p of [generateName(s, [...SHAPES], { tilt: s % 2 === 0 }), generateName(s, ['cuadrado']), generateObject(s)]) {
+				const kind = p.type === 'name' ? p.shape.kind : OBJECTS[p.object].shape;
+				for (const k of SHAPE_INFO[kind].alsoIs) expect(p.options).not.toContain(k);
+			}
+		}
 	});
 
 	it('varies sizes, rotations and proportions; squares stay square, rectangles stay long', () => {
@@ -123,6 +146,8 @@ describe('generators', () => {
 			const kinds = p.shapes.map((d) => d.kind);
 			expect(kinds.filter((k) => k === kinds[odd])).toHaveLength(1);
 			expect(new Set(kinds).size).toBe(2);
+			const same = kinds[(odd + 1) % 4];
+			expect(SHAPE_INFO[kinds[odd]].alsoIs).not.toContain(same);
 		}
 	});
 
