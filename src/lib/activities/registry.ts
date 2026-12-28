@@ -6,6 +6,7 @@ import { compareEntry } from './compare';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { measureEntry } from './measure';
+import { mentalEntry } from './mental';
 import { patternEntry } from './pattern';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
@@ -32,7 +33,8 @@ export const ACTIVITIES = {
 	sub10: subtraction10Entry,
 	to20: to20Entry,
 	column: columnEntry,
-	round: roundEntry
+	round: roundEntry,
+	mental: mentalEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
