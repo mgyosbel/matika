@@ -11,13 +11,13 @@
 	.sum {
 		margin: 0;
 		font-family: var(--digits);
-		font-size: clamp(2rem, 10cqi, 3.2rem);
+		font-size: min(clamp(2rem, 10cqi, 3.2rem), 11cqh);
 		font-weight: 700;
 		white-space: nowrap;
 	}
 	.known {
 		color: var(--pencil);
-		font-size: clamp(1.6rem, 7cqi, 2.2rem);
+		font-size: min(clamp(1.6rem, 7cqi, 2.2rem), 8cqh);
 	}
 	.sum :global(.q) {
 		color: var(--warn);

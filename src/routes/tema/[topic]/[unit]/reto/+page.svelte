@@ -64,9 +64,11 @@
 			{:else}
 				<p class="count">{index + 1} de {problems.length}</p>
 				<p>{activity.checkInText}</p>
-				{#key index}
-					<CheckIn problem={problems[index]} bind:answer />
-				{/key}
+				<div class="stage">
+					{#key index}
+						<CheckIn problem={problems[index]} bind:answer />
+					{/key}
+				</div>
 				<button class="btn primary" disabled={answer === null} onclick={() => next(r)}>Siguiente</button>
 			{/if}
 		{/if}
@@ -77,32 +79,44 @@
 	main {
 		max-width: 1000px;
 		margin: 0 auto;
-		padding: 1rem clamp(0.75rem, 3vw, 1.5rem) 2rem;
-		container-type: inline-size;
+		padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
+		/* One screen, like a Lesson: the problem, the Keypad and Siguiente fit together (see AGENTS.md, Layout). */
+		height: 100dvh;
 		text-align: center;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 1rem;
 	}
+	h1,
+	p {
+		margin: 0;
+	}
 	.count {
 		opacity: 0.7;
 	}
-	/* Tight vertical spacing, so a problem and Siguiente fit on screen without scrolling. */
 	h1 {
 		font-size: clamp(1.4rem, 6cqi, 2rem);
-		margin: 0;
 	}
-	main > p {
-		margin: 0;
+	.stage {
+		/* Widgets size themselves to this with cqi/cqh units, as on the Lesson stage. */
+		container-type: size;
+		flex: 1 1 0;
+		min-height: 0;
+		width: 100%;
+		overflow: auto;
+		display: flex;
+		align-items: safe center;
+		justify-content: safe center;
 	}
 	@media (max-height: 500px) {
 		main {
+			gap: 0.4rem;
 			padding-block: 0.4rem;
-			gap: 0.3rem;
 		}
+		/* The progress bar already says where the child is; the title makes room for the problem. */
 		h1 {
-			font-size: 1.3rem;
+			display: none;
 		}
 	}
 	.result {

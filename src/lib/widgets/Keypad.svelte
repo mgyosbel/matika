@@ -11,25 +11,30 @@
 
 <style>
 	.pad {
+		/* Shrinks with the stage's height (cqh), never below 48 px. */
+		--k: clamp(48px, 11cqh, 64px);
 		display: grid;
-		grid-template-columns: repeat(3, 64px);
-		gap: 10px;
+		grid-template-columns: repeat(3, var(--k));
+		gap: clamp(8px, 1.5cqh, 10px);
 	}
 	.key {
+		height: var(--k);
 		font-family: var(--digits);
-		font-size: 1.6rem;
+		font-size: min(1.6rem, calc(var(--k) * 0.55));
 		padding: 0;
-		/* Shorter keys on narrow phones (never below 48px), so the Keypad and Comprobar fit. */
-		height: clamp(48px, 13cqi, 64px);
 	}
-	/* Short landscape phones: two rows of six keys. */
-	@media (max-height: 500px) {
+	/* A narrow stage (a phone upright): three rows of keys instead of four, leaving room for the picture. */
+	@container (max-width: 500px) {
 		.pad {
-			grid-template-columns: repeat(6, 48px);
-			gap: 6px;
+			--k: clamp(48px, min(11cqh, 13cqi), 64px);
+			grid-template-columns: repeat(4, var(--k));
 		}
-		.key {
-			height: 48px;
+	}
+	/* A short stage (a phone on its side): two rows of keys instead of four. */
+	@container (max-height: 320px) {
+		.pad {
+			grid-template-columns: repeat(6, var(--k));
+			gap: 6px;
 		}
 	}
 </style>
