@@ -118,6 +118,14 @@ _Avoid_: Histogram, column graph
 A line with evenly spaced ticks, numbers growing to the right; each tick is a rayita.
 _Avoid_: Ruler, scale
 
+**Rounding** (Activity `round`, UI: redondear a la decena / a la centena):
+Replacing a number by the nearest ten or hundred, shown on a Number line between the two. Only the next digit down decides (the units for a ten, the tens for a hundred); a 5 rounds up, as taught in Spain, and the text says so.
+_Avoid_: Truncating, approximating
+
+**Estimate** (UI: estimar, más o menos, ≈):
+A sum or difference worked with each number rounded first (38 + 51 ≈ 40 + 50 = 90). Used to check a result.
+_Avoid_: Guess
+
 **Skip counting** (UI: contar de 2 en 2, de 5 en 5, de 10 en 10):
 Counting by adding the same step each time (2, 4, 6…). A series may start on any number, even an odd one (1, 3, 5…).
 _Avoid_: Jumping, sequences
