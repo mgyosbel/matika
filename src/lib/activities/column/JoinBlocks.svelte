@@ -21,6 +21,7 @@
 	// svelte-ignore state_referenced_locally
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	/** Units first, then tens; a place b doesn't have is skipped. */
+	// svelte-ignore state_referenced_locally
 	const stages = [bu > 0 && 'unidades', op === '+' && au + bu > 9 && 'cambio', bt > 0 && 'decenas'].filter((x): x is string => !!x);
 	let phase = $state(0);
 	const moved = (place: string) => stages.indexOf(place) > -1 && stages.indexOf(place) < phase;
