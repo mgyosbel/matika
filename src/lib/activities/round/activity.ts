@@ -23,6 +23,9 @@ export const placeName = (to: Place) => (to === 10 ? 'decena' : 'centena');
 /** The place whose digit decides: «unidades» for a ten, «decenas» for a hundred. */
 export const digitName = (to: Place) => (to === 10 ? 'unidades' : 'decenas');
 export const opSign = (op: '+' | '-') => (op === '+' ? '+' : '−');
+/** The estimate instruction, at every Support level and in the Reto: «Redondea cada número a la decena y calcula.» */
+export const estimateAsk = (to: Place) => `Redondea cada número a la ${placeName(to)} y calcula.`;
+
 const opVerb = (op: '+' | '-') => (op === '+' ? 'suma' : 'resta');
 
 const RULE = 'Si es 5 o más, se redondea hacia arriba; si es menor que 5, hacia abajo.';

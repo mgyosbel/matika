@@ -4,7 +4,7 @@
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import NumberLine from '$lib/widgets/NumberLine.svelte';
-	import { opSign, placeName } from './activity';
+	import { estimateAsk, opSign, placeName } from './activity';
 
 	let {
 		problem: p,
@@ -35,7 +35,7 @@
 				<p class="rounded">{p.a} → {roundTo(p.a, p.to)} &nbsp; {p.b} → {roundTo(p.b, p.to)}</p>
 			{:else}
 				<p class="big">{p.a} {opSign(p.op)} {p.b}</p>
-				<p class="ask">Redondea a la <b>{placeName(p.to)}</b>.</p>
+				{#if support === 'independent'}<p class="ask">{estimateAsk(p.to)}</p>{/if}
 			{/if}
 		</div>
 		<NumberEntry

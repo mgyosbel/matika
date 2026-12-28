@@ -1,4 +1,4 @@
-import { round, type RoundDemo, type RoundStep } from '$lib/activities/round/activity';
+import { estimateAsk, round, type RoundDemo, type RoundStep } from '$lib/activities/round/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import { generateEstimate, generateRound, type RoundProblem } from '$lib/math/rounding';
@@ -11,9 +11,12 @@ const TEN = 'Redondea a la decena más cercana.';
 const TEN_LINE = 'Mira la recta: ¿a qué decena está más cerca?';
 const HUNDRED = 'Redondea a la centena más cercana. Mira la cifra de las decenas.';
 const HUNDRED_LINE = 'Mira la recta: ¿a qué centena está más cerca?';
-const EST_GUIDED = 'Ya están redondeados. Calcula con ellos.';
-const EST = 'Redondea cada número y calcula.';
-const PAPER = 'Escribe la operación en tu cuaderno, redondea y calcula.';
+const EST_10 = estimateAsk(10);
+const EST_100 = estimateAsk(100);
+const GUIDED_10 = `${EST_10} Aquí ya te los redondeo yo.`;
+const GUIDED_100 = `${EST_100} Aquí ya te los redondeo yo.`;
+const PAPER_10 = `Escribe la operación en tu cuaderno. ${EST_10}`;
+const PAPER_100 = `Escribe la operación en tu cuaderno. ${EST_100}`;
 
 /** Unit N6 · Redondear y estimar. Round to the nearest ten and hundred on the number line, then estimate sums and differences. */
 export function unitN6(seed = Date.now()): Unit<RoundProblem, RoundDemo> {
@@ -61,14 +64,14 @@ export function unitN6(seed = Date.now()): Unit<RoundProblem, RoundDemo> {
 				steps: [
 					explore('Estimar es calcular más o menos. Redondeamos cada número a la decena y sumamos: 38 + 51 es más o menos 90.', { type: 'estimate', a: 38, b: 51, op: '+', to: 10 }),
 					explore('Con la resta, igual: 72 − 29 es más o menos 70 − 30 = 40. El signo ≈ se lee «más o menos».', { type: 'estimate', a: 72, b: 29, op: '-', to: 10 }),
-					step(EST_GUIDED, 'guided', { type: 'estimate', a: 47, b: 32, op: '+', to: 10 }),
-					step(EST_GUIDED, 'guided', generateEstimate(seed + 20, '-', 10)),
-					step(EST_GUIDED, 'guided', generateEstimate(seed + 21, '+', 10)),
-					step(EST, 'independent', generateEstimate(seed + 22, '+', 10)),
-					step(EST, 'independent', generateEstimate(seed + 23, '-', 10)),
-					step(EST, 'independent', generateEstimate(seed + 24, '+', 10)),
-					step(EST, 'independent', generateEstimate(seed + 25, '-', 10)),
-					step(PAPER, 'paper', generateEstimate(seed + 26, '+', 10))
+					step(GUIDED_10, 'guided', { type: 'estimate', a: 47, b: 32, op: '+', to: 10 }),
+					step(GUIDED_10, 'guided', generateEstimate(seed + 20, '-', 10)),
+					step(GUIDED_10, 'guided', generateEstimate(seed + 21, '+', 10)),
+					step(EST_10, 'independent', generateEstimate(seed + 22, '+', 10)),
+					step(EST_10, 'independent', generateEstimate(seed + 23, '-', 10)),
+					step(EST_10, 'independent', generateEstimate(seed + 24, '+', 10)),
+					step(EST_10, 'independent', generateEstimate(seed + 25, '-', 10)),
+					step(PAPER_10, 'paper', generateEstimate(seed + 26, '+', 10))
 				]
 			},
 			{
@@ -77,14 +80,14 @@ export function unitN6(seed = Date.now()): Unit<RoundProblem, RoundDemo> {
 				steps: [
 					explore('Con números grandes redondeamos a la centena: 312 + 489 es más o menos 300 + 500 = 800.', { type: 'estimate', a: 312, b: 489, op: '+', to: 100 }),
 					explore('Estimar sirve para comprobar: si te sale 731 − 284 = 147, algo falla, porque más o menos da 400.', { type: 'estimate', a: 731, b: 284, op: '-', to: 100 }),
-					step(EST_GUIDED, 'guided', { type: 'estimate', a: 418, b: 273, op: '+', to: 100 }),
-					step(EST_GUIDED, 'guided', generateEstimate(seed + 30, '-', 100)),
-					step(EST_GUIDED, 'guided', generateEstimate(seed + 31, '+', 100)),
-					step(EST, 'independent', generateEstimate(seed + 32, '-', 100)),
-					step(EST, 'independent', generateEstimate(seed + 33, '+', 100)),
-					step(EST, 'independent', generateEstimate(seed + 34, '-', 100)),
-					step(EST, 'independent', generateEstimate(seed + 35, '+', 100)),
-					step(PAPER, 'paper', generateEstimate(seed + 36, '-', 100))
+					step(GUIDED_100, 'guided', { type: 'estimate', a: 418, b: 273, op: '+', to: 100 }),
+					step(GUIDED_100, 'guided', generateEstimate(seed + 30, '-', 100)),
+					step(GUIDED_100, 'guided', generateEstimate(seed + 31, '+', 100)),
+					step(EST_100, 'independent', generateEstimate(seed + 32, '-', 100)),
+					step(EST_100, 'independent', generateEstimate(seed + 33, '+', 100)),
+					step(EST_100, 'independent', generateEstimate(seed + 34, '-', 100)),
+					step(EST_100, 'independent', generateEstimate(seed + 35, '+', 100)),
+					step(PAPER_100, 'paper', generateEstimate(seed + 36, '-', 100))
 				]
 			}
 		]

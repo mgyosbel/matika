@@ -100,7 +100,8 @@ describe('generators', () => {
 					const p = generateEstimate(s, op, to);
 					const exact = op === '+' ? p.a + p.b : p.a - p.b;
 					expect(exact).not.toBe(answerOf(p));
-					expect(exact).toBeGreaterThan(0);
+					expect(exact).toBeGreaterThanOrEqual(2 * to);
+					expect(answerOf(p)).toBeGreaterThanOrEqual(2 * to);
 					expect(exact).toBeLessThanOrEqual(999);
 					expect(answerOf(p)).toBeGreaterThan(0);
 					expect(answerOf(p)).toBeLessThanOrEqual(999);
@@ -108,6 +109,9 @@ describe('generators', () => {
 					expect(p.b % to).not.toBe(0);
 					if (to === 10) expect(p.a).toBeLessThan(100);
 				}
+	});
+	it('throws instead of looping forever when no number fits', () => {
+		expect(() => generateRound(1, 10, 'trap')).toThrow();
 	});
 	it('options are the two neighbours, the right one among them once', () => {
 		const p = generateRound(3, 10, 'any');

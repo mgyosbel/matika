@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { round } from '$lib/activities/round/activity';
+import { estimateAsk, round } from '$lib/activities/round/activity';
 import { answerOf, decider } from '$lib/math/rounding';
 import { BUILT } from './built';
 import { checkInN6, CHECK_IN_SIZE, unitN6 } from './n6';
@@ -54,7 +54,26 @@ describe('unitN6', () => {
 	});
 });
 
+describe('estimate instructions', () => {
+	it('say to round each number first, at every support level', () => {
+		const unit = unitN6(42);
+		for (const l of unit.lessons)
+			for (const s of l.steps)
+				if (s.kind === 'practice' && s.problem.type === 'estimate')
+					expect(s.text).toContain(`Redondea cada número a la ${s.problem.to === 10 ? 'decena' : 'centena'} y calcula.`);
+	});
+	it('are shown on the Widget too, so the Reto says it', () => {
+		expect(estimateAsk(10)).toBe('Redondea cada número a la decena y calcula.');
+		expect(estimateAsk(100)).toBe('Redondea cada número a la centena y calcula.');
+	});
+});
+
 describe('checkInN6', () => {
+	it('is built and tracked with a Reto', () => {
+		expect(BUILT.n6.unit(1).id).toBe('n6');
+		expect(BUILT.n6.checkIn).toBeTypeOf('function');
+	});
+
 	it('mixes rounding and estimating without repeats', () => {
 		const ps = checkInN6(7);
 		expect(ps).toHaveLength(CHECK_IN_SIZE);

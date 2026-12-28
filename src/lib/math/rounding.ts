@@ -4,6 +4,9 @@ import { between, rng } from './random';
 
 export type Place = 10 | 100;
 
+/** Generators give up (and throw) after this many draws instead of looping forever. */
+const MAX_TRIES = 10_000;
+
 export type RoundProblem =
 	/** Round n to the nearest ten or hundred. */
 	| { type: 'round'; n: number; to: Place }
@@ -70,7 +73,7 @@ export const roundOptions = (p: Extract<RoundProblem, { type: 'round' }>) =>
  */
 export function generateRound(seed: number, to: Place, kind: 'any' | 'half' | 'trap' = 'any'): { type: 'round'; n: number; to: Place } {
 	const r = rng(seed);
-	for (;;) {
+	for (let tries = 0; tries < MAX_TRIES; tries++) {
 		const n = to === 10 ? between(r, 11, 994) : between(r, 101, 949);
 		if (n % to === 0) continue;
 		const d = decider(n, to);
@@ -79,12 +82,13 @@ export function generateRound(seed: number, to: Place, kind: 'any' | 'half' | 't
 		if (kind === 'trap' && (to === 10 || n % 10 >= 5 === d >= 5)) continue;
 		return { type: 'round', n, to };
 	}
+	throw new Error(`No ${kind} number to round to ${to} from seed ${seed}`);
 }
 
-/** Two numbers (two digits for tens, three for hundreds) whose estimate differs from the exact result. */
+/** Two numbers (two digits for tens, three for hundreds) whose estimate differs from the exact result; both are at least two tens or hundreds, so a difference is never tiny. */
 export function generateEstimate(seed: number, op: '+' | '-', to: Place): { type: 'estimate'; a: number; b: number; op: '+' | '-'; to: Place } {
 	const r = rng(seed);
-	for (;;) {
+	for (let tries = 0; tries < MAX_TRIES; tries++) {
 		const [lo, hi] = to === 10 ? [11, 99] : [101, 949];
 		const a = between(r, lo, hi);
 		const b = between(r, lo, hi);
@@ -92,7 +96,8 @@ export function generateEstimate(seed: number, op: '+' | '-', to: Place): { type
 		const p = { type: 'estimate' as const, a, b, op, to };
 		const exact = calc(a, b, op);
 		const est = answerOf(p);
-		if (exact <= 0 || exact > 999 || est <= 0 || est > 999 || exact === est) continue;
+		if (exact < 2 * to || exact > 999 || est < 2 * to || est > 999 || exact === est) continue;
 		return p;
 	}
+	throw new Error(`No estimate ${op} to ${to} from seed ${seed}`);
 }
