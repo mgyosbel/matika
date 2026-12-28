@@ -22,6 +22,7 @@ import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
 import { solidsEntry } from './solids';
 import { symmetryEntry } from './symmetry';
+import { tablesEntry } from './tables';
 import { subtractionEntry } from './subtraction';
 import { subtraction10Entry } from './sub10';
 import { to20Entry } from './to20';
@@ -52,7 +53,8 @@ export const ACTIVITIES = {
 	calendar: calendarEntry,
 	position: positionEntry,
 	clock: clockEntry,
-	groups: groupsEntry
+	groups: groupsEntry,
+	tables: tablesEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.

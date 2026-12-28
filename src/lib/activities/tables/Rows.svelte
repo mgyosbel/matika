@@ -1,0 +1,58 @@
+<script lang="ts">
+	import { sketchCircle, sketchRect, type SketchPath } from '$lib/theme/rough';
+	import Sketch from '$lib/theme/Sketch.svelte';
+	import type { TablesPicture } from './activity';
+
+	/**
+	 * Equal groups as rows of dots, one row per group, split in fives so they can be counted.
+	 * With `counts`, the running count is written at the end of each row. Nothing relies on colour.
+	 */
+	let { picture }: { picture: TablesPicture } = $props();
+
+	const CELL = 24;
+	const ROW = 34;
+	const PAD = 8;
+	const FIVE = 8;
+	const LABEL = 44;
+
+	const dot = sketchCircle(CELL / 2, CELL / 2, CELL - 8, { seed: 5, stroke: 'var(--ink)', strokeWidth: 2, fill: 'var(--ink)', fillStyle: 'solid' });
+
+	const x = (c: number) => PAD + c * CELL + (c >= 5 ? FIVE : 0);
+	const rowW = $derived(x(picture.cols - 1) + CELL + PAD);
+	const w = $derived(rowW + (picture.counts ? LABEL : 0));
+	const h = $derived(picture.rows * ROW + 4);
+	const boxes = $derived(
+		Array.from({ length: picture.rows }, (_, r) => sketchRect(2, r * ROW + 2, rowW - 4, ROW - 6, { seed: 40 + r, stroke: 'var(--ink)', strokeWidth: 1.5 }))
+	);
+	const label = $derived(`${picture.rows} ${picture.rows === 1 ? 'grupo' : 'grupos'} de ${picture.cols} puntos.`);
+</script>
+
+<svg class="rows" viewBox="-2 -2 {w + 4} {h + 4}" role="img" aria-label={label}>
+	{#each boxes as b, r (r)}
+		<Sketch paths={b} />
+		{#each Array.from({ length: picture.cols }) as _, c (c)}
+			<g transform="translate({x(c)} {r * ROW + 3})"><Sketch paths={dot} /></g>
+		{/each}
+		{#if picture.counts}
+			<text x={rowW + 6} y={r * ROW + ROW / 2 + 3}>{(r + 1) * picture.cols}</text>
+		{/if}
+	{/each}
+</svg>
+
+<style>
+	.rows {
+		width: 100%;
+		max-width: 30rem;
+		max-height: 45cqb;
+	}
+	@media (orientation: portrait) and (max-width: 600px) {
+		.rows {
+			max-height: 24cqb;
+		}
+	}
+	text {
+		font-family: var(--digits);
+		font-size: 18px;
+		fill: var(--ink);
+	}
+</style>

@@ -346,3 +346,7 @@ _Avoid_: Sub-question, intermediate question
 **Equal groups** (UI: grupos iguales):
 Groups with the same number of items each (X1). `a × b`, read «a por b», always means a groups of b («4 × 3» = 4 grupos de 3 = 3 + 3 + 3 + 3 = «4 veces 3»); in an array, a rows of b (filas). Order never makes a product wrong: 4 × 3 = 3 × 4, shown by turning the same array. Groups that are not equal are only ever shown clearly unequal (one group off by 2 or more).
 _Avoid_: Sets, lots of, «multiplicado por» as the main reading
+
+**Table** (UI: tabla, «la tabla del 5»):
+The products of one number from ×1 to ×10, written as equal groups of it: the table of 5 is 1 × 5, 2 × 5 … 10 × 5 (X2). ×0 is explained, not practised, in X2.
+_Avoid_: Times table drills, speed rounds
