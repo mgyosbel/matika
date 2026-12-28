@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { TOPICS } from '$lib/curriculum/catalogue';
-	import { skillTree, lessonPath, checkInPath, topicPath, type SkillTree } from '$lib/curriculum/map';
+	import { nextRetoLabel, skillTree, lessonPath, checkInPath, topicPath, type SkillTree } from '$lib/curriculum/map';
 	import { topicSummary } from '$lib/curriculum/status';
 	import { learnerOf } from '$lib/progress/learner';
 	import type { Learner } from '$lib/progress/progress';
@@ -81,6 +81,8 @@
 			<a class="continue btn primary" href="{base}{checkInPath(map.next.unitId)}">▶ Seguir: ¡Reto!</a>
 		{:else if map?.next}
 			<a class="continue btn primary" href="{base}{lessonPath(map.next.unitId, map.next.lessonId)}">▶ Seguir</a>
+		{:else if map?.nextCheckInAt}
+			<p class="wait">{nextRetoLabel(map.nextCheckInAt, Date.now())}</p>
 		{/if}
 		{#if map}
 			<h2>Temas</h2>
@@ -105,6 +107,10 @@
 </main>
 
 <style>
+	.wait {
+		font-size: 1.3rem;
+		text-align: center;
+	}
 	main {
 		max-width: 700px;
 		margin: 0 auto;
