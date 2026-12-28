@@ -14,7 +14,7 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **N2 Decenas y unidades** ← N1
 - **N3 Comparar y ordenar** ← N2
 - **N4 Centenas** (to 999) ← N2★
-- **N5 Millares** (to 9 999 and beyond) ← N4★
+- **N5 Millares** (to 9999 and beyond) ← N4★
 - **N6 Redondear y estimar** ← N3, N4
 
 ### Tema: Suma y resta
@@ -28,9 +28,9 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **S7a Varias llevadas** ← S6★, N4
   - L1 one Regrouping in 3 digits, in units or tens (452 − 127, 427 − 152)
   - L2 two separate Regroupings, reusing the reduced digit (432 − 178)
-  - L3 four digits (5 024 − 1 386, no zeros to cross)
+  - L3 four digits (5324 − 1386, no zeros to cross)
 - **S7b Llevar con ceros** ← S7a★
-  - Chained regrouping across one zero (403 − 158), then two (1 000 − 267, 5 004 − 1 386)
+  - Chained regrouping across one zero (403 − 158), then two (1000 − 267, 5004 − 1386)
   - Blocks: break a hundred into tens, then a ten into units
   - Mistakes to diagnose: skipping the hundred, writing 10 instead of 9
 - **S8 Cálculo mental** ← S4
@@ -57,7 +57,7 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **X8 Multiplicar por varias cifras** ← X7★, N5
 - **X9 Dividir entre una cifra** (the division algorithm in Spain's layout) ← X6★, X7, S7a
 - **X10 Dividir entre dos cifras** ← X9★, X8
-- **X11 Por 10, 100 y 1 000** (multiplying and dividing) ← X7, N5
+- **X11 Por 10, 100 y 1000** (multiplying and dividing) ← X7, N5
 - **X12 Problemas de multiplicar y dividir** (bar models) ← S9, X5
 - **X13 Múltiplos y divisores** (divisibility rules, prime numbers) ← X6★
 - **X14 Potencias y cuadrados** ← X4
