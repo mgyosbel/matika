@@ -39,13 +39,36 @@ const step = (support: Support, problem: PowerProblem): PowerStep => ({
 const explore = (text: string, widget?: PowerDemo): PowerStep => ({ kind: 'explore', text, widget });
 
 /** Unit X14 · Potencias y cuadrados. Squares as dots → cubes as stacks → base, exponent and reading → powers of 10. */
+/** The power a problem asks about, «b^e»: a Lesson asks each one once, whatever the problem kind. */
+export const powerKey = (p: PowerProblem) => `${p.b}^${p.type === 'exponent' ? p.n : p.e}`;
+const TRIES = 200;
+const HIGHER = ['2^4', '2^5', '3^4'];
+const TENS = ['10^2', '10^3', '10^4'];
+
 export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
-	const square = (s: number, support: Support, lo?: number, hi?: number) => step(support, generateSquare(seed + s, lo, hi));
-	const cube = (s: number, support: Support) => step(support, generateCube(seed + s));
-	const higher = (s: number, support: Support) => step(support, generateHigher(seed + s));
-	const ten = (s: number, support: Support, e?: number) => step(support, generateTen(seed + s, e));
-	const exponent = (s: number, support: Support, b?: number) => step(support, generateExponent(seed + s, b));
-	const read = (s: number, support: Support, e?: number) => step(support, generateRead(seed + s, e));
+	let used = new Set<string>();
+	/** A fresh Lesson: no power used yet. */
+	const lesson = (steps: () => PowerStep[]) => {
+		used = new Set();
+		return steps();
+	};
+	/** Tries new seeds until the power is new to the Lesson and not kept for a later Step (`keep`). */
+	const fresh = (make: (s: number) => PowerProblem, s: number, keep: string[] = []) => {
+		for (let k = 0; k < TRIES; k++) {
+			const p = make(seed + s + k * 1000);
+			if (!used.has(powerKey(p)) && !keep.includes(powerKey(p))) {
+				used.add(powerKey(p));
+				return p;
+			}
+		}
+		throw new Error(`X14: no fresh power for Step ${s}`);
+	};
+	const square = (s: number, support: Support, lo?: number, hi?: number) => step(support, fresh((x) => generateSquare(x, lo, hi), s));
+	const cube = (s: number, support: Support) => step(support, fresh(generateCube, s));
+	const higher = (s: number, support: Support) => step(support, fresh(generateHigher, s));
+	const ten = (s: number, support: Support, e?: number) => step(support, fresh((x) => generateTen(x, e), s));
+	const exponent = (s: number, support: Support, keep?: string[]) => step(support, fresh((x) => generateExponent(x), s, keep));
+	const read = (s: number, support: Support, e?: number, keep?: string[]) => step(support, fresh((x) => generateRead(x, e), s, keep));
 
 	return {
 		id: 'x14',
@@ -54,7 +77,7 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 			{
 				id: 'x14-l1',
 				title: 'Cuadrados',
-				steps: [
+				steps: lesson(() => [
 					explore('4 filas de 4 puntos forman un cuadrado: 4 × 4 = 16 puntos. Por eso 4 × 4 se llama «4 al cuadrado».', { type: 'square', b: 4 }),
 					explore(
 						'4 al cuadrado se escribe con un 4 y un 2 pequeño arriba, a la derecha. El 4 es la base y el 2 es el exponente: dice que el 4 se multiplica 2 veces.',
@@ -69,12 +92,12 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 					square(6, 'independent'),
 					square(7, 'paper', 6, 10),
 					square(8, 'paper')
-				]
+				])
 			},
 			{
 				id: 'x14-l2',
 				title: 'Cubos',
-				steps: [
+				steps: lesson(() => [
 					explore('Con cubos se puede hacer un cubo grande: 2 capas, y en cada capa 2 filas de 2 cubos. Son 2 × 2 × 2 = 8 cubos: «2 al cubo».', {
 						type: 'cube',
 						b: 2
@@ -85,15 +108,15 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 					square(22, 'guided'),
 					cube(23, 'independent'),
 					square(24, 'independent'),
-					cube(25, 'independent'),
+					square(25, 'independent'),
 					cube(26, 'paper'),
-					cube(27, 'paper')
-				]
+					square(27, 'paper')
+				])
 			},
 			{
 				id: 'x14-l3',
 				title: 'Base y exponente',
-				steps: [
+				steps: lesson(() => [
 					explore(
 						'La base es el número que se multiplica. El exponente, el número pequeño de arriba, dice cuántas veces. Con un 2 se lee «al cuadrado», con un 3 «al cubo», con un 4 «a la cuarta» y con un 5 «a la quinta».',
 						{ type: 'expand', b: 3, e: 4 }
@@ -104,21 +127,21 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 						b: 5,
 						e: 3
 					}),
-					read(40, 'guided'),
-					exponent(41, 'guided'),
+					read(40, 'guided', undefined, HIGHER),
+					exponent(41, 'guided', HIGHER),
 					higher(42, 'guided'),
-					read(43, 'independent', 4),
-					exponent(44, 'independent'),
+					read(43, 'independent', undefined, HIGHER),
+					exponent(44, 'independent', HIGHER),
 					higher(45, 'independent'),
-					read(46, 'independent'),
-					exponent(47, 'paper'),
+					read(46, 'independent', undefined, HIGHER),
+					exponent(47, 'paper', HIGHER),
 					higher(48, 'paper')
-				]
+				])
 			},
 			{
 				id: 'x14-l4',
 				title: 'Potencias de 10',
-				steps: [
+				steps: lesson(() => [
 					explore('10 al cuadrado es 10 × 10 = 100: un 1 seguido de 2 ceros. 100 es una centena.', { type: 'expand', b: 10, e: 2 }),
 					explore('10 al cubo es 10 × 10 × 10 = 1000: un 1 seguido de 3 ceros. 1000 es una unidad de millar. El exponente dice cuántos ceros hay.', {
 						type: 'expand',
@@ -127,15 +150,13 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 					}),
 					ten(60, 'guided', 2),
 					ten(61, 'guided', 3),
-					exponent(62, 'guided', 10),
-					ten(63, 'independent', 4),
-					exponent(64, 'independent', 10),
-					read(65, 'independent'),
-					ten(66, 'independent'),
-					square(67, 'independent'),
-					ten(68, 'paper'),
-					cube(69, 'paper')
-				]
+					exponent(62, 'guided', TENS),
+					read(63, 'independent', undefined, TENS),
+					exponent(64, 'independent', TENS),
+					square(65, 'independent'),
+					cube(66, 'independent'),
+					ten(67, 'paper', 4)
+				])
 			}
 		]
 	};

@@ -37,7 +37,8 @@
 		height: auto;
 	}
 	rect {
-		fill: #9fd3ff;
+		fill: var(--units);
+		fill-opacity: 0.35;
 		stroke: var(--ink);
 		stroke-width: 1;
 	}

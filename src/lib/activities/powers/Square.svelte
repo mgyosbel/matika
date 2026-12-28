@@ -26,7 +26,7 @@
 		height: auto;
 	}
 	circle {
-		fill: #ffe27a;
+		fill: var(--warn);
 		stroke: var(--ink);
 		stroke-width: 1;
 	}

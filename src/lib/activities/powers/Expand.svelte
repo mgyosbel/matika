@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { formatNumber } from '$lib/math/format';
-	import { powerOf, readPower } from '$lib/math/powers';
+	import { readPower } from '$lib/math/powers';
+	import { chainText, factorsText } from './activity';
 	import Power from './Power.svelte';
 
 	/** bᵉ, its reading, its factors and the factors multiplied two at a time. */
 	let { b, e }: { b: number; e: number } = $props();
 
-	const steps = $derived(Array.from({ length: e - 1 }, (_, i) => [powerOf(b, i + 1), powerOf(b, i + 2)]));
+	const steps = $derived(chainText(b, e).split(', '));
 </script>
 
 <div class="expand">
-	<p class="line"><Power {b} {e} /> = {Array.from({ length: e }, () => b).join(' × ')}</p>
+	<p class="line"><Power {b} {e} /> = {factorsText(b, e)}</p>
 	<p class="read">Se lee «{readPower(b, e)}»</p>
 	<ol class="steps">
-		{#each steps as [x, y] (y)}<li>{formatNumber(x)} × {b} = {formatNumber(y)}</li>{/each}
+		{#each steps as s (s)}<li>{s}</li>{/each}
 	</ol>
 </div>
 

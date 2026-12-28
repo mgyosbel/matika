@@ -43,7 +43,7 @@ export function sayQuestion(p: PowerProblem): string {
 }
 
 const METHOD = 'El exponente, el número pequeño de arriba, dice cuántas veces se multiplica la base por sí misma.';
-const READ_RULE = 'El exponente es el número pequeño de arriba. Con un 2 se lee «al cuadrado»; con un 3, «al cubo»; con un 4, «a la cuarta»; y con un 5, «a la quinta».';
+const READ_HINT = 'Mira el número pequeño de arriba, el exponente: ¿cuántas veces se multiplica la base? Ese número te dice cómo se lee.';
 
 function valueHint(b: number, e: number, mistake: PowerMistake): string {
 	const how = `${METHOD} ${sayPower(b, e)} es ${factorsText(b, e)}.`;
@@ -73,7 +73,7 @@ export function hintFor(p: PowerProblem, mistake: PowerMistake): string {
 			return count;
 		}
 		case 'read':
-			return READ_RULE;
+			return READ_HINT;
 	}
 }
 

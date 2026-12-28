@@ -6,7 +6,7 @@ import { formatNumber } from '$lib/math/format';
 import { answerOf, inScope, isCorrect, POWER_MISTAKES, powerOf, READING, READINGS, readPower, type PowerProblem } from '$lib/math/powers';
 import type { UnitMastery } from '$lib/progress/mastery';
 import { BUILT } from './built';
-import { checkInX14, CHECK_IN_SIZE, unitX14 } from './x14';
+import { checkInX14, CHECK_IN_SIZE, powerKey, unitX14 } from './x14';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const practice = (seed: number) => unitX14(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
@@ -95,6 +95,25 @@ describe('unitX14', () => {
 				const r = powers.refuerzo!(p);
 				expect(r?.kind === 'explore' && r.widget).toBeTruthy();
 			}
+	});
+
+	it('never asks the same power twice in a Lesson', () => {
+		for (let seed = 0; seed < 300; seed++)
+			for (const l of unitX14(seed).lessons) {
+				const keys = l.steps.flatMap((s) => (s.kind === 'practice' ? [powerKey(s.problem)] : []));
+				expect(new Set(keys).size, `${l.id} seed ${seed}: ${keys}`).toBe(keys.length);
+			}
+	});
+
+	it('sends the reading hint back to the exponent without naming any reading', () => {
+		for (let seed = 0; seed < 20; seed++)
+			for (const p of problems(seed))
+				if (p.type === 'read')
+					for (const sup of SUPPORTS) {
+						const h = powers.hint(p, 'powers:misread', sup);
+						expect(h).toContain('exponente');
+						for (const r of READINGS) expect(h).not.toContain(r.label);
+					}
 	});
 
 	it('diagnoses every mistake somewhere', () => {
