@@ -8,7 +8,8 @@ const data: ProgressData = {
 	],
 	completions: [{ learnerId: 'a', unitId: 's6', lessonId: 'l1', at: 3 }],
 	bookmarks: [{ learnerId: 'a', unitId: 's6', lessonId: 'l1', step: 2, seed: 7, savedAt: 4 }],
-	checkIns: [{ learnerId: 'a', unitId: 's6', at: 5, correct: 7, total: 8, passed: true }]
+	checkIns: [{ learnerId: 'a', unitId: 's6', at: 5, correct: 7, total: 8, passed: true }],
+	stickers: [{ learnerId: 'a', unitId: 's6', at: 5 }]
 };
 
 describe('backup', () => {
@@ -17,8 +18,8 @@ describe('backup', () => {
 		expect(parseBackup(text)).toEqual({ ok: true, data });
 	});
 	it('stamps app name, version and export time', () => {
-		expect(JSON.parse(toBackup(data, 100))).toMatchObject({ app: 'matika', version: 2, exportedAt: 100 });
-		expect(BACKUP_VERSION).toBe(2);
+		expect(JSON.parse(toBackup(data, 100))).toMatchObject({ app: 'matika', version: 3, exportedAt: 100 });
+		expect(BACKUP_VERSION).toBe(3);
 	});
 	it('rejects text that is not JSON', () => {
 		expect(parseBackup('nope')).toEqual({ ok: false, error: 'not-json' });
@@ -27,7 +28,7 @@ describe('backup', () => {
 		expect(parseBackup('{"app":"other","version":1}')).toEqual({ ok: false, error: 'not-matika' });
 	});
 	it('rejects newer versions', () => {
-		expect(parseBackup('{"app":"matika","version":3}')).toEqual({ ok: false, error: 'unsupported-version' });
+		expect(parseBackup('{"app":"matika","version":4}')).toEqual({ ok: false, error: 'unsupported-version' });
 	});
 	it('rejects malformed records', () => {
 		const bad = JSON.parse(toBackup(data, 1));
@@ -45,7 +46,37 @@ describe('backup', () => {
 		delete v1.checkIns;
 		delete v1.learners[0].passMark;
 		const result = parseBackup(JSON.stringify(v1));
-		expect(result).toEqual({ ok: true, data: { ...data, checkIns: [] } });
+		expect(result).toEqual({ ok: true, data: { ...data, checkIns: [], stickers: [] } });
+	});
+	it("migrates a version 2 copy: each Unit's first pass earns its Sticker", () => {
+		const v2 = JSON.parse(toBackup(data, 1));
+		v2.version = 2;
+		delete v2.stickers;
+		v2.checkIns = [
+			{ learnerId: 'a', unitId: 's6', at: 9, correct: 8, total: 8, passed: true },
+			{ learnerId: 'a', unitId: 's6', at: 4, correct: 2, total: 8, passed: false },
+			...data.checkIns
+		];
+		const result = parseBackup(JSON.stringify(v2));
+		expect(result).toEqual({ ok: true, data: { ...data, checkIns: v2.checkIns } });
+	});
+	it('rejects a version 2 copy with malformed Check-ins', () => {
+		expect(parseBackup(JSON.stringify({ app: 'matika', version: 2, learners: [], attempts: [], completions: [], bookmarks: [], checkIns: [null] }))).toEqual({
+			ok: false,
+			error: 'invalid'
+		});
+	});
+	it('rejects Pass marks outside 50–100%', () => {
+		for (const passMark of [0.3, 1.5]) {
+			const bad = JSON.parse(toBackup(data, 1));
+			bad.learners[0].passMark = passMark;
+			expect(parseBackup(JSON.stringify(bad))).toEqual({ ok: false, error: 'invalid' });
+		}
+	});
+	it('rejects duplicate Stickers for one Unit', () => {
+		const bad = JSON.parse(toBackup(data, 1));
+		bad.stickers.push({ ...bad.stickers[0], at: 7 });
+		expect(parseBackup(JSON.stringify(bad))).toEqual({ ok: false, error: 'invalid' });
 	});
 	it('rejects records pointing at unknown Learners', () => {
 		const bad = JSON.parse(toBackup(data, 1));
