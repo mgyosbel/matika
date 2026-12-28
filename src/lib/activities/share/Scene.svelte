@@ -131,6 +131,12 @@
 		flex: 0 1 8rem;
 		min-width: 44px;
 	}
+	/* A phone held upright: the children give up height so the question and Keypad stay on screen. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.share .holder svg {
+			max-height: 16cqb;
+		}
+	}
 	/* On a tablet each child to tap gets more room (#141). */
 	@container (min-width: 700px) {
 		.share .holder {
