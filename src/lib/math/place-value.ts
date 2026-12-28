@@ -339,9 +339,9 @@ export function generateSplit3(seed: number, form: 'hundreds' | 'tens' | 'sum'):
 	return { type: 'split', n, parts, form: 'sum' };
 }
 
-/** A thousands count with lo to hi thousands; `blocks` keeps the other digits to 5 so the picture stays countable. */
+/** A thousands count with lo to hi thousands and the other digits to 5, so the picture stays countable. */
 export function generateCount4(seed: number, show: Exclude<Show, 'digits'>, lo: number, hi: number): Extract<PlaceProblem, { type: 'count' }> {
-	return { type: 'count', n: kDigit(rng(seed), 4, lo, hi, show === 'blocks' ? 5 : 9), show };
+	return { type: 'count', n: kDigit(rng(seed), 4, lo, hi, 5), show };
 }
 
 /** How many thousands (place 3), or which digit is in another place, of a four-digit number. */
