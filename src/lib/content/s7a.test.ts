@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { unitS7a } from './s7a';
+import { CHECK_IN_SIZE, checkInS7a, unitS7a } from './s7a';
 import { regroupingColumns } from '$lib/math/subtraction';
 
 describe('unitS7a', () => {
@@ -31,5 +31,30 @@ describe('unitS7a', () => {
 				expect(regroupingColumns(p.minuend, p.subtrahend).length).toBeGreaterThan(0);
 				expect(String(p.minuend)).not.toContain('0');
 			}
+	});
+});
+
+describe('checkInS7a', () => {
+	it('has 6–8 distinct 3–4 digit problems, each needing Regrouping and never crossing a zero', () => {
+		const ps = checkInS7a(7);
+		expect(ps).toHaveLength(CHECK_IN_SIZE);
+		expect(CHECK_IN_SIZE).toBeGreaterThanOrEqual(6);
+		expect(CHECK_IN_SIZE).toBeLessThanOrEqual(8);
+		expect(new Set(ps.map((p) => `${p.minuend}-${p.subtrahend}`)).size).toBe(ps.length);
+		for (const p of ps) {
+			expect(p.minuend).toBeGreaterThanOrEqual(100);
+			expect(p.minuend).toBeLessThan(10000);
+			expect(regroupingColumns(p.minuend, p.subtrahend).length).toBeGreaterThan(0);
+			expect(String(p.minuend)).not.toContain('0');
+		}
+	});
+	it('mixes the three S7a templates', () => {
+		const ps = checkInS7a(3);
+		expect(ps.some((p) => p.minuend >= 1000)).toBe(true);
+		expect(ps.some((p) => p.minuend < 1000 && regroupingColumns(p.minuend, p.subtrahend).length === 1)).toBe(true);
+		expect(ps.some((p) => p.minuend < 1000 && regroupingColumns(p.minuend, p.subtrahend).length === 2)).toBe(true);
+	});
+	it('generates fresh problems per seed', () => {
+		expect(checkInS7a(1)).not.toEqual(checkInS7a(2));
 	});
 });

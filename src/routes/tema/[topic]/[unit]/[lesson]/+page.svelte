@@ -18,7 +18,7 @@
 		if (!learnerId) return null;
 		const built = BUILT[unitId];
 		const { activity, view } = activityEntry(built.activity.id);
-		// Untracked Units (S7a, #16) play without saving progress.
+		// Untracked Units play without saving progress.
 		if (!built.tracked) return { activity, view, ref: null, lesson: built.unit().lessons[index], seed: 0, start: 0 };
 		const ref: LessonRef = { learnerId, unitId, lessonId };
 		const resume = resumeStep(await store.bookmark(ref), Date.now());
