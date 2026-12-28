@@ -1,5 +1,6 @@
 import {
 	checkMarks,
+	lendingZeros,
 	diagnoseSubtraction,
 	formatNumber,
 	type MarksCheck,
@@ -12,6 +13,14 @@ import type { Activity, Step } from '$lib/engine/types';
 export type SubtractionDemo = ({ type: 'blocks' } & SubtractionProblem) | ({ type: 'column-demo' } & SubtractionProblem);
 
 export type SubtractionStep = Step<SubtractionProblem, SubtractionDemo>;
+
+/** Hints for Chained regrouping across zeros (S7b). */
+const ZERO_HINTS = {
+	'subtraction:skipped-hundred':
+		'Los ceros no tienen nada que prestar, así que hay que romper la primera cifra que no sea 0. ¿La has tachado? Arriba queda una menos.',
+	'subtraction:ten-not-nine':
+		'Un 0 que recibe diez y presta uno se queda en 9, no en 10. Revisa esa columna.'
+} as const;
 
 const HINTS = {
 	'smaller-from-larger':
@@ -52,7 +61,22 @@ const MARK_PROMPTS_MULTI: Record<keyof typeof MARK_PROMPTS, string> = {
 		'Revisa los números pequeños: si quitas una, ¿cuántas quedan? Escribe solo esa cifra.'
 };
 
+/** Mark prompts when a 0 must lend (Chained regrouping). Only the single reduced digit is written: 9. */
+const MARK_PROMPTS_ZERO: Record<keyof typeof MARK_PROMPTS, string> = {
+	'missing-cross':
+		'Si a la izquierda hay un 0, no tiene nada que prestar: tacha también la cifra siguiente, hasta llegar a una que no sea 0.',
+	'wrong-cross': MARK_PROMPTS_MULTI['wrong-cross'],
+	'missing-reduced': 'Ahora escribe arriba cuánto queda en cada cifra tachada. Un 0 que presta se queda en 9.',
+	'wrong-reduced': 'Revisa los números pequeños. Un 0 recibe diez y presta uno: se queda en 9. Escribe solo una cifra.'
+};
+
 const multi = (p: SubtractionProblem) => p.minuend >= 100;
+
+/** A 0 must lend: Chained regrouping. */
+const crossesZero = ({ minuend, subtrahend }: SubtractionProblem) => lendingZeros(minuend, subtrahend).size > 0;
+
+const markPrompts = (p: SubtractionProblem) =>
+	crossesZero(p) ? MARK_PROMPTS_ZERO : multi(p) ? MARK_PROMPTS_MULTI : MARK_PROMPTS;
 
 /** The prompt for the next written mark on a Guided Step. */
 export function guideFor(problem: SubtractionProblem, check: MarksCheck): string {
@@ -61,12 +85,17 @@ export function guideFor(problem: SubtractionProblem, check: MarksCheck): string
 		if (check === 'missing-reduced') return '2. Escribe arriba cuántas decenas quedan.';
 		return '3. Ahora resta, empezando por las unidades.';
 	}
+	if (check === 'missing-cross' && crossesZero(problem))
+		return '1. Si arriba hay menos, tacha la cifra de la izquierda. Si es un 0, tacha también la siguiente.';
 	if (check === 'missing-cross') return '1. Columna a columna, desde las unidades: si arriba hay menos, tacha la cifra de la izquierda.';
 	if (check === 'missing-reduced') return '2. Escribe arriba, en pequeño, cuánto queda en cada cifra tachada.';
 	return '3. Ahora resta, empezando por las unidades.';
 }
 
 const PLACES = ['unidades', 'decenas', 'centenas', 'millares'];
+const PLACE = ['unidad', 'decena', 'centena', 'millar'];
+/** "1 millar", "3 millares". */
+const count = (n: number, place: number) => `${n} ${(n === 1 ? PLACE : PLACES)[place]}`;
 const THE = ['las unidades', 'las decenas', 'las centenas', 'los millares'];
 const ONE = ['una unidad', 'una decena', 'una centena', 'un millar'];
 
@@ -84,19 +113,30 @@ export function workedExplanation(problem: SubtractionProblem): string {
 function workedExplanationMulti({ minuend: m, subtrahend: s }: SubtractionProblem): string {
 	const top = String(m).split('').reverse().map(Number);
 	const bottom = String(s).split('').reverse().map(Number);
-	const parts = top.map((d, i) => `${d} ${PLACES[i]}`).reverse();
+	const parts = top.map((d, i) => count(d, i)).reverse();
 	let text = `Mira: ${formatNumber(m)} son ${parts.slice(0, -1).join(', ')} y ${parts.at(-1)}. `;
-	let lent = 0;
+	const cur = [...top];
 	for (let i = 0; i < top.length; i++) {
-		const t = top[i] - lent;
+		const t = cur[i];
 		const b = bottom[i] ?? 0;
-		lent = 0;
-		if (t < b) {
-			lent = 1;
+		if (t < b && cur[i + 1] > 0) {
+			cur[i + 1] -= 1;
 			text +=
 				`En ${THE[i]}, ${t} es menos que ${b}: rompemos ${ONE[i + 1]}, ` +
-				`así que ${THE[i + 1]} quedan en ${top[i + 1] - 1} y tenemos ${t + 10} ${PLACES[i]}. ` +
+				`así que ${THE[i + 1]} quedan en ${cur[i + 1]} y tenemos ${t + 10} ${PLACES[i]}. ` +
 				`${t + 10} − ${b} = ${t + 10 - b}. `;
+		} else if (t < b) {
+			// Chained regrouping: break the first non-zero digit, then each 0 receives ten and lends one (it stays 9).
+			let k = i + 1;
+			while (cur[k] === 0) k++;
+			const zeros = THE.slice(i + 1, k).join(' y en ');
+			text += `En ${THE[i]}, ${t} es menos que ${b}, pero en ${zeros} hay 0. `;
+			for (let j = k; j > i; j--) {
+				cur[j] -= 1;
+				text += `Rompemos ${ONE[j]}: ${THE[j]} quedan en ${cur[j]} y tenemos ${j - 1 === i ? t + 10 : 10} ${PLACES[j - 1]}. `;
+				if (j - 1 > i) cur[j - 1] += 10;
+			}
+			text += `${t + 10} − ${b} = ${t + 10 - b}. `;
 		} else if (i < String(s).length || t > 0) {
 			text += `En ${THE[i]}, ${t} − ${b} = ${t - b}. `;
 		}
@@ -106,10 +146,10 @@ function workedExplanationMulti({ minuend: m, subtrahend: s }: SubtractionProble
 
 const marksOf = (p: SubtractionProblem, marks: RegroupingMarks) => checkMarks(p.minuend, p.subtrahend, marks);
 
-/** Column subtraction with Regrouping (S6, S7a). Written work is the Regrouping marks. */
+/** Column subtraction with Regrouping (S6, S7a, S7b). Written work is the Regrouping marks. */
 export const subtraction: Activity<SubtractionProblem, SubtractionDemo, RegroupingMarks> = {
 	id: 'subtraction',
-	mistakes: Object.keys(HINTS),
+	mistakes: [...Object.keys(HINTS), ...Object.keys(ZERO_HINTS)],
 	initialWork: () => ({ crossed: [], reduced: {} }),
 	key: (p) => `${p.minuend}-${p.subtrahend}`,
 	isCorrect: (p, answer) => answer === p.minuend - p.subtrahend,
@@ -118,12 +158,15 @@ export const subtraction: Activity<SubtractionProblem, SubtractionDemo, Regroupi
 		const d = diagnoseSubtraction(p.minuend, p.subtrahend, answer);
 		return d === 'correct' ? 'unknown' : d;
 	},
-	hint: (p, mistake) => (multi(p) ? HINTS_MULTI : HINTS)[mistake as keyof typeof HINTS] ?? HINTS.unknown,
+	hint: (p, mistake) =>
+		ZERO_HINTS[mistake as keyof typeof ZERO_HINTS] ??
+		(multi(p) ? HINTS_MULTI : HINTS)[mistake as keyof typeof HINTS] ??
+		HINTS.unknown,
 	worked: workedExplanation,
 	prompt(p, { support, work }) {
 		const check = marksOf(p, work);
 		if (support !== 'guided' || check === 'ok') return null;
-		return (multi(p) ? MARK_PROMPTS_MULTI : MARK_PROMPTS)[check];
+		return markPrompts(p)[check];
 	},
 	guide: (p, { support, work }) => (support === 'guided' ? guideFor(p, marksOf(p, work)) : null),
 	demoNeedsDone: (w) => w.type === 'blocks',

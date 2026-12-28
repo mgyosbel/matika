@@ -86,7 +86,15 @@ describe('hints for 3–4 digits', () => {
 describe('subtraction Activity', () => {
 	it('reports every Diagnosed mistake it can give, including those logged before Activities', () => {
 		expect([...subtraction.mistakes].sort()).toEqual(
-			['forgot-to-reduce', 'smaller-from-larger', 'unknown', 'wrong-column', 'wrong-reduced'].sort()
+			[
+				'forgot-to-reduce',
+				'smaller-from-larger',
+				'unknown',
+				'wrong-column',
+				'wrong-reduced',
+				'subtraction:skipped-hundred',
+				'subtraction:ten-not-nine'
+			].sort()
 		);
 	});
 
@@ -102,5 +110,63 @@ describe('subtraction Activity', () => {
 	it('guides only Guided Steps', () => {
 		expect(subtraction.guide!(p, { support: 'guided', work: none })).toBe('1. ¿Hay bastantes unidades arriba? Si no, tacha una decena.');
 		expect(subtraction.guide!(p, { support: 'independent', work: none })).toBeNull();
+	});
+});
+
+describe('Chained regrouping (S7b)', () => {
+	const z = { minuend: 403, subtrahend: 158 };
+
+	it('explains breaking a hundred into tens, then a ten into units, never "quedan en -1"', () => {
+		const t = workedExplanation(z);
+		expect(t).not.toContain('-1');
+		expect(t).toContain('en las decenas hay 0');
+		expect(t).toContain('las centenas quedan en 3 y tenemos 10 decenas');
+		expect(t).toContain('las decenas quedan en 9 y tenemos 13 unidades');
+		expect(t).toContain('13 − 8 = 5');
+		expect(t).toContain('9 − 5 = 4');
+		expect(t).toContain('3 − 1 = 2');
+		expect(t).toContain('¡Son 245!');
+	});
+
+	it('explains crossing two zeros', () => {
+		const t = workedExplanation({ minuend: 5004, subtrahend: 1386 });
+		expect(t).toContain('en las decenas y en las centenas hay 0');
+		expect(t).toContain('los millares quedan en 4 y tenemos 10 centenas');
+		expect(t).toContain('las centenas quedan en 9 y tenemos 10 decenas');
+		expect(t).toContain('las decenas quedan en 9 y tenemos 14 unidades');
+		expect(t).toContain('¡Son 3618!');
+		expect(workedExplanation({ minuend: 1000, subtrahend: 267 })).toContain('¡Son 733!');
+	});
+
+	it('uses the singular for one of a place value', () => {
+		expect(workedExplanation({ minuend: 1000, subtrahend: 267 })).toContain('1 millar, 0 centenas, 0 decenas y 0 unidades');
+		expect(workedExplanation({ minuend: 1111, subtrahend: 222 })).toContain('1 millar, 1 centena, 1 decena y 1 unidad.');
+		expect(workedExplanation({ minuend: 5324, subtrahend: 1186 })).toContain('5 millares, 3 centenas');
+	});
+
+	it('the skipped-hundred hint fits 4 digits too: break the first digit that is not 0', () => {
+		for (const [m, s, answer] of [[403, 158, 345], [5004, 1386, 4618]]) {
+			const f = feedbackFor(subtraction, { minuend: m, subtrahend: s }, { answer, attempt: 1, support: 'independent', work: none });
+			expect(f).toMatchObject({ kind: 'hint', mistake: 'subtraction:skipped-hundred' });
+			expect(f.kind === 'hint' && f.text).toContain('la primera cifra que no sea 0');
+		}
+	});
+
+	it('hints the two zero mistakes', () => {
+		const at = (answer: number) => feedbackFor(subtraction, z, { answer, attempt: 1, support: 'independent', work: none });
+		expect(at(345)).toMatchObject({ kind: 'hint', mistake: 'subtraction:skipped-hundred' });
+		expect(at(255)).toMatchObject({ kind: 'hint', mistake: 'subtraction:ten-not-nine' });
+	});
+
+	it('guides crossing past a zero', () => {
+		expect(subtraction.prompt!(z, { support: 'guided', work: { crossed: [1], reduced: {} } })).toContain('0');
+		expect(subtraction.prompt!(z, { support: 'guided', work: { crossed: [1, 2], reduced: {} } })).toContain('9');
+		expect(subtraction.prompt!(z, { support: 'guided', work: { crossed: [1, 2], reduced: { 1: 9, 2: 3 } } })).toBeNull();
+	});
+
+	it('keeps S7a prompts unchanged when no zero lends', () => {
+		expect(subtraction.prompt!({ minuend: 432, subtrahend: 178 }, { support: 'guided', work: none })).toBe(
+			'Mira cada columna, empezando por las unidades. Si arriba hay menos que abajo, tacha la cifra de su izquierda.'
+		);
 	});
 });
