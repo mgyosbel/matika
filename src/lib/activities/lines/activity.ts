@@ -60,6 +60,8 @@ function hintFor(p: LinesProblem, mistake: LinesMistake): string {
 			return `Mira la distancia de ${m ? 'uno a otro' : 'una a otra'}: es la misma en todas partes. Por mucho que ${m ? 'los' : 'las'} alargues, nunca se juntan.`;
 		case 'lines:kind':
 			return 'Una línea recta no se tuerce nunca. Una curva se dobla poco a poco, sin esquinas. Una poligonal está hecha de trozos rectos y tiene esquinas.';
+		case 'lines:gap':
+			return 'Cuenta los cuadritos desde una raya hasta la otra, en línea recta. Es lo mismo que contar desde la raya hasta el punto.';
 		case 'lines:closed':
 			return 'Sigue la línea con el dedo. Si tiene dos puntas sueltas, es abierta. Si vuelves al principio sin levantar el dedo y encierra un trozo, es cerrada.';
 		default:
@@ -72,7 +74,7 @@ function hintFor(p: LinesProblem, mistake: LinesMistake): string {
 function explainRel(rel: Relation, masc: boolean, apart: boolean): string {
 	if (rel === 'paralelas') return `Son ${relWord(rel, masc)}: van siempre a la misma distancia y nunca se juntan, por mucho que ${masc ? 'los' : 'las'} alargues.`;
 	if (rel === 'perpendiculares') return `Son perpendiculares: se cortan formando ${SQUARE}.`;
-	return `${apart ? 'Si las alargas, se cortan' : 'Se cortan'}, pero sin formar una esquina cuadrada: son secantes, ${relWord(rel, masc)}.`;
+	return `${apart ? 'Si las alargas, se cortan' : 'Se cortan'}, pero sin formar una esquina cuadrada: son secantes, no son ${relWord(rel, masc)}.`;
 }
 
 export function workedLines(p: LinesProblem): string {
@@ -100,6 +102,8 @@ export function workedLines(p: LinesProblem): string {
 			const o = LINE_OBJECTS[p.object];
 			return `En ${o.name}, ${o.parts}: ${explainRel(o.rel, o.masc, false)[0].toLowerCase()}${explainRel(o.rel, o.masc, false).slice(1)}`;
 		}
+		case 'draw':
+			return `Hay ${p.gap} cuadritos entre las dos rayas, en toda su longitud: van siempre a la misma distancia, así que son paralelas.`;
 		case 'pick': {
 			const i = answerOf(p);
 			const pos = ['La primera', 'La segunda', 'La tercera'][i];
@@ -133,6 +137,7 @@ export const lines: Activity<LinesProblem, LinesDemo, null> = {
 				text: 'La abierta tiene dos puntas sueltas. La cerrada vuelve al principio y encierra un trozo.',
 				widget: { type: 'closure', lines: [{ ...p.line, closed: false }, { ...p.line, closed: true }] }
 			};
+		if (p.type === 'draw') return { kind: 'explore', text: 'Las paralelas van siempre a la misma distancia. En papel de cuadros, se ve contando los cuadritos que hay entre ellas.' };
 		if (p.type === 'shape')
 			return { kind: 'explore', text: 'En un rectángulo, los lados de enfrente son paralelos y los de al lado son perpendiculares.', widget: { type: 'shape', shape: { kind: 'rectangulo', rot: p.shape.rot } } };
 		if (p.type === 'object') return { kind: 'explore', text: `Mira ${LINE_OBJECTS[p.object].name} y sus líneas.`, widget: { type: 'object', object: p.object } };

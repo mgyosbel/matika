@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { linePath, meetPoint, segmentsMeet, sidesOf, type LineDraw, type Pair, type Pt, type Seg, type SideShape } from '$lib/math/lines';
+	import { linePath, pairClue, shapeCorners, sidesOf, type LineDraw, type Pair, type Pt, type Seg, type SideShape } from '$lib/math/lines';
 	import { sketchLine, sketchPath, sketchPolygon, type SketchPath } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 
@@ -13,6 +13,7 @@
 		line,
 		pair,
 		shape,
+		draw,
 		sides,
 		grid = false,
 		clue = false,
@@ -22,6 +23,8 @@
 		line?: LineDraw;
 		pair?: Pair;
 		shape?: SideShape;
+		/** A line and a dot to copy on squared paper. */
+		draw?: { line: Seg; dot: Pt };
 		sides?: [number, number];
 		grid?: boolean;
 		clue?: boolean;
@@ -37,15 +40,8 @@
 		const l = Math.hypot(x, y) || 1;
 		return [x / l, y / l];
 	};
-	/** From p, the direction to the farther end of s. */
-	const away = (p: Pt, s: Seg): Pt => {
-		const d1 = Math.hypot(s[0] - p[0], s[1] - p[1]);
-		const d2 = Math.hypot(s[2] - p[0], s[3] - p[1]);
-		return d1 > d2 ? unit(s[0] - p[0], s[1] - p[1]) : unit(s[2] - p[0], s[3] - p[1]);
-	};
-	/** The square-corner mark where two lines meet. */
-	const corner = (p: Pt, u: Pt, v: Pt, k = 16) =>
-		`M${p[0] + k * u[0]} ${p[1] + k * u[1]} L${p[0] + k * (u[0] + v[0])} ${p[1] + k * (u[1] + v[1])} L${p[0] + k * v[0]} ${p[1] + k * v[1]}`;
+	const poly = (q: Pt[]) => `M${q.map((c) => c.join(' ')).join(' L')}`;
+	const segs = (q: Seg[]) => q.map((x) => `M${x[0]} ${x[1]} L${x[2]} ${x[3]}`).join(' ');
 	/** A small arrowhead (or two) at a side's middle, pointing along it: the parallel mark. */
 	const arrows = (s: Seg, count: number) => {
 		const u = unit(s[2] - s[0], s[3] - s[1]);
@@ -62,29 +58,10 @@
 	const pairPaths = $derived(pair ? [...sketchLine(...pair.a, opts), ...sketchLine(...pair.b, { ...opts, seed: seed + 1 })] : []);
 
 	/** Clue marks for a pair, as plain SVG path data. */
-	const pairClue = $derived.by(() => {
+	const pairMarks = $derived.by(() => {
 		if (!pair || !clue) return null;
-		const { a, b, rel } = pair;
-		if (rel === 'paralelas') {
-			const u = unit(a[2] - a[0], a[3] - a[1]);
-			const proj = (x: number, y: number) => (x - a[0]) * u[0] + (y - a[1]) * u[1];
-			const sa = [0, proj(a[2], a[3])].sort((x, y) => x - y);
-			const sb = [proj(b[0], b[1]), proj(b[2], b[3])].sort((x, y) => x - y);
-			const lo = Math.max(sa[0], sb[0]);
-			const hi = Math.min(sa[1], sb[1]);
-			const n: Pt = [-u[1], u[0]];
-			const dist = (b[0] - a[0]) * n[0] + (b[1] - a[1]) * n[1];
-			const ties = [lo + (hi - lo) * 0.2, lo + (hi - lo) * 0.8].map((s) => {
-				const p: Pt = [a[0] + u[0] * s, a[1] + u[1] * s];
-				return `M${p[0]} ${p[1]} L${p[0] + n[0] * dist} ${p[1] + n[1] * dist}`;
-			});
-			return { dashed: ties.join(' '), solid: '' };
-		}
-		const p = meetPoint(a, b)!;
-		if (rel === 'perpendiculares') return { dashed: '', solid: corner(p, away(p, a), away(p, b)) };
-		if (segmentsMeet(a, b)) return { dashed: '', solid: '' };
-		const near = (s: Seg) => (Math.hypot(s[0] - p[0], s[1] - p[1]) < Math.hypot(s[2] - p[0], s[3] - p[1]) ? [s[0], s[1]] : [s[2], s[3]]);
-		return { dashed: [a, b].map((s) => `M${near(s).join(' ')} L${p[0]} ${p[1]}`).join(' '), solid: '' };
+		const c = pairClue(pair);
+		return { dashed: segs([...c.ties, ...c.extensions]), solid: c.corner ? poly(c.corner) : '' };
 	});
 
 	const pts = $derived(shape ? sidesOf(shape) : []);
@@ -102,9 +79,7 @@
 		if (!shape || !clue) return '';
 		const back = (q: Seg): Seg => [q[2], q[3], q[0], q[1]];
 		const parallel = [arrows(sideSeg(0), 1), arrows(back(sideSeg(2)), 1), arrows(sideSeg(1), 2), arrows(back(sideSeg(3)), 2)];
-		if (shape.kind === 'rombo') return parallel.join(' ');
-		const corners = pts.map((p, i) => corner(p, unit(pts[(i + 1) % 4][0] - p[0], pts[(i + 1) % 4][1] - p[1]), unit(pts[(i + 3) % 4][0] - p[0], pts[(i + 3) % 4][1] - p[1]), 14));
-		return [...parallel, ...corners].join(' ');
+		return [...parallel, ...shapeCorners(shape).map(poly)].join(' ');
 	});
 
 	const linePaths: SketchPath[] = $derived(line ? sketchPath(linePath(line), { seed, stroke: INK, strokeWidth: 4, roughness: 0.6 }) : []);
@@ -120,10 +95,14 @@
 		</g>
 	{/if}
 	{#if line}<Sketch paths={linePaths} />{/if}
+	{#if draw}
+		<Sketch paths={sketchLine(...draw.line, opts)} />
+		<circle cx={draw.dot[0]} cy={draw.dot[1]} r="6" fill="var(--ink)" />
+	{/if}
 	{#if pair}
 		<Sketch paths={pairPaths} />
-		{#if pairClue?.dashed}<path class="clue" d={pairClue.dashed} stroke-dasharray="6 5" />{/if}
-		{#if pairClue?.solid}<path class="clue" d={pairClue.solid} />{/if}
+		{#if pairMarks?.dashed}<path class="clue" d={pairMarks.dashed} stroke-dasharray="6 5" />{/if}
+		{#if pairMarks?.solid}<path class="clue" d={pairMarks.solid} />{/if}
 	{/if}
 	{#if shape}
 		<Sketch paths={shapePaths} />

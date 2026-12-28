@@ -58,7 +58,12 @@ export type LinesProblem =
 	/** How are these parts of an everyday thing? Answered with the RELATIONS index. */
 	| { type: 'object'; object: LineObjectId }
 	/** Which pair is `target`? Answered with its position. */
-	| { type: 'pick'; pairs: Pair[]; target: Relation };
+	| { type: 'pick'; pairs: Pair[]; target: Relation }
+	/**
+	 * Paper: copy a level or upright line and a dot on squared paper, draw through the dot a line parallel
+	 * to it, and say how many squares apart the two lines are. Answered with that number (`gap`).
+	 */
+	| { type: 'draw'; line: Seg; dot: Pt; gap: number };
 
 export const LINES_MISTAKES = [
 	'lines:vertical',
@@ -67,6 +72,7 @@ export const LINES_MISTAKES = [
 	'lines:parallel',
 	'lines:kind',
 	'lines:closed',
+	'lines:gap',
 	'lines:unknown'
 ] as const;
 export type LinesMistake = (typeof LINES_MISTAKES)[number];
@@ -237,6 +243,8 @@ const GRID_DIRS: Pt[] = [
 	[1, -2]
 ];
 const CELL = 20;
+/** Secant grid directions are at least this far (in degrees) from parallel and from perpendicular, so (1,0) and (2,1), 26.6° apart, are never used. */
+export const GRID_SECANT_MIN = 30;
 
 /** A clear pair drawn along squared paper: every end is on a corner of the squares. */
 export function randomGridPair(r: () => number, rel: Relation): Pair {
@@ -244,6 +252,10 @@ export function randomGridPair(r: () => number, rel: Relation): Pair {
 	for (let i = 0; i < 500; i++) {
 		const d1 = pick(r, GRID_DIRS);
 		const d2: Pt = rel === 'paralelas' ? d1 : rel === 'perpendiculares' ? [-d1[1], d1[0]] : pick(r, GRID_DIRS);
+		if (rel === 'secantes') {
+			const t = angleBetween([0, 0, ...d1], [0, 0, ...d2]);
+			if (t < GRID_SECANT_MIN || t > 90 - GRID_SECANT_MIN) continue;
+		}
 		const len = (d: Pt) => between(r, 2, Math.floor(8 / Math.max(Math.abs(d[0]), Math.abs(d[1]))));
 		const k1 = len(d1);
 		const k2 = len(d2);
@@ -350,6 +362,8 @@ export function answerOf(p: LinesProblem): number {
 			return p.line.closed ? 1 : 0;
 		case 'pick':
 			return p.pairs.findIndex((q) => q.rel === p.target);
+		case 'draw':
+			return p.gap;
 		default:
 			return RELATIONS.indexOf(relationIn(p));
 	}
@@ -361,6 +375,7 @@ export function diagnoseLines(p: LinesProblem, answer: number): LinesMistake {
 	if (isCorrectLines(p, answer)) return 'lines:unknown';
 	if (p.type === 'kind') return 'lines:kind';
 	if (p.type === 'closure') return 'lines:closed';
+	if (p.type === 'draw') return 'lines:gap';
 	if (p.type === 'pick') {
 		const picked = p.pairs[answer];
 		if (!picked) return 'lines:unknown';
@@ -428,4 +443,84 @@ export function generatePick(seed: number, target?: Relation): Extract<LinesProb
 	const t = target ?? pick(r, RELATIONS);
 	const rels = [...RELATIONS].sort(() => r() - 0.5);
 	return { type: 'pick', target: t, pairs: rels.map((rel) => randomPair(r, rel)) };
+}
+
+/** The answers offered for a Paper drawing Step: the gap and its neighbours, from 1 square up. */
+export const drawOptions = (p: Extract<LinesProblem, { type: 'draw' }>) => [p.gap - 1, p.gap, p.gap + 1].filter((n) => n >= 1);
+
+/** A level or upright line on squared paper and a dot 2 to 4 squares away from it, on a corner of the squares. */
+export function generateDraw(seed: number): Extract<LinesProblem, { type: 'draw' }> {
+	const r = rng(seed);
+	const gap = between(r, 2, 4);
+	const len = between(r, 4, 7);
+	const along = CELL * between(r, -4, 4 - len);
+	const across = CELL * between(r, -4, 4 - gap);
+	const at = CELL * between(r, -4, 4);
+	const below = r() < 0.5;
+	const [from, other] = below ? [across, across + CELL * gap] : [across + CELL * gap, across];
+	const upright = r() < 0.5;
+	const line: Seg = upright ? [from, along, from, along + CELL * len] : [along, from, along + CELL * len, from];
+	const dot: Pt = upright ? [other, at] : [at, other];
+	return { type: 'draw', line, dot, gap };
+}
+
+// ——— Clues drawn on pictures ———
+
+const unitVec = (x: number, y: number): Pt => {
+	const l = Math.hypot(x, y) || 1;
+	return [x / l, y / l];
+};
+
+/** From p, the direction to the farther end of s. */
+function away(p: Pt, s: Seg): Pt {
+	const d1 = Math.hypot(s[0] - p[0], s[1] - p[1]);
+	const d2 = Math.hypot(s[2] - p[0], s[3] - p[1]);
+	return d1 > d2 ? unitVec(s[0] - p[0], s[1] - p[1]) : unitVec(s[2] - p[0], s[3] - p[1]);
+}
+
+/** The square-corner mark at p between directions u and v, as its three points. */
+export const cornerMark = (p: Pt, u: Pt, v: Pt, k = 16): Pt[] => [
+	[p[0] + k * u[0], p[1] + k * u[1]],
+	[p[0] + k * (u[0] + v[0]), p[1] + k * (u[1] + v[1])],
+	[p[0] + k * v[0], p[1] + k * v[1]]
+];
+
+/**
+ * What decides a pair, as segments to draw: two ties of equal length across parallels (where both
+ * segments are), the square-corner mark of perpendiculars, or the extensions of secants that only meet
+ * further on (none when they already cross).
+ */
+export function pairClue(p: Pair): { ties: Seg[]; corner: Pt[] | null; extensions: Seg[] } {
+	const { a, b, rel } = p;
+	if (rel === 'paralelas') {
+		const u = unitVec(a[2] - a[0], a[3] - a[1]);
+		const proj = (x: number, y: number) => (x - a[0]) * u[0] + (y - a[1]) * u[1];
+		const sa = [0, proj(a[2], a[3])].sort((x, y) => x - y);
+		const sb = [proj(b[0], b[1]), proj(b[2], b[3])].sort((x, y) => x - y);
+		const lo = Math.max(sa[0], sb[0]);
+		const hi = Math.min(sa[1], sb[1]);
+		const n: Pt = [-u[1], u[0]];
+		const dist = (b[0] - a[0]) * n[0] + (b[1] - a[1]) * n[1];
+		const ties = [lo + (hi - lo) * 0.2, lo + (hi - lo) * 0.8].map((s): Seg => {
+			const q: Pt = [a[0] + u[0] * s, a[1] + u[1] * s];
+			return [q[0], q[1], q[0] + n[0] * dist, q[1] + n[1] * dist];
+		});
+		return { ties, corner: null, extensions: [] };
+	}
+	const m = meetPoint(a, b)!;
+	if (rel === 'perpendiculares') return { ties: [], corner: cornerMark(m, away(m, a), away(m, b)), extensions: [] };
+	if (segmentsMeet(a, b)) return { ties: [], corner: null, extensions: [] };
+	const near = (s: Seg): Pt => (Math.hypot(s[0] - m[0], s[1] - m[1]) < Math.hypot(s[2] - m[0], s[3] - m[1]) ? [s[0], s[1]] : [s[2], s[3]]);
+	return { ties: [], corner: null, extensions: [a, b].map((s) => [...near(s), ...m] as Seg) };
+}
+
+/** A shape's square corners (none for a rhombus), one mark per corner. */
+export function shapeCorners(s: SideShape): Pt[][] {
+	if (s.kind === 'rombo') return [];
+	const pts = sidesOf(s);
+	return pts.map((p, i) => {
+		const next = pts[(i + 1) % 4];
+		const prev = pts[(i + 3) % 4];
+		return cornerMark(p, unitVec(next[0] - p[0], next[1] - p[1]), unitVec(prev[0] - p[0], prev[1] - p[1]), 14);
+	});
 }

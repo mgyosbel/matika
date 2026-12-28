@@ -3,6 +3,7 @@ import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import {
 	generateClosure,
+	generateDraw,
 	generateGridPair,
 	generateKind,
 	generateObject,
@@ -60,6 +61,8 @@ const PICK_TEXT: Record<Support, string> = {
 	paper: 'Busca la pareja que te piden.'
 };
 const pick = (seed: number, support: Support, target?: Relation) => step(PICK_TEXT[support], support, generatePick(seed, target));
+
+const DRAW_TEXT = 'En tu cuaderno de cuadros, copia la raya y el punto. Por el punto, dibuja otra raya paralela, igual de larga, siguiendo los cuadros.';
 
 const POLY: LineDraw = { kind: 'poligonal', closed: false, rot: 15, n: 4, amp: 35 };
 const CURVE: LineDraw = { kind: 'curva', closed: false, rot: 160, n: 3, amp: 35 };
@@ -162,7 +165,7 @@ export function unitG4(seed = Date.now()): Unit<LinesProblem, LinesDemo> {
 					object(seed + 34, 'independent'),
 					shape(seed + 35, 'independent'),
 					object(seed + 36, 'independent'),
-					step(PAIR_TEXT.paper, 'paper', generateGridPair(seed + 37, 'paralelas')),
+					step(DRAW_TEXT, 'paper', generateDraw(seed + 37)),
 					step(PAIR_TEXT.paper, 'paper', generateGridPair(seed + 38))
 				]
 			}

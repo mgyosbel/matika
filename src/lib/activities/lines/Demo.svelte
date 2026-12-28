@@ -11,7 +11,7 @@
 	const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 	const sized = 'min(clamp(9rem, 38cqi, 18rem), 60cqb)';
 	const NAME = { recta: 'Línea recta', curva: 'Línea curva', poligonal: 'Línea poligonal' };
-	const named = (rel: Relation, masc = false) => (rel === 'secantes' ? `Secantes: ${relWord(rel, masc)}` : cap(relWord(rel, masc)));
+	const named = (rel: Relation, masc = false) => (rel === 'secantes' ? `Secantes: no son ${relWord(rel, masc)}` : cap(relWord(rel, masc)));
 	let heard: number[] = $state([]);
 
 	function hear(i: number, text: string, total: number) {
@@ -61,7 +61,7 @@
 		<span class="arrow" aria-hidden="true">→</span>
 		<figure>
 			<Picture pair={randomPair(rng(widget.object.length), o.rel)} clue seed={5} size={sized} />
-			<figcaption>{cap(o.parts)}: <b>{o.rel === 'secantes' ? `secantes, ${relWord(o.rel, o.masc)}` : relWord(o.rel, o.masc)}</b></figcaption>
+			<figcaption>{cap(o.parts)}: <b>{o.rel === 'secantes' ? `secantes, no son ${relWord(o.rel, o.masc)}` : relWord(o.rel, o.masc)}</b></figcaption>
 		</figure>
 	</div>
 {/if}

@@ -4,7 +4,13 @@ import {
 	answerOf,
 	CLOSURES,
 	diagnoseLines,
+	cornerMark,
+	drawOptions,
 	generateClosure,
+	generateDraw,
+	GRID_SECANT_MIN,
+	pairClue,
+	shapeCorners,
 	generateGridPair,
 	generateKind,
 	generateObject,
@@ -119,5 +125,82 @@ describe('answers and mistakes', () => {
 			const p = generateObject(s);
 			expect(RELATIONS[answerOf(p)]).toBe(LINE_OBJECTS[p.object].rel as Relation);
 		}
+	});
+});
+
+describe('squared-paper secants', () => {
+	it('keep at least 30° from parallel and from perpendicular', () => {
+		expect(GRID_SECANT_MIN).toBe(30);
+		for (const s of Array.from({ length: 1000 }, (_, i) => i + 1)) {
+			const { pair } = generateGridPair(s, 'secantes');
+			const t = angleBetween(pair.a, pair.b);
+			expect(t).toBeGreaterThanOrEqual(30 - 1e-9);
+			expect(t).toBeLessThanOrEqual(60 + 1e-9);
+		}
+	});
+});
+
+describe('drawing a parallel on squared paper', () => {
+	it('puts the dot a whole number of squares from a level or upright line, inside the paper', () => {
+		for (const s of SEEDS) {
+			const p = generateDraw(s);
+			const [x1, y1, x2, y2] = p.line;
+			expect(x1 === x2 || y1 === y2).toBe(true);
+			const dist = x1 === x2 ? Math.abs(p.dot[0] - x1) : Math.abs(p.dot[1] - y1);
+			expect(dist).toBe(20 * p.gap);
+			for (const c of [...p.line, ...p.dot]) expect(Math.abs(c)).toBeLessThanOrEqual(80);
+			expect(answerOf(p)).toBe(p.gap);
+			expect(drawOptions(p).filter((n) => isCorrectLines(p, n))).toEqual([p.gap]);
+			expect(diagnoseLines(p, p.gap + 1)).toBe('lines:gap');
+		}
+	});
+});
+
+describe('clues', () => {
+	const len = (s: number[]) => Math.hypot(s[2] - s[0], s[3] - s[1]);
+	it('ties parallels with two equal crossings, square to both lines', () => {
+		for (const s of SEEDS) {
+			const p = generatePair(s, 'paralelas').pair;
+			const { ties } = pairClue(p);
+			expect(ties).toHaveLength(2);
+			expect(Math.abs(len(ties[0]) - len(ties[1]))).toBeLessThan(1e-6);
+			for (const t of ties) expect(relationOf(t as [number, number, number, number], p.a)).toBe('perpendiculares');
+		}
+	});
+
+	it('marks the square corner where perpendiculars meet', () => {
+		for (const s of SEEDS) {
+			const p = generatePair(s, 'perpendiculares').pair;
+			const [q0, q1, q2] = pairClue(p).corner!;
+			const m = meetPoint(p.a, p.b)!;
+			expect(Math.hypot(q0[0] - m[0], q0[1] - m[1])).toBeCloseTo(16);
+			expect(Math.hypot(q2[0] - m[0], q2[1] - m[1])).toBeCloseTo(16);
+			expect(relationOf([...q0, ...q1], [...q1, ...q2])).toBe('perpendiculares');
+		}
+	});
+
+	it('extends secants that do not touch up to where they meet', () => {
+		for (const s of SEEDS) {
+			const p = generatePair(s, 'secantes').pair;
+			const { extensions } = pairClue(p);
+			if (segmentsMeet(p.a, p.b)) expect(extensions).toEqual([]);
+			else {
+				const m = meetPoint(p.a, p.b)!;
+				for (const e of extensions) {
+					expect(e[2]).toBeCloseTo(m[0]);
+					expect(e[3]).toBeCloseTo(m[1]);
+				}
+			}
+		}
+	});
+
+	it('marks four square corners on rectangles and squares, none on a rhombus', () => {
+		expect(shapeCorners({ kind: 'rectangulo', rot: 30 })).toHaveLength(4);
+		expect(shapeCorners({ kind: 'rombo', rot: 30 })).toHaveLength(0);
+		expect(cornerMark([0, 0], [1, 0], [0, 1], 10)).toEqual([
+			[10, 0],
+			[10, 10],
+			[0, 10]
+		]);
 	});
 });

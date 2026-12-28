@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, CLOSURES, LINE_KINDS, LINE_OBJECTS, RELATIONS, type LinesProblem } from '$lib/math/lines';
+	import { answerOf, CLOSURES, drawOptions, LINE_KINDS, LINE_OBJECTS, RELATIONS, type LinesProblem } from '$lib/math/lines';
 	import Icon from '$lib/widgets/Icon.svelte';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import { isMasc, relWord } from './activity';
@@ -40,8 +40,10 @@
 				return '¿Cómo son los lados a y b?';
 			case 'object':
 				return `¿Cómo son ${LINE_OBJECTS[p.object].parts}?`;
+			case 'draw':
+				return '¿Cuántos cuadritos hay entre tus dos rayas?';
 			case 'pick':
-				return `¿Qué dos líneas son ${relWord(p.target)}?`;
+				return p.target === 'secantes' ? '¿Qué dos líneas no son ni paralelas ni perpendiculares?' : `¿Qué dos líneas son ${relWord(p.target)}?`;
 		}
 	});
 	const seed = $derived(JSON.stringify(p).length);
@@ -71,6 +73,8 @@
 				<p class="ask">{cap(LINE_OBJECTS[p.object].name)}</p>
 			{:else if p.type === 'kind' || p.type === 'closure'}
 				<Picture line={p.line} {seed} {size} />
+			{:else if p.type === 'draw'}
+				<Picture draw={p} grid {seed} {size} />
 			{:else if p.type === 'pair'}
 				<Picture pair={p.pair} grid={p.grid} clue={reveal} {seed} {size} />
 			{:else}
@@ -83,6 +87,8 @@
 				<MultipleChoice options={KINDS} bind:answer {locked} />
 			{:else if p.type === 'closure'}
 				<MultipleChoice options={CLOSED} bind:answer {locked} />
+			{:else if p.type === 'draw'}
+				<MultipleChoice options={drawOptions(p).map((n) => ({ label: String(n), value: n }))} bind:answer {locked} />
 			{:else}
 				<MultipleChoice options={rels} bind:answer {locked} />
 			{/if}

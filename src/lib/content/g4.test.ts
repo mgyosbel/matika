@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lines, relWord, workedLines } from '$lib/activities/lines/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
-import { CLOSURES, isClear, isUpright, LINE_KINDS, LINES_MISTAKES, RELATIONS, type LinesProblem } from '$lib/math/lines';
+import { CLOSURES, drawOptions, isClear, isUpright, LINE_KINDS, LINES_MISTAKES, RELATIONS, type LinesProblem } from '$lib/math/lines';
 import { BUILT } from './built';
 import { checkInG4, CHECK_IN_SIZE, DEMO_PAIRS, unitG4 } from './g4';
 
@@ -10,7 +10,9 @@ const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 
 /** Every answer the Practice Widget offers for a problem. */
 const offered = (p: LinesProblem): number[] =>
-	p.type === 'kind' ? LINE_KINDS.map((_, i) => i) : p.type === 'closure' ? CLOSURES.map((_, i) => i) : p.type === 'pick' ? p.pairs.map((_, i) => i) : RELATIONS.map((_, i) => i);
+	p.type === 'draw'
+		? drawOptions(p)
+		: p.type === 'kind' ? LINE_KINDS.map((_, i) => i) : p.type === 'closure' ? CLOSURES.map((_, i) => i) : p.type === 'pick' ? p.pairs.map((_, i) => i) : RELATIONS.map((_, i) => i);
 
 describe('unitG4', () => {
 	const unit = unitG4(42);
@@ -37,12 +39,14 @@ describe('unitG4', () => {
 		}
 		const paper = practice.filter((s) => s.support === 'paper');
 		expect(paper.length).toBeGreaterThan(0);
-		for (const s of paper) expect(s.problem).toMatchObject({ type: 'pair', grid: true });
-		expect(paper.some((s) => s.problem.type === 'pair' && s.problem.pair.rel === 'paralelas')).toBe(true);
+		for (const s of paper) expect(['draw', 'pair']).toContain(s.problem.type);
+		const draw = paper.filter((s) => s.problem.type === 'draw');
+		expect(draw.length).toBeGreaterThan(0);
+		for (const s of draw) expect(s.text).toMatch(/dibuja otra raya paralela/);
 	});
 
 	it('asks every problem type', () => {
-		expect(new Set(practice.map((s) => s.problem.type))).toEqual(new Set(['kind', 'closure', 'pair', 'shape', 'object', 'pick']));
+		expect(new Set(practice.map((s) => s.problem.type))).toEqual(new Set(['kind', 'closure', 'pair', 'shape', 'object', 'pick', 'draw']));
 	});
 
 	it('draws only clear pairs, and demo pairs turned away from level and upright', () => {
@@ -68,6 +72,11 @@ describe('unitG4', () => {
 					expect(h.length).toBeGreaterThan(20);
 					expect(h).not.toMatch(EMOJI);
 				}
+	});
+
+	it('never slips «ni…ni» without «no»: secant questions and explanations say «no son ni…»', () => {
+		const texts = [...steps.map((s) => s.text), ...problems.map(workedLines)];
+		for (const t of texts) expect(t).not.toMatch(/(?<!no son )(?<!no es )\bni (paralel|una cosa)/i);
 	});
 
 	it('never uses emoji in Step texts or worked explanations', () => {
