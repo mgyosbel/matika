@@ -21,8 +21,8 @@ export const RESUME_WINDOW_MS = 24 * 60 * 60 * 1000;
 export function unitStatus(
 	unit: { id: string; lessons: { id: string }[] },
 	completions: { unitId: string; lessonId: string }[],
-	bookmarks: Bookmark[] = [],
-	now = 0
+	bookmarks: Bookmark[],
+	now: number
 ): UnitStatus {
 	const resumable = bookmarks.some((b) => b.unitId === unit.id && resumeStep(b, now) !== null);
 	const done = new Set(completions.filter((c) => c.unitId === unit.id).map((c) => c.lessonId));

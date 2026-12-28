@@ -5,10 +5,10 @@ const unit = { id: 's6', lessons: [{ id: 'l1' }, { id: 'l2' }] };
 
 describe('unitStatus', () => {
 	it('is not started with no completed Lessons', () => {
-		expect(unitStatus(unit, [])).toBe('not-started');
+		expect(unitStatus(unit, [], [], 0)).toBe('not-started');
 	});
 	it('is in progress when some Lessons are Completed', () => {
-		expect(unitStatus(unit, [{ unitId: 's6', lessonId: 'l1' }])).toBe('in-progress');
+		expect(unitStatus(unit, [{ unitId: 's6', lessonId: 'l1' }], [], 0)).toBe('in-progress');
 	});
 	const fresh: Bookmark = { learnerId: 'a', unitId: 's6', lessonId: 'l1', step: 2, seed: 1, savedAt: 1000 };
 	it('is in progress with a resumable Bookmark', () => {
@@ -26,10 +26,10 @@ describe('unitStatus', () => {
 			{ unitId: 's6', lessonId: 'l1' },
 			{ unitId: 's6', lessonId: 'l1' }
 		];
-		expect(unitStatus(unit, done)).toBe('completed');
+		expect(unitStatus(unit, done, [], 0)).toBe('completed');
 	});
 	it('ignores completions from other Units', () => {
-		expect(unitStatus(unit, [{ unitId: 'x', lessonId: 'l1' }])).toBe('not-started');
+		expect(unitStatus(unit, [{ unitId: 'x', lessonId: 'l1' }], [], 0)).toBe('not-started');
 	});
 });
 
