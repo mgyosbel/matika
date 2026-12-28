@@ -4,15 +4,22 @@ import {
 	answerOf,
 	diagnoseTables,
 	isCorrectTables,
+	isX3,
+	splitOf,
+	startOf,
 	tableCount,
 	TABLES_MISTAKES,
-	type Table,
+	TABLES_X3_MISTAKES,
+	type PatternTable,
 	type TablesMistake,
 	type TablesProblem
 } from '$lib/math/tables';
 
-/** Rows of dots, one row per group, with the running count at the end of each row when `counts`. */
-export type TablesPicture = { rows: number; cols: number; counts: boolean };
+/**
+ * Rows of dots, one row per group, with the running count at the end of each row when `counts`.
+ * `split` puts the gap after that many dots in each row (a strategy's two parts); without it, rows split in fives.
+ */
+export type TablesPicture = { rows: number; cols: number; counts: boolean; split?: number };
 
 /** Demo Widget: an optional picture with an optional line under it. */
 export type TablesDemo = { picture?: TablesPicture; caption?: string };
@@ -27,17 +34,43 @@ export function shown(p: TablesProblem): string {
 	return p.type === 'product' && p.ask === 'turned' ? `${p.t} × ${p.n}` : `${p.n} × ${p.t}`;
 }
 
-/** The picture a problem shows: only products asked with groups to skip count. */
+/** The picture a problem shows: products asked with groups to skip count, and strategies split in their two parts. */
 export function pictureOf(p: TablesProblem): TablesPicture | null {
+	if (p.type === 'strategy') return { rows: p.n, cols: p.t, counts: false, split: splitOf(p) };
 	return p.type === 'product' && p.ask === 'skip' ? { rows: p.n, cols: p.t, counts: false } : null;
 }
 
-/** The guided caption under a skip counting picture. */
+type StrategyProblem = TablesProblem & { type: 'strategy' };
+
+/** The strategy as a rule, without its result: true whatever the Learner answered. */
+function ruleOf(p: StrategyProblem): string {
+	const { n, t } = p;
+	if (p.how === 'five') return `${n} × 6 es ${n} × 5 y ${n} más: en cada grupo de 6 hay 5 y 1 más.`;
+	if (t === 4) return `${n} × 4 es el doble del doble: primero el doble de ${n}, y luego el doble otra vez.`;
+	return `${n} × 6 es el doble de ${n} × 3: haz ${n} × 3 y luego el doble.`;
+}
+
+/** The strategy worked out to the end. */
+function strategyText(p: StrategyProblem): string {
+	const { n, t } = p;
+	const a = startOf(p);
+	const P = n * t;
+	if (p.how === 'five') return `${n} × 6 es ${n} × 5 y ${n} más: ${n} × 5 = ${a}, y ${a} + ${n} = ${P}.`;
+	if (t === 4) return `${n} × 4 es el doble del doble: ${n} × 2 = ${a}, y el doble de ${a} es ${a} + ${a} = ${P}.`;
+	return `${n} × 6 es el doble de ${n} × 3: ${n} × 3 = ${a}, y el doble de ${a} es ${a} + ${a} = ${P}.`;
+}
+
+/** The guided caption under a skip counting or strategy picture. */
 export function guideCaption(p: TablesProblem): string {
+	if (p.type === 'strategy') {
+		const a = startOf(p);
+		if (p.how === 'five') return `${p.n} × 5 = ${a}. ¿Y ${p.n} más?`;
+		return `${p.n} × ${p.t / 2} = ${a}. ¿Y el doble de ${a}?`;
+	}
 	return p.type === 'product' && p.ask === 'skip' ? `${groupsWord(p.n, p.t)}: cuenta de ${p.t} en ${p.t}.` : '';
 }
 
-const ENDINGS: Record<Table, string> = {
+const ENDINGS: Record<PatternTable, string> = {
 	2: 'son pares: acaban en 0, 2, 4, 6 u 8',
 	5: 'acaban en 0 o en 5',
 	10: 'acaban en 0'
@@ -59,6 +92,8 @@ export function questionOf(p: TablesProblem): string {
 			return `¿Qué número falta? ? × ${p.t} = ${p.n * p.t}`;
 		case 'pattern':
 			return `¿Qué número está en la tabla del ${p.t}?`;
+		case 'strategy':
+			return `¿Cuánto es ${shown(p)}?`;
 		case 'turn':
 			return `¿Qué operación da lo mismo que ${p.n} × ${p.t}?`;
 	}
@@ -67,6 +102,7 @@ export function questionOf(p: TablesProblem): string {
 /** What goes before the answer box. */
 export function entryText(p: TablesProblem): string {
 	if (p.type === 'missing') return '? =';
+	if (p.type === 'strategy') return `${shown(p)} =`;
 	if (p.type !== 'product') return '';
 	return p.ask === 'word' ? 'En total:' : `${shown(p)} =`;
 }
@@ -103,6 +139,11 @@ function hintFor(p: TablesProblem, mistake: TablesMistake, support: Support): st
 		if (mistake === 'tables:missing-off') return `Casi. ${count}`;
 		return count;
 	}
+	if (p.type === 'strategy') return strategyHint(p, mistake);
+	if (isX3(t)) {
+		if (mistake === 'tables:double-once' && (t === 4 || t === 6)) return doubleOnce(n, t);
+		if (mistake === 'tables:other-table') return `Mira bien la tabla: es la del ${t}. ${lead(p)}. Cuenta de ${t} en ${t}, una vez por cada grupo.`;
+	}
 	const count = `Cuenta de ${t} en ${t}, una vez por cada grupo.`;
 	switch (mistake) {
 		case 'tables:added':
@@ -118,11 +159,31 @@ function hintFor(p: TablesProblem, mistake: TablesMistake, support: Support): st
 	}
 }
 
+/** Only diagnosed when the answer is n × 2 for ×4, or n × 3 for ×6. */
+const doubleOnce = (n: number, t: 4 | 6) => `Eso es ${n} × ${t / 2}. ${n} × ${t} es el doble: dóblalo.`;
+
+function strategyHint(p: StrategyProblem, mistake: TablesMistake): string {
+	const rule = ruleOf(p);
+	switch (mistake) {
+		case 'tables:double-once':
+			return doubleOnce(p.n, p.t);
+		case 'tables:added':
+			return `No sumes ${p.n} y ${p.t}. ${rule}`;
+		case 'tables:row-off':
+			return `Casi. ${rule}`;
+		case 'tables:other-table':
+			return `Mira bien la tabla: es la del ${p.t}. ${rule}`;
+		default:
+			return rule;
+	}
+}
+
 export function workedTables(p: TablesProblem): string {
 	if (p.type === 'pattern') {
 		const k = p.options[answerOf(p)];
 		return `La tabla del ${p.t}: ${tableCount(p.t)}. Sus números ${ENDINGS[p.t]}. ${k} está en la tabla: ${k / p.t} × ${p.t} = ${k}.`;
 	}
+	if (p.type === 'strategy') return strategyText(p);
 	const { n, t } = p;
 	const P = n * t;
 	const count = `Contamos de ${t} en ${t}: ${tableCount(t, n)}.`;
@@ -142,6 +203,12 @@ function refuerzoFor(p: TablesProblem): TablesStep {
 			text: `Di la tabla del ${p.t} contando de ${p.t} en ${p.t}. Mira cómo acaban: ${ENDINGS[p.t]}.`,
 			widget: { caption: tableCount(p.t) }
 		};
+	if (p.type === 'strategy')
+		return {
+			kind: 'explore',
+			text: `Aquí hay ${groupsWord(p.n, p.t)}, partidos en dos trozos. ${strategyText(p)}`,
+			widget: { picture: { rows: p.n, cols: p.t, counts: true, split: splitOf(p) }, caption: `${p.n} × ${p.t} = ${p.n * p.t}` }
+		};
 	const { n, t } = p;
 	const picture = { rows: n, cols: t, counts: true };
 	if (p.type === 'turn')
@@ -157,10 +224,10 @@ function refuerzoFor(p: TablesProblem): TablesStep {
 	};
 }
 
-/** Tablas del 2, 5 y 10 (X2): building each table from equal groups, its patterns, the order, the missing factor and word problems. */
+/** Tablas del 2, 5 y 10 (X2) and del 3, 4 y 6 (X3): building each table from equal groups, its patterns, the order, the missing factor and word problems. */
 export const tables: Activity<TablesProblem, TablesDemo, null> = {
 	id: 'tables',
-	mistakes: TABLES_MISTAKES,
+	mistakes: [...TABLES_MISTAKES, ...TABLES_X3_MISTAKES],
 	initialWork: () => null,
 	key: (p) => JSON.stringify(p),
 	isCorrect: (p, answer) => isCorrectTables(p, answer),

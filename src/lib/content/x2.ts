@@ -1,7 +1,7 @@
 import { tables, type TablesDemo, type TablesStep } from '$lib/activities/tables/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import { generateMissing, generatePattern, generateProduct, generateTurn, type ProductAsk, type Table, type TablesProblem } from '$lib/math/tables';
+import { generateMissing, generatePattern, generateProduct, generateTurn, type PatternTable, type ProductAsk, type Table, type TablesProblem } from '$lib/math/tables';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: TablesProblem): TablesStep => ({ kind: 'practice', text, support, problem });
@@ -34,7 +34,7 @@ const MISSING_TEXT: Record<Support, string> = {
 /** Unit X2 · Tablas del 2, 5 y 10: each table built from equal groups, its patterns, the order, the missing factor and word problems. */
 export function unitX2(seed = Date.now()): Unit<TablesProblem, TablesDemo> {
 	const product = (s: number, support: Support, ask: ProductAsk, t?: Table) => step(PRODUCT_TEXT[ask][support], support, generateProduct(seed + s, ask, t));
-	const pattern = (s: number, support: Support, t?: Table) => step(PATTERN_TEXT[support], support, generatePattern(seed + s, t));
+	const pattern = (s: number, support: Support, t?: PatternTable) => step(PATTERN_TEXT[support], support, generatePattern(seed + s, t));
 	const turn = (s: number, support: Support) => step(TURN_TEXT[support], support, generateTurn(seed + s));
 	const missing = (s: number, support: Support) => step(MISSING_TEXT[support], support, generateMissing(seed + s));
 

@@ -4,7 +4,7 @@
 	import type { TablesPicture } from './activity';
 
 	/**
-	 * Equal groups as rows of dots, one row per group, split in fives so they can be counted.
+	 * Equal groups as rows of dots, one row per group, split in fives so they can be counted, or after `split` dots to show a strategy's two parts.
 	 * With `counts`, the running count is written at the end of each row. Nothing relies on colour.
 	 */
 	let { picture }: { picture: TablesPicture } = $props();
@@ -13,11 +13,12 @@
 	const ROW = 34;
 	const PAD = 8;
 	const FIVE = 8;
+	const SPLIT = 18;
 	const LABEL = 44;
 
 	const dot = sketchCircle(CELL / 2, CELL / 2, CELL - 8, { seed: 5, stroke: 'var(--ink)', strokeWidth: 2, fill: 'var(--ink)', fillStyle: 'solid' });
 
-	const x = (c: number) => PAD + c * CELL + (c >= 5 ? FIVE : 0);
+	const x = (c: number) => PAD + c * CELL + (c >= (picture.split ?? 5) ? (picture.split ? SPLIT : FIVE) : 0);
 	const rowW = $derived(x(picture.cols - 1) + CELL + PAD);
 	const w = $derived(rowW + (picture.counts ? LABEL : 0));
 	const h = $derived(picture.rows * ROW + 4);
