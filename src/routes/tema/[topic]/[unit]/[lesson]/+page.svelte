@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
-	import { VIEWS } from '$lib/activities/views';
+	import { activityEntry } from '$lib/activities/registry';
 	import { BUILT } from '$lib/content/built';
 	import { unitPath } from '$lib/curriculum/map';
 	import LessonRunner from '$lib/engine/LessonRunner.svelte';
@@ -19,8 +17,7 @@
 		const learnerId = await requireLearner();
 		if (!learnerId) return null;
 		const built = BUILT[unitId];
-		const activity = built.activity;
-		const view = VIEWS[activity.id];
+		const { activity, view } = activityEntry(built.activity.id);
 		// Untracked Units (S7a, #16) play without saving progress.
 		if (!built.tracked) return { activity, view, ref: null, lesson: built.unit().lessons[index], seed: 0, start: 0 };
 		const ref: LessonRef = { learnerId, unitId, lessonId };

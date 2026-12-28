@@ -1,4 +1,4 @@
-import { isDiagnosedMistake } from '$lib/activities';
+import { isDiagnosedMistake } from '$lib/activities/registry';
 import { DEFAULT_PASS_MARK, isValidPassMark, type CheckIn, type Sticker } from './mastery';
 import { stickerKey, stickersFrom } from './store';
 import type { Attempt, Bookmark, Learner, LessonCompletion } from './progress';

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { formatNumber, type SubtractionProblem } from '$lib/math/subtraction';
-	import NumberEntry from './NumberEntry.svelte';
+	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 
 	let {
 		problem,

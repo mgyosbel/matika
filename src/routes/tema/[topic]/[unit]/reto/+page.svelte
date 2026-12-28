@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { VIEWS } from '$lib/activities/views';
+	import { activityEntry } from '$lib/activities/registry';
 	import { BUILT } from '$lib/content/built';
 	import { unitPath } from '$lib/curriculum/map';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
@@ -14,8 +14,8 @@
 	// svelte-ignore state_referenced_locally
 	const { unitId } = data;
 	const built = BUILT[unitId];
-	const { activity } = built;
-	const CheckIn = VIEWS[activity.id].CheckIn;
+	const { activity, view } = activityEntry(built.activity.id);
+	const CheckIn = view.CheckIn;
 	const problems = built.checkIn!();
 
 	let index = $state(0);

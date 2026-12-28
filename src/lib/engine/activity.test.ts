@@ -3,6 +3,7 @@ import { checkInProblems } from './check-in';
 import { feedbackFor, MAX_ATTEMPTS } from './feedback';
 import { nextNumber } from './next-number.fixture';
 import { distinctMistakes } from './registry';
+import { defineActivity, type ActivityView } from './view';
 
 const p = { from: 41 };
 const at = (answer: number, attempt: number) => ({ answer, attempt, support: 'independent' as const, work: null });
@@ -46,5 +47,15 @@ describe('Diagnosed mistake registry', () => {
 	});
 	it('rejects an id claimed by two Activities', () => {
 		expect(() => distinctMistakes([nextNumber, { ...nextNumber, id: 'other' }])).toThrow(/went-back/);
+	});
+});
+
+describe('defineActivity', () => {
+	it('pairs an Activity with a view of the same types, and rejects a mismatched view at compile time', () => {
+		const view = {} as ActivityView<{ from: number }, undefined, null>;
+		expect(defineActivity(nextNumber, view).activity).toBe(nextNumber);
+		const wrong = {} as ActivityView<{ minuend: number; subtrahend: number }, undefined, null>;
+		// @ts-expect-error the view's problem type differs from the Activity's
+		defineActivity(nextNumber, wrong);
 	});
 });

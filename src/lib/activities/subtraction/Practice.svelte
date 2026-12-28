@@ -2,7 +2,7 @@
 	import type { Support } from '$lib/engine/types';
 	import type { RegroupingMarks, SubtractionProblem } from '$lib/math/subtraction';
 	import ColumnSubtraction from '$lib/widgets/ColumnSubtraction.svelte';
-	import PaperAnswer from '$lib/widgets/PaperAnswer.svelte';
+	import PaperAnswer from './PaperAnswer.svelte';
 
 	let {
 		problem,

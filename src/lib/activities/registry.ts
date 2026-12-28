@@ -1,0 +1,24 @@
+import { distinctMistakes } from '$lib/engine/registry';
+import type { ActivityEntry } from '$lib/engine/view';
+import { subtractionEntry } from './subtraction';
+
+/** Every shipped Activity with its view, by id. Registering a new Activity is one line here. */
+export const ACTIVITIES = { subtraction: subtractionEntry };
+
+// One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyEntry = ActivityEntry<any, any, any>;
+
+const ENTRIES: Record<string, AnyEntry> = ACTIVITIES;
+
+/** The Activity and view a Unit uses, by Activity id. */
+export function activityEntry(id: string): AnyEntry {
+	const entry = ENTRIES[id];
+	if (!entry) throw new Error(`Unknown Activity "${id}"`);
+	return entry;
+}
+
+const MISTAKES = distinctMistakes(Object.values(ENTRIES).map((e) => e.activity));
+
+/** A Diagnosed mistake some Activity can report; Backup import accepts only these. */
+export const isDiagnosedMistake = (v: unknown): boolean => typeof v === 'string' && MISTAKES.has(v);

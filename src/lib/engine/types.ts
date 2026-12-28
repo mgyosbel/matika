@@ -32,28 +32,28 @@ export type Activity<P, D = undefined, W = null> = {
 	id: string;
 	/** Every Diagnosed mistake this Activity can report; ids must be unique across Activities. */
 	mistakes: readonly DiagnosedMistake[];
-	initialWork: () => W;
+	initialWork(): W;
 	/** Identifies a problem, so a Check-in avoids repeats. */
-	key: (problem: P) => string;
-	isCorrect: (problem: P, answer: number) => boolean;
+	key(problem: P): string;
+	isCorrect(problem: P, answer: number): boolean;
 	/** A wrong answer's Diagnosed mistake. */
-	diagnose: (problem: P, attempt: Work<W> & { answer: number }) => DiagnosedMistake;
-	hint: (problem: P, mistake: DiagnosedMistake, support: Support) => string;
-	worked: (problem: P) => string;
+	diagnose(problem: P, attempt: Work<W> & { answer: number }): DiagnosedMistake;
+	hint(problem: P, mistake: DiagnosedMistake, support: Support): string;
+	worked(problem: P): string;
 	/** A missing or wrong written step that must be fixed before the answer is checked (Guided). */
-	prompt?: (problem: P, work: Work<W>) => string | null;
+	prompt?(problem: P, work: Work<W>): string | null;
 	/** The standing instruction for the next written step, shown while no Feedback is up. */
-	guide?: (problem: P, work: Work<W>) => string | null;
+	guide?(problem: P, work: Work<W>): string | null;
 	/** True when the demo must be played through before Continue. */
-	demoNeedsDone?: (widget: D) => boolean;
+	demoNeedsDone?(widget: D): boolean;
 	/** The concrete Refuerzo Step after repeated Worked explanations, or null when there is none for this problem. */
-	refuerzo?: (problem: P) => Step<P, D> | null;
+	refuerzo?(problem: P): Step<P, D> | null;
 	/** The Check-in instruction, read aloud and shown above each problem. */
 	checkInText: string;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type AnyActivity = Activity<any, any, any>;
+/** Any Activity, its types erased; members are methods, so every Activity<P, D, W> widens to this. */
+export type AnyActivity = Activity<unknown, unknown, unknown>;
 
 /** A graded Practice Step answer as reported by the LessonRunner; `step` indexes lesson.steps. */
 export type AttemptResult = { step: number; answer: number; correct: boolean; mistake: DiagnosedMistake | null };
