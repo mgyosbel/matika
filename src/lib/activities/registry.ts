@@ -2,6 +2,7 @@ import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
 import { calendarEntry } from './calendar';
+import { chanceEntry } from './chance';
 import { columnEntry } from './column';
 import { compareEntry } from './compare';
 import { countingEntry } from './counting';
@@ -44,6 +45,7 @@ export const ACTIVITIES = {
 	mental: mentalEntry,
 	problems: problemsEntry,
 	equality: equalityEntry,
+	chance: chanceEntry,
 	calendar: calendarEntry
 };
 
