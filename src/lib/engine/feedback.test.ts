@@ -68,7 +68,7 @@ describe('workedExplanation with more digits', () => {
 		expect(t).toContain('¡Son 254!');
 	});
 
-	it('handles 4 digits and formats with a thin space', () => {
+	it('handles 4 digits and formats with no separator', () => {
 		const t = workedExplanation({ minuend: 5324, subtrahend: 1186 });
 		expect(t).toContain('5 millares');
 		expect(t).toContain('¡Son 4138!');

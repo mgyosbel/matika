@@ -194,11 +194,11 @@ describe('expectedReduced with two Regroupings', () => {
 });
 
 describe('formatNumber', () => {
-	it('uses a thin space as the thousands separator', () => {
+	it('uses no separator up to 4 digits and a narrow no-break space from 5', () => {
 		expect(formatNumber(5024)).toBe('5024');
 		expect(formatNumber(1000)).toBe('1000');
 		expect(formatNumber(432)).toBe('432');
-		expect(formatNumber(12345)).toBe('12\u2009345');
-		expect(formatNumber(1234567)).toBe('1\u2009234\u2009567');
+		expect(formatNumber(12345)).toBe('12\u202f345');
+		expect(formatNumber(1234567)).toBe('1\u202f234\u202f567');
 	});
 });
