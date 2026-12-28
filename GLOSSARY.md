@@ -187,6 +187,10 @@ _Avoid_: Edge, corner, esquina (for the vertex)
 A 3D shape you can hold: cube, prism, pyramid, cylinder, cone, sphere. Drawn in an oblique view with hidden edges dashed. A cube is a prism. Not a flat shape: a cube is not a square.
 _Avoid_: Figura (for a solid), 3D figure
 
+**Romboide** (code `paralelogramo`; UI: romboide):
+A four-sided shape whose opposite sides are parallel, with no square corners and unequal neighbouring sides. In G5 it is the shape with no line of symmetry: folding it along a diagonal or through the middle never lays one half on the other.
+_Avoid_: Paralelogramo (in the UI)
+
 **Face / curved surface** (UI: cara / superficie curva):
 A face is a flat surface of a Solid; a curved surface is not a face. A cylinder has 2 faces (circles) and 1 curved surface; a sphere has no faces. A Solid rolls when it has a curved surface. Counting faces, edges and vertices is G12.
 _Avoid_: Cara curva
