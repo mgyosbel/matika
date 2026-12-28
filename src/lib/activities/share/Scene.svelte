@@ -131,6 +131,12 @@
 		flex: 0 1 8rem;
 		min-width: 44px;
 	}
+	/* On a tablet each child to tap gets more room (#141). */
+	@container (min-width: 700px) {
+		.share .holder {
+			flex-basis: 11rem;
+		}
+	}
 	.group .holder {
 		flex: 0 1 clamp(44px, 18cqi, 8rem);
 	}

@@ -172,8 +172,10 @@ export function guideCaption(p: ShareProblem): string {
 		}
 	}
 	const it = SHARE_ITEMS[p.item];
-	const left = p.type === 'rem' ? (isReparto(p) ? ' Lo que no llega para todos sobra.' : ` Lo que no llega para ${otra(it.container)} sobra.`) : '';
-	if (isReparto(p)) return (p.ask === 'act' ? `Toca un ${CHILD.one} para darle ${una(it.fem)}. Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.` : `Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.`) + left;
+	const left = p.type === 'rem' ? ` Lo que no llega para ${otra(it.container)} sobra.` : '';
+	if (p.type === 'rem' && isReparto(p))
+		return `${p.ask === 'act' ? `Toca un ${CHILD.one} para darle ${una(it.fem)}.` : `Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.`} Lo que no llega para todos sobra.`;
+	if (isReparto(p)) return p.ask === 'act' ? `Toca un ${CHILD.one} para darle ${una(it.fem)}. Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.` : `Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.`;
 	if (p.ask === 'act') return `Toca el botón para llenar ${unText(it.container)}.` + left;
 	return p.type === 'rem' ? `Haz ${it.container.many} de ${d} hasta que no lleguen para ${otra(it.container)}. Lo que queda fuera sobra.` : `Haz ${it.container.many} de ${d} hasta usar ${art(it.fem)} ${T}.`;
 }

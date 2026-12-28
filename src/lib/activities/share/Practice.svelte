@@ -104,6 +104,16 @@
 		min-width: 0;
 		max-width: 34rem;
 	}
+	/* On a tablet the picture to tap takes the larger share of the stage: a smaller sum keeps the
+	   answer side as narrow as its Keypad (#141). */
+	@container (min-width: 700px) {
+		.picture {
+			max-width: 42rem;
+		}
+		.practice :global(.sum) {
+			font-size: 2rem;
+		}
+	}
 	.tools {
 		display: flex;
 		flex-wrap: wrap;

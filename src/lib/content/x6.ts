@@ -25,11 +25,11 @@ const boxes = (counts: number[], pile: number, caption?: string): ShareDemo => (
 
 const REM_TEXT: Record<Meaning, Record<ThingsAsk, Record<Support, string>>> = {
 	share: {
-		act: { guided: 'Reparte por turnos. ¿Sobra alguna?', independent: 'Reparte.', paper: 'Dibuja el reparto en tu cuaderno.' },
+		act: { guided: 'Reparte por turnos. ¿Sobra algo?', independent: 'Reparte.', paper: 'Dibuja el reparto en tu cuaderno.' },
 		word: { guided: 'Es un reparto: reparte por turnos.', independent: 'Lee el problema.', paper: 'Resuélvelo en tu cuaderno.' }
 	},
 	group: {
-		act: { guided: 'Llena grupos iguales. ¿Sobra alguno?', independent: 'Haz los grupos.', paper: 'Dibuja los grupos en tu cuaderno.' },
+		act: { guided: 'Llena grupos iguales. ¿Sobra algo?', independent: 'Haz los grupos.', paper: 'Dibuja los grupos en tu cuaderno.' },
 		word: { guided: 'Es un agrupamiento: haz grupos iguales.', independent: 'Lee el problema.', paper: 'Resuélvelo en tu cuaderno.' }
 	}
 };
