@@ -1,3 +1,4 @@
+import type { IconId } from '$lib/widgets/icons';
 import { between, rng } from './random';
 import { LONG, type LongThing } from './measure';
 
@@ -14,15 +15,15 @@ export type LengthUnit = 'cm' | 'm';
 
 /** Everyday things and how long they are, more or less, in their natural unit. */
 export const UNIT_THINGS = {
-	lapiz: { one: 'lápiz', feminine: false, emoji: '✏️', n: 15, unit: 'cm' },
-	zapato: { one: 'zapato', feminine: false, emoji: '👟', n: 20, unit: 'cm' },
-	cuchara: { one: 'cuchara', feminine: true, emoji: '🥄', n: 15, unit: 'cm' },
-	libro: { one: 'libro', feminine: false, emoji: '📕', n: 25, unit: 'cm' },
-	clase: { one: 'clase', feminine: true, emoji: '🏫', n: 8, unit: 'm' },
-	autobus: { one: 'autobús', feminine: false, emoji: '🚌', n: 12, unit: 'm' },
-	piscina: { one: 'piscina', feminine: true, emoji: '🏊', n: 25, unit: 'm' },
-	tren: { one: 'tren', feminine: false, emoji: '🚆', n: 90, unit: 'm' }
-} as const satisfies Record<string, { one: string; feminine: boolean; emoji: string; n: number; unit: LengthUnit }>;
+	lapiz: { one: 'lápiz', feminine: false, icon: 'lapiz', n: 15, unit: 'cm' },
+	zapato: { one: 'zapato', feminine: false, icon: 'zapato', n: 20, unit: 'cm' },
+	cuchara: { one: 'cuchara', feminine: true, icon: 'cuchara', n: 15, unit: 'cm' },
+	libro: { one: 'libro', feminine: false, icon: 'libro', n: 25, unit: 'cm' },
+	clase: { one: 'clase', feminine: true, icon: 'clase', n: 8, unit: 'm' },
+	autobus: { one: 'autobús', feminine: false, icon: 'autobus', n: 12, unit: 'm' },
+	piscina: { one: 'piscina', feminine: true, icon: 'piscina', n: 25, unit: 'm' },
+	tren: { one: 'tren', feminine: false, icon: 'tren', n: 90, unit: 'm' }
+} as const satisfies Record<string, { one: string; feminine: boolean; icon: IconId; n: number; unit: LengthUnit }>;
 export type UnitThing = keyof typeof UNIT_THINGS;
 const UNIT_THING_IDS = Object.keys(UNIT_THINGS) as UnitThing[];
 
@@ -34,6 +35,8 @@ export type LengthProblem =
 	| { type: 'palmos'; thing: LongThing; size: number; widths: [number, number]; ask: 'more' | 'less' }
 	/** A thing on the ruler from `start` cm, `length` cm long: how long is it? `start` is 0 except on harder Steps. */
 	| { type: 'read'; thing: LongThing; start: number; length: number }
+	/** Before measuring: how long do you think it is? Any estimate within `tolerance` is accepted; the next Step measures it. */
+	| { type: 'estimate'; thing: LongThing; length: number }
 	/** Draw a line of `cm` cm from the 0: at which number does it end? */
 	| { type: 'draw'; cm: number }
 	/** 1 m is 100 cm: how many cm in 1 m (`have` 0), or how many cm are missing to 1 m. */
@@ -52,6 +55,7 @@ export const LENGTH_MISTAKES = [
 	'ruler:cm-m-swapped',
 	'ruler:strips-not-cm',
 	'ruler:sum-for-diff',
+	'ruler:estimate-far',
 	'ruler:unknown'
 ] as const;
 export type LengthMistake = (typeof LENGTH_MISTAKES)[number];
@@ -67,6 +71,7 @@ export function answerOfLength(p: LengthProblem): number {
 		case 'palmos':
 			return palmoIndex(p);
 		case 'read':
+		case 'estimate':
 			return p.length;
 		case 'draw':
 			return p.cm;
@@ -79,11 +84,15 @@ export function answerOfLength(p: LengthProblem): number {
 	}
 }
 
-export const isCorrectLength = (p: LengthProblem, answer: number) => answer === answerOfLength(p);
+/** How far an estimate may be from the true length: about a third, at least 2 cm. */
+export const tolerance = (length: number) => Math.max(2, Math.round(length * 0.3));
+
+export const isCorrectLength = (p: LengthProblem, answer: number) =>
+	p.type === 'estimate' ? Math.abs(answer - p.length) <= tolerance(p.length) : answer === answerOfLength(p);
 
 export function diagnoseLength(p: LengthProblem, answer: number): LengthMistake {
 	const c = answerOfLength(p);
-	if (answer === c) return 'ruler:unknown';
+	if (isCorrectLength(p, answer)) return 'ruler:unknown';
 	switch (p.type) {
 		case 'palmos':
 			return answer === 1 - c ? 'ruler:more-units-bigger' : 'ruler:unknown';
@@ -95,8 +104,11 @@ export function diagnoseLength(p: LengthProblem, answer: number): LengthMistake 
 			if (p.start === 0 && answer === p.length - 1) return 'ruler:from-one';
 			return 'ruler:unknown';
 		}
+		case 'estimate':
+			return 'ruler:estimate-far';
 		case 'draw':
-			return answer === p.cm + 1 ? 'ruler:from-one' : 'ruler:unknown';
+			if (answer === p.cm + 1) return 'ruler:from-one';
+			return answer === p.cm - 1 ? 'ruler:counted-ticks' : 'ruler:unknown';
 		case 'metre':
 			if (answer * 10 === c) return 'ruler:strips-not-cm';
 			if (p.have === 0 && answer === 1) return 'ruler:cm-m-swapped';
@@ -133,6 +145,12 @@ export function generateRead(seed: number, shifted = false, max = RULER_CM): Ext
 	if (!shifted) return { type: 'read', thing, start: 0, length: between(r, 4, max) };
 	const start = r() < 0.3 ? 1 : between(r, 2, 6);
 	return { type: 'read', thing, start, length: between(r, 3, Math.min(max, RULER_CM - start)) };
+}
+
+/** The same thing and length as `generateRead(seed)`, to estimate before measuring it. */
+export function generateEstimate(seed: number): Extract<LengthProblem, { type: 'estimate' }> {
+	const { thing, length } = generateRead(seed);
+	return { type: 'estimate', thing, length };
 }
 
 export function generateDraw(seed: number): Extract<LengthProblem, { type: 'draw' }> {
