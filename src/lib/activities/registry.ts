@@ -20,6 +20,7 @@ import { problemsEntry } from './problems';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
+import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
 import { solidsEntry } from './solids';
@@ -38,6 +39,7 @@ export const ACTIVITIES = {
 	lines: linesEntry,
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
+	polygons: polygonsEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
