@@ -130,7 +130,15 @@ _Avoid_: Friends of ten, complements
 A side is a straight edge of a flat shape; a vertex is a corner where two sides meet (children call it a pico). A polygon has as many vertices as sides; a circle and an oval have none.
 _Avoid_: Edge, corner, esquina (for the vertex)
 
-**Odd one out** (UI: ¿Cuál es distinta?):
+**Solid** (UI: cuerpo geométrico, cuerpo):
+A 3D shape you can hold: cube, prism, pyramid, cylinder, cone, sphere. Drawn in an oblique view with hidden edges dashed. A cube is a prism. Not a flat shape: a cube is not a square.
+_Avoid_: Figura (for a solid), 3D figure
+
+**Face / curved surface** (UI: cara / superficie curva):
+A face is a flat surface of a Solid; a curved surface is not a face. A cylinder has 2 faces (circles) and 1 curved surface; a sphere has no faces. A Solid rolls when it has a curved surface. Counting faces, edges and vertices is G12.
+_Avoid_: Cara curva
+
+**Odd one out** (UI: ¿Cuál es distinta? / ¿Cuál es distinto? for Solids):
 Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
 _Avoid_: Intruder
 
