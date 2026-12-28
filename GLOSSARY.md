@@ -342,3 +342,7 @@ _Avoid_: Multi-step, compound problem
 **Hidden question** (UI: pregunta escondida):
 In a Two-step problem, what step 1 finds: the question the story does not ask but that must be answered first.
 _Avoid_: Sub-question, intermediate question
+
+**Equal groups** (UI: grupos iguales):
+Groups with the same number of items each (X1). `a × b`, read «a por b», always means a groups of b («4 × 3» = 4 grupos de 3 = 3 + 3 + 3 + 3 = «4 veces 3»); in an array, a rows of b (filas). Order never makes a product wrong: 4 × 3 = 3 × 4, shown by turning the same array. Groups that are not equal are only ever shown clearly unequal (one group off by 2 or more).
+_Avoid_: Sets, lots of, «multiplicado por» as the main reading
