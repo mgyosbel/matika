@@ -17,3 +17,11 @@ export function sketchLine(x1: number, y1: number, x2: number, y2: number, opts:
 export function sketchCircle(cx: number, cy: number, d: number, opts: Options = {}): SketchPath[] {
 	return gen.toPaths(gen.circle(cx, cy, d, { roughness: 1, ...opts }));
 }
+
+export function sketchPolygon(points: [number, number][], opts: Options = {}): SketchPath[] {
+	return gen.toPaths(gen.polygon(points, { roughness: 1.1, ...opts }));
+}
+
+export function sketchEllipse(cx: number, cy: number, w: number, h: number, opts: Options = {}): SketchPath[] {
+	return gen.toPaths(gen.ellipse(cx, cy, w, h, { roughness: 1, ...opts }));
+}
