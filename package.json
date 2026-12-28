@@ -10,6 +10,7 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"test": "vitest run",
 		"test:offline": "node scripts/offline-check.mjs",
+		"test:layout": "node scripts/layout-check.mjs",
 		"icons": "node scripts/icons.mjs"
 	},
 	"devDependencies": {
