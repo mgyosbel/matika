@@ -32,7 +32,7 @@
 {/snippet}
 
 <div class="practice">
-	<div class="picture">
+	<div class={['picture', { told: p.type === 'story' }]}>
 		{#if p.type === 'story'}<p class="story">{storyText(p)}</p>{/if}
 		{#if support === 'guided'}<Balance {left} {right} hole={reveal && !tf ? c : null} />{/if}
 		{#if showEquation}
@@ -70,6 +70,10 @@
 		flex: 1 1 18rem;
 		min-width: 0;
 		max-width: 36rem;
+	}
+	/* A story's text takes room: a smaller balanza. */
+	.told :global(.balance) {
+		max-height: 32cqb;
 	}
 	.story {
 		margin: 0;

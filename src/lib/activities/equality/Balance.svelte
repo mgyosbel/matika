@@ -101,7 +101,7 @@
 		display: block;
 		width: min(100%, 30rem);
 		height: auto;
-		max-height: 38vh;
+		max-height: 55cqb;
 		overflow: visible;
 	}
 	.label {
