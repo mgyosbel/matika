@@ -102,6 +102,14 @@ _Avoid_: Frequency table, chart
 What a Tally table records: its categories (each a name with a hand-drawn icon) and how to ask about them. Code-only word; a Survey is not a Topic.
 _Avoid_: Topic, dataset
 
+**Pictogram** (UI: pictograma):
+A Survey drawn as rows of icons, one row per category. Its key (UI: «Cada dibujo vale 2») says what one icon is worth: 1 or 2. When 1 icon = 2, an odd count ends with half an icon, worth 1.
+_Avoid_: Picture graph, icon chart
+
+**Bar chart** (UI: gráfico de barras):
+A Survey drawn as vertical bars on a squared grid. The axis starts at 0 with a gridline at every 1, numbered on every line or every other line. Each bar has its icon and name underneath, never colour alone.
+_Avoid_: Histogram, column graph
+
 **Number line** (UI: recta numérica):
 A line with evenly spaced ticks, numbers growing to the right; each tick is a rayita.
 _Avoid_: Ruler, scale

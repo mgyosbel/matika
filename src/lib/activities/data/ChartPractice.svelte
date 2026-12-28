@@ -116,6 +116,9 @@
 		text-align: center;
 		max-width: 21rem;
 	}
+	.compact .ask {
+		font-size: 1.15rem;
+	}
 	.ask.wide {
 		max-width: none;
 	}
@@ -126,6 +129,13 @@
 		gap: 0.6rem;
 	}
 	@container (max-width: 600px) {
+		.built {
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		.build {
+			flex-direction: row;
+		}
 		.options {
 			flex-direction: row;
 			flex-wrap: wrap;

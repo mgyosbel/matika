@@ -163,10 +163,50 @@
 	.compact td {
 		padding: 0.1rem 0.3rem;
 	}
+	/* Phone portrait: a long name goes onto two lines, so seven icons still fit. */
+	@container (max-width: 480px) {
+		.name {
+			white-space: normal;
+			line-height: 1.1;
+		}
+		th,
+		td {
+			padding: 0.1rem 0.25rem;
+		}
+	}
+	/* Phone landscape: no title, smaller pictures, so the question and the answer stay on screen. */
 	@media (max-height: 500px) {
 		.pict {
-			font-size: 1rem;
-			padding: 0.3rem 0.5rem;
+			font-size: 0.9rem;
+			padding: 0.2rem 0.4rem;
+		}
+		figcaption {
+			display: none;
+		}
+		.pic,
+		.pic :global(svg) {
+			width: 1.1rem !important;
+			height: 1.1rem !important;
+		}
+		.pic.half {
+			width: 0.55rem !important;
+		}
+		.label {
+			font-size: 0.7rem;
+		}
+		.icons {
+			min-height: 1.2rem;
+		}
+		.name :global(svg) {
+			width: 1.2rem !important;
+			height: 1.2rem !important;
+		}
+		th,
+		td {
+			padding: 0 0.3rem;
+		}
+		.key {
+			margin-top: 0.1rem;
 		}
 		th,
 		td {

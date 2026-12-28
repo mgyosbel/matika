@@ -135,7 +135,7 @@
 		width: min(100%, 22rem, calc(clamp(11rem, 36vh, 20rem) * var(--ar)));
 	}
 	.compact svg {
-		width: min(100%, 20rem, calc(clamp(10rem, 30vh, 16rem) * var(--ar)));
+		width: min(100%, 20rem, calc(clamp(9rem, 27vh, 15rem) * var(--ar)));
 	}
 	.gridline {
 		stroke: var(--grid);
@@ -172,11 +172,11 @@
 	}
 	@media (max-height: 500px) {
 		figcaption {
-			font-size: 0.95rem;
+			display: none;
 		}
 		svg,
 		.compact svg {
-			width: min(100%, calc(48vh * var(--ar)));
+			width: min(100%, calc(32vh * var(--ar)));
 		}
 	}
 </style>
