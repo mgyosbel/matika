@@ -10,7 +10,8 @@ describe('skillTree', () => {
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.statuses.s6).toBe('in-progress');
 		expect(map.statuses.s7a).toBe('locked');
-		expect(map.next).toEqual({ kind: 'lesson', unitId: 's6', lessonId: 's6-l1' });
+		// N1 comes first in the tree, so Continue starts there.
+		expect(map.next).toEqual({ kind: 'lesson', unitId: 'n1', lessonId: 'n1-l1' });
 	});
 
 	it("opens S7a when the Parent unlocks it by hand, for that Learner only", async () => {
