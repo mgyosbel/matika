@@ -45,7 +45,10 @@ export type CompareMistake = (typeof COMPARE_MISTAKES)[number];
 
 export const signOf = (a: number, b: number) => (a > b ? GT : a < b ? LT : EQ);
 
-/** Item positions (0-based) tapped in order, as one number of 1-based digits: [2, 0, 1] → 312. */
+/**
+ * Item positions (0-based) tapped in order, as one number of 1-based digits: [2, 0, 1] → 312.
+ * An order answer is these positions, not the numbers: decode it with decodeOrder before showing it.
+ */
 export const encodeOrder = (positions: number[]) => Number(positions.map((i) => i + 1).join(''));
 
 /** The positions an order answer taps, or null when it is not a full order of `size` items. */

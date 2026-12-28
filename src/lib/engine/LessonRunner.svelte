@@ -227,6 +227,20 @@
 		font-size: 6rem;
 		animation: pop 0.6s cubic-bezier(0.3, 1.8, 0.5, 1);
 	}
+	/* Short landscape phones: tighter spacing so a Step's question and controls fit without scrolling. */
+	@media (max-height: 500px) {
+		.runner {
+			padding-block: 0.4rem;
+			gap: 0.4rem;
+		}
+		.prompt {
+			margin: 0;
+			line-height: 1.25;
+		}
+		.footer {
+			min-height: 0;
+		}
+	}
 	@keyframes pop {
 		from {
 			transform: scale(0) rotate(-30deg);

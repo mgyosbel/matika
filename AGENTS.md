@@ -23,6 +23,7 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 - Tablet landscape is the primary target; phones (390 px wide portrait and landscape) must work too, with no sideways overflow.
 - The Lesson stage and the Reto page are inline-size containers. Widgets size themselves with CSS: `cqi` units, `clamp()`, `flex-wrap` (the picture and the Keypad wrap to stack on a phone) and SVG `viewBox` scaling. Don't measure the screen in JS.
 - Tap targets stay 44 px or larger. Pad small pictures (cubes, rods) out to 44 px buttons. The only exception is the full Hundred chart on a phone, where the ten cells must fit.
+- At all four sizes below, a Step's question and its answer controls (including Comprobar) must be visible together without scrolling.
 - Before merging layout changes, check screenshots at 390×844, 844×390, 1024×700 and 1280×800.
 
 ## Workflow: issue → worktree → PR → review → merge

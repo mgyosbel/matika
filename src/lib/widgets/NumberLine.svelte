@@ -48,7 +48,7 @@
 			<text x={x(from + i * step)} y={Y + 46}>{from + i * step}</text>
 		{/if}
 	{/each}
-	{#each marks as m, k (m)}
+	{#each marks as m, k (k)}
 		<Sketch paths={sketchCircle(x(m), Y, 14, { seed: m, stroke: 'var(--units)', fill: '#c3d6f7', fillStyle: 'solid' })} />
 		<text class="mark" x={x(m)} y={markY(k) + 6}>{m}</text>
 	{/each}

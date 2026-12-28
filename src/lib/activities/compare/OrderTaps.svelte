@@ -9,13 +9,16 @@
 		items,
 		dir,
 		colored = false,
+		note,
 		answer = $bindable(null),
 		reveal = false,
 		locked = false
-	}: { items: number[]; dir: Dir; colored?: boolean; answer?: number | null; reveal?: boolean; locked?: boolean } = $props();
+	}: { items: number[]; dir: Dir; colored?: boolean; note?: string; answer?: number | null; reveal?: boolean; locked?: boolean } = $props();
 
 	let picked = $state<number[]>([]);
 	const slots = $derived(reveal ? sorted(items, dir) : picked);
+	/** < or > only once the order is known to be right (correct, or revealed); until then a neutral dot. */
+	const signed = $derived(reveal || locked);
 
 	$effect(() => {
 		answer = picked.length === items.length ? encodeOrder(picked) : null;
@@ -31,10 +34,10 @@
 {/snippet}
 
 <div class="order">
-	<p class="label">{dir === 'up' ? 'De menor a mayor' : 'De mayor a menor'}</p>
+	<p class="label">{note ? `${note} · ` : ''}{dir === 'up' ? 'De menor a mayor' : 'De mayor a menor'}</p>
 	<div class="slots">
 		{#each items as _, k (k)}
-			{#if k > 0}<span class="sign">{dir === 'up' ? '<' : '>'}</span>{/if}
+			{#if k > 0}<span class={['sign', { neutral: !signed }]}>{signed ? (dir === 'up' ? '<' : '>') : '·'}</span>{/if}
 			<span class={['slot', { filled: slots[k] !== undefined }]}>
 				{#if slots[k] !== undefined}{@render num(items[slots[k]])}{/if}
 			</span>
@@ -45,8 +48,8 @@
 			{#each items as n, i (i)}
 				<button class="btn choice" disabled={picked.includes(i)} onclick={() => tap(i)}>{@render num(n)}</button>
 			{/each}
+			<button class="btn clear" disabled={picked.length === 0} onclick={() => (picked = [])}>Borrar</button>
 		</div>
-		<button class="btn clear" disabled={picked.length === 0} onclick={() => (picked = [])}>Borrar</button>
 	{/if}
 </div>
 
@@ -55,12 +58,12 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1rem;
+		gap: clamp(0.3rem, 1.5vh, 1rem);
 		max-width: 100%;
 	}
 	.label {
 		margin: 0;
-		font-size: 1.3rem;
+		font-size: min(1.3rem, 5.5vh);
 	}
 	.slots {
 		display: flex;
@@ -72,8 +75,8 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: clamp(44px, 14cqi, 4.5rem);
-		height: clamp(44px, 14cqi, 4.5rem);
+		width: clamp(44px, min(14cqi, 11vh), 4.5rem);
+		height: clamp(44px, min(14cqi, 11vh), 4.5rem);
 		border: 3px dashed var(--pencil);
 		border-radius: 0.6rem;
 		font-family: var(--digits);
@@ -85,28 +88,35 @@
 		border-color: var(--ink);
 		background: #fff;
 	}
+	.sign.neutral {
+		color: var(--pencil);
+	}
 	.sign {
 		font-family: var(--digits);
 		font-size: clamp(1.4rem, 6cqi, 2rem);
+		line-height: 1;
 		font-weight: 700;
 	}
 	.choices {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.75rem;
+		align-items: center;
+		gap: 0.6rem;
 	}
 	.choice {
 		font-family: var(--digits);
-		font-size: 2rem;
-		min-width: 3.5em;
+		font-size: clamp(1.4rem, min(6cqi, 8vh), 2rem);
+		min-width: 3em;
 		min-height: 44px;
+		padding-block: 0;
 	}
 	.choice:disabled {
 		opacity: 0.3;
 	}
 	.clear {
 		min-height: 44px;
+		padding-block: 0;
 		font-size: 1.2rem;
 	}
 	.tens {

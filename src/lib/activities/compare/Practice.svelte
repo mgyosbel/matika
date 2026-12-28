@@ -39,29 +39,27 @@
 <div class={['practice', { compact }]}>
 	{#if p.type === 'compare'}
 		<div class="picture">
-			{#if p.show === 'blocks'}
-				<div class="pair">
-					{#each [p.a, p.b] as n, i (i)}
-						<div class="side">
+			<div class={['pair', { blocks: p.show === 'blocks' }]}>
+				{#each [p.a, p.b] as n, i (i)}
+					{#if i === 1}
+						{#if p.signs}<span class={['box', { picked: answer !== null }]}>{reveal ? SIGNS[c] : answer === null ? '?' : SIGNS[answer]}</span>{:else}<span class="vs">y</span>{/if}
+					{/if}
+					<div class="side">
+						{#if p.show === 'blocks'}
 							<PlaceBlocks tens={tu(n)[0]} units={tu(n)[1]} labels={guided || reveal} compact />
-						</div>
-					{/each}
-				</div>
-			{/if}
-			<p class="big">
-				{@render num(p.a)}
-				{#if p.signs}<span class={['box', { picked: answer !== null }]}>{reveal ? SIGNS[c] : answer === null ? '?' : SIGNS[answer]}</span>{:else}<span class="vs">y</span>{/if}
-				{@render num(p.b)}
-			</p>
+						{/if}
+						<span class="num">{@render num(n)}</span>
+					</div>
+				{/each}
+			</div>
 			<p class="ask">{p.signs ? '¿Qué signo va en medio?' : '¿Cuál es mayor?'}</p>
+			{#if note}<p class="note">{note}</p>{/if}
 		</div>
 		<div class="choose">
-			{#if note}<p class="note">{note}</p>{/if}
 			<MultipleChoice options={compareOptions(p, guided)} bind:answer {locked} />
 		</div>
 	{:else if p.type === 'order'}
-		{#if note}<p class="note">{note}</p>{/if}
-		<OrderTaps items={p.items} dir={p.dir} colored={guided} {reveal} {locked} bind:answer />
+		<OrderTaps {note} items={p.items} dir={p.dir} colored={guided} {reveal} {locked} bind:answer />
 	{:else}
 		<div class="picture">
 			{#if p.type === 'line'}
@@ -71,19 +69,19 @@
 				{#if guided}
 					<NumberLine from={lineStart(Math.min(p.n, c), Math.max(p.n, c))} step={1} labels="ends" hole={c - lineStart(Math.min(p.n, c), Math.max(p.n, c))} {reveal} marks={[p.n]} />
 				{:else}
-					<NumberTiles items={p.dir === 'after' ? [p.n, hole] : [hole, p.n]} />
+					<div class="tiles"><NumberTiles items={p.dir === 'after' ? [p.n, hole] : [hole, p.n]} /></div>
 				{/if}
 				<p class="ask">¿Qué número va justo <b>{p.dir === 'after' ? 'después' : 'antes'}</b> del {p.n}?</p>
 			{:else}
 				{#if guided}
 					<NumberLine from={lineStart(p.a, p.a + 2)} step={1} labels="ends" hole={c - lineStart(p.a, p.a + 2)} {reveal} marks={[p.a, p.a + 2]} />
 				{:else}
-					<NumberTiles items={[p.a, hole, p.a + 2]} />
+					<div class="tiles"><NumberTiles items={[p.a, hole, p.a + 2]} /></div>
 				{/if}
 				<p class="ask">¿Qué número va <b>entre</b> el {p.a} y el {p.a + 2}?</p>
 			{/if}
 		</div>
-		<NumberEntry {note} text="" maxLength={2} bind:answer {locked} />
+		<NumberEntry {note} text="? =" maxLength={2} bind:answer {locked} />
 	{/if}
 </div>
 
@@ -93,8 +91,8 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 1.5rem 2rem;
-		max-width: 100%;
+		gap: clamp(0.5rem, 3vh, 1.5rem) clamp(0.75rem, 2.5cqi, 2rem);
+		width: 100%;
 	}
 	.practice.compact {
 		column-gap: 1rem;
@@ -103,37 +101,55 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1rem;
+		gap: clamp(0.4rem, 2vh, 1rem);
+		flex: 1 1 10rem;
 		min-width: 0;
-		width: min(100%, 40rem);
+		max-width: 40rem;
 	}
 	.pair {
 		display: flex;
-		align-items: flex-end;
+		align-items: center;
 		justify-content: center;
-		gap: 1rem;
+		gap: clamp(0.5rem, 3cqi, 1.5rem);
 		width: 100%;
 	}
+	.pair.blocks {
+		align-items: flex-end;
+	}
 	.side {
-		flex: 1 1 0;
+		flex: 0 1 auto;
 		display: flex;
-		justify-content: center;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
 		min-width: 0;
+	}
+	.blocks .side {
+		flex: 1 1 0;
+	}
+	/* Blocks scale with the stage's width and the screen's height. */
+	.side :global(svg) {
+		max-height: clamp(3rem, min(20cqi, 18vh), 9rem);
+	}
+	.side :global(.place-blocks) {
+		gap: 0.3rem;
+	}
+	.side :global(.count) {
+		font-size: clamp(0.9rem, 2.6cqi, 1.15rem);
+	}
+	.num {
+		font-family: var(--digits);
+		font-size: clamp(2.4rem, min(12cqi, 16vh), 5rem);
+		font-weight: 700;
+		line-height: 1;
+	}
+	.blocks .num {
+		font-size: clamp(2rem, min(7cqi, 9vh), 3rem);
 	}
 	.ask {
 		margin: 0;
-		font-size: 1.4rem;
+		font-size: min(1.4rem, 5.5vh, 6cqi);
 		text-align: center;
-	}
-	.big {
-		margin: 0;
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		font-family: var(--digits);
-		font-size: clamp(3rem, 14cqi, 5rem);
-		font-weight: 700;
-		line-height: 1;
 	}
 	.box {
 		display: inline-flex;
@@ -141,6 +157,9 @@
 		justify-content: center;
 		width: 1.2em;
 		height: 1.2em;
+		font-family: var(--digits);
+		font-size: clamp(2rem, min(8cqi, 10vh), 3.4rem);
+		font-weight: 700;
 		border: 3px dashed var(--warn);
 		border-radius: 0.3em;
 		color: var(--warn);
@@ -152,7 +171,7 @@
 	}
 	.vs {
 		font-family: var(--hand);
-		font-size: 0.5em;
+		font-size: 1.6rem;
 		color: var(--pencil);
 	}
 	.choose {
@@ -174,7 +193,22 @@
 	.units {
 		color: var(--units);
 	}
+	/* Tiles size themselves to the picture, not the whole stage, so they stay in one row beside the Keypad. */
+	.tiles {
+		container-type: inline-size;
+		width: 100%;
+	}
+	.compact .choose :global(.choices) {
+		flex-direction: row;
+	}
+	.choose :global(.choices) {
+		flex-direction: column;
+		gap: 0.5rem;
+	}
 	.practice :global(.choice) {
+		min-width: 3.5em;
 		min-height: 44px;
+		padding-block: 0.1rem;
+		font-size: clamp(1.3rem, min(5cqi, 7vh), 2rem);
 	}
 </style>

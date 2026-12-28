@@ -15,9 +15,22 @@
 		grid-template-columns: repeat(3, 64px);
 		gap: 10px;
 	}
+	/* Short landscape phones: two rows of six keys. */
+	@media (max-height: 500px) {
+		.pad {
+			grid-template-columns: repeat(6, 48px);
+			gap: 6px;
+		}
+		.key {
+			height: 48px;
+			padding: 0;
+		}
+	}
 	.key {
 		font-family: var(--digits);
 		font-size: 1.6rem;
-		padding: 0.2rem 0;
+		padding: 0;
+		/* Shorter keys on narrow phones (never below 48px), so the Keypad and Comprobar fit. */
+		height: clamp(48px, 13cqi, 64px);
 	}
 </style>

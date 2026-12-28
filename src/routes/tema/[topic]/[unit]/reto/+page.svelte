@@ -88,6 +88,23 @@
 	.count {
 		opacity: 0.7;
 	}
+	/* Tight vertical spacing, so a problem and Siguiente fit on screen without scrolling. */
+	h1 {
+		font-size: clamp(1.4rem, 6cqi, 2rem);
+		margin: 0;
+	}
+	main > p {
+		margin: 0;
+	}
+	@media (max-height: 500px) {
+		main {
+			padding-block: 0.4rem;
+			gap: 0.3rem;
+		}
+		h1 {
+			font-size: 1.3rem;
+		}
+	}
 	.result {
 		display: flex;
 		flex-direction: column;

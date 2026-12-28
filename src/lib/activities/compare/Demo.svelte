@@ -13,13 +13,14 @@
 	{#if widget.type === 'pair'}
 		<div class="pair">
 			{#each [widget.a, widget.b] as n, i (i)}
+				{#if i === 1}<span class="mid">{widget.signs ? SIGNS[signOf(widget.a, widget.b)] : 'y'}</span>{/if}
 				<div class="side">
 					<PlaceBlocks tens={tu(n)[0]} units={tu(n)[1]} compact />
+					<span class="num">{n}</span>
 				</div>
 			{/each}
 		</div>
 		{#if widget.signs}
-			<p class="big">{widget.a} <span class="sign">{SIGNS[signOf(widget.a, widget.b)]}</span> {widget.b}</p>
 			<p class="say">{signSentence(widget.a, widget.b, signOf(widget.a, widget.b))}</p>
 		{:else}
 			<p class="say">El mayor es el <b>{Math.max(widget.a, widget.b)}</b>.</p>
@@ -41,12 +42,12 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.75rem;
+		gap: clamp(0.3rem, 1.5vh, 0.75rem);
 		width: 100%;
 	}
 	.pair {
 		display: flex;
-		align-items: flex-end;
+		align-items: center;
 		justify-content: center;
 		gap: 1rem;
 		width: min(100%, 40rem);
@@ -54,8 +55,29 @@
 	.side {
 		flex: 1 1 0;
 		display: flex;
-		justify-content: center;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
 		min-width: 0;
+	}
+	.side :global(svg) {
+		max-height: clamp(2rem, min(20cqi, 11vh), 9rem);
+	}
+	.side :global(.place-blocks) {
+		gap: 0.3rem;
+	}
+	.side :global(.count) {
+		font-size: clamp(0.9rem, 2.6cqi, 1.15rem);
+	}
+	.num,
+	.mid {
+		font-family: var(--digits);
+		font-size: clamp(1.6rem, min(7cqi, 8vh), 3rem);
+		font-weight: 700;
+		line-height: 1;
+	}
+	.mid {
+		color: var(--warn);
 	}
 	.big {
 		margin: 0;
@@ -65,12 +87,9 @@
 		line-height: 1;
 		text-align: center;
 	}
-	.sign {
-		color: var(--warn);
-	}
 	.say {
 		margin: 0;
-		font-size: 1.6rem;
+		font-size: clamp(1.1rem, min(5cqi, 6vh), 1.6rem);
 		text-align: center;
 	}
 	.say::first-letter {

@@ -38,14 +38,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 1.5rem 2rem;
+		gap: clamp(0.5rem, 3cqi, 1.5rem) 2rem;
 		align-items: center;
 	}
 	.card {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1rem;
+		gap: clamp(0.4rem, 2cqi, 1rem);
 	}
 	.note {
 		color: var(--pencil);
@@ -56,6 +56,15 @@
 		font-size: clamp(1.5rem, 8.5cqi, 3rem);
 		font-weight: 700;
 		white-space: nowrap;
+	}
+	/* Short landscape phones: a smaller sum so the card sits beside the two-row Keypad. */
+	@media (max-height: 500px) {
+		.paper {
+			gap: 0.5rem 1rem;
+		}
+		.sum {
+			font-size: 1.6rem;
+		}
 	}
 	.box {
 		display: inline-block;
