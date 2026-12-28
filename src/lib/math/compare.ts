@@ -19,6 +19,11 @@ export type CompareProblem =
 	/** The number between a and a + 2. */
 	| { type: 'between'; a: number };
 
+const tensOf = (n: number) => Math.floor(n / 10);
+
+/** Where a number line of 10 ones starts so it shows lo to hi (at most 10 apart): at a ten when it can. */
+export const lineStart = (lo: number, hi: number) => (hi > tensOf(lo) * 10 + 10 ? hi - 10 : tensOf(lo) * 10);
+
 /** Multiple-choice answers for compare problems, mapped to numbers. */
 export const GT = 0;
 export const LT = 1;
@@ -39,8 +44,6 @@ export const COMPARE_MISTAKES = [
 export type CompareMistake = (typeof COMPARE_MISTAKES)[number];
 
 export const signOf = (a: number, b: number) => (a > b ? GT : a < b ? LT : EQ);
-
-const tensOf = (n: number) => Math.floor(n / 10);
 
 /** Item positions (0-based) tapped in order, as one number of 1-based digits: [2, 0, 1] → 312. */
 export const encodeOrder = (positions: number[]) => Number(positions.map((i) => i + 1).join(''));

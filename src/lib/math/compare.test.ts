@@ -12,6 +12,7 @@ import {
 	generateNeighbour,
 	generateOrder,
 	GT,
+	lineStart,
 	LT,
 	signOf,
 	sorted,
@@ -163,6 +164,14 @@ describe('generators', () => {
 			expect(b.a).toBeGreaterThanOrEqual(10);
 			expect(b.a + 2).toBeLessThanOrEqual(99);
 		}
+	});
+});
+
+describe('lineStart', () => {
+	it('starts at a ten unless the numbers cross into the next one', () => {
+		expect(lineStart(45, 46)).toBe(40);
+		expect(lineStart(39, 40)).toBe(30);
+		expect(lineStart(19, 21)).toBe(11);
 	});
 });
 
