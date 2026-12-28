@@ -2,7 +2,8 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1; pictograms and bar charts, E2) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4) and the scenes of Posición y orientación (G1) use them.
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4), the scenes of Posición y orientación (G1) and the pictures folded in Simetría (G5) use them. The G5 pictures use only absolute
+ * M, L, C and Z commands, so their symmetry can be checked from the drawing itself.
  */
 
 export const ICON_IDS = [
@@ -46,6 +47,12 @@ export const ICON_IDS = [
 	'cebra',
 	'escalera',
 	'tijeras',
+	'mariposa',
+	'hoja',
+	'cara',
+	'letra-a',
+	'letra-f',
+	'letra-l',
 	'perro',
 	'arbol',
 	'nino'
@@ -67,6 +74,18 @@ const cloud = (up = 0) => {
 	const y = (n: number) => n - up;
 	return `M22 ${y(66)} C8 ${y(66)} 8 ${y(46)} 22 ${y(46)} C22 ${y(30)} 42 ${y(26)} 50 ${y(36)} C56 ${y(24)} 78 ${y(26)} 78 ${y(44)} C92 ${y(44)} 94 ${y(66)} 80 ${y(66)} Z`;
 };
+
+/** An ellipse at (x, y) from four absolute curves. */
+const ell = (x: number, y: number, rx: number, ry: number) => {
+	const [kx, ky] = [rx * 0.55, ry * 0.55];
+	return `M${x - rx} ${y} C${x - rx} ${y - ky} ${x - kx} ${y - ry} ${x} ${y - ry} C${x + kx} ${y - ry} ${x + rx} ${y - ky} ${x + rx} ${y} C${x + rx} ${y + ky} ${x + kx} ${y + ry} ${x} ${y + ry} C${x - kx} ${y + ry} ${x - rx} ${y + ky} ${x - rx} ${y} Z`;
+};
+/** Absolute path data reflected across the upright middle line x = 50. */
+const mirror = (d: string) => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${100 - Number(x)} ${y}`);
+const both = (d: string, fill?: string, solid?: boolean): IconPart[] => [
+	{ d, fill, solid },
+	{ d: mirror(d), fill, solid }
+];
 
 export const ICONS: Record<IconId, IconPart[]> = {
 	manzana: [
@@ -289,6 +308,29 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: `${oval(18, 70, 12, 9)} ${oval(18, 30, 12, 9)}`, fill: '#d62828' },
 		{ d: dot(36, 50, 3), fill: INK, solid: true }
 	],
+	mariposa: [
+		...both('M46 40 C30 8 6 12 10 34 C12 48 30 52 46 50 Z', '#f08a24'),
+		...both('M46 56 C28 58 14 70 22 84 C30 94 42 84 46 66 Z', '#f5b301'),
+		...both('M48 24 C44 14 40 10 34 8'),
+		{ d: ell(50, 54, 5, 30), fill: '#5a3a1a', solid: true }
+	],
+	hoja: [
+		{ d: 'M50 8 C78 24 82 62 50 84 C18 62 22 24 50 8 Z', fill: '#2e9e48' },
+		{ d: 'M50 14 L50 96' },
+		...both('M50 40 L34 28'),
+		...both('M50 60 L32 48')
+	],
+	cara: [
+		{ d: ell(50, 50, 42, 42), fill: '#f5c99b', solid: true },
+		...both(ell(35, 40, 5, 5), 'var(--ink)', true),
+		{ d: 'M30 62 C40 76 60 76 70 62' }
+	],
+	'letra-a': [
+		{ d: 'M50 6 L84 94 L66 94 L58 72 L42 72 L34 94 L16 94 Z', fill: '#4a7bd0', solid: true },
+		{ d: 'M50 34 L56 56 L44 56 Z', fill: '#fff', solid: true }
+	],
+	'letra-f': [{ d: 'M24 6 L80 6 L80 24 L42 24 L42 42 L70 42 L70 58 L42 58 L42 94 L24 94 Z', fill: '#4a7bd0', solid: true }],
+	'letra-l': [{ d: 'M28 6 L46 6 L46 76 L78 76 L78 94 L28 94 Z', fill: '#4a7bd0', solid: true }],
 	perro: [
 		{ d: 'M22 30 C10 30 8 52 16 56 C22 52 24 40 22 30 Z M60 30 C72 30 74 52 66 56 C60 52 58 40 60 30 Z', fill: '#8a5a2b', solid: true },
 		{ d: 'M22 30 C22 18 60 18 60 30 L58 52 C54 62 28 62 24 52 Z', fill: '#e0a868', solid: true },
