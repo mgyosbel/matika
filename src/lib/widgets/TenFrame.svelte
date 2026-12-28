@@ -6,16 +6,18 @@
 
 	/**
 	 * One ten-frame (two rows of five) holding a blue objects then b orange ones; the rest stay empty.
-	 * With `counter`, tapping objects marks them and says the running count. Scales to its container.
+	 * The last `crossed` objects are crossed out (taken away). With `counter`, tapping objects that are not
+	 * crossed out marks them and says the running count. Scales to its container.
 	 */
 	let {
 		a,
 		b,
 		thing = 'canica',
+		crossed = 0,
 		counter = false,
 		locked = false,
 		ondone = () => {}
-	}: { a: number; b: number; thing?: Thing; counter?: boolean; locked?: boolean; ondone?: () => void } = $props();
+	}: { a: number; b: number; thing?: Thing; crossed?: number; counter?: boolean; locked?: boolean; ondone?: () => void } = $props();
 
 	const C = 100;
 	const W = C * 5 + 8;
@@ -40,13 +42,18 @@
 		...sketchLine(24, C / 2, C / 2 - 4, C - 24, { seed: i + 5, stroke: 'var(--good)', strokeWidth: 6 }),
 		...sketchLine(C / 2 - 4, C - 24, C - 20, 20, { seed: i + 6, stroke: 'var(--good)', strokeWidth: 6 })
 	];
+	const cross = (i: number) => [
+		...sketchLine(14, 14, C - 14, C - 14, { seed: i + 8, stroke: 'var(--warn)', strokeWidth: 7 }),
+		...sketchLine(C - 14, 14, 14, C - 14, { seed: i + 9, stroke: 'var(--warn)', strokeWidth: 7 })
+	];
+	const isCrossed = (i: number) => i >= a + b - crossed;
 	const at = (i: number) => `translate(${4 + (i % 5) * C} ${4 + Math.floor(i / 5) * C})`;
 
 	function tap(i: number) {
-		if (!counter || locked || marked[i]) return;
+		if (!counter || locked || marked[i] || isCrossed(i)) return;
 		marked[i] = true;
 		speak(String(total));
-		if (total === a + b) ondone();
+		if (total === a + b - crossed) ondone();
 	}
 </script>
 
@@ -54,16 +61,17 @@
 	<rect width={C} height={C} fill="transparent" />
 	<Sketch paths={object(i)} />
 	{#if marked[i]}<Sketch paths={tick(i)} />{/if}
+	{#if isCrossed(i)}<Sketch paths={cross(i)} />{/if}
 {/snippet}
 
 <div class="ten-frame">
-	<svg viewBox="0 0 {W} {H}" role="img" aria-label="{a} y {b}">
+	<svg viewBox="0 0 {W} {H}" role="img" aria-label={crossed ? `${a + b}, ${crossed} tachados` : `${a} y ${b}`}>
 		<Sketch paths={frame} />
 		{#each Array.from({ length: a + b }, (_, i) => i) as i (i)}
 			{#if counter}
 				<g
 					transform={at(i)}
-					class={{ tap: !locked }}
+					class={{ tap: !locked && !isCrossed(i) }}
 					role="button"
 					tabindex="0"
 					aria-label={thing}
