@@ -1,41 +1,61 @@
 <script lang="ts">
 	import { speak } from '$lib/theme/narration';
-	import { formatMoney, moneyWords, pieceName, total } from '$lib/math/money';
-	import type { MoneyDemo } from './activity';
-	import Piece from './Piece.svelte';
+	import { changeOf, countUp, formatMoney, isCoin, moneyWords, pieceName, total } from '$lib/math/money';
+	import { columnSteps, type MoneyDemo } from './activity';
+	import ColumnSum from './ColumnSum.svelte';
+	import MoneyLine from './MoneyLine.svelte';
+	import Purse from './Purse.svelte';
 
 	let { widget, ondone }: { widget: MoneyDemo; ondone: () => void } = $props();
 
 	let shown = $state(0);
 
-	const done = $derived(shown >= widget.values.length);
-	const upTo = $derived(widget.values.slice(0, shown));
-	const caption = $derived.by(() => {
+	const hops = $derived(widget.type === 'count-up' ? countUp(widget.price, widget.paid) : []);
+	const columns = $derived(widget.type === 'column' ? columnSteps(widget.price, widget.paid) : []);
+	const values = $derived(widget.type === 'pieces' || widget.type === 'count' ? widget.values : hops.map((h) => h.coin));
+	const length = $derived(widget.type === 'column' ? columns.length : values.length);
+	const done = $derived(shown >= length);
+	const upTo = $derived(values.slice(0, shown));
+
+	/** The caption, written and spoken: amounts in Spain's notation on screen, in words aloud. */
+	function say(money: (c: number) => string): string {
 		if (!shown) return '';
-		const v = widget.values[shown - 1];
-		if (widget.type === 'pieces') return `${v <= 200 ? 'Esta' : 'Este'} es ${v <= 200 ? 'una' : 'un'} ${pieceName(v)}.`;
-		return shown === 1 ? `${formatMoney(v)}.` : `Y ${formatMoney(v)}: ya van ${formatMoney(total(upTo))}.`;
-	});
-	const spoken = $derived.by(() => {
-		if (!shown) return '';
-		if (widget.type === 'pieces') return caption;
-		const v = widget.values[shown - 1];
-		return shown === 1 ? `${moneyWords(v)}.` : `Y ${moneyWords(v)}: ya van ${moneyWords(total(upTo))}.`;
-	});
+		const v = values[shown - 1];
+		switch (widget.type) {
+			case 'pieces':
+				return `${isCoin(v) ? 'Esta' : 'Este'} es ${isCoin(v) ? 'una' : 'un'} ${pieceName(v)}.`;
+			case 'count':
+				return shown === 1 ? `${money(v)}.` : `Y ${money(v)}: ya van ${money(total(upTo))}.`;
+			case 'count-up': {
+				const h = hops[shown - 1];
+				const step = `De ${money(h.to - h.coin)} a ${money(h.to)}: ${money(h.coin)}.`;
+				return done ? `${step} La vuelta es ${money(changeOf(widget.price, widget.paid))}.` : step;
+			}
+			case 'column':
+				return columns[shown - 1];
+		}
+	}
+	const caption = $derived(say(formatMoney));
+	const spoken = $derived(say(moneyWords));
 
 	function more() {
 		if (done) return;
 		shown += 1;
 		speak(spoken);
-		if (shown >= widget.values.length) ondone();
+		if (shown >= length) ondone();
 	}
 </script>
 
 <div class="col">
 	<div class="purse" aria-label="dinero">
-		{#each upTo as v, i (i)}
-			<Piece value={v} />
-		{/each}
+		{#if widget.type === 'count-up'}
+			<MoneyLine price={widget.price} paid={widget.paid} coins={upTo} />
+			<Purse values={upTo} label="la vuelta" />
+		{:else if widget.type === 'column'}
+			<ColumnSum price={widget.price} paid={widget.paid} {shown} />
+		{:else}
+			<Purse values={upTo} />
+		{/if}
 	</div>
 	<div class="side">
 		<p class="caption" aria-live="polite">{caption}</p>
@@ -45,7 +65,7 @@
 
 <style>
 	.col {
-		--coin: clamp(2.6rem, min(9cqi, 18cqb), 4.4rem);
+		--coin: clamp(2.75rem, min(9cqi, 18cqb), 4.4rem);
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
@@ -55,7 +75,7 @@
 	}
 	.purse {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
 		justify-content: center;
 		align-items: center;
 		gap: 0.4rem;

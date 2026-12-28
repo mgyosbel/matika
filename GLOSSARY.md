@@ -121,6 +121,9 @@ _Avoid_: Needle, arrow, big/little hand
 **Money** (UI: monedas, billetes, céntimos, euros):
 Euro coins (1, 2, 5, 10, 20 and 50 céntimos; 1 and 2 euros) and notes (5, 10, 20 and 50 euros), drawn by hand with their value printed on them. Coins differ by size, rim and printed value, never by colour alone. Amounts are written the Spain way (ADR 0001): «2,50 €», «1 €», and «50 céntimos» or «1 céntimo» under a euro. In code, every amount and every money answer is a whole number of céntimos. A *Monedero* is a purse of coins to compare. To make an amount, any combination of coins with the right total is correct.
 
+**Change** (UI: la vuelta):
+What a shopper gets back: the amount paid minus the price. M7 finds it by *counting up* (UI: contar desde el precio): from the price to the next round amount (10 céntimos, 50 céntimos, 1 €, 5 €…) and on to the amount paid, one coin or note per hop, drawn on an empty number line. Without zeros to cross it is also a subtraction in columns: whole euros when both amounts are whole, céntimos under céntimos otherwise. To pay a price, any exact payment is correct; only where *the fewest pieces* (UI: las menos monedas y billetes) are asked must the count be the optimum, found by search. On paying and change problems the money answer is the pieces tapped.
+
 **Number line** (UI: recta numérica):
 A line with evenly spaced ticks, numbers growing to the right; each tick is a rayita.
 _Avoid_: Ruler, scale
