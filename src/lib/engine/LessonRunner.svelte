@@ -6,6 +6,7 @@
 	import type { ActivityView } from './view';
 	import { speak } from '$lib/theme/narration';
 	import { chime } from '$lib/theme/sound';
+	import Fit from '$lib/theme/Fit.svelte';
 	import TopBar from '$lib/theme/TopBar.svelte';
 
 	let {
@@ -115,7 +116,7 @@
 			<button class="speak" onclick={() => speak(step.text)} aria-label="escuchar">🔊</button>
 		</p>
 
-		<div class="stage">
+		<Fit>
 			{#key index}
 				{#if step.kind === 'explore'}
 					{#if step.widget !== undefined}
@@ -132,7 +133,7 @@
 					/>
 				{/if}
 			{/key}
-		</div>
+		</Fit>
 
 		<div class="footer">
 			{#if guide}
@@ -158,7 +159,9 @@
 		max-width: 1000px;
 		margin: 0 auto;
 		padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
-		min-height: 100vh;
+		/* One screen: the Step's question, Widget and button never need scrolling (AGENTS.md, Layout). */
+		height: 100vh;
+		height: 100dvh;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
@@ -175,14 +178,6 @@
 		min-width: 44px;
 		min-height: 44px;
 		vertical-align: middle;
-	}
-	.stage {
-		/* Widgets size themselves to this with cqi units and flex-wrap (see AGENTS.md, Layout). */
-		container-type: inline-size;
-		flex: 1;
-		display: flex;
-		align-items: center;
-		justify-content: center;
 	}
 	.footer {
 		display: flex;
@@ -239,6 +234,73 @@
 		}
 		.footer {
 			min-height: 0;
+		}
+	}
+	/* Landscape: the feedback and button sit in a column beside the Widget, which gets their height. */
+	@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
+		.runner {
+			display: grid;
+			grid-template: 'top top' auto 'prompt prompt' auto 'stage footer' minmax(0, 1fr) / minmax(0, 1fr) 9rem;
+			column-gap: 1rem;
+		}
+		.runner > :global(.top-bar) {
+			grid-area: top;
+		}
+		.prompt {
+			grid-area: prompt;
+		}
+		.runner > :global(.fit) {
+			grid-area: stage;
+		}
+		.footer {
+			grid-area: footer;
+			min-height: 0;
+			flex-direction: column;
+			flex-wrap: nowrap;
+			justify-content: flex-end;
+			align-items: stretch;
+			gap: 0.6rem;
+		}
+		.bubble {
+			flex: none;
+		}
+		.end {
+			grid-column: 1 / -1;
+		}
+	}
+	/* Short landscape phones: the top bar, question, feedback and button share a column beside the
+	   Widget, which gets the full height. */
+	@media (max-height: 500px) and (orientation: landscape) {
+		.runner {
+			display: grid;
+			grid-template: 'stage top' auto 'stage prompt' auto 'stage footer' minmax(0, 1fr) / minmax(0, 1fr) 15rem;
+			column-gap: 1rem;
+		}
+		.runner > :global(.top-bar) {
+			grid-area: top;
+		}
+		.prompt {
+			grid-area: prompt;
+			font-size: 1.05rem;
+		}
+		.runner > :global(.fit) {
+			grid-area: stage;
+		}
+		.footer {
+			grid-area: footer;
+			flex-direction: column;
+			flex-wrap: nowrap;
+			justify-content: flex-end;
+			align-items: stretch;
+			gap: 0.4rem;
+		}
+		.bubble {
+			flex: none;
+			padding: 0.4rem 0.6rem;
+			font-size: 0.95rem;
+		}
+		.end {
+			grid-column: 1 / -1;
 		}
 	}
 	@keyframes pop {

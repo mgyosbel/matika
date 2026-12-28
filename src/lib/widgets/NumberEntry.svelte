@@ -35,6 +35,10 @@
 
 <style>
 	.paper {
+		/* Counts as only as wide as the Keypad when a parent wraps, so it can sit beside a picture,
+		   then grows to put the sum beside the Keypad when there is room. */
+		flex: 1 1 0;
+		min-width: min-content;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;

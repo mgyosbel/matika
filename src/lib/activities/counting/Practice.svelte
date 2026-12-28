@@ -89,7 +89,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 1.5rem 2rem;
+		gap: 1.5rem clamp(1rem, 3cqi, 2rem);
 	}
 	.practice.compact {
 		column-gap: 1rem;

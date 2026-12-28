@@ -5,6 +5,7 @@
 	import { unitPath } from '$lib/curriculum/map';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
 	import { progressStore, requireLearner } from '$lib/progress/device';
+	import Fit from '$lib/theme/Fit.svelte';
 	import TopBar from '$lib/theme/TopBar.svelte';
 	import { speak } from '$lib/theme/narration';
 
@@ -62,12 +63,13 @@
 					<a class="btn primary" href="{base}{unitPath(unitId)}">Volver a las lecciones</a>
 				</div>
 			{:else}
-				<p class="count">{index + 1} de {problems.length}</p>
-				<p>{activity.checkInText}</p>
-				{#key index}
-					<CheckIn problem={problems[index]} bind:answer />
-				{/key}
-				<button class="btn primary" disabled={answer === null} onclick={() => next(r)}>Siguiente</button>
+				<p class="question"><span class="count">{index + 1} de {problems.length}</span> {activity.checkInText}</p>
+				<Fit>
+					{#key index}
+						<CheckIn problem={problems[index]} bind:answer />
+					{/key}
+				</Fit>
+				<button class="btn primary next" disabled={answer === null} onclick={() => next(r)}>Siguiente</button>
 			{/if}
 		{/if}
 	{/await}
@@ -77,7 +79,10 @@
 	main {
 		max-width: 1000px;
 		margin: 0 auto;
-		padding: 1rem clamp(0.75rem, 3vw, 1.5rem) 2rem;
+		padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
+		/* One screen: the problem and Siguiente never need scrolling (AGENTS.md, Layout). */
+		height: 100vh;
+		height: 100dvh;
 		container-type: inline-size;
 		text-align: center;
 		display: flex;
@@ -87,6 +92,7 @@
 	}
 	.count {
 		opacity: 0.7;
+		margin-right: 0.5rem;
 	}
 	/* Tight vertical spacing, so a problem and Siguiente fit on screen without scrolling. */
 	h1 {
@@ -103,6 +109,31 @@
 		}
 		h1 {
 			font-size: 1.3rem;
+		}
+	}
+	/* Short landscape phones: the top bar, title, question and Siguiente share a column beside the
+	   problem, which gets the full height. */
+	@media (max-height: 500px) and (orientation: landscape) {
+		main {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 15rem;
+			grid-template-rows: auto auto auto minmax(0, 1fr);
+			column-gap: 1rem;
+			align-items: start;
+		}
+		main > :global(*) {
+			grid-column: 2;
+		}
+		main > :global(.fit) {
+			grid-column: 1;
+			grid-row: 1 / -1;
+			height: 100%;
+		}
+		.next {
+			align-self: end;
+		}
+		.result {
+			grid-column: 1 / -1;
 		}
 	}
 	.result {
