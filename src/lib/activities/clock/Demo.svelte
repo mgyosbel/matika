@@ -26,7 +26,7 @@
 </script>
 
 <div class="col">
-	<ClockFace hands={handsOf(time)} {highlight} size="min(17rem, 48cqi, 80cqb)" />
+	<ClockFace hands={handsOf(time)} {highlight} fives={widget.type === 'times' && !!widget.fives} size="min(17rem, 48cqi, 80cqb)" />
 	<div class="side">
 		<p class="caption" aria-live="polite">
 			{caption}

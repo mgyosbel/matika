@@ -62,7 +62,8 @@ export const ICON_IDS = [
 	'puerta',
 	'galleta',
 	'huevo',
-	'silla'
+	'silla',
+	'piedra'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -394,6 +395,10 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: `${dot(36, 36, 5)} ${dot(62, 40, 5)} ${dot(44, 64, 5)} ${dot(66, 62, 4)}`, fill: '#5a3a1a', solid: true }
 	],
 	huevo: [{ d: 'M50 6 C20 6 8 52 10 66 C12 88 32 96 50 96 C68 96 88 88 90 66 C92 52 80 6 50 6 Z', fill: '#d9a35b' }],
+	piedra: [
+		{ d: 'M14 80 C6 64 18 38 40 32 C62 26 88 40 92 62 C96 82 74 90 50 90 C30 90 18 88 14 80 Z', fill: '#8d8f96' },
+		{ d: 'M36 50 L46 56 M62 46 L70 52' }
+	],
 	silla: [
 		{ d: 'M28 8 L36 8 L36 54 L28 54 Z', fill: '#b5651d', solid: true },
 		{ d: 'M28 50 L76 50 L76 60 L28 60 Z', fill: '#b5651d' },
