@@ -15,7 +15,8 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 
 ## Deploy
 
-- `.github/workflows/ci.yml` runs test, check and build on every PR and push. Pushes to `main` also deploy to GitHub Pages: https://mgyosbel.github.io/matika/
+- `.github/workflows/ci.yml` runs the full checks (test, check, build, offline, and layout as one job per size) on PRs into `main` only. PRs into an epic branch get no CI.
+- A push to `main` only builds and deploys to GitHub Pages: https://mgyosbel.github.io/matika/
 - The app is served under `/matika`. Every internal link or asset path must use `base` from `$app/paths`.
 
 ## Layout
@@ -36,21 +37,27 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 - **Pictures** are hand-drawn Rough.js icons from `src/lib/widgets/icons.ts`. Never use device emoji in Step pictures, hints or TTS text. The existing pencil in the «En tu cuaderno» note is fine.
 - **Before merging layout changes,** run `pnpm test:layout` and look at screenshots at the four sizes (`SHOTS=<dir>` saves them with a contact sheet per size).
 
-## Workflow: issue → worktree → PR → review → merge
+## Workflow: epic → issue → worktree → PR → review → merge
 
-1. **Issue first.** Create a GitHub issue (`gh issue create`) with a goal and acceptance criteria before starting any work. Work is tracked only in issues.
-2. **One worktree per issue.** Never work in the main checkout. Create one from fresh `main`:
-   `git fetch origin && git worktree add -b <type>/<slug> ../matika-worktrees/issue-<N> origin/main`
+Topic work goes through one integration branch per Topic, an **epic**. Only the epic → `main` PR runs CI and deploys.
+
+1. **Epic.** The orchestrator cuts `epic/<topic-slug>` (e.g. `epic/geometria`) from `main` and pushes it. It opens a tracking issue with a checklist of the Topic's Unit issues. Several epics may be open at once.
+2. **Issue first.** Create a GitHub issue (`gh issue create`) with a goal and acceptance criteria before starting any work. Work is tracked only in issues.
+3. **One worktree per issue.** Never work in the main checkout. Create one from the fresh epic branch:
+   `git fetch origin && git worktree add -b <type>/<slug> ../matika-worktrees/issue-<N> origin/epic/<topic-slug>`
    Run `pnpm install` inside it. Do all the work for that issue there.
-3. **Implement with a sub-agent.** The orchestrating agent gives a fresh sub-agent the issue number, the worktree path and this file. Write domain logic test-first (`tdd` skill), as pure TS with Vitest. Keep browser APIs (IndexedDB, audio, TTS) behind thin adapters.
-4. **Open a PR.** Use small, coherent commits. The PR body says `Closes #<N>` and covers the summary, design notes and how it was verified. Wait until `gh pr checks <PR> --watch` passes. The implementer never merges.
-5. **Review with another sub-agent.** Use the `code-review` skill against `origin/main`, with the issue as the spec. For anything bigger than a trivial diff, run its Standards and Spec reviews as two parallel sub-agents. Post the review as a PR comment.
-6. **Merge or loop.**
-   - Ready: the reviewer squash-merges with `gh pr merge <PR> --squash`, run on its own and never chained with cleanup. Then confirm that `gh pr view <PR> --json state` says `MERGED`; only after that, clean up (step 7). Don't use `--delete-branch`: it fails locally because `main` is checked out in the main checkout. Then check the deploy run on `main` and that the site responds.
+4. **Implement with a sub-agent.** The orchestrating agent gives a fresh sub-agent the issue number, the worktree path, the epic branch and this file. Write domain logic test-first (`tdd` skill), as pure TS with Vitest. Keep browser APIs (IndexedDB, audio, TTS) behind thin adapters.
+5. **Open a PR** with `--base epic/<topic-slug>`. Use small, coherent commits. The PR body says `Closes #<N>` and covers the summary, design notes and how it was verified. There is no CI on epic PRs, so run `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`, `pnpm test:offline` and `pnpm test:layout` (at least the Unit's own screens) locally, and state the results in the PR. The implementer never merges.
+6. **Review with another sub-agent.** Merge the latest epic branch into the PR branch and run the same local checks. Use the `code-review` skill against `origin/epic/<topic-slug>`, with the issue as the spec. For anything bigger than a trivial diff, run its Standards and Spec reviews as two parallel sub-agents. Post the review as a PR comment.
+7. **Merge or loop.**
+   - Ready: the reviewer squash-merges with `gh pr merge <PR> --squash`, run on its own and never chained with cleanup. Then confirm that `gh pr view <PR> --json state` says `MERGED`; only after that, clean up (step 8). Don't use `--delete-branch`: it fails locally because `main` is checked out in the main checkout. GitHub only auto-closes issues on `main`, so the reviewer ticks the issue in the tracking checklist and closes the issue by hand.
    - Not ready: the reviewer returns the required changes to the orchestrator. The orchestrator sends them to the implementer (same worktree and branch), then asks for a re-review of the new commits. Repeat until it merges.
-7. **Clean up.** Only after confirming the merge, remove the worktree (`git worktree remove ../matika-worktrees/issue-<N>`), then delete the branches: `git branch -D <branch>` and `git push origin --delete <branch>`.
+8. **Clean up.** Only after confirming the merge, remove the worktree (`git worktree remove ../matika-worktrees/issue-<N>`), then delete the branches: `git branch -D <branch>` and `git push origin --delete <branch>`.
+9. **Keep epics up to date.** After another epic (or any PR) lands on `main`, merge `origin/main` into each open epic branch.
+10. **Epic → `main`.** When every Unit of the Topic is in the epic, the orchestrator opens a PR from the epic branch to `main` that says `Closes #<tracking>`. A reviewer does a light integration review and waits until `gh pr checks <PR> --watch` passes (full CI). It merges with `gh pr merge <PR> --merge` (a merge commit, not squash), run on its own, and confirms `MERGED`. Then it checks the deploy run on `main` and that the site responds, and deletes the epic branch locally and remotely.
 
-Independent issues can run in parallel because each has its own worktree. Issues that depend on another wait until it is merged.
+- **Non-Topic work** (layout, narration, engine, CI) skips epics: branch from `origin/main`, PR to `main`, wait for full CI, squash-merge, then check the deploy and the site.
+- Run at most 3 issues in parallel, each in its own worktree. Issues that depend on another wait until it is merged.
 
 ## How to add a Unit
 
