@@ -146,4 +146,4 @@ export function checkInN1(seed = Date.now()): CountProblem[] {
 	return checkInProblems(counting, (s) => MIX[(((s - seed) % MIX.length) + MIX.length) % MIX.length](s), seed, CHECK_IN_SIZE);
 }
 
-export const n1 = defineUnit({ activity: counting, unit: unitN1, checkIn: checkInN1, tracked: true });
+export const n1 = defineUnit({ activity: counting, unit: unitN1, checkIn: checkInN1 });
