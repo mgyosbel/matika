@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { feedbackFor, guideFor, REFUERZO_AFTER_WORKED } from './feedback';
+	import { lessonStepAt } from './refuerzo';
 	import type { AttemptResult, Feedback, Lesson, Step } from './types';
 	import { speak } from '$lib/theme/narration';
 	import { chime } from '$lib/theme/sound';
@@ -30,7 +31,7 @@
 	let index = $state(Math.min(Math.max(start, 0), lesson.steps.length - 1));
 	/** Positions of Refuerzo Steps inserted into `steps`, so progress maps back to lesson.steps. */
 	let inserted: number[] = [];
-	let lessonStep = $derived(index - inserted.filter((p) => p < index).length);
+	let lessonStep = $derived(lessonStepAt(index, inserted));
 	let attempt = $state(0);
 	let feedback = $state<Feedback | null>(null);
 	let answer = $state<number | null>(null);
