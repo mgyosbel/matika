@@ -39,11 +39,9 @@ const step = (support: Support, problem: PowerProblem): PowerStep => ({
 const explore = (text: string, widget?: PowerDemo): PowerStep => ({ kind: 'explore', text, widget });
 
 /** Unit X14 · Potencias y cuadrados. Squares as dots → cubes as stacks → base, exponent and reading → powers of 10. */
-/** The power a problem asks about, «b^e»: a Lesson asks each one once, whatever the problem kind. */
+/** The power a problem asks about, «b^e». */
 export const powerKey = (p: PowerProblem) => `${p.b}^${p.type === 'exponent' ? p.n : p.e}`;
 const TRIES = 200;
-const HIGHER = ['2^4', '2^5', '3^4'];
-const TENS = ['10^2', '10^3', '10^4'];
 
 export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 	let used = new Set<string>();
@@ -52,12 +50,13 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 		used = new Set();
 		return steps();
 	};
-	/** Tries new seeds until the power is new to the Lesson and not kept for a later Step (`keep`). */
-	const fresh = (make: (s: number) => PowerProblem, s: number, keep: string[] = []) => {
+	/** Tries new seeds until the power is new to the Lesson for this kind of question: a reading may name a power a value Step computed. */
+	const fresh = (make: (s: number) => PowerProblem, s: number) => {
 		for (let k = 0; k < TRIES; k++) {
 			const p = make(seed + s + k * 1000);
-			if (!used.has(powerKey(p)) && !keep.includes(powerKey(p))) {
-				used.add(powerKey(p));
+			const key = `${p.type}:${powerKey(p)}`;
+			if (!used.has(key)) {
+				used.add(key);
 				return p;
 			}
 		}
@@ -67,8 +66,8 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 	const cube = (s: number, support: Support) => step(support, fresh(generateCube, s));
 	const higher = (s: number, support: Support) => step(support, fresh(generateHigher, s));
 	const ten = (s: number, support: Support, e?: number) => step(support, fresh((x) => generateTen(x, e), s));
-	const exponent = (s: number, support: Support, keep?: string[]) => step(support, fresh((x) => generateExponent(x), s, keep));
-	const read = (s: number, support: Support, e?: number, keep?: string[]) => step(support, fresh((x) => generateRead(x, e), s, keep));
+	const exponent = (s: number, support: Support, b?: number) => step(support, fresh((x) => generateExponent(x, b), s));
+	const read = (s: number, support: Support, e?: number | number[], b?: number) => step(support, fresh((x) => generateRead(x, e, b), s));
 
 	return {
 		id: 'x14',
@@ -127,14 +126,14 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 						b: 5,
 						e: 3
 					}),
-					read(40, 'guided', undefined, HIGHER),
-					exponent(41, 'guided', HIGHER),
+					read(40, 'guided', [2, 3]),
+					exponent(41, 'guided'),
 					higher(42, 'guided'),
-					read(43, 'independent', undefined, HIGHER),
-					exponent(44, 'independent', HIGHER),
+					read(43, 'independent', 4),
+					exponent(44, 'independent'),
 					higher(45, 'independent'),
-					read(46, 'independent', undefined, HIGHER),
-					exponent(47, 'paper', HIGHER),
+					read(46, 'independent', 5),
+					exponent(47, 'paper'),
 					higher(48, 'paper')
 				])
 			},
@@ -150,12 +149,12 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 					}),
 					ten(60, 'guided', 2),
 					ten(61, 'guided', 3),
-					exponent(62, 'guided', TENS),
-					read(63, 'independent', undefined, TENS),
-					exponent(64, 'independent', TENS),
-					square(65, 'independent'),
-					cube(66, 'independent'),
-					ten(67, 'paper', 4)
+					exponent(62, 'guided', 10),
+					ten(63, 'independent', 4),
+					exponent(64, 'independent', 10),
+					read(65, 'independent', undefined, 10),
+					exponent(66, 'paper', 10),
+					read(67, 'paper', undefined, 10)
 				])
 			}
 		]

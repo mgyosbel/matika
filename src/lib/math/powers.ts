@@ -125,11 +125,12 @@ export function generateExponent(seed: number, b?: number): PowerProblem {
 	return { type: 'exponent', b: x, n };
 }
 
-/** «¿Cómo se lee bᵉ?», any power in SCOPE (or with the given exponent). */
-export function generateRead(seed: number, e?: number): PowerProblem {
-	const [b, x] = pick(
+/** «¿Cómo se lee bᵉ?», any power in SCOPE, or with one of the given exponents, or the given base. */
+export function generateRead(seed: number, e?: number | number[], b?: number): PowerProblem {
+	const es = e === undefined ? undefined : ([] as number[]).concat(e);
+	const [x, y] = pick(
 		rng(seed),
-		SCOPE.filter(([, y]) => e === undefined || y === e)
+		SCOPE.filter(([u, v]) => (es === undefined || es.includes(v)) && (b === undefined || u === b))
 	);
-	return { type: 'read', b, e: x };
+	return { type: 'read', b: x, e: y };
 }
