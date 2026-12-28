@@ -3205,7 +3205,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 4 y quitamos 3: quedan 1. 4 − 3 = 1.",
+    "worked": "Había 4 y quitamos 3: queda 1. 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -3259,7 +3259,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 5 y quitamos 4: quedan 1. 5 − 4 = 1.",
+    "worked": "Había 5 y quitamos 4: queda 1. 5 − 4 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -3313,7 +3313,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 4 y quitamos 3: quedan 1. 4 − 3 = 1.",
+    "worked": "Había 4 y quitamos 3: queda 1. 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:counted-start,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -4267,7 +4267,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 1 hasta 2 faltan 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
+    "worked": "Desde 1 hasta 2 falta 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:swapped,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -4320,7 +4320,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 2 hasta 3 faltan 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
+    "worked": "Desde 2 hasta 3 falta 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -4638,7 +4638,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 3 hasta 4 faltan 1: 4. 3 + 1 = 4, así que 4 − 3 = 1.",
+    "worked": "Desde 3 hasta 4 falta 1: 4. 3 + 1 = 4, así que 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -5393,7 +5393,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 4 y quitamos 3: quedan 1. 4 − 3 = 1.",
+    "worked": "Había 4 y quitamos 3: queda 1. 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -5447,7 +5447,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 5 y quitamos 4: quedan 1. 5 − 4 = 1.",
+    "worked": "Había 5 y quitamos 4: queda 1. 5 − 4 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -5501,7 +5501,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 5 y quitamos 4: quedan 1. 5 − 4 = 1.",
+    "worked": "Había 5 y quitamos 4: queda 1. 5 − 4 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -5555,7 +5555,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 4 y quitamos 3: quedan 1. 4 − 3 = 1.",
+    "worked": "Había 4 y quitamos 3: queda 1. 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:counted-start,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -6509,7 +6509,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 2 hasta 3 faltan 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
+    "worked": "Desde 2 hasta 3 falta 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:swapped,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -6880,7 +6880,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 3 hasta 4 faltan 1: 4. 3 + 1 = 4, así que 4 − 3 = 1.",
+    "worked": "Desde 3 hasta 4 falta 1: 4. 3 + 1 = 4, así que 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -7743,7 +7743,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 4 y quitamos 3: quedan 1. 4 − 3 = 1.",
+    "worked": "Había 4 y quitamos 3: queda 1. 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -7797,7 +7797,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 3 y quitamos 2: quedan 1. 3 − 2 = 1.",
+    "worked": "Había 3 y quitamos 2: queda 1. 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:counted-start,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -8751,7 +8751,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 1 hasta 2 faltan 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
+    "worked": "Desde 1 hasta 2 falta 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -8804,7 +8804,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 1 hasta 2 faltan 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
+    "worked": "Desde 1 hasta 2 falta 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -8910,7 +8910,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 1 hasta 2 faltan 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
+    "worked": "Desde 1 hasta 2 falta 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -9769,7 +9769,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 3 y quitamos 2: quedan 1. 3 − 2 = 1.",
+    "worked": "Había 3 y quitamos 2: queda 1. 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -9823,7 +9823,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 3 y quitamos 2: quedan 1. 3 − 2 = 1.",
+    "worked": "Había 3 y quitamos 2: queda 1. 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -9877,7 +9877,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 4 y quitamos 3: quedan 1. 4 − 3 = 1.",
+    "worked": "Había 4 y quitamos 3: queda 1. 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -10993,7 +10993,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 1 hasta 2 faltan 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
+    "worked": "Desde 1 hasta 2 falta 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -11046,7 +11046,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 1 hasta 2 faltan 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
+    "worked": "Desde 1 hasta 2 falta 1: 2. 1 + 1 = 2, así que 2 − 1 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -11258,7 +11258,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 2 hasta 3 faltan 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
+    "worked": "Desde 2 hasta 3 falta 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -11364,7 +11364,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 2 hasta 3 faltan 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
+    "worked": "Desde 2 hasta 3 falta 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -12173,7 +12173,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 5 y quitamos 4: quedan 1. 5 − 4 = 1.",
+    "worked": "Había 5 y quitamos 4: queda 1. 5 − 4 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -12227,7 +12227,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 5 y quitamos 4: quedan 1. 5 − 4 = 1.",
+    "worked": "Había 5 y quitamos 4: queda 1. 5 − 4 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -12281,7 +12281,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Había 4 y quitamos 3: quedan 1. 4 − 3 = 1.",
+    "worked": "Había 4 y quitamos 3: queda 1. 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:counted-start,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -13235,7 +13235,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 2 hasta 3 faltan 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
+    "worked": "Desde 2 hasta 3 falta 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:swapped,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -13288,7 +13288,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 2 hasta 3 faltan 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
+    "worked": "Desde 2 hasta 3 falta 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -13606,7 +13606,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 3 hasta 4 faltan 1: 4. 3 + 1 = 4, así que 4 − 3 = 1.",
+    "worked": "Desde 3 hasta 4 falta 1: 4. 3 + 1 = 4, así que 4 − 3 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",
@@ -15582,7 +15582,7 @@ exports[`S2 stays unchanged > keeps the same diagnosis, hints, worked examples a
       },
     },
     "story": null,
-    "worked": "Desde 2 hasta 3 faltan 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
+    "worked": "Desde 2 hasta 3 falta 1: 3. 2 + 1 = 3, así que 3 − 2 = 1.",
   },
   {
     "diagnose": "sub10:off-by-one,sub10:unknown,sub10:off-by-one,sub10:swapped,sub10:unknown,sub10:unknown,sub10:unknown,sub10:added,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown,sub10:unknown",

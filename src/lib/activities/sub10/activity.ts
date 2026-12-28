@@ -102,9 +102,9 @@ export function workedSub(p: SubProblem): string {
 			return `Bajamos al 10: ${a} − ${down} = 10. Del ${b} ${rest === 1 ? 'queda' : 'quedan'} ${rest} por quitar: 10 − ${rest} = ${c}. Así que ${eq}`;
 		}
 		case 'take':
-			return `Había ${a} y quitamos ${b}: quedan ${c}. ${eq}`;
+			return `Había ${a} y quitamos ${b}: ${c === 1 ? 'queda' : 'quedan'} ${c}. ${eq}`;
 		case 'missing':
-			return `Desde ${b} hasta ${a} faltan ${c}: ${upFrom(b, c)}. ${b} + ${c} = ${a}, así que ${eq}`;
+			return `Desde ${b} hasta ${a} ${c === 1 ? 'falta' : 'faltan'} ${c}: ${upFrom(b, c)}. ${b} + ${c} = ${a}, así que ${eq}`;
 		case 'family':
 			return `${c} + ${b} = ${a}, así que ${eq}`;
 		case 'compare':

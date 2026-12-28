@@ -207,7 +207,7 @@ function hintFor(p: PlaceProblem, mistake: PlaceMistake, support: Support): stri
 			const twin = teenTy(n);
 			const [teen, ty] = n < 20 ? [n, twin] : [twin, n];
 			return teen !== null && ty !== null
-				? `¡Se parecen mucho! ${numberWord(teen)} es ${teen} (1 decena y ${teen - 10} unidades) y ${numberWord(ty)} es ${ty} (${ty / 10} decenas).`
+				? `¡Se parecen mucho! ${numberWord(teen)} es ${teen} (1 decena y ${placeCount(teen - 10, 0)}) y ${numberWord(ty)} es ${ty} (${placeCount(ty / 10, 1)}).`
 				: 'Los números del 11 al 19 tienen solo 1 decena; veinte, treinta, cuarenta… tienen muchas decenas.';
 		}
 		case 'place:split-ten':
@@ -216,7 +216,7 @@ function hintFor(p: PlaceProblem, mistake: PlaceMistake, support: Support): stri
 			return 'Te pregunto cuántas decenas, no cuánto valen. Cuenta las decenas: una, dos, tres…';
 		case 'place:unregrouped':
 			return p.type === 'compose'
-				? `${p.parts[0]} unidades son 1 decena y ${p.parts[0] - 10} unidades. ¡Súmale esa decena a las decenas!`
+				? `${p.parts[0]} unidades son 1 decena y ${placeCount(p.parts[0] - 10, 0)}. ¡Súmale esa decena a las decenas!`
 				: 'Si hay 10 unidades o más, junta 10 en una decena nueva.';
 		case 'place:missing-zero':
 			return `Te falta el 0. ${numberWord(n)} son ${placeCount(n / 10, 1)} y 0 unidades: se escribe ${n}.`;
@@ -242,13 +242,13 @@ export function workedPlace(p: PlaceProblem): string {
 			return `${p.n} tiene ${placesText(tensUnits(p.n))}. Tiene ${placeCount(c, p.place)}.`;
 		case 'compose':
 			return p.parts[0] > 9
-				? `${p.parts[0]} unidades son 1 decena y ${p.parts[0] - 10} unidades. En total, ${placesText(tensUnits(c))}: ${c}, ${numberWord(c)}.`
+				? `${p.parts[0]} unidades son 1 decena y ${placeCount(p.parts[0] - 10, 0)}. En total, ${placesText(tensUnits(c))}: ${c}, ${numberWord(c)}.`
 				: `${placesText(p.parts)} es ${c}: primero las decenas y luego las unidades. Se lee ${numberWord(c)}.`;
 		case 'word':
 		case 'name':
 			return `${numberWord(c)} es ${c}: ${placesText(tensUnits(c))}.`;
 		case 'split': {
-			if (p.form === 'places') return `Rompemos una decena de ${p.n}: quedan ${placeCount(p.parts[1] ?? 0, 1)} y ${p.n % 10} + 10 = ${c} unidades.`;
+			if (p.form === 'places') return `Rompemos una decena de ${p.n}: ${p.parts[1] === 1 ? 'queda' : 'quedan'} ${placeCount(p.parts[1] ?? 0, 1)} y ${p.n % 10} + 10 = ${c} unidades.`;
 			const [u, t] = tensUnits(p.n);
 			return `${p.n} tiene ${placesText([u, t])}: ${p.n} = ${t * 10} + ${u}. Falta el ${c}.`;
 		}

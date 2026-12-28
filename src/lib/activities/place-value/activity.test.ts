@@ -84,3 +84,20 @@ describe('placeValue Activity', () => {
 		expect(placeValue.refuerzo!({ type: 'count', n: 34, show: 'loose' })).toMatchObject({ widget: { type: 'group', n: 34 } });
 	});
 });
+
+describe('number agreement with 1', () => {
+	it('says «1 unidad» and «queda 1 decena»', () => {
+		expect(placeValue.worked({ type: 'compose', parts: [11, 1] })).toMatch(/^11 unidades son 1 decena y 1 unidad\./);
+		expect(placeValue.hint({ type: 'compose', parts: [11, 1] }, 'place:unregrouped', 'independent')).toMatch(/^11 unidades son 1 decena y 1 unidad\./);
+		expect(placeValue.hint({ type: 'compose', parts: [12, 1] }, 'place:unregrouped', 'independent')).toMatch(/1 decena y 2 unidades\./);
+		expect(placeValue.hint({ type: 'word', n: 11 }, 'place:teen-ty', 'independent')).toContain('(1 decena y 1 unidad)');
+		expect(placeValue.worked({ type: 'split', n: 21, parts: [null, 1], form: 'places' })).toContain('queda 1 decena y');
+		expect(placeValue.worked({ type: 'split', n: 31, parts: [null, 2], form: 'places' })).toContain('quedan 2 decenas y');
+	});
+});
+
+describe('number agreement with 1 (diez)', () => {
+	it('says «1 decena» for diez', () => {
+		expect(placeValue.hint({ type: 'word', n: 11 }, 'place:teen-ty', 'independent')).toContain('diez es 10 (1 decena)');
+	});
+});
