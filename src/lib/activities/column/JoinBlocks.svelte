@@ -43,16 +43,25 @@
 	}
 </script>
 
+{#snippet group(g: { tens: number; units: number })}
+	<div class="group">
+		{#key g}
+			<PlaceBlocks tens={g.tens} units={g.units} labels={false} compact />
+		{/key}
+		{#if labels}
+			<p class="label">
+				{#if g.tens}<b class="tens">{placeCount(g.tens, 1)}</b>{/if}{#if g.tens && g.units}{' y '}{/if}{#if g.units}<b class="units">{placeCount(g.units, 0)}</b>{/if}
+			</p>
+		{/if}
+	</div>
+{/snippet}
+
 <div class="join">
 	<div class="row">
-		{#key top}
-			<PlaceBlocks tens={top.tens} units={top.units} {labels} compact />
-		{/key}
+		{@render group(top)}
 		{#if op === '+' && (rest.tens || rest.units)}
 			<span class="sign" aria-hidden="true">+</span>
-			{#key rest}
-				<PlaceBlocks tens={rest.tens} units={rest.units} {labels} compact />
-			{/key}
+			{@render group(rest)}
 		{/if}
 	</div>
 	{#if op === '-' && taken}
@@ -80,6 +89,23 @@
 		justify-content: center;
 		gap: 0.5rem 1.5rem;
 		max-width: 100%;
+	}
+	.group {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.25rem;
+	}
+	.label {
+		margin: 0;
+		font-size: 1.05rem;
+		text-align: center;
+	}
+	.tens {
+		color: var(--tens);
+	}
+	.units {
+		color: var(--units);
 	}
 	.sign {
 		font-family: var(--digits);
