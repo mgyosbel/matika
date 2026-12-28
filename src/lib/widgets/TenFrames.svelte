@@ -124,15 +124,6 @@
 		max-width: max(228px, 26vh);
 		height: auto;
 	}
-	/* Short landscape phones: the height limits the frames too. */
-	@media (max-height: 500px) {
-		.ten-frames {
-			width: min(100%, 44rem, 120vh);
-		}
-	}
-	.tap {
-		cursor: pointer;
-	}
 	.counter {
 		margin: 0;
 		font-size: 1.4rem;
@@ -140,5 +131,21 @@
 	.counter b {
 		font-family: var(--digits);
 		font-size: 1.8rem;
+	}
+	/* Short landscape phones: the height limits the frames too. */
+	@media (max-height: 500px) {
+		.ten-frames {
+			width: min(100%, 44rem, 120vh);
+			gap: 0.2rem;
+		}
+		.counter {
+			font-size: 1.1rem;
+		}
+		.counter b {
+			font-size: 1.4rem;
+		}
+	}
+	.tap {
+		cursor: pointer;
 	}
 </style>
