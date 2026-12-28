@@ -12,8 +12,8 @@ import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_PATH ?? '/matika';
 const BUILD = new URL('../build', import.meta.url).pathname;
-// S6 is open for a new Learner; S7a is locked behind it.
-const LESSON = '/tema/suma-y-resta/s6/l1';
+// N1 has no Prerequisites, so it is open for a new Learner.
+const LESSON = '/tema/numeros/n1/l1';
 const TYPES = {
 	'.html': 'text/html',
 	'.js': 'text/javascript',
@@ -92,7 +92,7 @@ async function expectLesson(page) {
 	const prompt = page.locator('.prompt');
 	await prompt.waitFor();
 	check(
-		(await prompt.innerText()).includes('Tenemos 42 '),
+		(await prompt.innerText()).includes('Vamos a contar canicas'),
 		'"Lecciones" back button and first Step shown'
 	);
 }
