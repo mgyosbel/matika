@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { feedbackFor, REFUERZO_AFTER_WORKED } from './feedback';
 	import type { Feedback, Lesson, Step } from './types';
 	import { speak } from '$lib/theme/narration';
@@ -78,7 +79,7 @@
 		<div class="end">
 			<div class="sticker">⭐</div>
 			<h2>¡Lección completada!</h2>
-			<a class="btn primary" href="/">Volver al mapa</a>
+			<a class="btn primary" href="{base}/">Volver al mapa</a>
 		</div>
 	{:else}
 		<p class="prompt">
