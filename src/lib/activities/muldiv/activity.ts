@@ -2,6 +2,7 @@ import type { Activity, Step, Support } from '$lib/engine/types';
 import {
 	answerOfMulDiv,
 	calcText,
+	cap,
 	diagnoseMulDiv,
 	diagnoseOp,
 	diagnoseTwo,
@@ -55,16 +56,19 @@ export function answerOf(p: MulDivProblem): number {
 	}
 }
 
+/**
+ * An operation Step never uses «el doble»: 2 × 4 is also 4 + 4, so + would be honestly right too. Its «veces»
+ * stories are «el triple», «4 veces» or «5 veces».
+ */
 export const generateOne = (seed: number, task: 'op' | 'solve', type: MulDivType, times?: number): MulDivProblem => ({
 	task,
-	story: generateMulDiv(seed, type, undefined, times)
+	story: generateMulDiv(seed, type, undefined, times ?? (task === 'op' && type === 'times' ? 3 + (Math.abs(seed) % 3) : undefined))
 });
 export const generateTwoProblem = (seed: number, task: 'steps' | 'whole', type: TwoType): MulDivProblem => ({
 	task,
 	story: generateTwo(seed, type)
 });
 
-const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
 const OF: Record<string, string> = { martes: 'del martes', lunes: 'del lunes', parque: 'del parque', plaza: 'de la plaza' };
 /** «la de Ana», «la del lunes», «la de la plaza». */
 const barOf = (name: string) => `la ${OF[name] ?? `de ${name}`}`;

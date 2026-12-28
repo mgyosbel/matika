@@ -91,6 +91,15 @@ describe('unitX12', () => {
 				}
 	});
 
+	it('never asks for the operation of an «el doble» story, where + is right too', () => {
+		for (let seed = 0; seed < 300; seed++)
+			for (const p of problems(seed))
+				if (p.task === 'op') {
+					if (p.story.type === 'times') expect(p.story.b).toBeGreaterThan(2);
+					expect(mulDivParts(p.story).statement).not.toMatch(/el doble/);
+				}
+	});
+
 	it('gives a hint for every wrong answer that never gives the answer, at every support level, and a Refuerzo', () => {
 		for (let seed = 0; seed < 10; seed++)
 			for (const p of problems(seed)) {

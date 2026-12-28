@@ -82,8 +82,10 @@ describe('one-step stories', () => {
 		const t: MulDivStory = { type: 'times', ctx: 0, a: 4, b: 3 };
 		expect(diagnoseMulDiv(t, 7)).toBe('muldiv:veces-plus');
 		expect(diagnoseMulDiv(t, 16)).toBe('muldiv:table-fact');
-		// Precedence where two readings collide: 6 − 3 = 3 is also the divisor; 4 : 2 = 2 is also a story number.
-		expect(diagnoseMulDiv({ type: 'share', ctx: 0, a: 6, b: 3 }, 3)).toBe('muldiv:subtracted');
+		// Precedence where two readings collide: the divisor before a − b; 4 : 2 = 2 is also a story number.
+		expect(diagnoseMulDiv({ type: 'share', ctx: 0, a: 6, b: 3 }, 3)).toBe('muldiv:divisor');
+		// «Reparte 8 canicas entre 4 amigos»: 4 is the divisor and also 8 − 4.
+		expect(diagnoseMulDiv({ type: 'share', ctx: 0, a: 8, b: 4 }, 4)).toBe('muldiv:divisor');
 		expect(diagnoseMulDiv({ type: 'groups', ctx: 0, a: 4, b: 2 }, 2)).toBe('muldiv:swapped-op');
 		// «el doble» read as + 2 before the sum of the numbers.
 		expect(diagnoseMulDiv({ type: 'times', ctx: 0, a: 5, b: 2 }, 7)).toBe('muldiv:veces-plus');

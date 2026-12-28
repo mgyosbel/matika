@@ -223,7 +223,7 @@ export const MULDIV_SOLVE_MISTAKES = [
 	'muldiv:added',
 	/** Subtracted where the story multiplies or divides. */
 	'muldiv:subtracted',
-	/** A division answered with its divisor: the children, the box size, the 2 of «la mitad». */
+	/** A division answered with its divisor: the children, the box size, the 2 of «la mitad». Checked before subtracted (8 : 4 and 8 − 4). */
 	'muldiv:divisor',
 	/** Answered one of the story's numbers. */
 	'muldiv:answered-number',
@@ -259,8 +259,8 @@ export function diagnoseMulDiv(s: MulDivStory, answer: number): MulDivMistake {
 	const swapped = op === '×' ? [applyOp(':', a, b), applyOp(':', b, a)] : [a * b];
 	if (swapped.includes(answer)) return 'muldiv:swapped-op';
 	if (answer === a + b) return 'muldiv:added';
-	if (answer === Math.abs(a - b)) return 'muldiv:subtracted';
 	if (op === ':' && answer === b) return 'muldiv:divisor';
+	if (answer === Math.abs(a - b)) return 'muldiv:subtracted';
 	if (answer === a || answer === b) return 'muldiv:answered-number';
 	const group = op === '×' ? [right - a, right + a, right - b, right + b] : [right - 1, right + 1];
 	if (group.includes(answer)) return 'muldiv:table-fact';
@@ -353,7 +353,8 @@ export const TWO_STORIES: Record<TwoType, TwoContext> = {
 	}
 };
 
-const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+/** «el triple» → «El triple». */
+export const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
 
 export function twoParts(s: TwoMulDiv) {
 	const c = TWO_STORIES[s.type];
