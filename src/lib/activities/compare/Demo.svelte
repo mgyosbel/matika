@@ -54,14 +54,24 @@
 	}
 	.side {
 		flex: 1 1 0;
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 0.3rem;
 		min-width: 0;
 	}
-	.side :global(svg) {
-		max-height: clamp(2rem, min(20cqi, 11vh), 9rem);
+	/* Blocks size to their half of the pair and to the screen's height, in one row. */
+	.side :global(.place-blocks.compact) {
+		--u: min(0.75px, 0.3cqi);
+	}
+	@media (max-height: 500px) {
+		.side :global(.place-blocks.compact) {
+			--u: min(0.75px, 0.3cqi, 0.06vh);
+		}
+	}
+	.side :global(.pieces) {
+		flex-wrap: nowrap;
 	}
 	.side :global(.place-blocks) {
 		gap: 0.3rem;
