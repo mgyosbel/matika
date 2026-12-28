@@ -5,6 +5,7 @@ import { n3 } from './n3';
 import { n4 } from './n4';
 import { n5 } from './n5';
 import { s1 } from './s1';
+import { s2 } from './s2';
 import { s6 } from './s6';
 import { s7a } from './s7a';
 import { s7b } from './s7b';
@@ -17,6 +18,6 @@ import { m2 } from './m2';
 
 export type { BuiltUnit } from './unit';
 
-export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, s1, s6, s7a, s7b, g2, g3, p1, e1, m1, m2 };
+export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, s1, s2, s6, s7a, s7b, g2, g3, p1, e1, m1, m2 };
 
 export const BUILT_IDS = new Set(Object.keys(BUILT));
