@@ -30,16 +30,16 @@ export type CalendarDemo =
 export type CalendarStep = Step<CalendarProblem, CalendarDemo>;
 
 export const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const W = (d: number) => WEEKDAYS[wrap7(d)];
-const M = (m: number) => MONTHS[wrap12(m) - 1];
+const dayName = (d: number) => WEEKDAYS[wrap7(d)];
+const monthName = (m: number) => MONTHS[wrap12(m) - 1];
 /** «lunes» is the same in the plural; «sábados», «domingos». */
-export const weekdays = (d: number) => (d >= 5 ? `${W(d)}s` : W(d));
+export const weekdays = (d: number) => (d >= 5 ? `${dayName(d)}s` : dayName(d));
 const dias = (n: number) => (n === 1 ? '1 día' : `${n} días`);
 const list = (xs: (string | number)[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
-const SEASON_DATE = (s: number) => `el ${SEASONS[s].start[0]} de ${M(SEASONS[s].start[1])}`;
+const SEASON_DATE = (s: number) => `el ${SEASONS[s].start[0]} de ${monthName(SEASONS[s].start[1])}`;
 
 /** «mañana», «ayer», «pasado mañana», «anteayer»; null for longer jumps. */
-function dayWord(shift: number): string | null {
+export function dayWord(shift: number): string | null {
 	return { 1: 'mañana', [-1]: 'ayer', 2: 'pasado mañana', [-2]: 'anteayer' }[shift] ?? null;
 }
 
@@ -48,29 +48,29 @@ export function question(p: CalendarProblem): string {
 	switch (p.type) {
 		case 'weekday': {
 			const dir = p.shift > 0 ? 'después' : 'antes';
-			if (!p.today) return `¿Qué día va justo ${dir} del ${W(p.from)}?`;
+			if (!p.today) return `¿Qué día va justo ${dir} del ${dayName(p.from)}?`;
 			const word = dayWord(p.shift);
 			const ask = word ? `¿Qué día ${p.shift > 0 ? 'será' : 'fue'} ${word}?` : `¿Qué día será dentro de ${dias(p.shift)}?`;
-			return `Hoy es ${W(p.from)}. ${ask}`;
+			return `Hoy es ${dayName(p.from)}. ${ask}`;
 		}
 		case 'week-first':
 			return '¿Cuál es el primer día de la semana?';
 		case 'week-position':
-			return `¿En qué lugar de la semana va el ${W(p.day)}?`;
+			return `¿En qué lugar de la semana va el ${dayName(p.day)}?`;
 		case 'month-shift':
-			return `¿Qué mes va justo ${p.shift > 0 ? 'después' : 'antes'} de ${M(p.month)}?`;
+			return `¿Qué mes va justo ${p.shift > 0 ? 'después' : 'antes'} de ${monthName(p.month)}?`;
 		case 'month-position':
-			return `¿Qué número de mes es ${M(p.month)}?`;
+			return `¿Qué número de mes es ${monthName(p.month)}?`;
 		case 'month-days':
-			return p.month === 2 ? `¿Cuántos días tiene febrero de ${p.year}?` : `¿Cuántos días tiene ${M(p.month)}?`;
+			return p.month === 2 ? `¿Cuántos días tiene febrero de ${p.year}?` : `¿Cuántos días tiene ${monthName(p.month)}?`;
 		case 'season':
-			return `¿En qué estación del año cae el ${p.day} de ${M(p.month)}?`;
+			return `¿En qué estación del año cae el ${p.day} de ${monthName(p.month)}?`;
 		case 'grid-weekday':
 			return `¿Qué día de la semana es el ${p.date}?`;
 		case 'grid-count':
-			return `¿Cuántos ${weekdays(p.day)} hay en ${M(p.month)}?`;
+			return `¿Cuántos ${weekdays(p.day)} hay en ${monthName(p.month)}?`;
 		case 'date-shift':
-			return `Hoy es ${p.date} de ${M(p.month)}. ¿Qué día del mes será dentro de ${dias(p.shift)}?`;
+			return `Hoy es ${p.date} de ${monthName(p.month)}. ¿Qué día del mes será dentro de ${dias(p.shift)}?`;
 	}
 }
 
@@ -80,9 +80,9 @@ export function label(p: CalendarProblem, v: number): string {
 		case 'weekday':
 		case 'week-first':
 		case 'grid-weekday':
-			return W(v);
+			return dayName(v);
 		case 'month-shift':
-			return M(v);
+			return monthName(v);
 		case 'season':
 			return SEASONS[v].name;
 		default:
@@ -123,7 +123,7 @@ function hintFor(p: CalendarProblem, m: CalendarMistake): string {
 			if (p.type === 'date-shift') return `No cuentes hoy. Empieza a contar por mañana, el ${p.date + 1}: ese es el 1.`;
 			if (p.type === 'weekday') {
 				const dir = p.shift > 0 ? 'después' : 'antes';
-				if (!p.today) return `Ese es el mismo ${W(p.from)}. Busca el día que va justo ${dir}.`;
+				if (!p.today) return `Ese es el mismo ${dayName(p.from)}. Busca el día que va justo ${dir}.`;
 				if (Math.abs(p.shift) === 1) return `Ese día es hoy. ${cap(dayWord(p.shift)!)} es el día que va justo ${dir} de hoy.`;
 				return `No cuentes hoy. Empieza a contar por el día de justo ${dir} de hoy: ese es el 1.`;
 			}
@@ -131,12 +131,12 @@ function hintFor(p: CalendarProblem, m: CalendarMistake): string {
 		case 'calendar:before-after':
 			if (p.type === 'weekday') {
 				const [dir, opp] = p.shift > 0 ? ['después', 'antes'] : ['antes', 'después'];
-				if (!p.today) return `Ese día va ${opp} del ${W(p.from)}. Te preguntan por el que va justo ${dir}.`;
+				if (!p.today) return `Ese día va ${opp} del ${dayName(p.from)}. Te preguntan por el que va justo ${dir}.`;
 				return `Ese día va ${opp} de hoy. ${cap(dayWord(p.shift) ?? 'Ese día')} va ${dir} de hoy.`;
 			}
 			if (p.type === 'month-shift') {
 				const [dir, opp] = p.shift > 0 ? ['después', 'antes'] : ['antes', 'después'];
-				return `Ese mes va ${opp} de ${M(p.month)}. Te preguntan por el que va justo ${dir}.`;
+				return `Ese mes va ${opp} de ${monthName(p.month)}. Te preguntan por el que va justo ${dir}.`;
 			}
 			break;
 		case 'calendar:off-by-one':
@@ -161,7 +161,7 @@ function hintFor(p: CalendarProblem, m: CalendarMistake): string {
 			break;
 		case 'calendar:season':
 			if (p.type === 'season')
-				return `La primavera empieza alrededor del 21 de marzo, el verano alrededor del 21 de junio, el otoño alrededor del 23 de septiembre y el invierno alrededor del 21 de diciembre. ¿Entre cuáles cae el ${p.day} de ${M(p.month)}?`;
+				return `La primavera empieza alrededor del 21 de marzo, el verano alrededor del 21 de junio, el otoño alrededor del 23 de septiembre y el invierno alrededor del 21 de diciembre. ¿Entre cuáles cae el ${p.day} de ${monthName(p.month)}?`;
 			break;
 	}
 	switch (p.type) {
@@ -190,31 +190,31 @@ export function workedCalendar(p: CalendarProblem): string {
 	switch (p.type) {
 		case 'weekday': {
 			const sign = Math.sign(p.shift);
-			if (!p.today) return `${p.shift > 0 ? 'Después' : 'Antes'} del ${W(p.from)} va el ${W(c)}.`;
-			const walk = Array.from({ length: Math.abs(p.shift) }, (_, i) => `${W(p.from + sign * (i + 1))} (${i + 1})`);
-			const end = `${p.shift > 0 ? 'Será' : 'Fue'} ${W(c)}.`;
-			return `Hoy es ${W(p.from)}. Contamos ${dias(Math.abs(p.shift))} hacia ${p.shift > 0 ? 'delante' : 'atrás'}, sin contar hoy: ${list(walk)}. ${end}`;
+			if (!p.today) return `${p.shift > 0 ? 'Después' : 'Antes'} del ${dayName(p.from)} va el ${dayName(c)}.`;
+			const walk = Array.from({ length: Math.abs(p.shift) }, (_, i) => `${dayName(p.from + sign * (i + 1))} (${i + 1})`);
+			const end = `${p.shift > 0 ? 'Será' : 'Fue'} ${dayName(c)}.`;
+			return `Hoy es ${dayName(p.from)}. Contamos ${dias(Math.abs(p.shift))} hacia ${p.shift > 0 ? 'delante' : 'atrás'}, sin contar hoy: ${list(walk)}. ${end}`;
 		}
 		case 'week-first':
 			return `La semana empieza el lunes: ${weekInOrder}.`;
 		case 'week-position':
-			return `Contamos desde el lunes: ${list(WEEKDAYS.slice(0, p.day + 1).map((d, i) => `${d} ${i + 1}`))}. El ${W(p.day)} va en el lugar ${c}.`;
+			return `Contamos desde el lunes: ${list(WEEKDAYS.slice(0, p.day + 1).map((d, i) => `${d} ${i + 1}`))}. El ${dayName(p.day)} va en el lugar ${c}.`;
 		case 'month-shift':
-			return `Los meses en orden: ${M(p.month - 1)}, ${M(p.month)}, ${M(p.month + 1)}. ${p.shift > 0 ? 'Después' : 'Antes'} de ${M(p.month)} va ${M(c)}.`;
+			return `Los meses en orden: ${monthName(p.month - 1)}, ${monthName(p.month)}, ${monthName(p.month + 1)}. ${p.shift > 0 ? 'Después' : 'Antes'} de ${monthName(p.month)} va ${monthName(c)}.`;
 		case 'month-position':
-			return `Contamos desde enero: ${list(MONTHS.slice(0, p.month).map((m, i) => `${m} ${i + 1}`))}. ${cap(M(p.month))} es el mes ${c}.`;
+			return `Contamos desde enero: ${list(MONTHS.slice(0, p.month).map((m, i) => `${m} ${i + 1}`))}. ${cap(monthName(p.month))} es el mes ${c}.`;
 		case 'month-days':
 			if (p.month === 2) return `${p.year} ${isLeap(p.year) ? 'es' : 'no es'} bisiesto, así que febrero de ${p.year} tiene ${c} días.`;
-			return `${cap(M(p.month))} tiene ${c} días. ${KNUCKLES}`;
+			return `${cap(monthName(p.month))} tiene ${c} días. ${KNUCKLES}`;
 		case 'season': {
 			const next = (c + 1) % 4;
-			return `El ${p.day} de ${M(p.month)} cae entre ${SEASON_DATE(c)} y ${SEASON_DATE(next)}, más o menos: es ${SEASONS[c].name}.`;
+			return `El ${p.day} de ${monthName(p.month)} cae entre ${SEASON_DATE(c)} y ${SEASON_DATE(next)}, más o menos: es ${SEASONS[c].name}.`;
 		}
 		case 'grid-weekday':
-			return `El 1 de ${M(p.month)} de ${p.year} es ${W(weekday(p.year, p.month, 1))}. El ${p.date} está en la columna del ${W(c)}: es ${W(c)}.`;
+			return `El 1 de ${monthName(p.month)} de ${p.year} es ${dayName(weekday(p.year, p.month, 1))}. El ${p.date} está en la columna del ${dayName(c)}: es ${dayName(c)}.`;
 		case 'grid-count': {
 			const dates = Array.from({ length: daysInMonth(p.year, p.month) }, (_, i) => i + 1).filter((d) => weekday(p.year, p.month, d) === p.day);
-			return `En la columna de los ${weekdays(p.day)} están los días ${list(dates)}. En ${M(p.month)} de ${p.year} hay ${countWeekday(p.year, p.month, p.day)} ${weekdays(p.day)}.`;
+			return `En la columna de los ${weekdays(p.day)} están los días ${list(dates)}. En ${monthName(p.month)} de ${p.year} hay ${countWeekday(p.year, p.month, p.day)} ${weekdays(p.day)}.`;
 		}
 		case 'date-shift': {
 			const walk = Array.from({ length: p.shift }, (_, i) => `${p.date + i + 1} (${i + 1})`);

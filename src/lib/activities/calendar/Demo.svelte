@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { speak } from '$lib/theme/narration';
 	import { daysInMonth, MONTHS, SEASONS, weekday, WEEKDAYS, wrap7 } from '$lib/math/calendar';
-	import type { CalendarDemo } from './activity';
+	import { dayWord, type CalendarDemo } from './activity';
 	import CalendarGrid from './CalendarGrid.svelte';
 	import MonthStrip from './MonthStrip.svelte';
 	import Seasons from './Seasons.svelte';
@@ -38,12 +38,12 @@
 	const countNotes = $derived(Object.fromEntries(dates.slice(0, shown).map((d, i) => [d, String(i + 1)])));
 	const jumps = $derived(widget.type === 'grid-jump' ? Array.from({ length: shown }, (_, i) => (widget.type === 'grid-jump' ? widget.date : 0) + i + 1) : []);
 
-	const TODAY_WORDS = ['ayer', 'hoy', 'mañana'];
+	const todayWord = (shift: number) => dayWord(shift) ?? 'hoy';
 	const todayMarks = $derived.by(() => {
 		if (widget.type !== 'today') return {};
 		const marks: Record<number, string> = {};
 		const order = [0, -1, 1];
-		for (let i = 0; i < shown; i++) marks[wrap7(widget.today + order[i])] = TODAY_WORDS[order[i] + 1];
+		for (let i = 0; i < shown; i++) marks[wrap7(widget.today + order[i])] = todayWord(order[i]);
 		return marks;
 	});
 
@@ -53,7 +53,7 @@
 				return WEEKDAYS[shown - 1];
 			case 'today': {
 				const o = [0, -1, 1][shown - 1];
-				return `${TODAY_WORDS[o + 1]}, ${WEEKDAYS[wrap7(widget.today + o)]}`;
+				return `${todayWord(o)}, ${WEEKDAYS[wrap7(widget.today + o)]}`;
 			}
 			case 'months':
 				return MONTHS[shown - 1];
@@ -116,17 +116,23 @@
 		min-height: 44px;
 	}
 	.grid {
-		width: min(19rem, 44vh, 92cqi);
+		width: min(17rem, 92cqi);
 		background: #fff;
 		border: 2px solid var(--ink, #222);
 		border-radius: 1rem;
 		padding: 0.3rem 0.5rem;
 		box-sizing: border-box;
 	}
-	/* Tall phones: room for the Keypad and Comprobar under the calendar. */
+	/* Upright phones: the calendar fills the width. */
 	@media (orientation: portrait) {
 		.grid {
-			width: min(19rem, 26vh, 92cqi);
+			width: min(24rem, 92cqi);
+		}
+	}
+	/* Sideways phones: as tall as fits beside the answer. */
+	@media (max-height: 500px) {
+		.grid {
+			width: min(19rem, 66vh);
 		}
 	}
 </style>

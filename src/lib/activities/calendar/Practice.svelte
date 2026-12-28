@@ -17,13 +17,17 @@
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
 	const choices = $derived(options(p));
 	const guided = $derived(support === 'guided' || reveal);
+	/** Calendar problems put the question beside the calendar, over the answer, so the calendar can be big on phones. */
+	const isGrid = $derived(p.type === 'grid-weekday' || p.type === 'grid-count' || p.type === 'date-shift');
 </script>
 
-<div class="practice">
-	<p class="ask">{question(p)}</p>
+<div class={['practice', { calendar: isGrid }]}>
+	{#if !isGrid}<p class="ask">{question(p)}</p>{/if}
 	<div class="side">
 		<Picture problem={p} {guided} />
 	</div>
+	<div class="main">
+	{#if isGrid}<p class="ask">{question(p)}</p>{/if}
 	{#if choices}
 		<div class="answers">
 			{#if note}<p class="note">{note}</p>{/if}
@@ -32,6 +36,7 @@
 	{:else}
 		<NumberEntry {note} text={entryText(p)} maxLength={2} bind:answer {locked} />
 	{/if}
+	</div>
 </div>
 
 <style>
@@ -71,12 +76,12 @@
 		max-width: 100%;
 	}
 	/* Two options to a row, so they sit beside the picture. */
-	.side:not(:empty) + .answers {
+	.side:not(:empty) + .main > .answers {
 		max-width: min(100%, 15rem);
 	}
 	/* Short landscape phones: the day, month and season strips take the whole row, so the options go in one row under them. */
 	@media (max-height: 500px) {
-		.side:has(:global(.week, .months, .seasons)) + .answers {
+		.side:has(:global(.week, .months, .seasons)) + .main > .answers {
 			max-width: 100%;
 		}
 	}
@@ -98,5 +103,59 @@
 		min-width: 6.5rem;
 		min-height: 44px;
 		padding: 0.4rem 0.8rem;
+	}
+	.main {
+		display: contents;
+	}
+	.calendar .main {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: clamp(0.3rem, 1.5vh, 0.75rem);
+		/* Takes the width left beside the calendar, so the card can sit beside the Keypad. */
+		flex: 1 1 0;
+		min-width: min(100%, 15rem);
+		max-width: 100%;
+	}
+	@media (max-height: 500px) {
+		.calendar .ask {
+			max-width: none;
+			font-size: 1.05rem;
+		}
+	}
+	.calendar .ask {
+		flex: none;
+		max-width: 22rem;
+	}
+	/* A smaller card on calendar Steps, so it fits beside the Keypad next to the calendar. */
+	.calendar :global(.sum) {
+		font-size: clamp(1.3rem, 3.2cqi, 1.5rem);
+	}
+	.calendar :global(.paper) {
+		column-gap: 1rem;
+	}
+	/* A two-row Keypad on calendar Steps leaves room for a big calendar. */
+	.calendar :global(.pad) {
+		grid-template-columns: repeat(6, 48px);
+		gap: 6px;
+	}
+	.calendar :global(.key) {
+		height: 48px;
+	}
+	@media (max-height: 500px) {
+		.calendar :global(.pad) {
+			grid-template-columns: repeat(6, 44px);
+			gap: 4px;
+		}
+		.calendar :global(.key) {
+			height: 44px;
+		}
+	}
+	/* Upright phones: the calendar fills the width, and a two-row Keypad leaves room for it. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.calendar .side {
+			flex: 1 0 100%;
+			max-width: none;
+		}
 	}
 </style>

@@ -35,17 +35,23 @@
 
 <style>
 	.grid {
-		width: min(19rem, 44vh, 92cqi);
+		width: min(17rem, 92cqi);
 		background: #fff;
 		border: 2px solid var(--ink, #222);
 		border-radius: 1rem;
 		padding: 0.3rem 0.5rem;
 		box-sizing: border-box;
 	}
-	/* Tall phones: room for the Keypad and Comprobar under the calendar. */
+	/* Upright phones: the calendar fills the width. */
 	@media (orientation: portrait) {
 		.grid {
-			width: min(19rem, 26vh, 92cqi);
+			width: min(24rem, 92cqi);
+		}
+	}
+	/* Sideways phones: as tall as fits beside the answer. */
+	@media (max-height: 500px) {
+		.grid {
+			width: min(19rem, 66vh);
 		}
 	}
 </style>

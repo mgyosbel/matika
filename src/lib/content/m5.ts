@@ -172,16 +172,16 @@ export function unitM5(seed = Date.now()): Unit<CalendarProblem, CalendarDemo> {
 				id: 'm5-l4',
 				title: 'Leer el calendario',
 				steps: [
-					explore('Este es mayo de 2027. Cada columna es un día de la semana, del lunes al domingo. Toca «Siguiente» y cuenta los lunes.', {
+					explore('Cada columna es un día. Toca «Siguiente» y cuenta los lunes.', {
 						type: 'grid-count',
 						year: 2027,
-						month: 5,
+						month: 6,
 						day: 0
 					}),
-					explore('Hoy es 14 de mayo. ¿Qué día será dentro de 3 días? No cuentes hoy: toca «Siguiente».', {
+					explore('Hoy es 14. ¿Qué día será dentro de 3 días? Sin contar hoy: toca «Siguiente».', {
 						type: 'grid-jump',
 						year: 2027,
-						month: 5,
+						month: 6,
 						date: 14,
 						shift: 3
 					}),

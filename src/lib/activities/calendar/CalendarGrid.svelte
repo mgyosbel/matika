@@ -34,9 +34,9 @@
 		{#if rings.includes(d)}
 			<rect x={x + 3} y={y + 3} width={CW - 6} height={CH - 6} rx="8" class="ring" />
 		{/if}
-		<text x={x + CW / 2} y={y + (notes[d] ? 14 : 19)} text-anchor="middle" class="num">{d}</text>
+		<text x={x + CW / 2} y={y + (notes[d] ? 15 : 20)} text-anchor="middle" class="num">{d}</text>
 		{#if notes[d]}
-			<text x={x + CW / 2} y={y + 25} text-anchor="middle" class="note">{notes[d]}</text>
+			<text x={x + CW / 2} y={y + 26} text-anchor="middle" class="note">{notes[d]}</text>
 		{/if}
 	{/each}
 	{#if column !== null}
@@ -78,12 +78,12 @@
 	}
 	.num {
 		font-family: var(--digits);
-		font-size: 15px;
+		font-size: 18px;
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}
 	.note {
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}

@@ -124,6 +124,8 @@ export function diagnoseCalendar(p: CalendarProblem, a: number): CalendarMistake
 		case 'week-first':
 			return a === 6 ? 'calendar:sunday-first' : 'calendar:unknown';
 		case 'week-position':
+			// Counting from domingo puts every day one place later (and domingo first), so one too many always
+			// reads as sunday-first; off-by-one is left for one too few.
 			if (a === wrap7(p.day + 1) + 1) return 'calendar:sunday-first';
 			return Math.abs(a - c) === 1 ? 'calendar:off-by-one' : 'calendar:unknown';
 		case 'month-shift':
@@ -193,11 +195,12 @@ export const generateMonthPosition = (seed: number): Extract<CalendarProblem, { 
 	month: between(rng(seed), 2, 12)
 });
 
-/** `february` forces febrero, in a leap year half of the time. */
+/** `february` forces febrero, in a leap year (2028 or 2032) half of the time. */
 export function generateMonthDays(seed: number, february = false): Extract<CalendarProblem, { type: 'month-days' }> {
 	const r = rng(seed);
 	const month = february ? 2 : pick(r, [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-	return { type: 'month-days', month, year: year(r), options: [28, 29, 30, 31] };
+	const y = february ? (r() < 0.5 ? pick(r, [2028, 2032]) : pick(r, [2025, 2026, 2027, 2029, 2030, 2031])) : year(r);
+	return { type: 'month-days', month, year: y, options: [28, 29, 30, 31] };
 }
 
 export function generateSeason(seed: number): Extract<CalendarProblem, { type: 'season' }> {

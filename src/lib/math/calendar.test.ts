@@ -102,6 +102,12 @@ describe('calendar problems', () => {
 		}
 	});
 
+	it('asks febrero in a leap year about half of the time', () => {
+		const leap = all((s) => generateMonthDays(s, true)).filter((p) => p.type === 'month-days' && isLeap(p.year)).length;
+		expect(leap).toBeGreaterThan(70);
+		expect(leap).toBeLessThan(130);
+	});
+
 	it('is deterministic', () => {
 		for (const g of gens) expect(g(7)).toEqual(g(7));
 	});
@@ -112,6 +118,9 @@ describe('diagnoseCalendar', () => {
 		expect(diagnoseCalendar({ type: 'week-first', options: [0, 2, 6] }, 6)).toBe('calendar:sunday-first');
 		expect(diagnoseCalendar({ type: 'week-position', day: 2 }, 4)).toBe('calendar:sunday-first');
 		expect(diagnoseCalendar({ type: 'week-position', day: 6 }, 1)).toBe('calendar:sunday-first');
+		// One too many is always sunday-first; one too few is off-by-one.
+		expect(diagnoseCalendar({ type: 'week-position', day: 2 }, 2)).toBe('calendar:off-by-one');
+		expect(diagnoseCalendar({ type: 'week-position', day: 6 }, 6)).toBe('calendar:off-by-one');
 	});
 
 	it('spots counting today and swapping before and after', () => {
