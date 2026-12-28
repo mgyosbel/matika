@@ -263,14 +263,15 @@
 	@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
 		.runner {
 			display: grid;
-			grid-template: 'top top' auto 'prompt prompt' auto 'stage footer' minmax(0, 1fr) / minmax(0, 1fr) 9rem;
-			column-gap: 1rem;
+			grid-template: 'top top' auto 'prompt prompt' auto 'stage footer' minmax(0, 1fr) / minmax(0, 1fr) 8rem;
+			gap: 0.75rem 1rem;
 		}
 		.runner > :global(.top-bar) {
 			grid-area: top;
 		}
 		.prompt {
 			grid-area: prompt;
+			margin: 0;
 		}
 		.runner > :global(.fit) {
 			grid-area: stage;

@@ -96,13 +96,8 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.5rem;
-		width: min(100%, 26rem);
-	}
-	/* Short landscape phones: the height limits the frame too. */
-	@media (max-height: 500px) {
-		.ten-frame {
-			width: min(100%, 26rem, 70vh);
-		}
+		/* The stage's height caps it too (a frame is about 2.4 times as wide as it is tall). */
+		width: min(100%, 26rem, 100cqb);
 	}
 	svg {
 		width: 100%;

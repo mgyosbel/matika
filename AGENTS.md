@@ -22,13 +22,17 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 
 - Tablet landscape is the primary target; phones (390 px wide portrait and landscape) must work too, with no sideways overflow.
 - **One screen.** A Lesson Step and a Reto problem are exactly one screen tall. At all four sizes (390×844, 844×390, 1024×700, 1280×800), the question, its answer controls and Comprobar/Continuar/Siguiente are visible together without scrolling. `pnpm test:layout` checks this for every Step and Reto problem of every built Unit.
-- **The stage.** `src/lib/theme/Fit.svelte` holds the Widget on the Lesson and Reto pages. It fills the height between the question and the button and is an inline-size container. If the content is still too big, it scales it down, but never below the point where a tap target is under 44 px. Past that, it scrolls inside, with a down-arrow cue. Treat scaling and scrolling as a last resort: fix the layout first.
-- **Arrangement.** In landscape, the feedback and the button sit in a column beside the stage. On short phones (`max-height: 500px`), the top bar and the question join that column, and the picture and the answer controls stay side by side.
-- **Widget sizing.** Widgets size themselves with CSS: `cqi` units, `clamp()`, `flex-wrap` and SVG `viewBox` scaling. Use `vh` caps only inside phone media queries (`max-height: 500px`, or `orientation: portrait` with `max-width: 600px`), so tablets keep their size. Don't measure the screen in JS. Give a Practice root the `practice` class: the stage makes it full width.
-- **Keypad.** On tablets it has 3 columns of 64 px keys. Phones held upright use 4 columns, and short phones in landscape use 44 px keys.
-- **Tap targets** stay 44 px or larger. Pad small pictures (cubes, rods) out to 44 px buttons. There are two exceptions:
+- **The stage.** `src/lib/theme/Fit.svelte` holds the Widget on the Lesson and Reto pages. It fills the height between the question and the button and is a size container, so Widgets can use both `cqi` and `cqb`. If the content is still too big, it scales it down, but never below the point where a tap target is under 44 px, and never at all on tablets. Past that, it scrolls inside, with a down-arrow cue. Treat scaling and scrolling as a last resort: fix the layout first.
+- **Arrangement.** In landscape, the feedback and the button sit in a column beside the stage, and a Practice's picture and answer controls stay side by side (the picture gives up width). On short phones (`max-height: 500px`), the top bar and the question join that column too, and the Reto title is hidden.
+- **Widget sizing.**
+  - Widgets size themselves with CSS: `cqi` and `cqb` units, `clamp()`, `flex-wrap` and SVG `viewBox` scaling. Cap a picture by the stage's height with `cqb`.
+  - Use `vh` only inside phone media queries (`max-height: 500px`, or `orientation: portrait` with `max-width: 600px`), so tablets keep their size. N3's compare Widgets predate this rule.
+  - Never measure the viewport in JS. Only Fit measures, and only its own box and content.
+  - Give a Practice root the `practice` class: the stage makes it full width and sets its column gap.
+- **Keypad.** On tablets it has 3 columns of 64 px keys, and `pnpm test:layout` fails if a key there is smaller or the stage shrinks at all. Phones held upright use 4 columns of 48 px or more, and short phones in landscape use 44 px keys.
+- **Tap targets** stay 44 px or larger, and `pnpm test:layout` fails on any smaller one. Pad small pictures (cubes, rods) out to 44 px buttons. Objects you only look at, such as N1's counters without a running count, are one SVG picture rather than buttons, so the stage's height can shrink them. There are two exceptions:
   - The full Hundred chart on a phone, where the ten cells must fit.
-  - Counting 30 or more tappable objects next to the Keypad on a phone. That can't fit, so the stage scrolls. `pnpm test:layout` allows only this case.
+  - N1 L1's Steps with 30 to 50 objects to count by tapping, on a phone. That can't fit at 44 px, so only the stage scrolls, with its cue. `pnpm test:layout` allows only this case, and everything else on those screens must still pass.
 - **Pictures** are hand-drawn Rough.js icons from `src/lib/widgets/icons.ts`. Never use device emoji in Step pictures, hints or TTS text. The existing pencil in the «En tu cuaderno» note is fine.
 - **Before merging layout changes,** run `pnpm test:layout` and look at screenshots at the four sizes (`SHOTS=<dir>` saves them with a contact sheet per size).
 

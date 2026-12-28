@@ -19,7 +19,7 @@
 		font-family: var(--digits);
 		font-size: 1.6rem;
 		padding: 0;
-		/* Shorter keys on narrow phones (never below 48px), so the Keypad and Comprobar fit. */
+		/* Shorter keys on narrow phones (48 px at least; short landscape phones use 44 px, below). */
 		height: clamp(48px, 13cqi, 64px);
 	}
 	/* Phones held upright: three rows of four keys (⌫ last), one row shorter. */

@@ -168,10 +168,10 @@
 		background: rgba(255, 226, 122, 0.7);
 		border-radius: 4px;
 	}
-	/* Short landscape phones: a smaller sheet so it sits beside the two-row Keypad. */
+	/* Short landscape phones: a smaller sheet so it sits beside the Keypad (answer cells stay 44 px). */
 	@media (max-height: 500px) {
 		.wrap {
-			--c: calc(var(--cell) * 1.2);
+			--c: max(44px, calc(var(--cell) * 1.2));
 			gap: 0.5rem 1rem;
 		}
 	}

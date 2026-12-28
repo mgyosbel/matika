@@ -61,8 +61,8 @@
 
 <style>
 	.fit {
-		/* Widgets size themselves to this with cqi units and flex-wrap (see AGENTS.md, Layout). */
-		container-type: inline-size;
+		/* Widgets size themselves to this with cqi and cqb units and flex-wrap (AGENTS.md, Layout). */
+		container-type: size;
 		flex: 1;
 		min-height: 0;
 		width: 100%;
@@ -80,16 +80,23 @@
 	/* Full width: a shrink-to-fit flex-wrap row would wrap even when its items fit side by side. */
 	.content > :global(.practice) {
 		width: 100%;
+		/* One gap for every Activity, so a picture and the Keypad fit side by side on a tablet. */
+		column-gap: 1rem;
 	}
-	/* Short landscape phones: the picture and the answer controls stay side by side, the picture
-	   giving up width (most pictures size to 100% of their box). */
-	@media (max-height: 500px) {
+	/* Landscape: the picture and the answer controls stay side by side, the picture giving up
+	   width (most pictures size to 100% of their box), since height is what runs out. */
+	@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
 		.content > :global(.practice) {
 			flex-wrap: nowrap;
 		}
-		.content > :global(.practice > :not(.paper)) {
+		.content > :global(.practice > :first-child) {
 			min-width: 0;
 			flex-shrink: 1;
+		}
+		/* The answer side takes what's left, but never less than its narrowest layout. */
+		.content > :global(.practice > :not(:first-child)) {
+			flex: 1 1 0;
+			min-width: min-content;
 		}
 	}
 	.more {

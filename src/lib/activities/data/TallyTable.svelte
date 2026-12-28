@@ -72,6 +72,9 @@
 	.compact td {
 		padding: 0.25rem 0.4rem;
 	}
+	.compact td {
+		min-width: 3rem;
+	}
 	/* Phones: keep the table short so the question and answer fit with it. */
 	@media (max-height: 500px), (orientation: portrait) and (max-width: 600px) {
 		.data {

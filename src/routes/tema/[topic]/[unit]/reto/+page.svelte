@@ -111,18 +111,42 @@
 			font-size: 1.3rem;
 		}
 	}
-	/* Short landscape phones: the top bar, title, question and Siguiente share a column beside the
-	   problem, which gets the full height. */
-	@media (max-height: 500px) and (orientation: landscape) {
+	/* Landscape: Siguiente sits in a column beside the problem, as Comprobar does in a Lesson. */
+	@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
 		main {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) 9rem;
+			grid-template-columns: minmax(0, 1fr) 8rem;
 			grid-template-rows: auto auto auto minmax(0, 1fr);
-			column-gap: 1rem;
+			gap: 0.6rem 1rem;
+		}
+		h1 {
+			font-size: 1.6rem;
+		}
+		main > :global(*) {
+			grid-column: 1 / -1;
+		}
+		main > :global(.fit) {
+			grid-column: 1;
+			align-self: stretch;
+		}
+		.next {
+			grid-column: 2;
+			align-self: end;
+		}
+	}
+	/* Short landscape phones: the top bar, question and Siguiente share a column beside the problem,
+	   which gets the full height; the title goes (the top bar already leads back to the Unit). */
+	@media (max-height: 500px) and (orientation: landscape) {
+		main {
+			grid-template-columns: minmax(0, 1fr) 9rem;
+			grid-template-rows: auto auto minmax(0, 1fr);
 			align-items: start;
 		}
 		main > :global(*) {
 			grid-column: 2;
+		}
+		h1 {
+			display: none;
 		}
 		main > :global(.top-bar) {
 			flex-wrap: wrap;
@@ -137,7 +161,7 @@
 			height: 100%;
 		}
 		.next {
-			align-self: end;
+			grid-column: 2;
 		}
 		.result {
 			grid-column: 1 / -1;
