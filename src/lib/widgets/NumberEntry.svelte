@@ -38,7 +38,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: clamp(0.5rem, 3cqi, 1.5rem) clamp(1rem, 4cqi, 2rem);
+		gap: clamp(0.5rem, 3cqi, 1.5rem) 2rem;
 		align-items: center;
 	}
 	.card {
@@ -53,7 +53,7 @@
 	}
 	.sum {
 		font-family: var(--digits);
-		font-size: min(clamp(1.5rem, 8.5cqi, 3rem), 11cqh);
+		font-size: clamp(1.5rem, 8.5cqi, 3rem);
 		font-weight: 700;
 		white-space: nowrap;
 	}

@@ -92,48 +92,14 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.5rem;
-		width: min(100%, 20rem, 36cqh);
+		width: min(100%, 14rem);
 	}
 	.story {
 		flex-basis: 100%;
 		margin: 0 auto;
-		font-size: clamp(1rem, min(5cqi, 6cqh), 1.5rem);
+		font-size: clamp(1.2rem, 5cqi, 1.5rem);
 		line-height: 1.4;
 		max-width: 40rem;
 		text-align: center;
-	}
-	/* A narrow stage (a phone upright): the picture leaves room for the Keypad below it. */
-	@container (max-width: 500px) {
-		.practice {
-			gap: 0.75rem;
-		}
-		.picture {
-			gap: 0.5rem;
-		}
-		.picture :global(.ten-frame) {
-			width: min(100%, 26rem, 42cqh);
-		}
-	}
-	/* A short stage (a phone on its side): the picture sits beside the answer. */
-	@container (max-height: 320px) {
-		.practice {
-			gap: 0.4rem 1rem;
-		}
-		.picture {
-			flex: 1 1 0;
-			flex-flow: row wrap;
-			justify-content: center;
-			gap: 0.4rem 1rem;
-		}
-		.pair {
-			flex-direction: row;
-			width: auto;
-		}
-		.pair :global(.ten-frame) {
-			width: min(100%, 13rem, 70cqh);
-		}
-		.story ~ .picture :global(.ten-frame) {
-			width: min(100%, 26rem, 115cqh);
-		}
 	}
 </style>

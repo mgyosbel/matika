@@ -51,7 +51,7 @@
 
 <style>
 	.track {
-		width: min(100%, 44rem, 240cqh);
+		width: min(100%, 44rem);
 		height: auto;
 	}
 	text {

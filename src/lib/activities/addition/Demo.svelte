@@ -59,13 +59,6 @@
 		gap: 1rem;
 		width: 100%;
 	}
-	/* A short stage (a phone on its side): the picture, the sum and the button side by side. */
-	@container (max-height: 320px) {
-		.demo {
-			flex-flow: row wrap;
-			justify-content: center;
-		}
-	}
 	.btn {
 		font-size: 1.5rem;
 		min-height: 48px;

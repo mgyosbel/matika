@@ -96,7 +96,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.5rem;
-		width: min(100%, 26rem, 150cqh);
+		width: min(100%, 26rem);
 	}
 	svg {
 		width: 100%;
@@ -107,10 +107,10 @@
 	}
 	.counter {
 		margin: 0;
-		font-size: clamp(1rem, 6cqh, 1.4rem);
+		font-size: 1.4rem;
 	}
 	.counter b {
 		font-family: var(--digits);
-		font-size: clamp(1.2rem, 8cqh, 1.8rem);
+		font-size: 1.8rem;
 	}
 </style>

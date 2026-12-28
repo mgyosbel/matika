@@ -32,11 +32,4 @@
 		background: #ffe27a;
 		transition: width 0.4s;
 	}
-	/* Short landscape phones: a slimmer back button leaves room for the Step (still a 44 px target). */
-	@media (max-height: 500px) {
-		.top-bar :global(.btn) {
-			padding-block: 0.1rem;
-			min-height: 44px;
-		}
-	}
 </style>

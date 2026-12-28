@@ -27,10 +27,10 @@
 </script>
 
 <div class="practice">
-	{#if p.type === 'story'}
-		<p class="story">{storyText(p)}</p>
-	{/if}
 	<div class="picture">
+		{#if p.type === 'story'}
+			<p class="story">{storyText(p)}</p>
+		{/if}
 		{#if p.type === 'turn'}
 			<Equation known>{p.b} + {p.a} = {c}</Equation>
 		{/if}
@@ -64,7 +64,7 @@
 		align-items: center;
 		justify-content: center;
 		gap: 1.5rem 2rem;
-		width: 100%;
+		max-width: 100%;
 	}
 	.picture {
 		display: flex;
@@ -76,38 +76,10 @@
 		max-width: 44rem;
 	}
 	.story {
-		flex-basis: 100%;
-		margin: 0 auto;
-		font-size: clamp(1rem, min(5cqi, 6cqh), 1.5rem);
+		margin: 0;
+		font-size: clamp(1.2rem, 5cqi, 1.5rem);
 		line-height: 1.4;
-		max-width: 40rem;
+		max-width: 32rem;
 		text-align: center;
-	}
-	/* A narrow stage (a phone upright): the picture leaves room for the Keypad below it. */
-	@container (max-width: 500px) {
-		.practice {
-			gap: 0.75rem;
-		}
-		.picture {
-			gap: 0.5rem;
-		}
-		.picture :global(.ten-frame) {
-			width: min(100%, 26rem, 42cqh);
-		}
-	}
-	/* A short stage (a phone on its side): the picture sits beside the answer. */
-	@container (max-height: 320px) {
-		.practice {
-			gap: 0.4rem 1rem;
-		}
-		.picture {
-			flex: 1 1 0;
-			flex-flow: row wrap;
-			justify-content: center;
-			gap: 0.4rem 1rem;
-		}
-		.story ~ .picture :global(.ten-frame) {
-			width: min(100%, 26rem, 115cqh);
-		}
 	}
 </style>

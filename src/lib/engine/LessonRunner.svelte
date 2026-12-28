@@ -158,8 +158,7 @@
 		max-width: 1000px;
 		margin: 0 auto;
 		padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
-		/* One screen: the question, the stage and Comprobar always fit together (see AGENTS.md, Layout). */
-		height: 100dvh;
+		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
@@ -178,14 +177,12 @@
 		vertical-align: middle;
 	}
 	.stage {
-		/* Widgets size themselves to this with cqi/cqh units and flex-wrap (see AGENTS.md, Layout). */
-		container-type: size;
-		flex: 1 1 0;
-		min-height: 0;
-		overflow: auto;
+		/* Widgets size themselves to this with cqi units and flex-wrap (see AGENTS.md, Layout). */
+		container-type: inline-size;
+		flex: 1;
 		display: flex;
-		align-items: safe center;
-		justify-content: safe center;
+		align-items: center;
+		justify-content: center;
 	}
 	.footer {
 		display: flex;
@@ -230,28 +227,23 @@
 		font-size: 6rem;
 		animation: pop 0.6s cubic-bezier(0.3, 1.8, 0.5, 1);
 	}
-	@keyframes pop {
-		from {
-			transform: scale(0) rotate(-30deg);
-		}
-	}
 	/* Short landscape phones: tighter spacing so a Step's question and controls fit without scrolling. */
 	@media (max-height: 500px) {
 		.runner {
-			gap: 0.4rem;
 			padding-block: 0.4rem;
+			gap: 0.4rem;
 		}
 		.prompt {
-			font-size: 1rem;
 			margin: 0;
 			line-height: 1.25;
 		}
 		.footer {
 			min-height: 0;
 		}
-		.footer .btn {
-			padding-block: 0.1rem;
-			min-height: 44px;
+	}
+	@keyframes pop {
+		from {
+			transform: scale(0) rotate(-30deg);
 		}
 	}
 </style>
