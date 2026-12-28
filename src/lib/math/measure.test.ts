@@ -52,7 +52,10 @@ describe('compare', () => {
 			expect(ends[shorter]).toBeGreaterThan(ends[1 - shorter]);
 			expect(p.starts[0]).not.toBe(p.starts[1]);
 			expect(Math.max(...ends)).toBeLessThanOrEqual(14);
-			expect(diagnoseMeasure(p, other(p))).toBe('measure:not-aligned');
+			const longer = p.sizes[0] > p.sizes[1] ? 0 : 1;
+			// Picking the shorter one, which sticks out, is the alignment mistake; picking the longer one when asked for the shorter is a swap.
+			expect(diagnoseMeasure(p, other(p))).toBe(p.ask === 'more' ? 'measure:not-aligned' : 'measure:more-less-swapped');
+			expect(other(p) === longer).toBe(p.ask === 'less');
 		}
 	});
 });
@@ -135,6 +138,17 @@ describe('weigh', () => {
 		expect(misconception).toBeGreaterThan(30);
 	});
 
+	it('orders weights realistically: globo is the only big-but-light thing', () => {
+		const ws = Object.entries(WEIGHTS);
+		expect(new Set(ws.map(([, w]) => w.weight)).size).toBe(ws.length);
+		const small = ws.filter(([, w]) => w.look === 1);
+		for (const [id, w] of ws.filter(([, w]) => w.look === 3)) {
+			if (id === 'globo') for (const [, x] of ws) expect(w.weight).toBeLessThanOrEqual(x.weight);
+			else for (const [, x] of small) expect(w.weight).toBeGreaterThan(x.weight);
+		}
+		expect(WEIGHTS.pelota.weight).toBeGreaterThan(WEIGHTS.goma.weight);
+	});
+
 	it('can force a pair where the bigger-looking thing is lighter', () => {
 		for (const s of SEEDS) {
 			const p = generateWeigh(s, 'more', true);
@@ -145,16 +159,24 @@ describe('weigh', () => {
 });
 
 describe('capacity', () => {
-	it('compares by counting equal glasses; the taller looking container is diagnosed', () => {
+	it('compares by counting equal glasses; a wrong pick is the swapped answer', () => {
 		for (const s of SEEDS) {
 			const p = generateCapacity(s, s % 2 ? 'more' : 'less');
 			expect(p.things[0]).not.toBe(p.things[1]);
-			expect(p.glasses[0]).not.toBe(p.glasses[1]);
 			const more = p.glasses[0] > p.glasses[1] ? 0 : 1;
 			expect(answerOf(p)).toBe(p.ask === 'more' ? more : 1 - more);
-			const taller = CONTAINERS[p.things[0]].tall > CONTAINERS[p.things[1]].tall ? 0 : 1;
-			const tallLess = taller !== more;
-			expect(diagnoseMeasure(p, other(p))).toBe(tallLess ? 'measure:taller-more' : 'measure:more-less-swapped');
+			expect(diagnoseMeasure(p, other(p))).toBe('measure:more-less-swapped');
+		}
+	});
+
+	it('orders the containers realistically: botella < jarra < cubo, ranges disjoint', () => {
+		expect(CONTAINERS.botella.hi).toBeLessThan(CONTAINERS.jarra.lo);
+		expect(CONTAINERS.jarra.hi).toBeLessThan(CONTAINERS.cubo.lo);
+		for (const s of SEEDS) {
+			const p = generateCapacity(s, 'more');
+			const order = ['botella', 'jarra', 'cubo'];
+			const bigger = order.indexOf(p.things[0]) > order.indexOf(p.things[1]) ? 0 : 1;
+			expect(p.glasses[bigger]).toBeGreaterThan(p.glasses[1 - bigger]);
 		}
 	});
 

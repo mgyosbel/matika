@@ -33,10 +33,10 @@ export const UNITS = {
 	palmo: { one: 'palmo', many: 'palmos', cubitos: 4 },
 	paso: { one: 'paso', many: 'pasos', cubitos: 6 }
 } as const;
-export type UnitKind = keyof typeof UNITS;
+export type MeasuringUnit = keyof typeof UNITS;
 
 /** What each thing is measured with, and how many units long it can be. */
-const MEASURED: { thing: LongThing; unit: UnitKind; lo: number; hi: number }[] = [
+const MEASURED: { thing: LongThing; unit: MeasuringUnit; lo: number; hi: number }[] = [
 	{ thing: 'lapiz', unit: 'clip', lo: 2, hi: 5 },
 	{ thing: 'estuche', unit: 'cubito', lo: 4, hi: 10 },
 	{ thing: 'cinta', unit: 'clip', lo: 3, hi: 8 },
@@ -48,9 +48,9 @@ const MEASURED: { thing: LongThing; unit: UnitKind; lo: number; hi: number }[] =
 /** Things put on a balanza: `look` is how big it is drawn (1–3), `weight` orders them from light to heavy. */
 export const WEIGHTS = {
 	globo: { one: 'globo', feminine: false, look: 3, weight: 1 },
-	pelota: { one: 'pelota de playa', feminine: true, look: 3, weight: 2 },
-	lapiz: { one: 'lápiz', feminine: false, look: 1, weight: 3 },
-	goma: { one: 'goma', feminine: true, look: 1, weight: 4 },
+	lapiz: { one: 'lápiz', feminine: false, look: 1, weight: 2 },
+	goma: { one: 'goma', feminine: true, look: 1, weight: 3 },
+	pelota: { one: 'pelota de playa', feminine: true, look: 3, weight: 4 },
 	manzana: { one: 'manzana', feminine: true, look: 2, weight: 5 },
 	estuche: { one: 'estuche', feminine: false, look: 2, weight: 6 },
 	botella: { one: 'botella de agua', feminine: true, look: 2, weight: 7 },
@@ -59,11 +59,11 @@ export const WEIGHTS = {
 export type WeighThing = keyof typeof WEIGHTS;
 const WEIGH_IDS = Object.keys(WEIGHTS) as WeighThing[];
 
-/** Containers, filled with equal vasos of water. `tall` is how tall it is drawn (1–3). */
+/** Containers, filled with equal vasos of water: how many, from smallest to biggest, never overlapping. */
 export const CONTAINERS = {
-	botella: { one: 'botella', feminine: true, tall: 3, lo: 2, hi: 5 },
-	jarra: { one: 'jarra', feminine: true, tall: 2, lo: 3, hi: 8 },
-	cubo: { one: 'cubo', feminine: false, tall: 1, lo: 4, hi: 10 }
+	botella: { one: 'botella', feminine: true, lo: 2, hi: 3 },
+	jarra: { one: 'jarra', feminine: true, lo: 4, hi: 6 },
+	cubo: { one: 'cubo', feminine: false, lo: 7, hi: 10 }
 } as const;
 export type Container = keyof typeof CONTAINERS;
 const CONTAINER_IDS = Object.keys(CONTAINERS) as Container[];
@@ -77,11 +77,11 @@ export type MeasureProblem =
 	/** Three things from a common start: the longest, the shortest or the one in the middle. */
 	| { type: 'order'; things: [LongThing, LongThing, LongThing]; sizes: [number, number, number]; ask: Ask | 'middle' }
 	/** How many units long is it? Units laid end to end. */
-	| { type: 'count'; thing: LongThing; unit: UnitKind; size: number }
+	| { type: 'count'; thing: LongThing; unit: MeasuringUnit; size: number }
 	/** Two children measure the same thing; one lays the units with gaps or overlaps. Who measured well? Answered with the index. */
-	| { type: 'which-right'; thing: LongThing; unit: UnitKind; size: number; wrong: 'gaps' | 'overlap'; off: number; right: 0 | 1 }
+	| { type: 'which-right'; thing: LongThing; unit: MeasuringUnit; size: number; wrong: 'gaps' | 'overlap'; off: number; right: 0 | 1 }
 	/** The same thing measured with cubitos and with clips: which needs more (or fewer)? Answered with the index of the unit. */
-	| { type: 'unit-size'; thing: LongThing; cubitos: number; units: [UnitKind, UnitKind]; ask: Ask }
+	| { type: 'unit-size'; thing: LongThing; cubitos: number; units: [MeasuringUnit, MeasuringUnit]; ask: Ask }
 	/** Two things on a balanza: which is heavier (or lighter)? */
 	| { type: 'weigh'; things: [WeighThing, WeighThing]; ask: Ask }
 	/** Two containers and the vasos each fills: which holds more (or less)? */
@@ -96,7 +96,6 @@ export const MEASURE_MISTAKES = [
 	'measure:gaps-overlaps',
 	'measure:bigger-unit-more',
 	'measure:bigger-heavier',
-	'measure:taller-more',
 	'measure:unknown'
 ] as const;
 export type MeasureMistake = (typeof MEASURE_MISTAKES)[number];
@@ -142,7 +141,8 @@ export function diagnoseMeasure(p: MeasureProblem, answer: number): MeasureMista
 	if (answer === c) return 'measure:unknown';
 	switch (p.type) {
 		case 'compare':
-			if (p.starts[0] !== p.starts[1]) return 'measure:not-aligned';
+			// Unaligned, the shorter thing sticks out: picking it as the longer is the alignment mistake.
+			if (p.starts[0] !== p.starts[1] && p.ask === 'more') return 'measure:not-aligned';
 			return answer === 0 || answer === 1 ? 'measure:more-less-swapped' : 'measure:unknown';
 		case 'order':
 			if (p.ask !== 'middle' && answer === pickIndex(p.sizes, p.ask === 'more' ? 'less' : 'more')) return 'measure:more-less-swapped';
@@ -161,12 +161,8 @@ export function diagnoseMeasure(p: MeasureProblem, answer: number): MeasureMista
 			const bigLight = WEIGHTS[p.things[heavier]].look < WEIGHTS[p.things[1 - heavier]].look;
 			return bigLight ? 'measure:bigger-heavier' : 'measure:more-less-swapped';
 		}
-		case 'capacity': {
-			if (answer !== 1 - c) return 'measure:unknown';
-			const more = p.glasses[0] > p.glasses[1] ? 0 : 1;
-			const taller = CONTAINERS[p.things[0]].tall > CONTAINERS[p.things[1]].tall ? 0 : 1;
-			return taller !== more ? 'measure:taller-more' : 'measure:more-less-swapped';
-		}
+		case 'capacity':
+			return answer === 1 - c ? 'measure:more-less-swapped' : 'measure:unknown';
 	}
 }
 
