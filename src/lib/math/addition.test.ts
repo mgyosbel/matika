@@ -174,8 +174,8 @@ describe('to 20 (S3)', () => {
 	});
 
 	it('splits the smaller addend to complete the ten from the bigger', () => {
-		expect(makeTen({ type: 'make-ten', a: 8, b: 5 })).toEqual({ big: 8, small: 5, need: 2, rest: 3 });
-		expect(makeTen({ type: 'make-ten', a: 5, b: 8 })).toEqual({ big: 8, small: 5, need: 2, rest: 3 });
+		expect(makeTen({ a: 8, b: 5 })).toEqual({ big: 8, small: 5, need: 2, rest: 3 });
+		expect(makeTen({ a: 5, b: 8 })).toEqual({ big: 8, small: 5, need: 2, rest: 3 });
 	});
 
 	it('gives doubles and near-doubles up to 9 + 9 / 9 + 10', () => {

@@ -5,6 +5,7 @@
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import NumberTrack from '$lib/widgets/NumberTrack.svelte';
 	import TenFrame from '$lib/widgets/TenFrame.svelte';
+	import TenFrames from '$lib/widgets/TenFrames.svelte';
 
 	let {
 		problem: p,
@@ -24,6 +25,8 @@
 	const hole = $derived(reveal ? String(c) : '?');
 	const note = $derived(support === 'paper' ? '✏️ En tu cuaderno' : undefined);
 	const guided = $derived(support === 'guided');
+	/** Subtractions from past 10 (S3) need a second ten-frame and the track to 20. */
+	const to20 = $derived(p.a > 10);
 </script>
 
 <div class="practice">
@@ -39,8 +42,14 @@
 			{#if support !== 'paper'}<TenFrame a={p.a} b={0} crossed={p.b} thing={p.thing} counter={guided} {locked} />{/if}
 		{:else if p.type === 'back'}
 			{#if support !== 'paper'}
-				<NumberTrack from={p.a} back hops={guided || reveal ? p.b : 0} hidden={guided && !reveal ? c : undefined} />
+				<NumberTrack from={p.a} to={to20 ? 20 : 10} back hops={guided || reveal ? p.b : 0} hidden={guided && !reveal ? c : undefined} />
 			{/if}
+		{:else if to20 && p.type === 'family'}
+			{#if guided}<TenFrames a={c} b={p.b} />{/if}
+		{:else if to20 && p.type === 'story'}
+			{#if guided}<TenFrames a={p.a} b={0} crossed={p.b} />{/if}
+		{:else if to20 && (p.type === 'cross' || p.type === 'diff')}
+			{#if guided}<TenFrames a={p.a} b={0} crossed={p.b} counter {locked} />{/if}
 		{:else if p.type === 'missing'}
 			{#if guided || reveal}<NumberTrack from={p.b} hops={reveal ? c : 0} />{/if}
 		{:else if p.type === 'compare'}
@@ -104,6 +113,9 @@
 	/* Leaves room for the prompt and Comprobar on a 700 px tall tablet. */
 	.picture :global(.ten-frame) {
 		width: min(100%, 26rem, 50vh);
+	}
+	.picture :global(.ten-frames) {
+		width: min(100%, 36rem, 80vh);
 	}
 	.pair :global(.ten-frame) {
 		width: 100%;

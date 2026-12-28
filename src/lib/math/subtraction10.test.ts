@@ -120,7 +120,7 @@ describe('to 20 (S3)', () => {
 	});
 
 	it('goes down to 10 first, then takes the rest', () => {
-		expect(crossTen({ type: 'cross', a: 13, b: 5 })).toEqual({ down: 3, rest: 2 });
+		expect(crossTen({ a: 13, b: 5 })).toEqual({ down: 3, rest: 2 });
 	});
 
 	it('diagnoses ignoring the ten, the wrong split, off by one and adding', () => {

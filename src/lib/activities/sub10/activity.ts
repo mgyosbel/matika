@@ -2,14 +2,16 @@ import { answerOf, crossTen, diagnoseSub, feminine, SUB10_MISTAKES, type SubMist
 import type { Activity, Step, Support } from '$lib/engine/types';
 
 /**
- * Demo Widgets: a ten-frame to take objects away from one by one, a number track to hop back along,
- * a fact family (the same three numbers in two sums and two subtractions), and two ten-frames to compare.
+ * Demo Widgets: a ten-frame (two past 10) to take objects away from one by one, a number track to hop back along,
+ * a fact family (the same three numbers in two sums and two subtractions), two ten-frames to compare,
+ * and crossing back through ten in two moves (down to 10, then the rest).
  */
 export type SubDemo =
 	| { type: 'take'; a: number; b: number; thing?: Thing }
 	| { type: 'back'; a: number; b: number }
 	| { type: 'family'; a: number; b: number }
-	| { type: 'compare'; a: number; b: number };
+	| { type: 'compare'; a: number; b: number }
+	| { type: 'cross'; a: number; b: number };
 
 export type SubStep = Step<SubProblem, SubDemo>;
 
@@ -126,7 +128,7 @@ export const subtraction10: Activity<SubProblem, SubDemo, null> = {
 	diagnose: (p, { answer }) => diagnoseSub(p, answer),
 	hint: (p, mistake, support) => hintFor(p, mistake as SubMistake, support),
 	worked: workedSub,
-	demoNeedsDone: (w) => w.type === 'take' || w.type === 'back',
+	demoNeedsDone: (w) => w.type === 'take' || w.type === 'back' || w.type === 'cross',
 	refuerzo: (p) => ({
 		kind: 'explore',
 		text: `Vamos a quitar: hay ${p.a} canicas. Quita ${p.b} y cuenta las que quedan.`,

@@ -2,14 +2,17 @@ import { addends, ADD_MISTAKES, answerOf, diagnoseAdd, makeTen, type AddMistake,
 import type { Activity, Step, Support } from '$lib/engine/types';
 
 /**
- * Demo Widgets: a ten-frame with a and b objects to tap and count, a number track to hop along from a,
- * the amigos del 10 one by one, and a ten-frame turned round (a + b, then b + a).
+ * Demo Widgets: a ten-frame (two past 10) with a and b objects to tap and count, a number track to hop along from a,
+ * the amigos del 10 one by one, a ten-frame turned round (a + b, then b + a), making ten in two moves
+ * (complete the ten, then add the rest), and a double then its near-double (a + a, then a + a + 1).
  */
 export type AddDemo =
 	| { type: 'frame'; a: number; b: number; thing?: Thing }
 	| { type: 'track'; a: number; b: number }
 	| { type: 'bonds' }
-	| { type: 'turn'; a: number; b: number };
+	| { type: 'turn'; a: number; b: number }
+	| { type: 'make-ten'; a: number; b: number }
+	| { type: 'doubles'; a: number };
 
 export type AddStep = Step<AddProblem, AddDemo>;
 
@@ -111,7 +114,7 @@ export const addition: Activity<AddProblem, AddDemo, null> = {
 	diagnose: (p, { answer }) => diagnoseAdd(p, answer),
 	hint: (p, mistake, support) => hintFor(p, mistake as AddMistake, support),
 	worked: workedAdd,
-	demoNeedsDone: (w) => w.type === 'frame' || w.type === 'track',
+	demoNeedsDone: (w) => w.type === 'frame' || w.type === 'track' || w.type === 'make-ten',
 	refuerzo(p) {
 		const [a, b] = p.type === 'bond' ? addends(p) : [p.a, p.b];
 		const text =

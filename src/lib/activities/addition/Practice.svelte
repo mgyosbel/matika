@@ -1,10 +1,11 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { addends, answerOf, storyText, type AddProblem } from '$lib/math/addition';
+	import { addends, answerOf, makeTen, storyText, type AddProblem } from '$lib/math/addition';
 	import Equation from './Equation.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import NumberTrack from '$lib/widgets/NumberTrack.svelte';
 	import TenFrame from '$lib/widgets/TenFrame.svelte';
+	import TenFrames from '$lib/widgets/TenFrames.svelte';
 
 	let {
 		problem: p,
@@ -24,6 +25,8 @@
 	const hole = $derived(reveal ? String(c) : '?');
 	const note = $derived(support === 'paper' ? '✏️ En tu cuaderno' : undefined);
 	const [big, small] = $derived(addends(p));
+	/** Sums past 10 (S3) need a second ten-frame and the track to 20. */
+	const to20 = $derived(c > 10);
 </script>
 
 <div class="practice">
@@ -37,14 +40,27 @@
 
 		{#if p.type === 'count-on'}
 			{#if support !== 'paper'}
-				<NumberTrack from={big} hops={support === 'guided' || reveal ? small : 0} hidden={reveal || support !== 'guided' ? undefined : c} />
+				<NumberTrack
+					from={big}
+					to={to20 ? 20 : 10}
+					hops={support === 'guided' || reveal ? small : 0}
+					hidden={reveal || support !== 'guided' ? undefined : c}
+				/>
 			{/if}
 		{:else if p.type === 'bond'}
 			{#if support !== 'paper'}<TenFrame a={p.part} b={reveal ? c : 0} />{/if}
 		{:else if p.type === 'join'}
-			{#if support !== 'paper'}<TenFrame a={p.a} b={p.b} thing={p.thing} counter={support === 'guided'} {locked} />{/if}
+			{#if support !== 'paper'}
+				{#if to20}
+					<TenFrames a={p.a} b={p.b} thing={p.thing} counter={support === 'guided'} {locked} />
+				{:else}
+					<TenFrame a={p.a} b={p.b} thing={p.thing} counter={support === 'guided'} {locked} />
+				{/if}
+			{/if}
+		{:else if p.type === 'make-ten'}
+			{#if support === 'guided'}<TenFrames a={makeTen(p).big} b={makeTen(p).small} />{/if}
 		{:else if support === 'guided'}
-			<TenFrame a={p.a} b={p.b} counter {locked} />
+			{#if to20}<TenFrames a={p.a} b={p.b} counter {locked} />{:else}<TenFrame a={p.a} b={p.b} counter {locked} />{/if}
 		{/if}
 
 		{#if p.type === 'bond'}
@@ -74,6 +90,9 @@
 		flex: 1 1 18rem;
 		min-width: 0;
 		max-width: 44rem;
+	}
+	.picture :global(.ten-frames) {
+		width: min(100%, 36rem, 80vh);
 	}
 	.story {
 		margin: 0;
