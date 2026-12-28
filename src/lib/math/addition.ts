@@ -98,15 +98,16 @@ export function generateTurn(seed: number, max = 10): Extract<AddProblem, { type
 	return { type: 'turn', a, b };
 }
 
-/** A bigger number (4 or more) plus 1, 2 or 3, written either way round unless `order` is given. */
+/** A bigger number (`min` or more, 4 by default) plus 1, 2 or 3, written either way round unless `order` is given. */
 export function generateCountOn(
 	seed: number,
 	order?: 'big-first' | 'small-first',
-	max = 10
+	max = 10,
+	min = 4
 ): Extract<AddProblem, { type: 'count-on' }> {
 	const r = rng(seed);
 	const small = between(r, 1, 3);
-	const big = between(r, 4, max - small);
+	const big = between(r, min, max - small);
 	const bigFirst = order ? order === 'big-first' : r() < 0.6;
 	return { type: 'count-on', a: bigFirst ? big : small, b: bigFirst ? small : big };
 }

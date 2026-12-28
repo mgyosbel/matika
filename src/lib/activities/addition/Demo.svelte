@@ -68,8 +68,10 @@
 		{@const m = makeTen(widget)}
 		<TenFrames a={m.big} b={m.small} />
 		<Equation>{widget.a} + {widget.b} = {moved === 2 ? widget.a + widget.b : '?'}</Equation>
-		{#if moved >= 1}<Equation known>{m.big} + {m.need} = 10</Equation>{/if}
-		{#if moved === 2}<Equation known>10 + {m.rest} = {widget.a + widget.b}</Equation>{/if}
+		<div class="moves">
+			{#if moved >= 1}<Equation known>{m.big} + {m.need} = 10</Equation>{/if}
+			{#if moved === 2}<Equation known>10 + {m.rest} = {widget.a + widget.b}</Equation>{/if}
+		</div>
 		{#if moved === 0}
 			<button class="btn primary" onclick={() => makeTenMove(widget.a, widget.b)}>Completar la decena</button>
 		{:else if moved === 1}
@@ -93,6 +95,15 @@
 		align-items: center;
 		gap: 1rem;
 		width: 100%;
+	}
+	.moves {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 2rem;
+	}
+	.demo :global(.ten-frames) {
+		width: min(100%, 36rem, 70vh);
 	}
 	.btn {
 		font-size: 1.5rem;

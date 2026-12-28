@@ -148,6 +148,7 @@ describe('to 20 (S3)', () => {
 			expect(generateCountOn(s)).toEqual(generateCountOn(s, undefined, 10));
 		}
 		expect(seeds.some((s) => answerOf(generateCountOn(s, undefined, 20)) > 10)).toBe(true);
+		for (const s of seeds) expect(addends(generateCountOn(s, undefined, 20, 10))[0]).toBeGreaterThanOrEqual(10);
 	});
 
 	it('adds to a teen number without crossing the ten', () => {

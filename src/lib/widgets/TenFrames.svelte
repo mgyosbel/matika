@@ -117,11 +117,18 @@
 		gap: 0.75rem;
 		width: 100%;
 	}
+	/* Side by side down to 44 px cells; stacked below that. */
 	svg {
-		flex: 1 1 14rem;
-		min-width: 0;
-		max-width: 21rem;
+		flex: 1 1 0;
+		min-width: 228px;
+		max-width: max(228px, 26vh);
 		height: auto;
+	}
+	/* Short landscape phones: the height limits the frames too. */
+	@media (max-height: 500px) {
+		.ten-frames {
+			width: min(100%, 44rem, 120vh);
+		}
 	}
 	.tap {
 		cursor: pointer;

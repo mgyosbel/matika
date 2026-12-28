@@ -80,7 +80,7 @@
 		align-items: center;
 		justify-content: center;
 		gap: 1.5rem 2rem;
-		max-width: 100%;
+		width: 100%;
 	}
 	.picture {
 		display: flex;

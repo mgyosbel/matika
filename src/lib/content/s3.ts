@@ -60,7 +60,7 @@ const crossFamily = (seed: number) => minus({ ...generateCross(seed), type: 'fam
 /** Unit S3 · Hasta 20, pasando la decena. Each Lesson goes concrete → pictorial → abstract. */
 export function unitS3(seed = Date.now()): Unit<To20Problem, To20Demo> {
 	const teen = (s: number, support: Support) => step(SUM_TEXT[support], support, plus(generateTeenSum(seed + s)));
-	const countOn = (s: number, support: Support) => step(COUNT_ON_TEXT[support], support, plus(generateCountOn(seed + s, undefined, 20)));
+	const countOn = (s: number, support: Support) => step(COUNT_ON_TEXT[support], support, plus(generateCountOn(seed + s, undefined, 20, 10)));
 	const makeTen = (s: number, support: Support) => step(MAKE_TEN_TEXT[support], support, plus(generateMakeTen(seed + s)));
 	const double = (s: number, support: Support, near: boolean) =>
 		step(DOUBLE_TEXT[support], support, plus(generateDouble(seed + s, near)));
@@ -101,9 +101,8 @@ export function unitS3(seed = Date.now()): Unit<To20Problem, To20Demo> {
 				id: 's3-l2',
 				title: 'Completar la decena',
 				steps: [
-					explore('Recuerda los amigos del 10: te ayudan a completar la decena. Toca «Otro amigo».', { op: 'add', widget: { type: 'bonds' } }),
 					explore(
-						'8 + 5: primero completamos la decena. Al 8 le faltan 2 para llegar a 10, y del 5 quedan 3. 10 + 3 = 13. Toca los botones.',
+						'8 + 5: primero completamos la decena con un amigo del 10. Al 8 le faltan 2 para llegar a 10, y del 5 quedan 3. 10 + 3 = 13. Toca los botones.',
 						{ op: 'add', widget: { type: 'make-ten', a: 8, b: 5 } }
 					),
 					step(MAKE_TEN_TEXT.guided, 'guided', plus({ type: 'make-ten', a: 9, b: 4 })),

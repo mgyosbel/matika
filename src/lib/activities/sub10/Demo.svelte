@@ -60,8 +60,10 @@
 		{@const m = crossTen(widget)}
 		<TenFrames a={widget.a} b={0} crossed={moved === 0 ? 0 : moved === 1 ? m.down : widget.b} />
 		<Equation>{widget.a} − {widget.b} = {moved === 2 ? c : '?'}</Equation>
-		{#if moved >= 1}<Equation known>{widget.a} − {m.down} = 10</Equation>{/if}
-		{#if moved === 2}<Equation known>10 − {m.rest} = {c}</Equation>{/if}
+		<div class="moves">
+			{#if moved >= 1}<Equation known>{widget.a} − {m.down} = 10</Equation>{/if}
+			{#if moved === 2}<Equation known>10 − {m.rest} = {c}</Equation>{/if}
+		</div>
 		{#if moved === 0}
 			<button class="btn primary" onclick={() => crossMove(widget.a, widget.b)}>Bajar al 10</button>
 		{:else if moved === 1}
@@ -94,6 +96,15 @@
 		align-items: center;
 		gap: 0.5rem;
 		width: min(100%, 14rem);
+	}
+	.moves {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 2rem;
+	}
+	.demo :global(.ten-frames) {
+		width: min(100%, 36rem, 70vh);
 	}
 	.btn {
 		font-size: 1.5rem;
