@@ -167,7 +167,7 @@ const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs
 
 /** A solid of `kind` with a random size, proportion, side and variant. A rectangular prism is never drawn as a cube. */
 export function randomSolid(r: () => number, kind: SolidKind): SolidDraw {
-	const size = between(r, 6, 10) / 10;
+	const size = between(r, 7, 10) / 10;
 	const mirror = r() < 0.5;
 	switch (kind) {
 		case 'cubo':

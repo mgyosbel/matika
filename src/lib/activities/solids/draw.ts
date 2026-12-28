@@ -96,7 +96,7 @@ function model(s: SolidDraw, mark: boolean): Part[] {
 			const r = 0.5;
 			if (s.lying) {
 				// Axis going away from us: the front circle is drawn true, the back one shifted up and right.
-				const L = 1.1 * h;
+				const L = 1.5 * h;
 				const b: Pt = [C * L, -C * L];
 				// The sides touch both circles where the radius is square to the axis: lower right and upper left.
 				const u = Math.SQRT1_2 * r;

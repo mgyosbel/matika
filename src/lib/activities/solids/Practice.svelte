@@ -24,7 +24,7 @@
 	} = $props();
 
 	const FILLS = ['#9fd4a8', '#7fb3f0', '#f5c542', '#f08a8a'];
-	const size = $derived(compact ? 'clamp(8rem, 36cqi, 12rem)' : undefined);
+	const size = $derived(compact ? 'min(clamp(7rem, 32cqi, 11rem), 30dvh)' : 'min(clamp(8rem, 36cqi, 14rem), 40dvh)');
 	const label = (o: NameOption) => ((SOLIDS as readonly string[]).includes(o) ? SOLID_NAME[o as SolidKind] : SHAPE_NAME[o as ShapeKind]);
 	const names = (os: NameOption[]) => os.map((o) => ({ label: label(o), value: optionCode(o) }));
 	const shapes = (ks: ShapeKind[]) => ks.map((k) => ({ label: SHAPE_NAME[k], value: shapeCode(k) }));
@@ -46,7 +46,7 @@
 
 <div class={['practice', { compact }]}>
 	{#if p.type === 'odd'}
-		<p class="ask wide">¿Cuál es distinto?</p>
+		<p class="ask">¿Cuál es distinto?</p>
 		<div class="odd" role="radiogroup" aria-label="¿Cuál es distinto?">
 			{#each p.solids as d, i (i)}
 				<button
@@ -63,13 +63,10 @@
 	{:else}
 		<div class="picture">
 			{#if p.type === 'object'}
-				<Icon id={p.object} size={compact ? 'clamp(7rem, 30cqi, 10rem)' : 'clamp(8rem, 34cqi, 12rem)'} seed={seed} />
+				<Icon id={p.object} size={compact ? 'min(clamp(6rem, 28cqi, 9rem), 26dvh)' : 'min(clamp(7rem, 32cqi, 11rem), 30dvh)'} seed={seed} />
 				<p class="ask">{SOLID_OBJECTS[p.object].name}</p>
 			{:else}
 				<Solid solid={p.solid} {seed} {size} face={p.type === 'face'} />
-			{/if}
-			{#if support === 'paper'}
-				<p class="note"><Icon id="lapiz" size="1.6rem" /> En tu cuaderno</p>
 			{/if}
 		</div>
 		<div class="choose">
@@ -89,11 +86,22 @@
 
 <style>
 	.practice {
-		display: flex;
-		flex-wrap: wrap;
+		width: 100%;
+		display: grid;
+		grid-template-columns: auto minmax(0, 30rem);
 		align-items: center;
 		justify-content: center;
 		gap: 1.5rem 2rem;
+	}
+	.practice:has(.odd) {
+		grid-template-columns: 1fr;
+		justify-items: center;
+	}
+	@container (max-width: 560px) {
+		.practice {
+			grid-template-columns: 1fr;
+			justify-items: center;
+		}
 	}
 	.practice.compact {
 		column-gap: 1rem;
@@ -106,38 +114,36 @@
 		gap: 1rem;
 	}
 	.choose {
-		max-width: 28rem;
+		gap: 0.6rem;
+	}
+	.choose :global(.choices) {
+		gap: 0.6rem;
+		width: 100%;
+	}
+	.choose :global(.choice) {
+		flex: 1 1 6em;
 	}
 	.ask {
 		margin: 0;
-		font-size: 1.4rem;
+		font-size: clamp(1.1rem, 4cqi, 1.4rem);
 		text-align: center;
-	}
-	.note {
-		margin: 0;
-		font-size: 1.2rem;
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-	.wide {
-		flex-basis: 100%;
 	}
 	.choose :global(.choice) {
 		font-family: inherit;
-		font-size: clamp(1.3rem, 5cqi, 1.8rem);
-		min-width: 6.5em;
+		font-size: clamp(1.2rem, 4.5cqi, 1.6rem);
+		padding-block: 0.35rem;
+		min-height: 44px;
 	}
 	.odd {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
 		gap: 1rem;
-		width: min(100%, 44rem);
+		width: min(100%, 44rem, 125dvh);
 	}
 	@container (max-width: 560px) {
 		.odd {
 			grid-template-columns: repeat(2, 1fr);
-			width: min(100%, 22rem);
+			width: min(100%, 22rem, 75dvh);
 		}
 	}
 	.pick {
@@ -152,5 +158,25 @@
 	}
 	.right {
 		outline: 4px solid var(--good);
+	}
+	/* Short landscape phones: the prompt already asks, so the picture and the options sit side by side. */
+	@media (max-height: 500px) {
+		.choose .ask,
+		.practice > .ask {
+			display: none;
+		}
+		.practice {
+			gap: 0.75rem 1.5rem;
+		}
+		.picture {
+			gap: 0.25rem;
+		}
+		.picture .ask {
+			font-size: 1rem;
+		}
+		.choose :global(.choice) {
+			font-size: 1.2rem;
+			padding-block: 0.2rem;
+		}
 	}
 </style>
