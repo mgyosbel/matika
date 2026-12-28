@@ -40,11 +40,23 @@ export type ThingsAsk = 'act' | 'word';
 /** A bare division: alone, or with the multiplication that gives it. */
 export type BareAsk = 'div' | 'link';
 
+/** Which part of a division with a remainder is asked: the cociente or the resto (X6). */
+export type RemFind = 'quotient' | 'remainder';
+
 export type ShareProblem =
 	| { type: 'share'; total: number; divisor: number; item: ShareItem; ask: ThingsAsk }
 	| { type: 'group'; total: number; divisor: number; item: ShareItem; ask: ThingsAsk }
 	| { type: 'bare'; total: number; divisor: number; ask: BareAsk }
-	| { type: 'meaning'; meaning: Meaning; total: number; divisor: number; item: ShareItem };
+	| { type: 'meaning'; meaning: Meaning; total: number; divisor: number; item: ShareItem }
+	// X6: division with a remainder.
+	| { type: 'rem'; meaning: Meaning; total: number; divisor: number; item: ShareItem; ask: ThingsAsk; find: RemFind }
+	| { type: 'rembare'; total: number; divisor: number; find: RemFind }
+	/** How many containers are needed for everything: one more than the full ones. */
+	| { type: 'needed'; total: number; divisor: number; item: ShareItem }
+	/** The check dividendo = divisor × cociente + resto: the answer is the dividendo. */
+	| { type: 'check'; total: number; divisor: number }
+	/** The largest resto when dividing by `divisor`; `total` is unused (0). */
+	| { type: 'largest'; total: number; divisor: number };
 
 export const SHARE_MISTAKES = [
 	'share:divisor',
@@ -54,7 +66,9 @@ export const SHARE_MISTAKES = [
 	'share:meaning-swapped',
 	'share:other'
 ] as const;
-export type ShareMistake = (typeof SHARE_MISTAKES)[number];
+/** X6's mistakes, appended after X5's. */
+export const SHARE_X6_MISTAKES = ['share:swapped', 'share:remainder-ignored', 'share:remainder-too-big', 'share:off-by-group'] as const;
+export type ShareMistake = (typeof SHARE_MISTAKES)[number] | (typeof SHARE_X6_MISTAKES)[number];
 
 /** «12 : 3». */
 export const divText = (total: number, divisor: number) => `${total} : ${divisor}`;
@@ -63,11 +77,37 @@ export const nounText = (n: number, w: Noun) => `${n} ${n === 1 ? w.one : w.many
 /** «1 galleta», «3 galletas». */
 export const countText = (n: number, item: ShareItem) => nounText(n, SHARE_ITEMS[item]);
 
-export const quotientOf = (p: ShareProblem) => p.total / p.divisor;
+/** The cociente: how many each gets, or how many full groups. Exact in X5. */
+export const quotientOf = (p: ShareProblem) => Math.floor(p.total / p.divisor);
+/** The resto: what is left over, always less than the divisor. */
+export const remainderOf = (p: ShareProblem) => p.total % p.divisor;
+
+/** «sobran 2», «sobra 1», «no sobra nada»; with a noun, «sobran 2 galletas». */
+export function leftText(r: number, w?: Noun): string {
+	if (r === 0) return 'no sobra nada';
+	return `${r === 1 ? 'sobra' : 'sobran'} ${w ? nounText(r, w) : r}`;
+}
+/** A division with its remainder in words: «17 : 5 = 3 y sobran 2» (ADR 0001). */
+export const remText = (total: number, divisor: number) => `${divText(total, divisor)} = ${Math.floor(total / divisor)} y ${leftText(total % divisor)}`;
+/** The check of a division: «5 × 3 + 2». */
+export const checkText = (total: number, divisor: number) => `${divisor} × ${Math.floor(total / divisor)} + ${total % divisor}`;
 
 export function answerOf(p: ShareProblem): number {
-	if (p.type === 'meaning') return p.meaning === 'share' ? REPARTO : AGRUPAMIENTO;
-	return quotientOf(p);
+	switch (p.type) {
+		case 'meaning':
+			return p.meaning === 'share' ? REPARTO : AGRUPAMIENTO;
+		case 'rem':
+		case 'rembare':
+			return p.find === 'quotient' ? quotientOf(p) : remainderOf(p);
+		case 'needed':
+			return quotientOf(p) + (remainderOf(p) > 0 ? 1 : 0);
+		case 'check':
+			return p.total;
+		case 'largest':
+			return p.divisor - 1;
+		default:
+			return quotientOf(p);
+	}
 }
 
 export const isCorrectShare = (p: ShareProblem, answer: number) => answer === answerOf(p);
@@ -80,12 +120,47 @@ export const isCorrectShare = (p: ShareProblem, answer: number) => answer === an
  */
 export function diagnoseShare(p: ShareProblem, answer: number): ShareMistake {
 	if (p.type === 'meaning') return 'share:meaning-swapped';
+	if (p.type === 'rem' || p.type === 'rembare' || p.type === 'needed' || p.type === 'check' || p.type === 'largest') return diagnoseRemainder(p, answer);
 	const q = quotientOf(p);
 	if (answer === p.divisor) return 'share:divisor';
 	if (answer === p.total) return 'share:total';
 	if (answer === p.total * p.divisor) return 'share:multiplied';
 	if (Math.abs(answer - q) === 1) return 'share:off-by-one';
 	return 'share:other';
+}
+
+/**
+ * A wrong answer with a remainder (X6). When two patterns give the same number, the first wins, on purpose:
+ * swapped (the other part of the division) > remainder ignored > remainder too big > off by a group, then
+ * X5's divisor and total. A swap is the clearest thing to point out, and its hint still leads to the answer.
+ */
+function diagnoseRemainder(p: ShareProblem, a: number): ShareMistake {
+	const { total: T, divisor: d } = p;
+	const q = quotientOf(p);
+	const r = remainderOf(p);
+	switch (p.type) {
+		case 'largest':
+			return a >= d ? 'share:remainder-too-big' : 'share:other';
+		case 'check':
+			if (a === d * q) return 'share:remainder-ignored';
+			if (a === d * (q + 1) + r || a === d * (q - 1) + r) return 'share:off-by-group';
+			return 'share:other';
+		case 'needed':
+			if (a === q) return 'share:remainder-ignored';
+			if (a === r) return 'share:swapped';
+			if (a === q + 2) return 'share:off-by-group';
+			if (a === d) return 'share:divisor';
+			return a === T ? 'share:total' : 'share:other';
+	}
+	const quotient = 'find' in p && p.find === 'quotient';
+	if (a === (quotient ? r : q)) return 'share:swapped';
+	if (!quotient) {
+		if (a === 0) return 'share:remainder-ignored';
+		return a >= d ? 'share:remainder-too-big' : 'share:other';
+	}
+	if (Math.abs(a - q) === 1) return 'share:off-by-group';
+	if (a === d) return 'share:divisor';
+	return a === T ? 'share:total' : 'share:other';
 }
 
 const pick = <T>(r: () => number, xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
@@ -116,4 +191,49 @@ export function generateMeaning(seed: number, meaning: Meaning): ShareProblem {
 	const r = rng(seed);
 	const item = pick(r, ITEM_IDS);
 	return { type: 'meaning', meaning, ...division(r, DIVISORS, MAX_DIVIDEND), item };
+}
+
+/** X6 divides by any table the child knows (X2–X4): 2 to 9. */
+export const REMAINDER_DIVISORS = [2, 3, 4, 5, 6, 7, 8, 9] as const;
+export type RemDivisor = (typeof REMAINDER_DIVISORS)[number];
+/** A cociente up to 9, so the dividend stays under 10 × divisor and one table finds it. */
+export const MAX_REM_QUOTIENT = 9;
+
+/** A division with a remainder from 1 to divisor − 1 and a cociente from `minQ` to 9, the dividend within `max`. */
+function remDivision(r: () => number, divisors: readonly number[], minQ: number, max: number): { total: number; divisor: number } {
+	const divisor = pick(r, divisors);
+	const q = between(r, minQ, Math.min(MAX_REM_QUOTIENT, Math.floor((max - 1) / divisor)));
+	const rest = between(r, 1, Math.min(divisor - 1, max - q * divisor));
+	return { total: q * divisor + rest, divisor };
+}
+
+/** A reparto or agrupamiento with leftovers. Dealt out by tapping among 2 to 4 children, or in bags of 2 to 5, at most 20 things. */
+export function generateRemainder(seed: number, meaning: Meaning, ask: ThingsAsk, find: RemFind, divisor?: RemDivisor) {
+	const r = rng(seed);
+	const item = pick(r, ITEM_IDS);
+	const act = ask === 'act';
+	const ds = divisor ? [divisor] : act ? (meaning === 'share' ? [2, 3, 4] : [2, 3, 4, 5]) : REMAINDER_DIVISORS;
+	const d = remDivision(r, ds, 2, act ? MAX_ACT : 89);
+	return { type: 'rem', meaning, ...d, item, ask, find } satisfies ShareProblem;
+}
+
+export function generateRemBare(seed: number, find: RemFind, divisor?: RemDivisor) {
+	const r = rng(seed);
+	return { type: 'rembare', ...remDivision(r, divisor ? [divisor] : REMAINDER_DIVISORS, 1, 89), find } satisfies ShareProblem;
+}
+
+export function generateNeeded(seed: number) {
+	const r = rng(seed);
+	const item = pick(r, ITEM_IDS);
+	return { type: 'needed', ...remDivision(r, REMAINDER_DIVISORS, 1, 89), item } satisfies ShareProblem;
+}
+
+export function generateCheck(seed: number) {
+	const r = rng(seed);
+	return { type: 'check', ...remDivision(r, REMAINDER_DIVISORS, 2, 89) } satisfies ShareProblem;
+}
+
+export function generateLargest(seed: number) {
+	const r = rng(seed);
+	return { type: 'largest', divisor: pick(r, REMAINDER_DIVISORS), total: 0 } satisfies ShareProblem;
 }

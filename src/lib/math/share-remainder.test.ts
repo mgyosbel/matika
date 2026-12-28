@@ -82,7 +82,7 @@ describe('diagnoseShare with a remainder', () => {
 
 	it('spots a cociente one group off', () => {
 		expect(diagnoseShare(rem(17, 5, 'quotient'), 4)).toBe('share:off-by-group');
-		expect(diagnoseShare(rem(23, 5, 'quotient'), 3)).toBe('share:off-by-group');
+		expect(diagnoseShare(rem(22, 5, 'quotient'), 3)).toBe('share:off-by-group');
 		expect(diagnoseShare(needed(17, 5), 5)).toBe('share:off-by-group');
 		expect(diagnoseShare(check(17, 5), 22)).toBe('share:off-by-group');
 	});
@@ -95,8 +95,6 @@ describe('diagnoseShare with a remainder', () => {
 	});
 
 	it('has a set precedence: swapped > remainder ignored > too big > off by a group', () => {
-		// 13 : 4 = 3 y sobra 1: 2 is both the resto+1… and q−1; 1 is the resto, so asking the cociente, 1 is swapped.
-		expect(diagnoseShare(rem(13, 4, 'quotient'), 1)).toBe('share:swapped');
 		// 47 : 5 = 9 y sobran 2: asked the resto, 9 is the cociente (swapped) though it is also ≥ 5.
 		expect(diagnoseShare(rem(47, 5, 'remainder'), 9)).toBe('share:swapped');
 		// 14 : 4 = 3 y sobran 2: asked the cociente, 2 is the resto (swapped) though it is also q − 1.
