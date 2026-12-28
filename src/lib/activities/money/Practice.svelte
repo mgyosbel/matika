@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { formatMoney, pieceName, total, type MoneyAnswer, type MoneyProblem } from '$lib/math/money';
+	import { formatMoney, isCoin, pieceName, total, type MoneyAnswer, type MoneyProblem } from '$lib/math/money';
 	import { examplePieces, options, question, sorted, tapsPieces } from './activity';
 	import ColumnSum from './ColumnSum.svelte';
 	import MoneyLine from './MoneyLine.svelte';
@@ -41,7 +41,7 @@
 	}
 </script>
 
-<div class="practice money-step" class:make={taps} class:compare={p.type === 'compare'}>
+<div class={['practice', 'money-step', { make: taps, compare: p.type === 'compare', paying: p.type !== 'make' && taps }]}>
 	{#if p.type === 'name'}
 		<div class="side one"><Piece value={p.value} unit="var(--one, min(8rem, 30cqi, 46cqb))" /></div>
 	{:else if p.type === 'count'}
@@ -64,7 +64,7 @@
 	{:else if taps}
 		<div class="side hand">
 			{#if p.type === 'count-up'}
-				<MoneyLine price={p.price} paid={p.paid} coins={shown} landings={guided || reveal} />
+				<div class="line"><MoneyLine price={p.price} paid={p.paid} coins={shown} landings={guided || reveal} /></div>
 			{/if}
 			<p class="label">
 				{p.type === 'count-up' ? 'La vuelta' : 'Tu dinero'}{#if guided || reveal}: <strong>{formatMoney(total(shown))}</strong>{/if}
@@ -74,7 +74,7 @@
 					{#each shown as v, i (i)}<Piece value={v} />{/each}
 				{:else}
 					{#each shown as v, i (i)}
-						<button class="btn coin" disabled={locked} aria-label="quitar {pieceName(v)}" onclick={() => remove(i)}><Piece value={v} /></button>
+						<button class={['btn', 'coin', { note: !isCoin(v) }]} disabled={locked} aria-label="quitar {pieceName(v)}" onclick={() => remove(i)}><Piece value={v} /></button>
 					{:else}
 						<span class="empty">{p.type === 'make' ? 'Toca las monedas para ponerlas aquí.' : 'Toca el dinero para ponerlo aquí.'}</span>
 					{/each}
@@ -86,9 +86,9 @@
 		<p class="ask">{question(p)}</p>
 		{#if note}<p class="note">{note}</p>{/if}
 		{#if taps}
-			<div class="tray" role="group" aria-label="monedas y billetes">
+			<div class={['tray', { wide: p.type !== 'make' }]} role="group" aria-label="monedas y billetes">
 				{#each tray as v (v)}
-					<button class="btn coin" disabled={locked} aria-label="poner {pieceName(v)}" onclick={() => add(v)}><Piece value={v} /></button>
+					<button class={['btn', 'coin', { note: !isCoin(v) }]} disabled={locked} aria-label="poner {pieceName(v)}" onclick={() => add(v)}><Piece value={v} /></button>
 				{/each}
 			</div>
 		{:else if choices}
@@ -235,6 +235,24 @@
 	.tray {
 		display: grid;
 		grid-template-columns: repeat(4, auto);
+	}
+	/* M7: notes in the tray too, so smaller pieces wrapped in rows, and the counting-up line above «La vuelta». */
+	.paying {
+		--coin: clamp(2.6rem, min(8cqi, 16cqb), 4.2rem);
+	}
+	.paying .side {
+		flex-grow: 1.4;
+	}
+	.line {
+		width: 100%;
+		max-width: 30rem;
+	}
+	.tray.wide {
+		display: flex;
+		max-width: 100%;
+	}
+	.coin.note {
+		border-radius: 12px;
 	}
 	.empty {
 		font-size: 0.95rem;

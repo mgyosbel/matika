@@ -71,7 +71,7 @@ const STORY = { type: 'change', method: 'story' } as const;
 /**
  * Unit M7 · Pagar y dar la vuelta. Is there enough money, paying exactly (with the fewest pieces only
  * where asked), change by counting up from the price, change as a subtraction in columns, and shopping
- * stories. Every amount is within 50 € and in multiples of 5 céntimos.
+ * stories. Every amount is within 50 € and in multiples of 5 céntimos.
  */
 export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 	const s = (n: number) => seed + n;
@@ -83,8 +83,8 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l1',
 				title: '¿Llega el dinero?',
 				steps: [
-					explore('Algo cuesta 3,40 €. ¿Llega este dinero? Cuéntalo de mayor a menor. Toca «Siguiente».', { type: 'count', values: [200, 100, 50] }),
-					explore('Hay 3,50 €, que es más que 3,40 €: llega. Para pagar justo, empieza por la pieza más grande que quepa. Toca «Siguiente».', {
+					explore('Algo cuesta 3,40 €. ¿Llega este dinero? Cuéntalo de mayor a menor. Toca «Siguiente».', { type: 'count', values: [200, 100, 50] }),
+					explore('Hay 3,50 €, que es más que 3,40 €: llega. Para pagar justo, empieza por la pieza más grande que quepa. Toca «Siguiente».', {
 						type: 'count',
 						values: [200, 100, 20, 20]
 					}),
@@ -101,8 +101,8 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l2',
 				title: 'Contar la vuelta',
 				steps: [
-					explore('Cuesta 3,40 € y pagas con 5 €. Para dar la vuelta, cuenta desde 3,40 € hasta 5 €. Toca «Siguiente».', { type: 'count-up', price: 340, paid: 500 }),
-					explore('Ahora con 5 céntimos: cuesta 7,45 € y pagas con 10 €. Toca «Siguiente».', { type: 'count-up', price: 745, paid: 1000 }),
+					explore('Cuesta 3,40 € y pagas con 5 €. Para dar la vuelta, cuenta desde 3,40 € hasta 5 €. Toca «Siguiente».', { type: 'count-up', price: 340, paid: 500 }),
+					explore('Ahora con 5 céntimos: cuesta 7,45 € y pagas con 10 €. Toca «Siguiente».', { type: 'count-up', price: 745, paid: 1000 }),
 					practiceOf(COUNT_UP_SMALL)(s(11), 'guided'),
 					practiceOf(COUNT_UP)(s(12), 'guided'),
 					practiceOf(COUNT_UP_SMALL)(s(13), 'independent'),
@@ -115,8 +115,8 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l3',
 				title: 'La vuelta con una resta',
 				steps: [
-					explore('Si todo son euros justos, resta los euros en columna: 50 € − 23 €. Toca «Siguiente».', { type: 'column', price: 2300, paid: 5000 }),
-					explore('Si hay céntimos, escríbelos detrás de la coma, con la coma debajo de la coma: 8,75 € − 3,40 €. Toca «Siguiente».', {
+					explore('Si todo son euros justos, resta los euros en columna: 50 € − 23 €. Toca «Siguiente».', { type: 'column', price: 2300, paid: 5000 }),
+					explore('Si hay céntimos, escríbelos detrás de la coma, con la coma debajo de la coma: 8,75 € − 3,40 €. Toca «Siguiente».', {
 						type: 'column',
 						price: 340,
 						paid: 875
@@ -133,7 +133,7 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l4',
 				title: 'De compras',
 				steps: [
-					explore('En la panadería, una barra de pan cuesta 85 céntimos y pagas con 1 €. Cuenta desde 85 céntimos hasta 1 €. Toca «Siguiente».', {
+					explore('En la panadería, una barra de pan cuesta 85 céntimos y pagas con 1 €. Cuenta desde 85 céntimos hasta 1 €. Toca «Siguiente».', {
 						type: 'count-up',
 						price: 85,
 						paid: 100

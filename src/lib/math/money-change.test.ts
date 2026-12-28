@@ -268,6 +268,8 @@ describe('generateMoney for M7', () => {
 					if (p.method === 'column') {
 						expect(fitsColumn(p.paid, p.price)).toBe(true);
 						expect(p.price % 100 === 0 && p.paid % 100 === 0).toBe('cents' in spec && !spec.cents);
+						// With céntimos, the change has céntimos too, so forgetting them is a real mistake.
+						if ('cents' in spec && spec.cents) expect(changeOf(p.price, p.paid) % 100).not.toBe(0);
 					} else expect(p.story).toBeDefined();
 				}
 			}

@@ -59,6 +59,10 @@ describe('unitM7', () => {
 		expect(shops).toEqual(new Set([0, 1, 2]));
 	});
 
+	it('keeps every amount with its € or céntimos on one line, with a no-break space', () => {
+		for (const l of unitM7(1).lessons) for (const s of l.steps) expect(s.text).not.toMatch(/\d (€|céntimo)/);
+	});
+
 	it('keeps prices and payments within 50 € and in multiples of 5 céntimos', () => {
 		for (let seed = 0; seed < 20; seed++)
 			for (const { problem: p } of practiceOf(seed)) {

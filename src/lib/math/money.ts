@@ -437,7 +437,7 @@ export function generateMoney(seed: number, spec: MoneySpec): MoneyProblem {
 					// Paying a little over the price, with céntimos too: 3,25 € with 5,50 €.
 					price = priceIn(r, 105, 3995, 5);
 					paid = price + priceIn(r, 105, 995, 5);
-					if (paid % 100 === 0 || price % 100 === 0) continue;
+					if (paid % 100 === 0 || price % 100 === 0 || paid % 100 === price % 100) continue;
 				} else {
 					paid = [2000, 5000][between(r, 0, 1)];
 					price = between(r, 6, paid / 100 - 3) * 100;
