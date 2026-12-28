@@ -21,6 +21,7 @@ import { measureEntry } from './measure';
 import { linesEntry } from './lines';
 import { longMultiplicationEntry } from './long-multiplication';
 import { powersOfTenEntry } from './powers-of-ten';
+import { powersEntry } from './powers';
 import { mentalEntry } from './mental';
 import { muldivEntry } from './muldiv';
 import { patternEntry } from './pattern';
@@ -80,7 +81,8 @@ export const ACTIVITIES = {
 	mass: massEntry,
 	duration: durationEntry,
 	divisibility: divisibilityEntry,
-	muldiv: muldivEntry
+	muldiv: muldivEntry,
+	powers: powersEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
