@@ -22,6 +22,7 @@ const SIZES = [
 	[1280, 800]
 ].filter(([w, h]) => !process.env.SIZES || process.env.SIZES.split(',').includes(`${w}x${h}`));
 const SEED = 1;
+const isPhone = (size) => size === '390x844' || size === '844x390';
 const TYPES = {
 	'.html': 'text/html',
 	'.js': 'text/javascript',
@@ -70,10 +71,13 @@ for (const topic of await readdir(join(BUILD, 'tema'), { withFileTypes: true }))
 }
 
 /** Runs in the page: what of the question, controls and button ends outside the viewport. */
-function measure(kind) {
+function measure({ kind, phone, tablet }) {
 	const W = innerWidth;
 	const H = innerHeight;
+	/** Problems no exception waives. */
 	const problems = [];
+	/** Content past the stage's bottom edge, reachable only by scrolling inside the stage. */
+	const stage = [];
 	const sideways = document.documentElement.scrollWidth - W;
 	if (sideways > 1) problems.push(`overflows sideways by ${sideways}px`);
 	const visible = (el) => {
@@ -82,41 +86,59 @@ function measure(kind) {
 		return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
 	};
 	const label = (el) =>
-		(el.getAttribute('aria-label') || el.textContent || el.className?.baseVal || el.className || el.tagName)
-			.toString()
-			.trim()
+		(el.getAttribute('aria-label') || el.textContent?.trim() || el.getAttribute('class') || el.tagName.toLowerCase())
+			.replace(/\s+/g, ' ')
 			.slice(0, 30);
-	let els;
-	if (kind === 'lesson') {
-		els = [
-			...document.querySelectorAll('.prompt, .fit *, .footer .btn.primary')
-		];
-	} else {
-		els = [...document.querySelectorAll('main > :not(.top-bar), main > :not(.top-bar) *')];
-	}
+	const els =
+		kind === 'lesson'
+			? document.querySelectorAll('.prompt, .fit, .fit *, .footer .btn.primary')
+			: document.querySelectorAll('main > :not(.top-bar), main > :not(.top-bar) *');
 	let worst = null;
+	let worstStage = null;
 	for (const el of els) {
 		if (!visible(el)) continue;
 		const r = el.getBoundingClientRect();
-		// Inside the Widget area, content past its edge is hidden behind a scrollbar.
 		const fit = el.parentElement.closest('.fit');
-		const fold = fit ? Math.min(H, fit.getBoundingClientRect().bottom + scrollY) : H;
-		const below = r.bottom + scrollY - fold;
-		if (below > 1 && (!worst || below > worst.below)) worst = { below, el };
+		// The stage never ends below the fold (checked through the elements outside it), so what
+		// matters inside it is its own bottom edge.
+		if (!fit && r.bottom - H > 1 && (!worst || r.bottom - H > worst.below)) worst = { below: r.bottom - H, el };
+		if (fit) {
+			const past = r.bottom - fit.getBoundingClientRect().bottom;
+			if (past > 1 && (!worstStage || past > worstStage.below)) worstStage = { below: past, el };
+		}
 	}
 	if (worst) problems.push(`"${label(worst.el)}" ends ${Math.round(worst.below)}px below the fold`);
+	if (worstStage) stage.push(`"${label(worstStage.el)}" ends ${Math.round(worstStage.below)}px past the stage`);
 	const t = document.querySelector('.fit > .content')?.style.transform.match(/scale\((.*)\)/);
 	const scale = t ? Number(t[1]) : 1;
+	// The full Hundred chart's cells are the one exception to 44 px, on a phone only (AGENTS.md, Layout).
 	let tap = Infinity;
-	// The Hundred chart's cells are the one allowed exception to 44 px on a phone (AGENTS.md, Layout).
-	for (const b of document.querySelectorAll('.fit button:not(.chart .cell), .fit [role=button]')) {
-		if (!visible(b)) continue;
+	let small = null;
+	for (const b of document.querySelectorAll('.fit button, .fit [role=button]')) {
+		if (!visible(b) || (phone && b.matches('.chart .cell'))) continue;
 		const r = b.getBoundingClientRect();
-		tap = Math.min(tap, r.width, r.height);
+		const size = Math.min(r.width, r.height);
+		if (size < tap) [tap, small] = [size, b];
 	}
-	// 30 or more tappable 44 px objects next to the Keypad can't fit a phone screen; the stage scrolls.
-	const crowded = document.querySelectorAll('.fit .counters .obj').length >= 30;
-	return { problems, scale, tap: Math.round(tap), crowded };
+	if (tap < 43.5) problems.push(`tap target "${label(small)}" is ${Math.round(tap)}px`);
+	if (tablet) {
+		if (scale < 1) problems.push(`stage shrinks its content to ${scale}`);
+		for (const k of document.querySelectorAll('.fit .pad .key')) {
+			const r = k.getBoundingClientRect();
+			if (Math.min(r.width, r.height) < 63.5) {
+				problems.push(`Keypad key is ${Math.round(Math.min(r.width, r.height))}px, under 64`);
+				break;
+			}
+		}
+	}
+	return {
+		problems,
+		stage,
+		scale,
+		tap: Math.round(tap),
+		objects: document.querySelectorAll('.fit .counters .obj').length,
+		cue: !!document.querySelector('.fit .more')
+	};
 }
 
 async function newLearner(page) {
@@ -205,10 +227,10 @@ async function walkSize(browser, [w, h]) {
 				} else if (Math.abs(p - step / total) > 0.001) {
 					throw new Error(`${unit.id} ${slug}: Bookmark to Step ${step} not resumed`);
 				}
-				const { problems, scale, tap, crowded } = await page.evaluate(measure, 'lesson');
+				const m = await page.evaluate(measure, { kind: 'lesson', phone: isPhone(size), tablet: !isPhone(size) });
 				const name = `${unit.id}-${slug}-s${step + 1}`;
 				await shot(page, size, name);
-				results.push({ size, unit: unit.id, where: `${slug} Step ${step + 1}`, problems, name, scale, tap, crowded });
+				results.push({ size, unit: unit.id, lesson: slug, where: `${slug} Step ${step + 1}`, name, ...m });
 			}
 		}
 		if (unit.reto) {
@@ -218,10 +240,10 @@ async function walkSize(browser, [w, h]) {
 			const count = page.locator('main .question > .count');
 			for (let n = 1; await count.isVisible(); n++) {
 				await settle(page);
-				const { problems, scale, tap, crowded } = await page.evaluate(measure, 'reto');
+				const m = await page.evaluate(measure, { kind: 'reto', phone: isPhone(size), tablet: !isPhone(size) });
 				const name = `${unit.id}-reto-${n}`;
 				await shot(page, size, name);
-				results.push({ size, unit: unit.id, where: `Reto ${n}`, problems, name, scale, tap, crowded });
+				results.push({ size, unit: unit.id, where: `Reto ${n}`, name, ...m });
 				if (!(await answerReto(page, next))) {
 					results.push({ size, unit: unit.id, where: `Reto ${n}`, problems: ['could not answer to walk on'] });
 					break;
@@ -285,11 +307,21 @@ let failures = [];
 try {
 	const started = Date.now();
 	const all = (await Promise.all(SIZES.map((s) => walkSize(browser, s)))).flat();
-	const phone = (r) => r.size === '390x844' || r.size === '844x390';
+	for (const r of all) r.stage ??= [];
+	// The one waiver: N1 L1's 30–50 objects to count by tapping, beside the Keypad, can't fit a phone at
+	// 44 px. Only the stage may scroll (with its cue); everything else must still pass.
 	const allowed = all.filter(
-		(r) => r.problems.length && r.crowded && phone(r) && !r.problems.some((p) => p.includes('sideways'))
+		(r) =>
+			r.stage.length &&
+			!r.problems.length &&
+			r.unit === 'n1' &&
+			r.lesson === 'l1' &&
+			isPhone(r.size) &&
+			r.objects >= 30 &&
+			r.objects <= 50 &&
+			r.cue
 	);
-	failures = all.filter((r) => r.problems.length && !allowed.includes(r));
+	failures = all.filter((r) => (r.problems.length || r.stage.length) && !allowed.includes(r));
 	console.log(`\n${all.length} screens checked in ${Math.round((Date.now() - started) / 1000)} s\n`);
 	console.log('Unit   screens  failures  allowed');
 	for (const unit of units) {
@@ -299,8 +331,8 @@ try {
 		console.log(`${unit.id.padEnd(6)} ${String(mine.length).padStart(7)}  ${String(bad).padStart(8)}  ${String(ok).padStart(7)}`);
 	}
 	if (process.env.STATS) for (const r of all) console.log(`STAT ${r.size} ${r.unit} ${r.where} scale=${r.scale} tap=${r.tap}`);
-	for (const a of allowed) console.log(`allowed ${a.size} ${a.unit} ${a.where}: ${a.problems.join('; ')} (30+ objects to count, scrolls in the stage)`);
-	for (const f of failures) console.log(`FAIL ${f.size} ${f.unit} ${f.where}: ${f.problems.join('; ')}`);
+	for (const a of allowed) console.log(`allowed ${a.size} ${a.unit} ${a.where}: ${a.stage.join('; ')} (${a.objects} objects to count; the stage scrolls)`);
+	for (const f of failures) console.log(`FAIL ${f.size} ${f.unit} ${f.where}: ${[...f.problems, ...f.stage].join('; ')}`);
 	if (SHOTS) await contactSheets(browser);
 	const taps = all.filter((r) => Number.isFinite(r.tap));
 	const smallest = taps.reduce((m, r) => (r.tap < m.tap ? r : m), taps[0]);
