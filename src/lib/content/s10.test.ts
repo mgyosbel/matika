@@ -32,12 +32,14 @@ describe('unitS10', () => {
 		}
 	});
 
-	it('goes find the hidden question → two entries → one entry, every paper Step a whole problem', () => {
+	it('goes find the hidden question → two entries → one entry, whole problems only after step by step', () => {
 		const tasks = unit.lessons.map(
 			(l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' && s.support !== 'paper' ? [s.problem.task] : [])))
 		);
-		expect(tasks).toEqual([new Set(['hidden']), new Set(['steps']), new Set(['two'])]);
-		for (const s of practice(1)) if (s.support === 'paper') expect(s.problem.task).toBe('two');
+		expect(tasks).toEqual([new Set(['hidden']), new Set(['steps']), new Set(['whole'])]);
+		const paper = unitS10(1).lessons.map((l) => l.steps.flatMap((s) => (s.kind === 'practice' && s.support === 'paper' ? [s.problem.task] : [])));
+		expect(paper[0].every((t) => t === 'hidden')).toBe(true);
+		for (const l of paper.slice(1)) expect(l.every((t) => t === 'whole')).toBe(true);
 	});
 
 	it('asks to draw both bars on the paper Steps after bars are taught', () => {
@@ -140,7 +142,7 @@ describe('checkInS10', () => {
 			const ps: TwoStepProblem[] = checkInS10(seed);
 			expect(ps).toHaveLength(CHECK_IN_SIZE);
 			expect(new Set(ps.map(problems.key)).size).toBe(CHECK_IN_SIZE);
-			expect(ps.every((p) => p.task === 'two')).toBe(true);
+			expect(ps.every((p) => p.task === 'whole')).toBe(true);
 			expect(new Set(ps.map((p) => p.story.type))).toEqual(new Set(TWO_STEP_TYPES));
 		}
 	});

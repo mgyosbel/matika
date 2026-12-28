@@ -63,8 +63,13 @@
 		boxes.flatMap((b, i) => (b.dashed ? [] : sketchRect(b.x, b.y, b.w, ROW, { seed: seed + i, stroke: 'var(--ink)', strokeWidth: 2.5 })))
 	);
 
-	const label = (c: Cell) =>
-		c.role === 'q' ? (reveal ? String(c.value) : '?') : c.role === 'm' ? (reveal ? String(c.value) : mid) : c.role === blank ? null : String(c.value);
+	/** A bar's text, or null for the blank box. */
+	function label(c: Cell): string | null {
+		if (reveal && (c.role === 'q' || c.role === 'm')) return String(c.value);
+		if (c.role === 'q') return '?';
+		if (c.role === 'm') return mid;
+		return c.role === blank ? null : String(c.value);
+	}
 	const describe = $derived(
 		boxes.map((b) => label(b.cell) ?? 'hueco').join(', ')
 	);
@@ -86,7 +91,7 @@
 			<rect class="blank" x={b.x + b.w / 2 - 30} y={b.y + 7} width="60" height={ROW - 14} rx="6" />
 			<text class="num" x={b.x + b.w / 2} y={b.y + ROW / 2}>{reveal ? b.cell.value : (filled ?? '')}</text>
 		{:else}
-			<text class={['num', { q: t === '?', tag: !/^[\d?]+$/.test(t) }]} x={b.x + b.w / 2} y={b.y + ROW / 2}>{t}</text>
+			<text class={['num', { q: t === '?', tag: b.cell.role === 'm' && Number.isNaN(Number(t)) && t !== '?' }]} x={b.x + b.w / 2} y={b.y + ROW / 2}>{t}</text>
 		{/if}
 	{/each}
 </svg>

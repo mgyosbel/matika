@@ -32,7 +32,7 @@
 	figure {
 		margin: 0;
 		flex: 1 1 0;
-		max-width: 17rem;
+		max-width: 13rem;
 		min-width: 0;
 	}
 	figcaption {

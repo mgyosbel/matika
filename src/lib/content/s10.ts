@@ -24,22 +24,22 @@ const STEPS_TEXT: Record<Exclude<Support, 'paper'>, string> = {
 	guided: 'Mira las barras. Toca un hueco y escribe: primero el paso 1, luego el paso 2.',
 	independent: 'Toca un hueco y escribe: primero el paso 1, luego el paso 2.'
 };
-const TWO_TEXT: Record<Exclude<Support, 'paper'>, string> = {
+const WHOLE_TEXT: Record<Exclude<Support, 'paper'>, string> = {
 	guided: 'Mira las barras: haz los dos pasos y escribe la respuesta.',
 	independent: 'Piensa los dos pasos y escribe la respuesta.'
 };
-const FIRST_PAPER = 'Resuelve el problema en tu cuaderno, en dos pasos. Escribe la respuesta.';
+const FIRST_PAPER = 'Escribe en tu cuaderno la pregunta escondida del problema. Luego elígela aquí.';
 const PAPER = 'Dibuja en tu cuaderno las barras de los dos pasos, con el signo ? en lo que no sabes. Resuelve y escribe la respuesta.';
 
-/** Unit S10 · Problemas de dos pasos. Find the hidden question → solve step 1 then step 2 → whole problems. */
+/** Unit S10 · Problemas de dos pasos. Find the hidden question → solve step 1 then step 2 → whole problems, which come only after the steps are taught. */
 export function unitS10(seed = Date.now()): Unit<TwoStepProblem, TwoStepDemo> {
 	const step = (text: string, support: Support, problem: TwoStepProblem): TwoStepStep => ({ kind: 'practice', text, support, problem });
 	const hidden = (s: number, type: TwoStepType, support: 'guided' | 'independent') =>
 		step(HIDDEN_TEXT[support], support, generateTwoStepProblem(seed + s, 'hidden', type));
 	const steps = (s: number, type: TwoStepType, support: 'guided' | 'independent') =>
 		step(STEPS_TEXT[support], support, generateTwoStepProblem(seed + s, 'steps', type));
-	const two = (s: number, type: TwoStepType, support: Support, text = support === 'paper' ? PAPER : TWO_TEXT[support]) =>
-		step(text, support, generateTwoStepProblem(seed + s, 'two', type));
+	const whole = (s: number, type: TwoStepType, support: Support, text = support === 'paper' ? PAPER : WHOLE_TEXT[support]) =>
+		step(text, support, generateTwoStepProblem(seed + s, 'whole', type));
 
 	return {
 		id: 's10',
@@ -66,8 +66,8 @@ export function unitS10(seed = Date.now()): Unit<TwoStepProblem, TwoStepDemo> {
 					hidden(5, 'less-separate', 'independent'),
 					hidden(6, 'more-join', 'independent'),
 					hidden(7, 'separate-compare', 'independent'),
-					two(8, 'join-separate', 'paper', FIRST_PAPER),
-					two(9, 'separate-join', 'paper', FIRST_PAPER)
+					step(FIRST_PAPER, 'paper', generateTwoStepProblem(seed + 8, 'hidden', 'join-separate')),
+					step(FIRST_PAPER, 'paper', generateTwoStepProblem(seed + 9, 'hidden', 'separate-join'))
 				]
 			},
 			{
@@ -94,8 +94,8 @@ export function unitS10(seed = Date.now()): Unit<TwoStepProblem, TwoStepDemo> {
 					steps(13, 'separate-separate', 'independent'),
 					steps(14, 'join-compare', 'independent'),
 					steps(15, 'more-join', 'independent'),
-					two(16, 'separate-compare', 'paper'),
-					two(17, 'join-separate', 'paper')
+					whole(16, 'separate-compare', 'paper'),
+					whole(17, 'join-separate', 'paper')
 				]
 			},
 			{
@@ -108,15 +108,15 @@ export function unitS10(seed = Date.now()): Unit<TwoStepProblem, TwoStepDemo> {
 						true,
 						true
 					),
-					two(20, 'separate-join', 'guided'),
-					two(21, 'join-compare', 'guided'),
-					two(22, 'less-separate', 'guided'),
-					two(23, 'separate-separate', 'independent'),
-					two(24, 'more-join', 'independent'),
-					two(25, 'separate-compare', 'independent'),
-					two(26, 'less-separate', 'independent'),
-					two(27, 'join-separate', 'paper'),
-					two(28, 'join-compare', 'paper')
+					whole(20, 'separate-join', 'guided'),
+					whole(21, 'join-compare', 'guided'),
+					whole(22, 'less-separate', 'guided'),
+					whole(23, 'separate-separate', 'independent'),
+					whole(24, 'more-join', 'independent'),
+					whole(25, 'separate-compare', 'independent'),
+					whole(26, 'less-separate', 'independent'),
+					whole(27, 'join-separate', 'paper'),
+					whole(28, 'join-compare', 'paper')
 				]
 			}
 		]
@@ -138,7 +138,7 @@ const MIX: TwoStepType[] = [
 
 /** Fresh problems for the S10 Unit Check-in (UI: Reto): one story of each type, the «menos» trap twice. */
 export function checkInS10(seed = Date.now()): TwoStepProblem[] {
-	return checkInProblems<TwoStepProblem>(problems, (s, i) => generateTwoStepProblem(s, 'two', MIX[i % MIX.length]), seed, CHECK_IN_SIZE);
+	return checkInProblems<TwoStepProblem>(problems, (s, i) => generateTwoStepProblem(s, 'whole', MIX[i % MIX.length]), seed, CHECK_IN_SIZE);
 }
 
 export const s10 = defineUnit({ activity: problems, unit: unitS10, checkIn: checkInS10 });

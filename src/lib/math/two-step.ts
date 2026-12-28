@@ -193,13 +193,17 @@ function mistakeAnswers(s: TwoStep) {
 	const m = midOf(s);
 	return {
 		stepOne: m,
-		wrongNumber: [apply(o2, s.a, s.c), apply(o2, s.b, s.c)],
+		/** Only when it is a number a child could give: 2 or more. */
+		wrongNumber: [apply(o2, s.a, s.c), apply(o2, s.b, s.c)].filter((n) => n >= 2),
 		flip1: apply(o2, apply(flip(o1), s.a, s.b), s.c),
 		flip2: apply(flip(o2), m, s.c)
 	};
 }
 
-/** Draws a, b and c for a story: everything from 2 to 99, and each mistake giving a different number. */
+/**
+ * Draws a, b and c for a story: everything from 2 to 99, and each mistake giving a different number, which is
+ * neither the answer nor one of the story's numbers, so every wrong answer has one reading.
+ */
 export function generateTwoStep(seed: number, type: TwoStepType): TwoStep {
 	const r = rng(seed);
 	const [o1, o2] = OPS[type];
@@ -216,7 +220,7 @@ export function generateTwoStep(seed: number, type: TwoStepType): TwoStep {
 		if (o1 === '-' && a - b < 2) continue;
 		if (o2 === '-' && m - c < 2) continue;
 		const w = mistakeAnswers(s);
-		const cands = [w.stepOne, ...w.wrongNumber, w.flip1, w.flip2];
+		const cands = [w.stepOne, ...w.wrongNumber, w.flip1, w.flip2, a, b, c];
 		if (new Set(cands).size < cands.length || cands.includes(ans)) continue;
 		return s;
 	}

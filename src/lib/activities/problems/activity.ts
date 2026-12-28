@@ -41,12 +41,12 @@ export type ProblemsProblem =
 /**
  * A Practice Step on a two-step story (S10). hidden: pick the question to answer first among 3 (`order[i]` 0 is
  * the hidden question, 1 the story's question, 2 one it already answers). steps: answer step 1 (the work) and
- * then step 2 (the answer). two: answer the story in one entry.
+ * then step 2 (the answer). whole: answer the whole story in one entry.
  */
 export type TwoStepProblem =
 	| { task: 'hidden'; story: TwoStep; order: number[] }
 	| { task: 'steps'; story: TwoStep }
-	| { task: 'two'; story: TwoStep };
+	| { task: 'whole'; story: TwoStep };
 
 export type AnyProblemsProblem = ProblemsProblem | TwoStepProblem;
 
@@ -61,7 +61,7 @@ export type AnyProblemsDemo = ProblemsDemo | TwoStepDemo;
 export type ProblemsStep = Step<ProblemsProblem, ProblemsDemo>;
 export type TwoStepStep = Step<TwoStepProblem, TwoStepDemo>;
 
-export const isTwoStep = (p: AnyProblemsProblem): p is TwoStepProblem => p.task === 'hidden' || p.task === 'steps' || p.task === 'two';
+export const isTwoStep = (p: AnyProblemsProblem): p is TwoStepProblem => p.task === 'hidden' || p.task === 'steps' || p.task === 'whole';
 
 /** The value the Learner enters: an option index or a number (on a steps Step, the answer of step 2). */
 export function answerOf(p: AnyProblemsProblem): number {
@@ -69,7 +69,7 @@ export function answerOf(p: AnyProblemsProblem): number {
 		case 'hidden':
 			return p.order.indexOf(0);
 		case 'steps':
-		case 'two':
+		case 'whole':
 			return twoStepAnswer(p.story);
 		case 'question':
 			return p.order.indexOf(0);
@@ -229,11 +229,13 @@ function workedFor(p: ProblemsProblem): string {
 	}
 }
 
-const stepSum = (s: TwoStep, step: 1 | 2) => {
+/** The calculation of one step, «23 + 14». */
+const stepCalc = (s: TwoStep, step: 1 | 2) => {
 	const [o1, o2] = twoStepOps(s.type);
-	return step === 1 ? `${s.a} ${opSign(o1)} ${s.b} = ${midOf(s)}` : `${midOf(s)} ${opSign(o2)} ${s.c} = ${twoStepAnswer(s)}`;
+	return step === 1 ? `${s.a} ${opSign(o1)} ${s.b}` : `${midOf(s)} ${opSign(o2)} ${s.c}`;
 };
-const stepCalc = (s: TwoStep, step: 1 | 2) => stepSum(s, step).replace(/ = \d+$/, '');
+/** The calculation with its result, «23 + 14 = 37». */
+const stepSum = (s: TwoStep, step: 1 | 2) => `${stepCalc(s, step)} = ${step === 1 ? midOf(s) : twoStepAnswer(s)}`;
 
 /** Hints on a two-step story never refer to a picture, so they hold at every support level. */
 function twoStepHint(p: TwoStepProblem, mistake: ProblemsMistake): string {
@@ -280,7 +282,10 @@ export function twoStepModelSay(s: TwoStep): string {
 }
 
 /**
- * Word problems with bar models: one step (S9) or two (S10). The only written work is the result of step 1
+ * Word problems with bar models: one step (S9) or two (S10). They stay one Activity because S10 builds on S9:
+ * the same bar models, story style and mistake ids (keyword-trap, answered-part, calculation) mean the same
+ * thing in both, and a Learner's mistakes on word problems are tracked together. The `isTwoStep` switches are
+ * the price; split the Activity if a third kind of story makes them grow. The only written work is the result of step 1
  * on a steps Step; it is checked before the answer.
  */
 export const problems: Activity<AnyProblemsProblem, AnyProblemsDemo, number | null> = {
@@ -300,7 +305,7 @@ export const problems: Activity<AnyProblemsProblem, AnyProblemsDemo, number | nu
 				return p.order[answer] === 1 ? 'problems:final-first' : 'problems:known-question';
 			case 'steps':
 				return work !== null && work !== midOf(p.story) ? 'problems:step-one-wrong' : diagnoseTwoStep(p.story, answer);
-			case 'two':
+			case 'whole':
 				return diagnoseTwoStep(p.story, answer);
 			case 'question':
 				return 'problems:known-question';

@@ -4,6 +4,7 @@
 	import Keypad from '$lib/widgets/Keypad.svelte';
 	import { answerOf, modelOptions, questionOptions, type ProblemsProblem } from './activity';
 	import BarModel from './BarModel.svelte';
+	import QuestionOptions from './QuestionOptions.svelte';
 
 	let {
 		problem: p,
@@ -60,17 +61,7 @@
 		{/if}
 	</div>
 	{#if p.task === 'question'}
-		<div class="options" role="radiogroup" aria-label="La pregunta del problema">
-			{#each questionOptions(p) as q, i (i)}
-				<button
-					class={['btn pick', { picked: answer === i, right: reveal && c === i }]}
-					role="radio"
-					aria-checked={answer === i}
-					disabled={locked}
-					onclick={() => (answer = i)}>{q}</button
-				>
-			{/each}
-		</div>
+		<QuestionOptions options={questionOptions(p)} label="La pregunta del problema" right={c} bind:answer {reveal} {locked} />
 	{:else if p.task === 'model'}
 		<div class="options models" role="radiogroup" aria-label="Las barras del problema">
 			{#each modelOptions(p) as m, i (i)}

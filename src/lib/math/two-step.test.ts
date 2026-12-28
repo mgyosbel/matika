@@ -121,12 +121,36 @@ describe('diagnoseTwoStep', () => {
 		expect(diagnoseTwoStep(s, 77)).toBe('problems:unknown');
 	});
 
+	it('gives each diagnosed wrong answer exactly one reading, over many seeds', () => {
+		for (const type of TWO_STEP_TYPES)
+			for (let seed = 0; seed < 200; seed++) {
+				const t = generateTwoStep(seed, type);
+				const [o1, o2] = twoStepOps(t.type);
+				const flip = (o: '+' | '-') => (o === '+' ? '-' : '+');
+				const m = midOf(t);
+				const readings = new Map<number, string[]>();
+				const add = (n: number, why: string) => readings.set(n, [...(readings.get(n) ?? []), why]);
+				add(m, 'step-one-only');
+				for (const n of [apply(o2, t.a, t.c), apply(o2, t.b, t.c)]) if (n >= 2) add(n, 'wrong-number');
+				add(apply(o2, apply(flip(o1), t.a, t.b), t.c), 'flip1');
+				add(apply(flip(o2), m, t.c), 'flip2');
+				for (const n of [t.a, t.b, t.c]) add(n, 'answered-part');
+				for (const [n, whys] of readings) {
+					expect(whys, `${JSON.stringify(t)} ${n}`).toHaveLength(1);
+					expect(n).not.toBe(twoStepAnswer(t));
+					const d = diagnoseTwoStep(t, n);
+					const want = { 'step-one-only': ['problems:step-one-only'], 'wrong-number': ['problems:wrong-number'], flip1: ['problems:wrong-op-step', 'problems:keyword-trap'], flip2: ['problems:wrong-op-step', 'problems:keyword-trap'], 'answered-part': ['problems:answered-part'] }[whys[0]]!;
+					expect(want).toContain(d);
+				}
+			}
+	}, 60_000);
+
 	it('never gives a mistake two readings in generated stories', () => {
 		for (const t of each(100)) {
 			const [o1, o2] = twoStepOps(t.type);
 			const flip = (o: '+' | '-') => (o === '+' ? '-' : '+');
 			const m = midOf(t);
-			const cands = [m, apply(o2, t.a, t.c), apply(o2, t.b, t.c), apply(o2, apply(flip(o1), t.a, t.b), t.c), apply(flip(o2), m, t.c)];
+			const cands = [m, apply(o2, t.a, t.c), apply(o2, t.b, t.c), apply(o2, apply(flip(o1), t.a, t.b), t.c), apply(flip(o2), m, t.c)].filter((n) => n >= 2);
 			expect(new Set(cands).size).toBe(cands.length);
 			expect(cands).not.toContain(twoStepAnswer(t));
 		}
