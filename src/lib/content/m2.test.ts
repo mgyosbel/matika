@@ -38,7 +38,7 @@ describe('unitM2', () => {
 
 	it('covers every problem kind, a paper line to draw and the shifted ruler', () => {
 		const steps = practiceOf(42);
-		expect(new Set(steps.map((s) => s.problem.type))).toEqual(new Set(['palmos', 'read', 'draw', 'metre', 'unit', 'combine']));
+		expect(new Set(steps.map((s) => s.problem.type))).toEqual(new Set(['palmos', 'read', 'estimate', 'draw', 'metre', 'unit', 'combine']));
 		expect(steps.some((s) => s.problem.type === 'draw' && s.support === 'paper')).toBe(true);
 		expect(steps.some((s) => s.problem.type === 'read' && s.problem.start > 0)).toBe(true);
 	});
@@ -52,6 +52,39 @@ describe('unitM2', () => {
 				else expect(s.text).not.toMatch(/Más difícil/);
 			}
 		for (const seed of [1, 7, 100]) for (const p of checkInM2(seed)) if (p.type === 'read') expect(p.start).toBe(0);
+	});
+
+	it('follows every estimate with measuring the same thing from 0', () => {
+		for (let seed = 0; seed < 50; seed++)
+			for (const l of unitM2(seed).lessons)
+				l.steps.forEach((s, i) => {
+					if (s.kind !== 'practice' || s.problem.type !== 'estimate') return;
+					const next = l.steps[i + 1];
+					expect(next.kind === 'practice' && next.problem).toEqual({ type: 'read', thing: s.problem.thing, start: 0, length: s.problem.length });
+				});
+	});
+
+	it('shows no emoji in any text: Steps, questions, options, hints, worked examples, Refuerzos or the Reto', () => {
+		const emoji = /\p{Extended_Pictographic}/u;
+		const texts: string[] = [ruler.checkInText];
+		const problems: LengthProblem[] = [];
+		for (let seed = 0; seed < 30; seed++) {
+			for (const l of unitM2(seed).lessons) {
+				texts.push(l.title);
+				for (const s of l.steps) {
+					texts.push(s.text);
+					if (s.kind === 'practice') problems.push(s.problem);
+				}
+			}
+			problems.push(...checkInM2(seed));
+		}
+		for (const p of problems) {
+			texts.push(question(p), ruler.worked(p), ...(options(p) ?? []));
+			for (const m of LENGTH_MISTAKES) for (const sup of ['guided', 'independent', 'paper'] as const) texts.push(ruler.hint(p, m, sup));
+			const r = ruler.refuerzo!(p);
+			if (r) texts.push(r.text);
+		}
+		for (const t of texts) expect(t).not.toMatch(emoji);
 	});
 
 	it('demos measure from 0', () => {
