@@ -27,10 +27,10 @@
 </script>
 
 <div class="practice">
-	{#if p.type === 'story' || p.type === 'compare'}
-		<p class="story">{storyText(p)}</p>
-	{/if}
 	<div class="picture">
+		{#if p.type === 'story' || p.type === 'compare'}
+			<p class="story">{storyText(p)}</p>
+		{/if}
 		{#if p.type === 'family'}
 			<Equation known>{c} + {p.b} = {p.a}</Equation>
 		{/if}
@@ -95,11 +95,20 @@
 		width: min(100%, 14rem);
 	}
 	.story {
-		flex-basis: 100%;
-		margin: 0 auto;
+		margin: 0;
 		font-size: clamp(1.2rem, 5cqi, 1.5rem);
 		line-height: 1.4;
-		max-width: 40rem;
+		max-width: 32rem;
 		text-align: center;
+	}
+	/* Leaves room for the prompt and Comprobar on a 700 px tall tablet. */
+	.picture :global(.ten-frame) {
+		width: min(100%, 26rem, 50vh);
+	}
+	.pair :global(.ten-frame) {
+		width: 100%;
+	}
+	.pair {
+		width: min(100%, 14rem, 34vh);
 	}
 </style>
