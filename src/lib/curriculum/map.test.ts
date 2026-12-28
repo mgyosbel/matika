@@ -15,6 +15,7 @@ async function completeUnits(store: ReturnType<typeof memoryStore>, ids: string[
 describe('skillTree', () => {
 	it('shows S6 as started from a fresh Bookmark, and S7a locked behind it', async () => {
 		const store = memoryStore();
+		await store.addLearner(learnerOf({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, unlocked: ['s6'] }));
 		await store.saveBookmark({ learnerId: 'a', unitId: 's6', lessonId: 's6-l1', step: 2, seed: 1, savedAt: 1000 });
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.statuses.s6).toBe('in-progress');
@@ -91,8 +92,8 @@ describe('skillTree', () => {
 		expect((await skillTree(store, 'a', 2000)).statuses.e2).toBe('available');
 	});
 
-	it('shows a new Learner S6 as available', async () => {
-		expect((await skillTree(memoryStore(), 'a', 0)).statuses.s6).toBe('available');
+	it('shows a new Learner S6 locked behind S5', async () => {
+		expect((await skillTree(memoryStore(), 'a', 0)).statuses.s6).toBe('locked');
 	});
 });
 
