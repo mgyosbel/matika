@@ -9,8 +9,8 @@ import {
 	generateJug,
 	generateScale,
 	generateBucket,
+	g,
 	generateUnitChoice,
-	grams,
 	heavierIndex,
 	isCorrectMass,
 	kilos,
@@ -141,7 +141,7 @@ describe('diagnosis', () => {
 
 describe('words and symbols', () => {
 	it('writes amounts the Spain way, with singular and plural', () => {
-		expect(grams(250)).toBe('250\u00a0g');
+		expect(g(250)).toBe('250\u00a0g');
 		expect(kilos(1)).toBe('1 kilo');
 		expect(kilos(2)).toBe('2 kilos');
 		expect(litros(1)).toBe('1 litro');

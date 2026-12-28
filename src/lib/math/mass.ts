@@ -6,7 +6,6 @@ import { between, rng } from './random';
 export const g = (n: number) => `${n}\u00a0g`;
 export const kg = (n: number) => `${n}\u00a0kg`;
 export const l = (n: number) => `${n}\u00a0l`;
-export const grams = g;
 /** The words, with singular and plural: "1 kilo", "2 kilos". */
 export const kilos = (n: number) => `${n} ${n === 1 ? 'kilo' : 'kilos'}`;
 export const gramos = (n: number) => `${n} ${n === 1 ? 'gramo' : 'gramos'}`;

@@ -121,11 +121,8 @@ describe('unitM8', () => {
 		expectNoMatch(hints, /undefined|NaN/);
 	});
 
-	it('gives a Refuerzo for weighing, reading the scale, the jug and changing kilos to gramos', () => {
-		for (const p of allProblems()) {
-			const r = mass.refuerzo!(p);
-			if (['heavier', 'scale', 'jug'].includes(p.type) || (p.type === 'convert' && p.what !== 'quarter-kg')) expect(r?.kind).toBe('explore');
-		}
+	it('gives a Refuerzo for every problem', () => {
+		for (const p of allProblems()) expect(mass.refuerzo!(p)?.kind).toBe('explore');
 	});
 
 	it('writes amounts the Spain way, with singular and plural', () => {

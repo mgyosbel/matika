@@ -8,6 +8,8 @@ import {
 	isCorrectMass,
 	JUG,
 	kg,
+	l,
+	CHECKED,
 	kilos,
 	litros,
 	MASS_MISTAKES,
@@ -26,7 +28,8 @@ import {
 export type MassDemo =
 	| { type: 'balance'; things: [MassThing, MassThing] }
 	| { type: 'scale'; dial: Dial; thing: ScaleThing; value: number }
-	| { type: 'jug'; quarters: number };
+	| { type: 'jug'; quarters: number }
+	| { type: 'bucket'; litres: number };
 
 export type MassStep = Step<MassProblem, MassDemo>;
 
@@ -79,6 +82,8 @@ export function options(p: MassProblem): string[] | null {
 	}
 }
 
+const JUG_HINT = 'La jarra tiene 4 rayas iguales hasta 1 litro. Mira hasta qué raya llega el agua.';
+const BUCKET_HINT = 'Cada raya es 1 litro. Cuenta las rayas desde abajo hasta donde llega el agua.';
 const KG_G_UNIT = 'Un gramo pesa muy poco, como un trocito de papel. Un kilo pesa como un paquete de azúcar: 1 kilo son 1000 gramos.';
 
 function hintFor(p: MassProblem, mistake: MassMistake): string {
@@ -93,8 +98,8 @@ function hintFor(p: MassProblem, mistake: MassMistake): string {
 			break;
 		case 'mass:wrong-mark':
 			if (p.type === 'scale') return 'Mira la rayita justo donde apunta la aguja, y cuenta desde el 0.';
-			if (p.type === 'jug') return 'La jarra tiene 4 rayas iguales hasta 1 litro. Mira hasta qué raya llega el agua.';
-			if (p.type === 'bucket') return 'Cada raya es 1 litro. Cuenta las rayas desde abajo hasta donde llega el agua.';
+			if (p.type === 'jug') return JUG_HINT;
+			if (p.type === 'bucket') return BUCKET_HINT;
 			break;
 		case 'mass:kg-g':
 			if (p.type === 'unit') return KG_G_UNIT;
@@ -118,9 +123,9 @@ function hintFor(p: MassProblem, mistake: MassMistake): string {
 		case 'unit':
 			return KG_G_UNIT;
 		case 'jug':
-			return 'La jarra tiene 4 rayas iguales hasta 1 litro. Mira hasta qué raya llega el agua.';
+			return JUG_HINT;
 		case 'bucket':
-			return 'Cada raya es 1 litro. Cuenta las rayas desde abajo hasta donde llega el agua.';
+			return BUCKET_HINT;
 	}
 }
 
@@ -165,7 +170,7 @@ export function workedMass(p: MassProblem): string {
 			return `La jarra tiene 4 rayas iguales hasta 1 litro. El agua llega a ${JUG_WORDS[p.quarters - 1]}: hay ${j.label}.`;
 		}
 		case 'bucket':
-			return `Cada raya es 1 litro. El agua llega a la raya del ${p.litres}: hay ${litros(p.litres)}, ${p.litres}\u00a0l.`;
+			return `Cada raya es 1 litro. El agua llega a la raya del ${p.litres}: hay ${litros(p.litres)}, ${l(p.litres)}.`;
 	}
 }
 
@@ -186,14 +191,27 @@ function refuerzo(p: MassProblem): MassStep | null {
 					text: 'Toca «Otro»: cada vez la aguja avanza 100 g. Cuenta hasta 1000 g, que es 1 kilo.',
 					widget: { type: 'scale', dial: 'g', thing: 'caja', value: 1000 }
 				};
+			if (p.what === 'quarter-kg')
+				return { kind: 'explore', text: '1 kilo son 1000 g. Medio kilo es la mitad: 500 g. Un cuarto de kilo es la mitad de medio kilo: 250 g.' };
 			if (p.what === 'half-l' || p.what === 'quarter-l')
 				return { kind: 'explore', text: 'Toca «Otro»: cada vez echamos un cuarto de litro en la jarra.', widget: { type: 'jug', quarters: 4 } };
-			return null;
+			break;
 		case 'jug':
 			return { kind: 'explore', text: 'Toca «Otro»: cada vez echamos un cuarto de litro en la jarra.', widget: { type: 'jug', quarters: 4 } };
-		default:
-			return null;
+		case 'bucket':
+			return { kind: 'explore', text: 'Toca «Otro»: cada vez echamos 1 litro en el cubo. Cuenta las rayas.', widget: { type: 'bucket', litres: p.litres } };
+		case 'unit':
+			if (CHECKED.includes(p.thing)) {
+				const { n, unit } = natural(p.thing);
+				return {
+					kind: 'explore',
+					text: `Vamos a pesar ${the(p.thing)} en la báscula. Toca «Otro» y mira hasta dónde llega la aguja.`,
+					widget: { type: 'scale', dial: unit, thing: p.thing, value: n }
+				};
+			}
+			return { kind: 'explore', text: KG_G_UNIT };
 	}
+	return null;
 }
 
 /**
