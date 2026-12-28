@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, cap, deThe, ITEM_NAME, itemName, OPTION_LETTERS, REL_CODE, REL_LABEL, relPhrase, type PosProblem } from '$lib/math/position';
+	import { answerOf, cap, deThe, ITEM_NAME, itemName, turnText, OPTION_LETTERS, REL_CODE, REL_LABEL, relPhrase, type PosProblem } from '$lib/math/position';
 	import Icon from '$lib/widgets/Icon.svelte';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import Grid from './Grid.svelte';
@@ -59,11 +59,12 @@
 	<div class="choose">
 		<p class="ask">{ask}</p>
 		{#if p.type === 'route'}
+			{#if p.route.facing !== 'arriba'}<p class="cue">Fíjate: el robot no mira hacia arriba.</p>{/if}
 			<ol class="moves" aria-label="Órdenes">
 				{#each p.route.moves as m, i (i)}
 					<li>
 						<span class="sign" aria-hidden="true">{m.kind === 'avanza' ? MOVE_SIGN.avanza : MOVE_SIGN[m.side]}</span>
-						{m.kind === 'avanza' ? `Avanza ${m.n}` : `Gira a la ${m.side}`}
+						{m.kind === 'avanza' ? `Avanza ${m.n}` : turnText(m.side)}
 					</li>
 				{/each}
 			</ol>
@@ -84,6 +85,7 @@
 					>
 						<Icon id={p.scene.items[i].icon} size="2.2rem" seed={seed + i} />
 						<span>{cap(itemName(p.scene, i))}</span>
+						{#if answer === i}<span class="tick" aria-hidden="true">✓</span>{/if}
 					</button>
 				{/each}
 			</div>
@@ -148,6 +150,13 @@
 		min-height: 44px;
 		min-width: 3em;
 	}
+	.route .choose :global(.choices) {
+		flex-wrap: nowrap;
+	}
+	.route .choose :global(.choice) {
+		flex: 1 1 0;
+		min-width: 0;
+	}
 	.moves {
 		list-style: none;
 		margin: 0;
@@ -165,6 +174,14 @@
 		background: #fff;
 	}
 	.sign {
+		font-weight: bold;
+	}
+	.cue {
+		margin: 0;
+		font-weight: bold;
+		text-align: center;
+	}
+	.tick {
 		font-weight: bold;
 	}
 	.things {
@@ -186,6 +203,7 @@
 	}
 	.picked {
 		background: #ffe27a;
+		border-width: 4px;
 	}
 	.right {
 		outline: 4px solid var(--good);
@@ -200,6 +218,13 @@
 		.choose :global(.choice) {
 			font-size: 1.15rem;
 			padding-block: 0.2rem;
+		}
+		.route .choose {
+			gap: 0.3rem;
+		}
+		.cue,
+		.moves li {
+			font-size: 0.95rem;
 		}
 	}
 </style>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cap, itemName } from '$lib/math/position';
+	import { cap, itemName, turnText } from '$lib/math/position';
 	import { speak } from '$lib/theme/narration';
 	import Icon from '$lib/widgets/Icon.svelte';
 	import { sayOf, type PosDemo } from './activity';
@@ -22,7 +22,7 @@
 	}
 
 	const MOVE = (m: { kind: 'avanza'; n: number } | { kind: 'gira'; side: string }) =>
-		m.kind === 'avanza' ? `Avanza ${m.n} ${m.n === 1 ? 'casilla' : 'casillas'}.` : `Gira a su ${m.side}.`;
+		m.kind === 'avanza' ? `Avanza ${m.n} ${m.n === 1 ? 'casilla' : 'casillas'}.` : `${turnText(m.side as 'izquierda' | 'derecha')}.`;
 
 	function next() {
 		if (widget.type !== 'route') return;
@@ -43,6 +43,7 @@
 				<button class={['btn thing', { heard: heard.includes(i) }]} onclick={() => hear(i, widget.scene.items.length)}>
 					<Icon id={it.icon} size="2.2rem" seed={i + 3} />
 					<span>{cap(itemName(widget.scene, i))}</span>
+					{#if heard.includes(i)}<span class="tick" aria-label="oído">✓</span>{/if}
 				</button>
 			{/each}
 		</div>
@@ -86,6 +87,10 @@
 	}
 	.heard {
 		background: #e6f4ea;
+		outline: 3px solid var(--good);
+	}
+	.tick {
+		font-weight: bold;
 	}
 	.go {
 		min-height: 44px;

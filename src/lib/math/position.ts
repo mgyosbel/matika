@@ -221,6 +221,9 @@ const same = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
 export const wrongTurnEnd = (r: Route) => simulate(flipTurns(r)).cell;
 export const countedStartEnd = (r: Route) => simulate(countStart(r)).cell;
 
+/** The one wording of a turn, always the walker's own: «Gira a su derecha». */
+export const turnText = (side: 'izquierda' | 'derecha') => `Gira a su ${side}`;
+
 export type HandSide = 'izquierda' | 'derecha';
 
 /**
@@ -252,7 +255,7 @@ export function answerOf(p: PosProblem): number {
 
 export const isCorrectPosition = (p: PosProblem, answer: number) => answer === answerOf(p);
 
-export const POSITION_MISTAKES = ['pos:left-right', 'pos:opposite', 'pos:viewer-view', 'pos:wrong-turn', 'pos:counted-start', 'pos:other'] as const;
+export const POSITION_MISTAKES = ['position:left-right', 'position:opposite', 'position:viewer-view', 'position:wrong-turn', 'position:counted-start', 'position:other'] as const;
 export type PositionMistake = (typeof POSITION_MISTAKES)[number];
 
 const LR = new Set<Rel>(['izquierda', 'derecha']);
@@ -261,20 +264,20 @@ export function diagnosePosition(p: PosProblem, answer: number): PositionMistake
 	switch (p.type) {
 		case 'where': {
 			const right = RELATIONS[answerOf(p)];
-			if (RELATIONS[answer] !== OPPOSITE[right]) return 'pos:other';
-			return LR.has(right) ? 'pos:left-right' : 'pos:opposite';
+			if (RELATIONS[answer] !== OPPOSITE[right]) return 'position:other';
+			return LR.has(right) ? 'position:left-right' : 'position:opposite';
 		}
 		case 'which':
-			if (p.options.includes(answer) && holds(p.scene, answer, p.ref, OPPOSITE[p.rel])) return LR.has(p.rel) ? 'pos:left-right' : 'pos:opposite';
-			return 'pos:other';
+			if (p.options.includes(answer) && holds(p.scene, answer, p.ref, OPPOSITE[p.rel])) return LR.has(p.rel) ? 'position:left-right' : 'position:opposite';
+			return 'position:other';
 		case 'hand':
-			return answer === REL_CODE[p.side] ? 'pos:viewer-view' : 'pos:other';
+			return answer === REL_CODE[p.side] ? 'position:viewer-view' : 'position:other';
 		case 'route': {
 			const c = p.options[answer];
-			if (!c) return 'pos:other';
-			if (same(c, wrongTurnEnd(p.route))) return 'pos:wrong-turn';
-			if (same(c, countedStartEnd(p.route))) return 'pos:counted-start';
-			return 'pos:other';
+			if (!c) return 'position:other';
+			if (same(c, wrongTurnEnd(p.route))) return 'position:wrong-turn';
+			if (same(c, countedStartEnd(p.route))) return 'position:counted-start';
+			return 'position:other';
 		}
 	}
 }
@@ -303,7 +306,7 @@ const PAIR: Record<Family, [Rel, Rel]> = {
 	cerca: ['cerca', 'lejos']
 };
 /** A third option that is clearly false in that family's pictures. */
-const THIRD: Record<Family, Rel> = { mesa: 'dentro', caja: 'encima', arbol: 'encima', cerca: 'dentro' };
+export const THIRD: Record<Family, Rel> = { mesa: 'dentro', caja: 'debajo', arbol: 'dentro', cerca: 'dentro' };
 
 const ANCHOR: Record<Family, Anchor> = {
 	mesa: { kind: 'mesa', x: 105, bottom: 80, size: 130 },

@@ -19,7 +19,7 @@ const at = (p: PosProblem, answer: number, support: 'guided' | 'independent' = '
 
 describe('position Activity', () => {
 	it('prefixes every Diagnosed mistake id', () => {
-		for (const m of position.mistakes) expect(m).toMatch(/^pos:/);
+		for (const m of position.mistakes) expect(m).toMatch(/^position:/);
 	});
 
 	it('says where a thing is, with its article: "El libro está encima de la mesa."', () => {
@@ -49,13 +49,13 @@ describe('position Activity', () => {
 		const wrong = REL_CODE[OPPOSITE[RELATIONS[answerOf(side)]]];
 		for (const support of ['guided', 'independent'] as const) {
 			const f = at(side, wrong, support);
-			expect(f).toMatchObject({ kind: 'hint', mistake: 'pos:left-right' });
+			expect(f).toMatchObject({ kind: 'hint', mistake: 'position:left-right' });
 			if (f.kind === 'hint') expect(f.text).toContain('desde donde estás tú');
 		}
 		const hand = generateHand(4);
 		if (hand.type !== 'hand') throw new Error();
 		const f = at(hand, REL_CODE[hand.side]);
-		expect(f).toMatchObject({ kind: 'hint', mistake: 'pos:viewer-view' });
+		expect(f).toMatchObject({ kind: 'hint', mistake: 'position:viewer-view' });
 		if (f.kind === 'hint') expect(f.text).toMatch(/nos mira/);
 	});
 

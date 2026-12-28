@@ -14,6 +14,7 @@ import {
 	REL_CODE,
 	RELATIONS,
 	simulate,
+	THIRD,
 	turnRight,
 	type PosProblem,
 	type Route,
@@ -96,7 +97,7 @@ describe('the character facing us', () => {
 			if (p.type !== 'hand') continue;
 			const right = p.side === 'izquierda';
 			expect(RELATIONS[answerOf(p)]).toBe(right ? 'derecha' : 'izquierda');
-			expect(diagnosePosition(p, REL_CODE[p.side])).toBe('pos:viewer-view');
+			expect(diagnosePosition(p, REL_CODE[p.side])).toBe('position:viewer-view');
 		}
 	});
 });
@@ -130,10 +131,10 @@ describe('routes', () => {
 		if (p.type !== 'route') throw new Error();
 		const flipped = simulate({ ...p.route, moves: p.route.moves.map((m) => (m.kind === 'gira' ? { ...m, side: m.side === 'derecha' ? ('izquierda' as const) : ('derecha' as const) } : m)) }).cell;
 		const i = p.options.findIndex((c) => c.join() === flipped.join());
-		if (i >= 0 && i !== answerOf(p)) expect(diagnosePosition(p, i)).toBe('pos:wrong-turn');
+		if (i >= 0 && i !== answerOf(p)) expect(diagnosePosition(p, i)).toBe('position:wrong-turn');
 		const counted = simulate({ ...p.route, moves: p.route.moves.map((m) => (m.kind === 'avanza' ? { ...m, n: m.n - 1 } : m)) }).cell;
 		const j = p.options.findIndex((c) => c.join() === counted.join());
-		if (j >= 0 && j !== answerOf(p) && j !== i) expect(diagnosePosition(p, j)).toBe('pos:counted-start');
+		if (j >= 0 && j !== answerOf(p) && j !== i) expect(diagnosePosition(p, j)).toBe('position:counted-start');
 	});
 
 	it('offers both the wrong-turn and the counted-start cells in most routes', () => {
@@ -142,7 +143,7 @@ describe('routes', () => {
 			const p = generateRoute(s, { turns: true });
 			if (p.type !== 'route') continue;
 			const kinds = p.options.map((_, i) => (i === answerOf(p) ? 'ok' : diagnosePosition(p, i)));
-			if (kinds.includes('pos:wrong-turn') && kinds.includes('pos:counted-start')) both++;
+			if (kinds.includes('position:wrong-turn') && kinds.includes('position:counted-start')) both++;
 		}
 		expect(both).toBeGreaterThan(SEEDS.length / 2);
 	});
@@ -155,13 +156,27 @@ describe('grading', () => {
 			expect(isCorrectPosition(p, answerOf(p))).toBe(true);
 			if (p.type === 'where') {
 				const other = p.options.find((o) => o !== RELATIONS[answerOf(p)])!;
-				expect(diagnosePosition(p, REL_CODE[other])).toBe('pos:left-right');
+				expect(diagnosePosition(p, REL_CODE[other])).toBe('position:left-right');
 			}
 			const q = generateWhere(s, 'mesa', 2);
 			if (q.type === 'where') {
 				const other = q.options.find((o) => o !== RELATIONS[answerOf(q)])!;
-				expect(diagnosePosition(q, REL_CODE[other])).toBe('pos:opposite');
+				expect(diagnosePosition(q, REL_CODE[other])).toBe('position:opposite');
 			}
 		}
+	});
+});
+
+describe('third options', () => {
+	it('are false by their coordinates in every generated scene', () => {
+		for (const s of SEEDS)
+			for (const f of FAMILIES) {
+				const p = generateWhere(s, f, 3);
+				if (p.type !== 'where') continue;
+				expect(p.options[2]).toBe(THIRD[f]);
+				expect(holds(p.scene, p.item, p.ref, THIRD[f])).toBe(false);
+			}
+		expect(THIRD.arbol).not.toBe('encima');
+		expect(THIRD.caja).toBe('debajo');
 	});
 });

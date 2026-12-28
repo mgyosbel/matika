@@ -10,6 +10,7 @@ import {
 	RELATIONS,
 	diagnosePosition,
 	isCorrectPosition,
+	turnText,
 	type Dir,
 	type HandSide,
 	type PositionMistake,
@@ -78,17 +79,17 @@ const TOWARDS: Record<Dir, string> = { arriba: 'hacia arriba', abajo: 'hacia aba
 
 function hintFor(p: PosProblem, mistake: PositionMistake): string {
 	switch (mistake) {
-		case 'pos:left-right':
+		case 'position:left-right':
 			return LR_HINT;
-		case 'pos:opposite': {
+		case 'position:opposite': {
 			const rel = p.type === 'where' ? RELATIONS[answerOf(p)] : p.type === 'which' ? p.rel : 'encima';
 			return FAMILY_HINT[familyOf(rel)] ?? 'Míralo otra vez.';
 		}
-		case 'pos:viewer-view':
+		case 'position:viewer-view':
 			return 'Ojo: el niño nos mira, así que su derecha queda en tu izquierda. Imagina que te das la vuelta y te pones como él.';
-		case 'pos:wrong-turn':
+		case 'position:wrong-turn':
 			return 'Gira como el robot, no como tú: imagina que miras hacia donde apunta su flecha. ¿Hacia qué lado queda su derecha?';
-		case 'pos:counted-start':
+		case 'position:counted-start':
 			return 'La casilla de salida no cuenta. «Avanza 3» son 3 saltos, a 3 casillas nuevas.';
 		default:
 			if (p.type === 'route') return 'Sigue las órdenes una a una con el dedo, desde la casilla de la flecha.';
@@ -97,7 +98,6 @@ function hintFor(p: PosProblem, mistake: PositionMistake): string {
 	}
 }
 
-const turnWord = (side: 'izquierda' | 'derecha') => `gira a su ${side}`;
 
 /** The route, move by move, as the walker sees it. */
 function walk(p: Extract<PosProblem, { type: 'route' }>): string {
@@ -109,7 +109,7 @@ function walk(p: Extract<PosProblem, { type: 'route' }>): string {
 		if (m.kind === 'avanza') parts.push(`Avanza ${m.n} ${m.n === 1 ? 'casilla' : 'casillas'} ${TOWARDS[facing]}.`);
 		else {
 			facing = DIRS[(DIRS.indexOf(facing) + (m.side === 'derecha' ? 1 : 3)) % 4];
-			parts.push(`Después ${turnWord(m.side)}: ahora mira ${TOWARDS[facing]}.`);
+			parts.push(`Después ${turnText(m.side).toLowerCase()}: ahora mira ${TOWARDS[facing]}.`);
 		}
 	}
 	parts.push(`Llega a la casilla ${OPTION_LETTERS[answerOf(p)]}.`);

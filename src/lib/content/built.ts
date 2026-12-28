@@ -24,12 +24,13 @@ import { p1 } from './p1';
 import { p2 } from './p2';
 import { e1 } from './e1';
 import { e2 } from './e2';
+import { e4 } from './e4';
 import { m1 } from './m1';
 import { m2 } from './m2';
 import { m5 } from './m5';
 
 export type { BuiltUnit } from './unit';
 
-export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, n6, s1, s2, s3, s4, s5, s6, s7a, s7b, s8, s9, s10, g1, g2, g3, g4, p1, p2, e1, e2, m1, m2, m5 };
+export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, n6, s1, s2, s3, s4, s5, s6, s7a, s7b, s8, s9, s10, g1, g2, g3, g4, p1, p2, e1, e2, e4, m1, m2, m5 };
 
 export const BUILT_IDS = new Set(Object.keys(BUILT));

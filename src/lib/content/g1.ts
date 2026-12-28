@@ -122,7 +122,7 @@ export function unitG1(seed = Date.now()): Unit<PosProblem, PosDemo> {
 						type: 'route',
 						route: routeOf(generateRoute(seed + 30, { turns: false, facing: 'arriba' }))
 					}),
-					explore('«Gira a la derecha» es girar hacia la derecha del robot, hacia donde apunta su flecha. Pulsa «Siguiente orden».', {
+					explore('«Gira a su derecha» es girar hacia la derecha del robot, hacia donde apunta su flecha. Pulsa «Siguiente orden».', {
 						type: 'route',
 						route: routeOf(generateRoute(seed + 40, { turns: true, facing: 'arriba' }))
 					}),
