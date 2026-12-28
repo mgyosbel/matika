@@ -11,7 +11,7 @@ import { checkInX5, CHECK_IN_SIZE, unitX5 } from './x5';
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const practice = (seed: number) => unitX5(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
 const problems = (seed: number) => [...practice(seed).map((s) => s.problem), ...checkInX5(seed)];
-const kind = (p: ShareProblem) => (p.type === 'meaning' ? 'meaning' : p.type === 'bare' ? p.ask : `${p.type}-${p.ask}`);
+const kind = (p: ShareProblem) => (p.type === 'meaning' ? 'meaning' : p.type === 'bare' ? p.ask : 'ask' in p ? `${p.type}-${p.ask}` : p.type);
 
 function textsOf(p: ShareProblem): string[] {
 	const texts = [questionOf(p), entryText(p), guideCaption(p), share.worked(p), verdictOf(p)];
