@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { digitAt, digitsOf, numberWord, placesDown } from '$lib/math/place-value';
 	import type { PlaceDemo } from './activity';
-	import PlaceBlocks from './PlaceBlocks.svelte';
+	import PlaceBlocks from '$lib/widgets/PlaceBlocks.svelte';
 
 	let { widget, ondone }: { widget: PlaceDemo; ondone: () => void } = $props();
 

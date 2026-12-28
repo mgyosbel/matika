@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
 	import { answerOf, storyText, type SubProblem } from '$lib/math/subtraction10';
-	import Equation from '../addition/Equation.svelte';
+	import Equation from '$lib/widgets/Equation.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import NumberTrack from '$lib/widgets/NumberTrack.svelte';
 	import TenFrame from '$lib/widgets/TenFrame.svelte';

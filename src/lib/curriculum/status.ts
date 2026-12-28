@@ -11,8 +11,6 @@ export function startedMastery(m: UnitMastery, resumable: boolean): UnitMastery 
 
 const MET_COMPLETED: MasteryStatus[] = ['completed', 'mastered', 'needs-review'];
 const MET_MASTERED: MasteryStatus[] = ['mastered', 'needs-review'];
-/** A passed Reto (test-out); Needs review means it was passed before. */
-const TESTED_OUT: MasteryStatus[] = ['mastered', 'needs-review'];
 
 /**
  * Statuses for every Unit in the catalogue. Unbuilt Units cannot be Completed, so as
@@ -32,9 +30,10 @@ export function unitStatuses(
 				(p) => !built.has(p.unit) || (p.mastered ? MET_MASTERED : MET_COMPLETED).includes(status(p.unit))
 			);
 			const s = status(u.id);
-			// A passed Reto (test-out) shows even when the Prerequisites are not met.
-			const shown: UnitStatus = s === 'not-started' ? 'available' : s;
-			return [u.id, !unlocked && !TESTED_OUT.includes(s) ? 'locked' : shown];
+			// A Unit already started (or tested out with its Reto) stays open even when its Prerequisites are not met,
+			// for example when a Unit before it is built later.
+			if (s !== 'not-started') return [u.id, s];
+			return [u.id, unlocked ? 'available' : 'locked'];
 		})
 	);
 }

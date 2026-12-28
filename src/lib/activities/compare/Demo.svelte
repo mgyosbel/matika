@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { signOf, SIGNS, sorted } from '$lib/math/compare';
 	import NumberLine from '$lib/widgets/NumberLine.svelte';
-	import PlaceBlocks from '$lib/activities/place-value/PlaceBlocks.svelte';
+	import PlaceBlocks from '$lib/widgets/PlaceBlocks.svelte';
 	import { signSentence, type CompareDemo } from './activity';
 
 	let { widget }: { widget: CompareDemo; ondone: () => void } = $props();

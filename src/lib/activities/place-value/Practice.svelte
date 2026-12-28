@@ -14,7 +14,7 @@
 	import { order } from './activity';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
-	import PlaceBlocks from './PlaceBlocks.svelte';
+	import PlaceBlocks from '$lib/widgets/PlaceBlocks.svelte';
 
 	let {
 		problem: p,

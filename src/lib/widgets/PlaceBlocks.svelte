@@ -2,8 +2,7 @@
 	import { sketchPolygon, sketchRect } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 	import { speak } from '$lib/theme/narration';
-	import { numberWord, placeCount, placesDown } from '$lib/math/place-value';
-	import { BLOCKS, placesFull, placesText } from './activity';
+	import { BLOCKS, numberWord, placeCount, placesDown, placesFull, placesText } from '$lib/math/place-value';
 
 	/**
 	 * A number as thousand cubes (big purple cubes drawn in 3D), hundreds flats (green squares), tens rods (red)

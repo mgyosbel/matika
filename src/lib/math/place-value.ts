@@ -413,3 +413,31 @@ export function generateSplit4(seed: number, form: 'thousands' | 'hundreds' | 's
 	parts[filled[between(r, 0, filled.length - 1)]] = null;
 	return { type: 'split', n, parts, form: 'sum' };
 }
+
+/** "4 decenas y 7 unidades", "1 decena", "3 decenas". */
+export function placesText(parts: number[]): string {
+	const out = parts
+		.map((x, i) => ({ x, i }))
+		.filter(({ x }) => x > 0)
+		.reverse()
+		.map(({ x, i }) => placeCount(x, i));
+	return out.length > 1 ? `${out.slice(0, -1).join(', ')} y ${out.at(-1)}` : (out[0] ?? '0 unidades');
+}
+
+/** "a, b y c". */
+export const listY = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
+
+/** Every place of a number, zeros included: "3 centenas, 0 decenas y 5 unidades". */
+export const placesFull = (n: number, k = Math.max(3, digitsOf(n))) => listY(placesDown(k).map((q) => placeCount(digitAt(n, q), q)));
+
+/**
+ * The block that draws each place, with its gender baked in: the piece (singular, plural, with article;
+ * `top` when it is the biggest piece shown, «placa grande» sets the flat apart from a rod) and the block
+ * that ten of the place below make («una centena», «un millar»).
+ */
+export const BLOCKS = [
+	{ piece: 'cubo', pieces: 'cubos', the: 'los cubos', top: 'cubo', made: 'una unidad', madeMany: 'unidades' },
+	{ piece: 'barra', pieces: 'barras', the: 'las barras', top: 'barra', made: 'una decena', madeMany: 'decenas' },
+	{ piece: 'placa', pieces: 'placas', the: 'las placas', top: 'placa grande', made: 'una centena', madeMany: 'centenas' },
+	{ piece: 'cubo grande', pieces: 'cubos grandes', the: 'los cubos grandes', top: 'cubo grande', made: 'un millar', madeMany: 'millares' }
+];

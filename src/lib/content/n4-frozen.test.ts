@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { hasPicture, placesFull, placesText, placeValue } from '$lib/activities/place-value/activity';
+import { hasPicture, placeValue } from '$lib/activities/place-value/activity';
+import { placesFull, placesText } from '$lib/math/place-value';
 import { CIEN_SLIP, diagnosePlace, nameChoices, numberWord, PLACE_MISTAKES, type PlaceProblem } from '$lib/math/place-value';
 import { checkInN4, unitN4 } from './n4';
 

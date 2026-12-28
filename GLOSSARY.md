@@ -74,6 +74,10 @@ _Avoid_: Solution, answer reveal
 Exchanging one unit of a place value for ten of the next lower one, written by crossing out the digit and writing the reduced digit above. The small lent 1 is optional.
 _Avoid_: Borrowing by compensation, pedir prestado
 
+**Carry** (UI: llevarse una, la llevada):
+In a sum, ten units of a column changed for one ten of the next column, written as a small 1 above that column (S5: 25 + 38, the 5 + 8 = 13 writes 3 and carries 1 above the tens). In the code `carries`; in ColumnSum the carry row.
+_Avoid_: Borrow (that is subtraction's Regrouping)
+
 **Multiple regrouping** (UI: varias llevadas):
 Regrouping in more than one column of the same subtraction. A column may lend and then receive ten. Only the single reduced digit is written; the received ten is implied (432 − 178: the 3 is crossed and 2 written above; it works as 12).
 _Avoid_: Double borrow, carry twice
@@ -145,7 +149,7 @@ A sum of two numbers one apart, worked from the double of the smaller (6 + 7 = 6
 The Activity for S3. It hands each problem to `add` or `sub10`, so it has no Diagnosed mistakes of its own.
 
 **Column addition and subtraction** (Activity `column`, UI: sumas y restas en columnas):
-The Activity for S4: a two-digit number plus or minus a one- or two-digit number, written units under units under a D / U header, and answered units first. In S4 no column needs Regrouping (sin llevar); S5 (sumas llevando) can add carrying to the same problems.
+The Activity for S4: a two-digit number plus or minus a one- or two-digit number, written units under units under a D / U header, and answered units first. In S4 no column needs Regrouping (sin llevar). S5 (Sumas llevando) reuses it for sums whose units Carry, with a carry row above the tens and its own Diagnosed mistakes (`column:forgot-carry`, `column:units-two-digits`, `column:carry-wrong-column`).
 _Avoid_: Vertical sum
 
 **Misaligned columns** (Diagnosed mistake `column:misaligned`):

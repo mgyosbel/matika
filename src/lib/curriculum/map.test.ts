@@ -91,8 +91,18 @@ describe('skillTree', () => {
 		expect((await skillTree(store, 'a', 2000)).statuses.e2).toBe('available');
 	});
 
-	it('shows a new Learner S6 as available', async () => {
-		expect((await skillTree(memoryStore(), 'a', 0)).statuses.s6).toBe('available');
+	it('keeps S6 playable once started, with S5 not started, and continues at its Bookmark', async () => {
+		const store = memoryStore();
+		await store.saveBookmark({ learnerId: 'a', unitId: 's6', lessonId: 's6-l1', step: 3, seed: 1, savedAt: 1000 });
+		const map = await skillTree(store, 'a', 2000);
+		expect(map.statuses.s5).toBe('locked');
+		expect(map.statuses.s6).toBe('in-progress');
+		expect(lessonsPlayable(map.statuses.s6)).toBe(true);
+		expect(map.next).toEqual({ kind: 'lesson', unitId: 's6', lessonId: 's6-l1' });
+	});
+
+	it('shows a new Learner S6 locked behind S5', async () => {
+		expect((await skillTree(memoryStore(), 'a', 0)).statuses.s6).toBe('locked');
 	});
 });
 

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, storyText, tensOf, unitsOf, type ColumnProblem } from '$lib/math/column';
+	import { opSign } from '$lib/math/format';
+	import { answerOf, carries, storyText, tensOf, unitsOf, type ColumnProblem } from '$lib/math/column';
 	import ColumnSum from '$lib/widgets/ColumnSum.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
-	import Equation from '../addition/Equation.svelte';
-	import { sign } from './activity';
+	import Equation from '$lib/widgets/Equation.svelte';
 	import JoinBlocks from './JoinBlocks.svelte';
 
 	let {
@@ -21,14 +21,14 @@
 		locked?: boolean;
 	} = $props();
 
-	const s = $derived(sign(p.op));
+	const s = $derived(opSign(p.op));
 	const hole = $derived(reveal ? String(answerOf(p)) : '?');
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
 	const guided = $derived(support === 'guided');
 </script>
 
 {#if p.type === 'column' && (support !== 'paper' || reveal)}
-	<ColumnSum op={p.op} a={p.a} b={p.b} bind:answer {reveal} {locked} />
+	<ColumnSum op={p.op} a={p.a} b={p.b} carry={!!p.carryRow} bind:answer {reveal} {locked} />
 {:else}
 	<div class="practice">
 		<div class="picture">
@@ -51,7 +51,7 @@
 				<Equation>{p.a} {s} {p.b} = <span class="q">{hole}</span></Equation>
 			{/if}
 		</div>
-		<NumberEntry {note} text="" maxLength={2} bind:answer {locked} />
+		<NumberEntry {note} text="" maxLength={carries(p.op, p.a, p.b) ? 3 : 2} bind:answer {locked} />
 	</div>
 {/if}
 
