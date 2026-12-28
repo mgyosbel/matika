@@ -8,6 +8,10 @@ A Spanish-language math learning app for children aged 7+, where progress is dri
 The child using the app. Each Learner has their own progress on a shared device.
 _Avoid_: User, kid, student, child
 
+**Learner profile**:
+A Learner's name and avatar on a device, chosen from a picker. No password.
+_Avoid_: Account, user
+
 **Parent**:
 The adult who manages Learners and their settings in the Zona de mayores.
 _Avoid_: Admin, teacher, user
@@ -119,3 +123,17 @@ _Avoid_: Remediation, help mode
 **Pass mark**:
 The fraction of correct answers needed to pass a Check-in, set per Learner by the Parent.
 _Avoid_: Threshold, score
+
+## Records
+
+**Attempt**:
+One graded answer to a Practice Step, logged with its Learner, Unit, Lesson, Step, answer, correctness, Diagnosed mistake and time.
+_Avoid_: Try, submission, event
+
+**Bookmark**:
+Where a Learner left a Lesson mid-way, saved from their first Attempt on. Resumes at the same Step within 24 hours (a Refuerzo Step resumes at the Practice Step it reinforces); after that the Lesson restarts.
+_Avoid_: Save, checkpoint, session
+
+**Backup** (UI: copia):
+A versioned JSON file with all Learner profiles and progress on the device, for export and import.
+_Avoid_: Dump, sync, save file
