@@ -10,8 +10,15 @@ describe('unitStatus', () => {
 	it('is in progress when some Lessons are Completed', () => {
 		expect(unitStatus(unit, [{ unitId: 's6', lessonId: 'l1' }])).toBe('in-progress');
 	});
-	it('is in progress when only a Bookmark exists', () => {
-		expect(unitStatus(unit, [], true)).toBe('in-progress');
+	const fresh: Bookmark = { learnerId: 'a', unitId: 's6', lessonId: 'l1', step: 2, seed: 1, savedAt: 1000 };
+	it('is in progress with a resumable Bookmark', () => {
+		expect(unitStatus(unit, [], [fresh], 2000)).toBe('in-progress');
+	});
+	it('ignores a Bookmark older than 24 h', () => {
+		expect(unitStatus(unit, [], [fresh], 1000 + RESUME_WINDOW_MS)).toBe('not-started');
+	});
+	it('ignores Bookmarks from other Units', () => {
+		expect(unitStatus(unit, [], [{ ...fresh, unitId: 'x' }], 2000)).toBe('not-started');
 	});
 	it('is Completed when every Lesson is Completed', () => {
 		const done = [

@@ -46,7 +46,8 @@
 		setCurrentLearner(l?.id ?? null);
 		if (!l) return;
 		const lessonId = s6.lessons[0].id;
-		s6Status = unitStatus(s6, await store.completions(l.id), !!(await store.bookmark(l.id, s6.id, lessonId)));
+		const bookmark = await store.bookmark(l.id, s6.id, lessonId);
+		s6Status = unitStatus(s6, await store.completions(l.id), bookmark ? [bookmark] : [], Date.now());
 	}
 
 	async function create() {

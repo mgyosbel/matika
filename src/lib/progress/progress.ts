@@ -32,11 +32,13 @@ export const RESUME_WINDOW_MS = 24 * 60 * 60 * 1000;
 export function unitStatus(
 	unit: { id: string; lessons: { id: string }[] },
 	completions: { unitId: string; lessonId: string }[],
-	hasBookmark = false
+	bookmarks: Bookmark[] = [],
+	now = 0
 ): UnitStatus {
+	const resumable = bookmarks.some((b) => b.unitId === unit.id && resumeStep(b, now) !== null);
 	const done = new Set(completions.filter((c) => c.unitId === unit.id).map((c) => c.lessonId));
 	if (unit.lessons.length > 0 && unit.lessons.every((l) => done.has(l.id))) return 'completed';
-	return done.size > 0 || hasBookmark ? 'in-progress' : 'not-started';
+	return done.size > 0 || resumable ? 'in-progress' : 'not-started';
 }
 
 /** Same Step within 24 h, otherwise null (restart the Lesson). */
