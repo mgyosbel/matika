@@ -114,6 +114,10 @@ _Avoid_: Picture graph, icon chart
 A Survey drawn as vertical bars on a squared grid. The axis starts at 0 with a gridline at every 1, numbered on every line or every other line. Each bar has its icon and name underneath, never colour alone.
 _Avoid_: Histogram, column graph
 
+**Clock hands** (UI: aguja corta, aguja larga):
+The hour hand is short and thick, the minute hand long and thin, so they differ by more than colour. As on a real clock, the hour hand moves on with the minutes: at y media it sits between two numbers. Times are said the Spanish way, 12-hour: «la una», «las dos»; «en punto», «y cuarto», «y media», and «menos cuarto» with the next hour (3:45 is «las cuatro menos cuarto»). In code, an answer is the `Hands`, in degrees from the 12.
+_Avoid_: Needle, arrow, big/little hand
+
 **Number line** (UI: recta numérica):
 A line with evenly spaced ticks, numbers growing to the right; each tick is a rayita.
 _Avoid_: Ruler, scale
@@ -316,7 +320,7 @@ _Avoid_: Threshold, score
 ## Records
 
 **Attempt**:
-One graded answer to a Practice Step, logged with its Learner, Unit, Lesson, Step, answer, correctness, Diagnosed mistake and time.
+One graded answer to a Practice Step, logged with its Learner, Unit, Lesson, Step, answer, correctness, Diagnosed mistake and time. The answer is whatever JSON value its Activity uses: a whole number for most, clock hands for La hora (ADR 0004).
 _Avoid_: Try, submission, event
 
 **Bookmark**:

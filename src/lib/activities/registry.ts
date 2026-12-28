@@ -3,6 +3,7 @@ import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
+import { clockEntry } from './clock';
 import { columnEntry } from './column';
 import { compareEntry } from './compare';
 import { countingEntry } from './counting';
@@ -50,12 +51,13 @@ export const ACTIVITIES = {
 	chance: chanceEntry,
 	calendar: calendarEntry,
 	position: positionEntry,
+	clock: clockEntry,
 	groups: groupsEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyEntry = ActivityEntry<any, any, any>;
+type AnyEntry = ActivityEntry<any, any, any, any>;
 
 const ENTRIES: Record<string, AnyEntry> = ACTIVITIES;
 

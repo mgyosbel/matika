@@ -1,9 +1,10 @@
 import { isDiagnosedMistake } from '$lib/activities/registry';
+import { isAnswer } from '$lib/engine/types';
 import { DEFAULT_PASS_MARK, isValidPassMark, type CheckIn, type Sticker } from './mastery';
 import { stickerKey, stickersFrom } from './store';
 import type { Attempt, Bookmark, Learner, LessonCompletion } from './progress';
 
-export const BACKUP_VERSION = 4;
+export const BACKUP_VERSION = 5;
 
 /** Everything stored on the device; the payload of a Backup file. */
 export type ProgressData = {
@@ -21,7 +22,7 @@ export function toBackup(data: ProgressData, now: number): string {
 	return JSON.stringify({ app: 'matika', version: BACKUP_VERSION, exportedAt: now, ...data }, null, 1);
 }
 
-type Kind = 'string' | 'number' | 'boolean' | 'strings' | 'mistake';
+type Kind = 'string' | 'number' | 'boolean' | 'strings' | 'mistake' | 'answer';
 /** One Kind per field; mapped from the record type so a new field can't be forgotten here. */
 type ShapeOf<T> = { [K in keyof T]-?: Kind };
 type Shape = Record<string, Kind>;
@@ -33,7 +34,7 @@ const SHAPES: { [K in keyof ProgressData]: ShapeOf<ProgressData[K][number]> } = 
 		unitId: 'string',
 		lessonId: 'string',
 		step: 'number',
-		answer: 'number',
+		answer: 'answer',
 		correct: 'boolean',
 		mistake: 'mistake',
 		at: 'number'
@@ -64,7 +65,9 @@ const MIGRATIONS: Record<number, (r: Record<string, unknown>) => Record<string, 
 		learners: Array.isArray(r.learners)
 			? r.learners.map((l) => (typeof l === 'object' && l !== null ? { narration: true, sounds: true, unlocked: [], ...l } : l))
 			: r.learners
-	})
+	}),
+	// v4 → v5: answers may be any JSON value; the whole numbers of older copies stay valid as they are.
+	4: (r) => ({ ...r, version: 5 })
 };
 
 const isKind = (v: unknown, kind: Kind) =>
@@ -72,7 +75,9 @@ const isKind = (v: unknown, kind: Kind) =>
 		? Array.isArray(v) && v.every((x) => typeof x === 'string')
 		: kind === 'mistake'
 			? v === null || isDiagnosedMistake(v)
-			: typeof v === kind;
+			: kind === 'answer'
+				? v !== undefined && isAnswer(v)
+				: typeof v === kind;
 
 function pick(value: unknown, shape: Shape): Record<string, unknown> | null {
 	if (typeof value !== 'object' || value === null) return null;
