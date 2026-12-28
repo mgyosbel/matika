@@ -62,19 +62,28 @@ export function unitMastery(unit: UnitLike, completions: Done[], checkIns: Check
 
 export type ContinueTarget = { kind: 'check-in'; unitId: string } | { kind: 'lesson'; unitId: string; lessonId: string } | null;
 
-/** What Home's "Continue" opens: a ready Check-in first, then the next Lesson along the path. */
+type LessonKey = { unitId: string; lessonId: string };
+
+/**
+ * What Home's "Continue" opens: a ready Check-in, then a Lesson with a fresh Bookmark, then the next
+ * Lesson of a Unit already in progress, then a new Unit in tree order. (The Calentamiento will go first.)
+ */
 export function continueTarget(
 	units: UnitLike[],
 	mastery: Record<string, UnitMastery>,
-	completions: { unitId: string; lessonId: string }[]
+	completions: LessonKey[],
+	bookmarked: LessonKey[] = []
 ): ContinueTarget {
 	const ready = units.find((u) => mastery[u.id]?.checkInReady);
 	if (ready) return { kind: 'check-in', unitId: ready.id };
-	for (const u of units) {
+	for (const u of units)
+		for (const l of u.lessons)
+			if (bookmarked.some((b) => b.unitId === u.id && b.lessonId === l.id)) return { kind: 'lesson', unitId: u.id, lessonId: l.id };
+	const nextLesson = (u: UnitLike) => u.lessons.find((l) => !completions.some((c) => c.unitId === u.id && c.lessonId === l.id));
+	const open = units.filter((u) => {
 		const s = mastery[u.id]?.status;
-		if (s === 'mastered' || s === 'needs-review') continue;
-		const lesson = u.lessons.find((l) => !completions.some((c) => c.unitId === u.id && c.lessonId === l.id));
-		if (lesson) return { kind: 'lesson', unitId: u.id, lessonId: lesson.id };
-	}
-	return null;
+		return s !== 'mastered' && s !== 'needs-review' && nextLesson(u);
+	});
+	const u = open.find((u) => mastery[u.id]?.status === 'in-progress') ?? open[0];
+	return u ? { kind: 'lesson', unitId: u.id, lessonId: nextLesson(u)!.id } : null;
 }

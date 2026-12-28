@@ -10,8 +10,7 @@ describe('skillTree', () => {
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.statuses.s6).toBe('in-progress');
 		expect(map.statuses.s7a).toBe('locked');
-		// N1 comes first in the tree, so Continue starts there.
-		expect(map.next).toEqual({ kind: 'lesson', unitId: 'n1', lessonId: 'n1-l1' });
+		expect(map.next).toEqual({ kind: 'lesson', unitId: 's6', lessonId: 's6-l1' });
 	});
 
 	it("opens S7a when the Parent unlocks it by hand, for that Learner only", async () => {
@@ -20,6 +19,10 @@ describe('skillTree', () => {
 		await store.addLearner(learnerOf({ id: 'b', name: 'Pablo', avatar: '🐼', createdAt: 1 }));
 		expect((await skillTree(store, 'a', 0)).statuses.s7a).toBe('available');
 		expect((await skillTree(store, 'b', 0)).statuses.s7a).toBe('locked');
+	});
+
+	it('sends a fresh Learner to N1, the first Unit of the tree', async () => {
+		expect((await skillTree(memoryStore(), 'a', 0)).next).toEqual({ kind: 'lesson', unitId: 'n1', lessonId: 'n1-l1' });
 	});
 
 	it('shows a new Learner S6 as available', async () => {

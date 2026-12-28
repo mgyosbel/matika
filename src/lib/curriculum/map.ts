@@ -13,12 +13,15 @@ export async function skillTree(store: ProgressStore, learnerId: string, now: nu
 	const unlocked = new Set(learners.find((l) => l.id === learnerId)?.unlocked);
 	const units = Object.values(BUILT).map((b) => b.unit(0));
 	const mastery: Record<string, UnitMastery> = {};
+	const bookmarked: { unitId: string; lessonId: string }[] = [];
 	for (const unit of units) {
 		const bookmarks = await Promise.all(unit.lessons.map((l) => store.bookmark({ learnerId, unitId: unit.id, lessonId: l.id })));
-		const resumable = bookmarks.some((b) => resumeStep(b, now) !== null);
+		const fresh = bookmarks.filter((b) => b !== undefined && resumeStep(b, now) !== null);
+		bookmarked.push(...fresh.map((b) => ({ unitId: b!.unitId, lessonId: b!.lessonId })));
+		const resumable = fresh.length > 0;
 		mastery[unit.id] = startedMastery(unitMastery(unit, completions, checkIns, now), resumable);
 	}
-	return { mastery, statuses: unitStatuses(BUILT_IDS, mastery, unlocked), next: continueTarget(units, mastery, completions) };
+	return { mastery, statuses: unitStatuses(BUILT_IDS, mastery, unlocked), next: continueTarget(units, mastery, completions, bookmarked) };
 }
 
 export const topicPath = (slug: string) => `/tema/${slug}`;
