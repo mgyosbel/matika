@@ -2,7 +2,7 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1) and the
- * balanza and containers of Medida (M1) use them; pictograms can reuse them.
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) use them; pictograms can reuse them.
  */
 
 export const ICON_IDS = [
@@ -27,7 +27,14 @@ export const ICON_IDS = [
 	'mochila',
 	'vaso',
 	'jarra',
-	'cubo'
+	'cubo',
+	'cuchara',
+	'libro',
+	'zapato',
+	'clase',
+	'autobus',
+	'piscina',
+	'tren'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -168,5 +175,44 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M8 46 C8 8 92 8 92 46' },
 		{ d: 'M6 46 L94 46 L82 94 L18 94 Z', fill: '#f5c542' },
 		{ d: 'M6 46 C30 54 70 54 94 46' }
+	],
+	cuchara: [
+		{ d: oval(50, 26, 13, 22), fill: '#c8ccd4' },
+		{ d: 'M47 47 L53 47 L56 92 C56 97 44 97 44 92 Z', fill: '#c8ccd4' }
+	],
+	libro: [
+		{ d: 'M18 12 L80 12 L80 88 L18 88 Z', fill: '#d62828' },
+		{ d: 'M80 16 L88 20 L88 92 L24 92 L18 88 L80 88 Z', fill: '#fff' },
+		{ d: 'M30 30 L68 30 M30 42 L60 42' }
+	],
+	zapato: [
+		{ d: 'M8 46 L40 46 C48 60 70 60 88 66 C96 70 96 82 88 82 L8 82 Z', fill: '#1f5fd6' },
+		{ d: 'M8 82 L92 82 L92 90 L8 90 Z', fill: '#fff' },
+		{ d: 'M44 54 L50 48 M54 58 L60 52' }
+	],
+	clase: [
+		{ d: 'M8 12 L92 12 L92 56 L8 56 Z', fill: '#2e6b4a', solid: true },
+		{ d: 'M18 26 L46 26 M18 38 L60 38' },
+		{ d: 'M14 72 L46 72 L46 78 L14 78 Z M54 72 L86 72 L86 78 L54 78 Z', fill: '#c98a4b' },
+		{ d: 'M18 78 L18 94 M42 78 L42 94 M58 78 L58 94 M82 78 L82 94' }
+	],
+	autobus: [
+		{ d: 'M6 24 L88 24 C94 24 96 30 96 36 L96 76 L6 76 Z', fill: '#f5c542' },
+		{ d: 'M14 34 L32 34 L32 50 L14 50 Z M40 34 L58 34 L58 50 L40 50 Z M66 34 L86 34 L86 50 L66 50 Z', fill: '#bfe3f5' },
+		{ d: oval(26, 80, 9, 9), fill: INK, solid: true },
+		{ d: oval(76, 80, 9, 9), fill: INK, solid: true }
+	],
+	piscina: [
+		{ d: 'M6 40 L94 40 L94 90 L6 90 Z', fill: '#7fb3f0' },
+		{ d: 'M12 58 C24 52 36 64 50 58 C64 52 76 64 88 58 M12 74 C24 68 36 80 50 74 C64 68 76 80 88 74' },
+		{ d: 'M76 40 L76 14 C76 6 86 6 86 14 M84 40 L84 22 M76 26 L84 26 M76 34 L84 34' }
+	],
+	tren: [
+		{ d: 'M4 30 L40 30 L40 74 L4 74 Z', fill: '#d62828' },
+		{ d: 'M46 38 L96 38 L96 74 L46 74 Z', fill: '#2e9e48' },
+		{ d: 'M10 38 L34 38 L34 52 L10 52 Z', fill: '#bfe3f5' },
+		{ d: 'M40 66 L46 66' },
+		{ d: `${oval(14, 80, 6, 6)} ${oval(30, 80, 6, 6)} ${oval(58, 80, 6, 6)} ${oval(84, 80, 6, 6)}`, fill: INK, solid: true },
+		{ d: 'M0 88 L100 88' }
 	]
 };
