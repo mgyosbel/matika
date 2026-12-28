@@ -20,7 +20,7 @@
 
 <div class="col">
 	{#if widget.type === 'grow-shapes'}
-		<Tiles tiles={Array.from({ length: shown }, (_, i) => widget.core[i % widget.core.length])} />
+		<Tiles tiles={Array.from({ length: shown }, (_, i) => widget.core[i % widget.core.length])} group={widget.core.length} />
 		<button class="btn primary" disabled={done} onclick={more}>Otra figura</button>
 	{:else}
 		<NumberTiles items={Array.from({ length: shown }, (_, i) => widget.start + widget.step * i)} hop={widget.step} />

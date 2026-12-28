@@ -10,6 +10,7 @@ import {
 	type PatternProblem,
 	type Tile
 } from '$lib/math/patterns';
+import { signed } from '$lib/math/format';
 import { SHAPE_INFO, SHAPE_NAME } from '$lib/math/shapes';
 
 /** Demo Widgets: a series that grows one tile, or one jump, at each tap. */
@@ -17,7 +18,7 @@ export type PatternDemo = { type: 'grow-shapes'; core: Tile[]; total: number } |
 
 export type PatternStep = Step<PatternProblem, PatternDemo>;
 
-const COLOUR_PLURAL: Record<Colour, string> = { rojo: 'rojos', azul: 'azules', amarillo: 'amarillos', verde: 'verdes' };
+const COLOUR_PLURAL: Record<Colour, string> = { rojo: 'rojos', azul: 'azules', amarillo: 'amarillos', verde: 'verdes', blanco: 'blancos' };
 
 /** "círculo rojo"; every shape used is masculine. */
 export const tileName = (t: Tile) => `${SHAPE_NAME[t.shape]} ${t.colour}`;
@@ -28,10 +29,8 @@ export const tilesName = (t: Tile) => `${SHAPE_INFO[t.shape].plural} ${COLOUR_PL
 /** "1 círculo rojo", "2 círculos rojos". */
 export const tilesCount = (n: number, t: Tile) => (n === 1 ? `1 ${tileName(t)}` : `${n} ${tilesName(t)}`);
 
-/** "+2", "−1". */
-export const signed = (step: number) => `${step > 0 ? '+' : '−'}${Math.abs(step)}`;
 
-const ORDINAL = ['', 'primero', 'segundo', 'tercero', 'cuarto', 'quinto'];
+export const ORDINAL = ['', 'primero', 'segundo', 'tercero', 'cuarto', 'quinto'];
 
 /** "sube de 2 en 2", "baja de 1 en 1". */
 const goes = (step: number) => `${step > 0 ? 'sube' : 'baja'} de ${Math.abs(step)} en ${Math.abs(step)}`;

@@ -3,7 +3,7 @@ import type { ShapeKind } from './shapes';
 
 /** Series and patterns (P1): repeating series of shapes or colours, and number series that grow or shrink by a fixed step. */
 
-export const COLOURS = ['rojo', 'azul', 'amarillo', 'verde'] as const;
+export const COLOURS = ['rojo', 'azul', 'amarillo', 'verde', 'blanco'] as const;
 export type Colour = (typeof COLOURS)[number];
 
 /** One item of a shape series: a shape in a colour. */
@@ -12,7 +12,11 @@ export type Tile = { shape: ShapeKind; colour: Colour };
 /** How a series varies: by shape (each shape always in its own colour) or by colour only (all circles). */
 export type TileMode = 'shape' | 'colour';
 
-/** The tiles each mode draws from; a series uses some of them and the next unused one is a wrong option. */
+/**
+ * The tiles each mode draws from; a series uses some of them and an unused one is a wrong option.
+ * Colour-only series leave out green: red and green look alike with the commonest colour
+ * blindness, while red, blue, yellow and white also differ in lightness.
+ */
 export const TILES: Record<TileMode, Tile[]> = {
 	shape: [
 		{ shape: 'circulo', colour: 'rojo' },
@@ -20,7 +24,7 @@ export const TILES: Record<TileMode, Tile[]> = {
 		{ shape: 'cuadrado', colour: 'amarillo' },
 		{ shape: 'hexagono', colour: 'verde' }
 	],
-	colour: COLOURS.map((colour) => ({ shape: 'circulo' as const, colour }))
+	colour: (['rojo', 'azul', 'amarillo', 'blanco'] as const).map((colour) => ({ shape: 'circulo' as const, colour }))
 };
 
 /** The part that repeats, by letters: AB is circle, square, circle, square… */

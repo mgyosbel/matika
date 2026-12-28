@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { feedbackFor } from '$lib/engine/feedback';
 import { STEPS, TILES, type PatternProblem } from '$lib/math/patterns';
-import { pattern, signed, tilesCount } from './activity';
+import { signed } from '$lib/math/format';
+import { pattern, tilesCount } from './activity';
 
 const at = (p: PatternProblem, answer: number) => feedbackFor(pattern, p, { answer, attempt: 1, support: 'independent', work: null });
 const [A, B, C] = TILES.shape;

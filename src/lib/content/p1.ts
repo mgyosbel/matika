@@ -125,6 +125,7 @@ export function unitP1(seed = Date.now()): Unit<PatternProblem, PatternDemo> {
 					number(seed + 20, 'guided', 2),
 					number(seed + 21, 'guided', 10),
 					number(seed + 22, 'guided', -1),
+					gap(seed + 39, 'guided', 5),
 					number(seed + 23, 'independent', 5),
 					number(seed + 24, 'independent', -2),
 					number(seed + 25, 'independent', 10),

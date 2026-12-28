@@ -4,7 +4,8 @@
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import NumberTiles from '$lib/widgets/NumberTiles.svelte';
-	import { signed, tilesName } from './activity';
+	import { signed } from '$lib/math/format';
+	import { ORDINAL, tilesName } from './activity';
 	import Tiles from './Tiles.svelte';
 
 	let {
@@ -25,10 +26,9 @@
 	} = $props();
 
 	const note = $derived(support === 'paper' ? '✏️ En tu cuaderno' : undefined);
-	const group = $derived(support === 'guided' && 'core' in p ? p.core.length : undefined);
+	const group = $derived('core' in p ? p.core.length : 1);
 	const size = $derived(compact ? 3.5 : 5);
 	const c = $derived(answerOf(p));
-	const ORDINAL = ['', 'primero', 'segundo', 'tercero'];
 </script>
 
 <div class={['practice', { compact }]}>
@@ -36,6 +36,7 @@
 		<Tiles
 			tiles={p.type === 'shape-next' ? [...shapeSeries(p), reveal ? askedTile(p) : null] : shapeSeries(p).map((t) => t ?? (reveal ? askedTile(p) : null))}
 			{group}
+			cut={support === 'guided'}
 			{size}
 		/>
 		<p class="ask wide">{p.type === 'shape-next' ? '¿Qué figura va después?' : '¿Qué figura falta?'}</p>

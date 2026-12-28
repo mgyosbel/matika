@@ -80,6 +80,8 @@ describe('shape series', () => {
 	it('uses circles of different colours in colour mode, and different shapes and colours in shape mode', () => {
 		const c = generateShapeNext(3, 'ABC', 'colour');
 		expect(new Set(c.core.map((t) => t.shape))).toEqual(new Set(['circulo']));
+		// Red and green look alike with red/green colour blindness, so colour-only series never use green.
+		expect(TILES.colour.map((t) => t.colour)).not.toContain('verde');
 		const s = generateShapeNext(3, 'ABC', 'shape');
 		expect(new Set(s.core.map((t) => t.shape)).size).toBe(3);
 		expect(new Set(s.core.map((t) => t.colour)).size).toBe(3);

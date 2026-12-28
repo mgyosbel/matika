@@ -118,6 +118,22 @@ _Avoid_: Edge, corner, esquina (for the vertex)
 Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
 _Avoid_: Intruder
 
+**Series** (UI: serie):
+A row of items that follows a rule. It is either a repeating series, where a Core repeats (circle, square, circle, square…), or a number series, where each number changes by the same Step (3, 5, 7, 9…).
+_Avoid_: Sequence, pattern (in code)
+
+**Core** (UI: el trozo que se repite):
+The shortest part of a repeating series that repeats, written by letters (AB, ABB, AAB, ABC). A series always shows its Core at least twice, so only one item can come next or fill a gap.
+_Avoid_: Unit, period, motif
+
+**Tile** (UI: figura):
+One item of a repeating series: a shape in a colour. In shape series each shape keeps its own colour. In colour series every Tile is a circle and only the colour changes. Colour series never use green, because red and green look alike to many colour-blind Learners.
+_Avoid_: Item, element, token
+
+**Step** (of a series) (UI: de 2 en 2; the rule: ¿de cuánto en cuánto?):
+How much a number series changes from each number to the next, with its direction: +2 goes up by 2 and −1 goes down by 1. Finding the Step is finding the rule. Not to be confused with a Lesson Step.
+_Avoid_: Jump size, increment, rule (in code)
+
 ## Progression
 
 **Prerequisite**:
