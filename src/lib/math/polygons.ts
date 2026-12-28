@@ -392,6 +392,9 @@ function triAnglesFor(r: () => number, s: TriSides, a: TriAngles): [number, numb
 		return t;
 	}
 	for (;;) {
+		// Acute scalene triangles take their biggest angle at 72–76°, past G7's 20–70° agudo margin: with
+		// every angle at most 70° the three sides differ by under 10%, too little to see as unequal.
+		// 76° stays 14° from a right angle. isClearFigure allows agudo up to 76° in triangles for this.
 		const big = a === 'rectangulo' ? 90 : a === 'obtusangulo' ? between(r, 110, 135) : between(r, 72, 76);
 		const x = a === 'acutangulo' ? between(r, 38, 52) : between(r, 20, 160 - big);
 		const y = 180 - big - x;

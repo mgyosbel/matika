@@ -3,7 +3,7 @@ import { caption, countOf, polygons, theTriangle, workedPolygons, type PolygonsD
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import type { UnitMastery } from '$lib/progress/mastery';
-import { isClearFigure, offered, POLYGONS_MISTAKES, QUADS, TRI_ANGLES, TRI_SIDES, YES, type Figure, type PolygonsProblem, type Pt } from '$lib/math/polygons';
+import { isClearFigure, offered, POLYGONS_MISTAKES, quadOf, QUAD_NAME, QUADS, TRI_ANGLES, TRI_SIDES, YES, type Figure, type PolygonsProblem, type Pt } from '$lib/math/polygons';
 import { BUILT } from './built';
 import { checkInG8, CHECK_IN_SIZE, unitG8 } from './g8';
 
@@ -118,6 +118,14 @@ describe('unitG8', () => {
 		const paper = practice.filter((s) => s.support === 'paper');
 		expect(paper).toHaveLength(1);
 		expect(paper[0].text).toMatch(/papel cuadriculado.*dibuja/);
+	});
+
+	it('defines in L4’s explore texts every quadrilateral name L4 asks about', () => {
+		const l4 = unit.lessons[3].steps;
+		const told = l4.flatMap((s) => (s.kind === 'explore' ? [s.text] : [])).join(' ');
+		const asked = new Set(l4.flatMap((s) => (s.kind !== 'practice' ? [] : s.problem.type === 'quad' ? s.problem.options : s.problem.type === 'also' ? [s.problem.name, quadOf(s.problem.fig.pts)] : [])));
+		expect(asked.size).toBeGreaterThan(3);
+		for (const k of asked) expect(told).toMatch(new RegExp(`El ${QUAD_NAME[k]} (no )?tiene`));
 	});
 
 	it('asks every problem type', () => {

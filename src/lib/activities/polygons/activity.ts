@@ -110,7 +110,8 @@ export function caption(f: Figure, say: Say): string {
 }
 
 const RULE_TRI_ANGLES = 'Si tiene un ángulo recto, es rectángulo. Si tiene un ángulo obtuso, es obtusángulo. Si sus tres ángulos son agudos, es acutángulo.';
-const RULE_QUADS = 'Con dos pares de lados paralelos es un paralelogramo: cuadrado, rectángulo, rombo o romboide. Con un solo par, es un trapecio. Sin ninguno, es un trapezoide.';
+const RULE_QUADS =
+	'Con dos pares de lados paralelos es un paralelogramo: cuadrado, rectángulo, rombo o romboide. El romboide tiene dos pares de lados paralelos, pero no tiene ángulos rectos ni todos los lados iguales. Con un solo par, es un trapecio. Sin ninguno, es un trapezoide.';
 const POLYGON = 'Un polígono es una figura plana y cerrada, con todos sus lados rectos.';
 const COUNT_WHAT: Record<CountWhat, string> = { lados: 'lado', vertices: 'vértice', angulos: 'ángulo' };
 

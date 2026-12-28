@@ -188,7 +188,8 @@ export function unitG8(seed = Date.now()): Unit<PolygonsProblem, PolygonsDemo> {
 				id: 'g8-l4',
 				title: 'Cuadriláteros',
 				steps: [
-					explore('Los cuadriláteros con dos pares de lados paralelos son paralelogramos.', {
+					explore(
+						'Los cuadriláteros con dos pares de lados paralelos son paralelogramos. El rectángulo tiene los cuatro ángulos rectos. El rombo tiene los cuatro lados iguales. El romboide tiene dos pares de lados paralelos, pero no tiene ángulos rectos ni todos los lados iguales.', {
 						type: 'figures',
 						say: 'quad',
 						marks: true,
