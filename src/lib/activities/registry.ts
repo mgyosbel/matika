@@ -81,11 +81,8 @@ export const ACTIVITIES = {
 	mass: massEntry,
 	duration: durationEntry,
 	divisibility: divisibilityEntry,
-<<<<<<< HEAD
+	muldiv: muldivEntry,
 	powers: powersEntry
-=======
-	muldiv: muldivEntry
->>>>>>> origin/epic/multiplicacion-y-division
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
