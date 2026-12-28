@@ -4,19 +4,33 @@
 	import { unitS7a } from '$lib/content/s7a';
 	import { adultChallenge } from '$lib/progress/adult-check';
 	import { parseBackup, toBackup, type BackupError } from '$lib/progress/backup';
-	import { unitStatus, type Learner, type UnitStatus } from '$lib/progress/progress';
+	import { resumeStep, type Learner } from '$lib/progress/progress';
+	import { DEFAULT_PASS_MARK, continueTarget, unitMastery, type ContinueTarget, type MasteryStatus, type UnitMastery } from '$lib/progress/mastery';
 	import { currentLearnerId, progressStore, setCurrentLearner } from '$lib/progress/device';
 
 	const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐢', '🐧', '🐝', '🐳', '🦖', '🐱'];
-	const s6 = unitS6(0);
+	const unit6 = unitS6(0);
 	const units = [
 		{ id: 'n2', title: 'Decenas y unidades', available: false },
 		{ id: 's5', title: 'Sumas llevando', available: false },
-		{ id: 's6', title: s6.title, available: true },
+		{ id: 's6', title: unit6.title, available: true },
 		{ id: 's7a', title: unitS7a().title, available: true },
 		{ id: 's7b', title: 'Llevar con ceros', available: false }
 	];
-	const STATUS: Record<UnitStatus, string> = { 'not-started': '', 'in-progress': '✏️', completed: '⭐' };
+	const STATUS: Record<MasteryStatus, string> = {
+		'not-started': '',
+		'in-progress': '✏️',
+		completed: '⭐',
+		mastered: '🏅',
+		'needs-review': '🔁'
+	};
+	const STATUS_LABEL: Record<MasteryStatus, string> = {
+		'not-started': '',
+		'in-progress': 'empezada',
+		completed: 'completada',
+		mastered: 'dominada',
+		'needs-review': 'para repasar'
+	};
 	const BACKUP_ERRORS: Record<BackupError, string> = {
 		'not-json': 'Ese archivo no es una copia de Matika.',
 		'not-matika': 'Ese archivo no es una copia de Matika.',
@@ -30,7 +44,8 @@
 	let creating = $state(false);
 	let name = $state('');
 	let avatar = $state(AVATARS[0]);
-	let s6Status = $state<UnitStatus>('not-started');
+	let s6 = $state<UnitMastery | null>(null);
+	let next = $state<ContinueTarget>(null);
 	let message = $state('');
 	// Adult check before import: TEMPORARY stand-in for the Zona de mayores PIN.
 	let gate = $state<ReturnType<typeof adultChallenge> | null>(null);
@@ -62,13 +77,19 @@
 		current = l;
 		setCurrentLearner(l?.id ?? null);
 		if (!l) return;
-		const lessonId = s6.lessons[0].id;
-		const bookmark = await store.bookmark({ learnerId: l.id, unitId: s6.id, lessonId });
-		s6Status = unitStatus(s6, await store.completions(l.id), bookmark ? [bookmark] : [], Date.now());
+		const lessonId = unit6.lessons[0].id;
+		const bookmark = await store.bookmark({ learnerId: l.id, unitId: unit6.id, lessonId });
+		const completions = await store.completions(l.id);
+		const m = unitMastery(unit6, completions, await store.checkIns(l.id), Date.now());
+		// A fresh Bookmark shows the Unit as started before any Lesson is Completed.
+		if (m.status === 'not-started' && resumeStep(bookmark, Date.now())) m.status = 'in-progress';
+		s6 = m;
+		// Only S6 has the mastery loop for now; S7a joins later.
+		next = continueTarget([unit6], { [unit6.id]: m }, completions);
 	}
 
 	async function create() {
-		const learner = { id: crypto.randomUUID(), name: name.trim(), avatar, createdAt: Date.now() };
+		const learner = { id: crypto.randomUUID(), name: name.trim(), avatar, createdAt: Date.now(), passMark: DEFAULT_PASS_MARK };
 		await store.addLearner(learner);
 		learners = [...learners, learner];
 		name = '';
@@ -135,14 +156,26 @@
 		<button class="who btn" onclick={() => choose(null)} aria-label="cambiar de jugador">
 			{current.avatar} {current.name}
 		</button>
+		{#if next}
+			<a class="continue btn primary" href={next.kind === 'reto' ? `${base}/learn/${next.unitId}/reto` : `${base}/learn/${next.unitId}`}>
+				{next.kind === 'reto' ? '▶ Seguir: ¡Reto!' : '▶ Seguir'}
+			</a>
+		{/if}
 		<h2>Tema: Suma y resta</h2>
 		<div class="path">
 			{#each units as u (u.id)}
 				{#if u.available}
 					<a class="unit btn primary" href="{base}/learn/{u.id}">
 						{u.title}
-						{#if u.id === 's6' && STATUS[s6Status]}<span aria-label={s6Status}>{STATUS[s6Status]}</span>{/if}
+						{#if u.id === 's6' && s6 && STATUS[s6.status]}<span aria-label={STATUS_LABEL[s6.status]}>{STATUS[s6.status]}</span>{/if}
 					</a>
+					{#if u.id === 's6' && s6}
+						{#if s6.retoReady}
+							<a class="reto btn" href="{base}/learn/s6/reto">¡Reto!</a>
+						{:else if s6.status !== 'mastered'}
+							<a class="reto btn" href="{base}/learn/s6/reto">Pruébalo</a>
+						{/if}
+					{/if}
 				{:else}
 					<span class="unit btn locked">🔒 {u.title}</span>
 				{/if}
@@ -196,6 +229,16 @@
 		text-decoration: none;
 		font-size: 1.3rem;
 		padding: 0.8rem;
+	}
+	.continue {
+		display: inline-block;
+		margin-top: 1.5rem;
+		font-size: 1.5rem;
+		text-decoration: none;
+	}
+	.reto {
+		margin-top: -1rem;
+		text-decoration: none;
 	}
 	.locked {
 		opacity: 0.5;

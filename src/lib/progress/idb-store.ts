@@ -36,7 +36,7 @@ function open(name: string, factory: IDBFactory): Promise<IDBDatabase> {
 }
 
 // Learners saved before Pass marks existed (database version 1) get the default on read.
-const withPassMark = (l: Learner): Learner => ({ passMark: DEFAULT_PASS_MARK, ...l });
+const withPassMark = (l: Learner): Learner => ({ ...l, passMark: l.passMark ?? DEFAULT_PASS_MARK });
 
 /** ProgressStore over IndexedDB (ADR 0002: local-only storage). */
 export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): ProgressStore {
