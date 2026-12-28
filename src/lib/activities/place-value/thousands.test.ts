@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { feedbackFor } from '$lib/engine/feedback';
 import type { PlaceProblem } from '$lib/math/place-value';
 import { answerOf, CIEN_SLIP, diagnosePlace } from '$lib/math/place-value';
-import { hasPicture, placesFull, placeValue } from './activity';
+import { placesFull } from '$lib/math/place-value';
+import { hasPicture, placeValue } from './activity';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 

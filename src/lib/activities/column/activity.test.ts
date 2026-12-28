@@ -102,6 +102,23 @@ describe('column Activity', () => {
 		expect(column.hint({ type: 'column', op: '+', a: 47, b: 8 }, 'column:carry-wrong-column', 'guided')).toContain('4 + 1');
 	});
 
+	it('tells the truth about the tens on a carry sum, whichever way the answer is off by ten', () => {
+		for (const p of carried.filter((q) => carries(q.op, q.a, q.b))) {
+			const c = answerOf(p);
+			const hintFor = (answer: number) => column.hint(p, column.diagnose(p, { answer, support: 'independent', work: null }), 'independent');
+			if (c - 10 !== p.a - p.b) expect(hintFor(c - 10)).toMatch(/te llevas 1 decena/);
+			const over = hintFor(c + 10);
+			expect(over).toMatch(/te sobra una decena/);
+			expect(over).not.toMatch(/también/);
+		}
+	});
+
+	it('only mentions columns in the carry hints of column problems', () => {
+		for (const p of carried.filter((q) => q.type !== 'column'))
+			for (const m of ['column:forgot-carry', 'column:units-two-digits', 'column:carry-wrong-column', 'column:off-by-ten', 'column:unknown'] as const)
+				expect(column.hint(p, m, 'guided')).not.toMatch(/columna/);
+	});
+
 	it('works every problem out to its answer', () => {
 		for (const p of problems) expect(column.worked(p)).toContain(`¡Son ${answerOf(p)}!`);
 	});

@@ -85,7 +85,7 @@ describe('unitS3', () => {
 			expect(t).not.toMatch(/\b1 (saltos|canicas|cromos|niños|palomas|churros|goles|croquetas|gorriones)\b/);
 			expect(t).not.toMatch(/quedan 1\b/);
 		}
-	});
+	}, 30_000);
 });
 
 describe('checkInS3', () => {

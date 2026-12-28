@@ -2,7 +2,7 @@
 	import { speak } from '$lib/theme/narration';
 	import { placeCount, placesText } from '$lib/math/place-value';
 	import PlaceBlocks from '$lib/widgets/PlaceBlocks.svelte';
-	import { tensOf, unitsOf, type ColumnOp } from '$lib/math/column';
+	import { carries, tensOf, unitsOf, type ColumnOp } from '$lib/math/column';
 
 	/**
 	 * a and b as tens rods and unit cubes. With `steps`, two buttons join b's units, then its tens, into a
@@ -22,7 +22,7 @@
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	/** Units first, then tens; a place b doesn't have is skipped. */
 	// svelte-ignore state_referenced_locally
-	const stages = [bu > 0 && 'unidades', op === '+' && au + bu > 9 && 'cambio', bt > 0 && 'decenas'].filter((x): x is string => !!x);
+	const stages = [bu > 0 && 'unidades', carries(op, a, b) && 'cambio', bt > 0 && 'decenas'].filter((x): x is string => !!x);
 	let phase = $state(0);
 	const moved = (place: string) => stages.indexOf(place) > -1 && stages.indexOf(place) < phase;
 

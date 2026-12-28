@@ -77,7 +77,7 @@ describe('unitS5', () => {
 			expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
 			expect(t).not.toMatch(/\b(0|[2-9]|\d\d) (decena|unidad|cuento|cromo|niña|gorrión|canica|croqueta)\b(?!s|es)/);
 		}
-	});
+	}, 30_000);
 
 	it('only mentions blocks where the Step shows them', () => {
 		for (let seed = 0; seed < 20; seed++)

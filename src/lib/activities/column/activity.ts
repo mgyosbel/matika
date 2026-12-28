@@ -1,5 +1,5 @@
 import { answerOf, carries, COLUMN_MISTAKES, diagnoseColumn, tensOf, unitsOf, type ColumnMistake, type ColumnOp, type ColumnProblem } from '$lib/math/column';
-import { opSign as sign } from '$lib/math/format';
+import { opSign } from '$lib/math/format';
 import { placeCount, placesText } from '$lib/math/place-value';
 import type { Activity, Step } from '$lib/engine/types';
 
@@ -15,21 +15,25 @@ export type ColumnStep = Step<ColumnProblem, ColumnDemo>;
 
 const join = (op: ColumnOp) => (op === '+' ? 'Suma' : 'Resta');
 
+/** S5: the tens of a carry sum, with the carried 1 (47 + 8 → «4 + 1», 25 + 38 → «2 + 3 + 1»). */
+const carriedTens = (a: number, b: number) => (b < 10 ? `${tensOf(a)} + 1` : `${tensOf(a)} + ${tensOf(b)} + 1`);
+
 /** S5: hints for a sum whose units carry 1 ten. */
 function carryHint(p: ColumnProblem, mistake: ColumnMistake): string {
 	const { a, b } = p;
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
-	const tens = b < 10 ? `${at} + 1` : `${at} + ${bt} + 1`;
+	const tens = carriedTens(a, b);
 	const over = `${au} + ${bu} es más de 9`;
 	switch (mistake) {
 		case 'column:forgot-carry':
 			return `Casi. ${over}: te llevas 1 decena. Súmala a las decenas: ${tens}.`;
 		case 'column:units-two-digits':
-			return `En las unidades solo cabe una cifra. ${over}: escribe solo las unidades y lleva la decena nueva a la columna de las decenas.`;
+			return `En las unidades solo cabe una cifra. ${over}: escribe solo las unidades y suma la decena nueva a las decenas.`;
 		case 'column:carry-wrong-column':
-			return `La decena que te llevas va a la columna de las decenas, no a las unidades ni delante del número. Suma las decenas: ${tens}.`;
+			return `La decena que te llevas se suma a las decenas, no a las unidades ni delante del número. Suma las decenas: ${tens}.`;
 		case 'column:off-by-ten':
-			return `Casi. Cuenta también la decena que te llevas. Suma las decenas: ${tens}.`;
+			// c − 10 is caught as forgot-carry, so off-by-ten here always has one ten too many.
+			return `Casi, pero te sobra una decena. La decena que te llevas se cuenta una sola vez. Suma las decenas: ${tens}.`;
 		case 'column:misaligned':
 		case 'column:mixed-places':
 		case 'column:wrong-op':
@@ -43,7 +47,7 @@ function carryHint(p: ColumnProblem, mistake: ColumnMistake): string {
 /** Hints never refer to a picture or the column sheet, so they hold at every support level. */
 function hintFor(p: ColumnProblem, mistake: ColumnMistake): string {
 	const { op, a, b } = p;
-	const s = sign(op);
+	const s = opSign(op);
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	const tensStep = b < 10 ? 'Las decenas se quedan igual.' : `Luego las decenas: ${at} ${s} ${bt}.`;
 	switch (mistake) {
@@ -85,7 +89,7 @@ function workedCarry(p: ColumnProblem): string {
 		return head + `Separamos en decenas y unidades: ${at * 10} + ${bt * 10} = ${(at + bt) * 10} y ${au} + ${bu} = ${au + bu}. Juntamos ${(at + bt) * 10} y ${au + bu}. ¡Son ${c}!`;
 	const ru = unitsOf(c);
 	const ten = ru === 0 ? 'es 1 decena justa' : `son 1 decena y ${placeCount(ru, 0)}`;
-	const tens = b < 10 ? `${at} + 1` : `${at} + ${bt} + 1`;
+	const tens = carriedTens(a, b);
 	return (
 		head +
 		`En las unidades, ${au} + ${bu} = ${au + bu}: ${ten}. Escribimos el ${ru} y nos llevamos 1 a las decenas. En las decenas, ${tens} = ${tensOf(c)}. ¡Son ${c}!`
@@ -95,7 +99,7 @@ function workedCarry(p: ColumnProblem): string {
 export function workedColumn(p: ColumnProblem): string {
 	if (carries(p.op, p.a, p.b)) return workedCarry(p);
 	const { op, a, b } = p;
-	const s = sign(op);
+	const s = opSign(op);
 	const c = answerOf(p);
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	const [rt, ru] = [tensOf(c), unitsOf(c)];

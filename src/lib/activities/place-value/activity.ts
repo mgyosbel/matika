@@ -2,7 +2,8 @@ import {
 	answerOf,
 	diagnosePlace,
 	digitAt,
-	digitsOf,
+	BLOCKS,
+	listY,
 	MAX_BLOCKS,
 	numberWord,
 	PLACE_MISTAKES,
@@ -10,15 +11,14 @@ import {
 	PLACE_NAME,
 	PLACE_NAMES,
 	placesDown,
+	placesFull,
+	placesText,
 	placesOf,
 	teenTy,
 	type PlaceMistake,
 	type PlaceProblem
 } from '$lib/math/place-value';
 import type { Activity, Step, Support } from '$lib/engine/types';
-import { BLOCKS, listY, placesFull, placesText } from '$lib/math/place-value';
-
-export { BLOCKS, placesFull, placesText } from '$lib/math/place-value';
 
 /**
  * Demo Widgets: loose cubes to group into tens, a number shown as blocks with its digits and word,
