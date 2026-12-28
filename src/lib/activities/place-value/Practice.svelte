@@ -1,6 +1,15 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, digitAt, nameOptions, numberWord, placeCount, PLACE_NAMES, type PlaceProblem } from '$lib/math/place-value';
+	import {
+		answerOf,
+		digitAt,
+		isHundreds,
+		nameChoices,
+		numberWord,
+		placeCount,
+		PLACE_NAMES,
+		type PlaceProblem
+	} from '$lib/math/place-value';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import PlaceBlocks from './PlaceBlocks.svelte';
@@ -26,7 +35,31 @@
 	const guided = $derived(support === 'guided');
 	const missing = $derived(p.type === 'split' ? p.parts.indexOf(null) : -1);
 	const tu = (n: number) => [Math.floor(n / 10), n % 10] as const;
+	const hundreds = $derived(isHundreds(p));
+	const htu = (n: number) => [digitAt(n, 2), digitAt(n, 1), n % 10] as const;
+	const CLASS = ['units', 'tens', 'hundreds'];
+	/** The parts of a split, highest place first: the missing one and every non-zero one. */
+	const shown = $derived(
+		p.type === 'split'
+			? p.parts
+					.map((x, i) => ({ x, i }))
+					.filter(({ x }) => x === null || x > 0)
+					.reverse()
+			: []
+	);
 </script>
+
+{#snippet colored3(n: number)}
+	<span class="big">
+		{#if guided}
+			{#each htu(n) as d, k (k)}<span class={['digit', CLASS[2 - k]]}>{d}<small>{'CDU'[k]}</small></span>{/each}
+		{:else}{n}{/if}
+	</span>
+{/snippet}
+
+{#snippet blocks(n: number)}
+	<PlaceBlocks hundreds={htu(n)[0]} tens={htu(n)[1]} units={htu(n)[2]} labels={reveal} {compact} />
+{/snippet}
 
 {#snippet colored(n: number)}
 	<span class="big">
@@ -36,7 +69,55 @@
 
 <div class={['practice', { compact }]}>
 	<div class="picture">
-		{#if p.type === 'count'}
+		{#if hundreds}
+			{#if p.type === 'count'}
+				{#if p.show === 'loose'}
+					{#key p}
+						{#if guided && !locked}
+							<PlaceBlocks hundreds={htu(p.n)[0]} tens={htu(p.n)[1]} units={htu(p.n)[2]} mode="bundle" {compact} />
+						{:else}
+							<PlaceBlocks tens={Math.floor(p.n / 10)} units={p.n % 10} labels={guided} {compact} />
+						{/if}
+					{/key}
+				{:else}
+					{@render blocks(p.n)}
+				{/if}
+				<p class="ask">¿Qué número es?</p>
+			{:else if p.type === 'place'}
+				{#if p.show === 'blocks'}{@render blocks(p.n)}{:else}{@render colored3(p.n)}{/if}
+				<p class="ask">
+					{#if p.place === 2}
+						¿Cuántas <b class="hundreds">centenas</b> tiene el {p.n}?
+					{:else}
+						¿Qué cifra está en las <b class={CLASS[p.place]}>{PLACE_NAMES[p.place]}</b> del {p.n}?
+					{/if}
+				</p>
+			{:else if p.type === 'compose'}
+				{#if guided}{@render blocks(answerOf(p))}{/if}
+				<p class="ask">
+					<b class="hundreds">{placeCount(p.parts[2] ?? 0, 2)}</b>, <b class="tens">{placeCount(p.parts[1], 1)}</b> y
+					<b class="units">{placeCount(p.parts[0], 0)}</b>
+				</p>
+			{:else if p.type === 'word'}
+				<p class="word">«{numberWord(p.n)}»</p>
+				{#if guided}<p class="ask">Escribe primero las centenas, luego las decenas y al final las unidades.</p>{/if}
+			{:else if p.type === 'name'}
+				{@render colored3(p.n)}
+				<p class="ask">¿Cómo se lee?</p>
+			{:else}
+				{#if guided}{@render blocks(p.n)}{/if}
+				<p class="ask sentence">
+					{p.n} =
+					{#each shown as { x, i }, k (i)}
+						{#if p.form === 'places'}
+							<b class={CLASS[i]}>{x === null ? `${reveal ? answerOf(p) : '?'} ${PLACE_NAMES[i]}` : placeCount(x, i)}</b>{k < shown.length - 1 ? ' y ' : ''}
+						{:else}
+							{x === null ? (reveal ? answerOf(p) : '?') : x}{k < shown.length - 1 ? ' + ' : ''}
+						{/if}
+					{/each}
+				</p>
+			{/if}
+		{:else if p.type === 'count'}
 			{#if p.show === 'loose'}
 				{#key p}
 					<PlaceBlocks tens={0} units={p.n} mode={guided && !locked ? 'group' : 'show'} labels={guided} {compact} />
@@ -90,9 +171,9 @@
 	</div>
 
 	{#if p.type === 'name'}
-		<MultipleChoice options={nameOptions(p.n).map((n) => ({ label: numberWord(n), value: n }))} bind:answer {locked} />
+		<MultipleChoice options={nameChoices(p.n)} bind:answer {locked} />
 	{:else}
-		<NumberEntry {note} text={p.type === 'split' ? '? =' : ''} maxLength={2} bind:answer {locked} />
+		<NumberEntry {note} text={p.type === 'split' ? '? =' : ''} maxLength={hundreds ? 3 : 2} bind:answer {locked} />
 	{/if}
 </div>
 
@@ -135,6 +216,17 @@
 		font-size: 5rem;
 		font-weight: 700;
 		line-height: 1;
+	}
+	.digit {
+		display: inline-block;
+		text-align: center;
+	}
+	.digit small {
+		display: block;
+		font-size: 1rem;
+	}
+	.hundreds {
+		color: var(--hundreds);
 	}
 	.tens {
 		color: var(--tens);
