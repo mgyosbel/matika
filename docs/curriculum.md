@@ -100,7 +100,7 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **M10 Duración** (hours, minutes, seconds; elapsed time) ← M4★, S6
 - **M11 Medidas con decimales** (the metric system with decimals; money in euros and cents) ← M9, F8
 - **M12 Superficie** (cm², m², km², ha; changing units) ← G11, M11, X11
-- **M13 Sistema sexagesimal** (degrees, minutes and seconds in angles and time; changing units, adding and subtracting) ← M10, G7, X7
+- **M13 Sistema sexagesimal** (degrees, minutes and seconds in angles and time; measuring angles with a protractor; changing units, adding and subtracting) ← M10, G7, X7
 
 ### Tema: Geometría
 
@@ -110,7 +110,7 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **G4 Líneas** (straight and curved; parallel and perpendicular) ← G2
 - **G5 Simetría y traslaciones** ← G2
 - **G6 Perímetro** ← G2, M2, S4
-- **G7 Ángulos** (types; measuring with a protractor) ← G4
+- **G7 Ángulos** (types: agudo, recto, obtuso, llano; comparing; in shapes and everyday things) ← G4. Measuring with a protractor moved to M13, where degrees are taught.
 - **G8 Polígonos** (classifying triangles and quadrilaterals) ← G7
 - **G9 Circunferencia y círculo** ← G4
 - **G10 Coordenadas** (grids and maps) ← G1, N3
