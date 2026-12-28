@@ -2,7 +2,7 @@
 	import { sketchRect } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 
-	/** A row of number tiles, one of them a "?" hole (null); `hop` labels each jump between tiles (+5). */
+	/** A row of number tiles, one of them a "?" hole (null); `hop` labels each jump between tiles (+5, −1). */
 	let { items, hop }: { items: (number | null)[]; hop?: number } = $props();
 
 	const T = 76;
@@ -19,7 +19,7 @@
 <div class="tiles" style:--n={items.length}>
 	{#each items as n, i (i)}
 		{#if i > 0}
-			<span class="gap">{#if hop}<span class="hop">+{hop}</span>↷{:else},{/if}</span>
+			<span class="gap">{#if hop}<span class="hop">{hop > 0 ? '+' : '−'}{Math.abs(hop)}</span>↷{:else},{/if}</span>
 		{/if}
 		<span class="tile">
 			<svg viewBox="0 0 {T} {T}"><Sketch paths={tile(i, n === null)} /></svg>
