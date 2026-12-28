@@ -36,7 +36,9 @@
 <style>
 	.paper {
 		display: flex;
-		gap: calc(var(--cell) * 2);
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1.5rem 2rem;
 		align-items: center;
 	}
 	.card {
@@ -51,7 +53,7 @@
 	}
 	.sum {
 		font-family: var(--digits);
-		font-size: 3rem;
+		font-size: clamp(1.5rem, 8.5cqi, 3rem);
 		font-weight: 700;
 		white-space: nowrap;
 	}

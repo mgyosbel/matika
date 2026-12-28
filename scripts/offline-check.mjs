@@ -1,6 +1,7 @@
 // Serves the build under BASE_PATH (like GitHub Pages) and checks in headless Chromium that
 // the service worker registers, the app and a Lesson deep link load offline, and a tab
-// opened before a deploy can still lazy-load a Lesson afterwards.
+// opened before a deploy can still lazy-load a Lesson afterwards, also across two deploys
+// (A → B → C), after which only B's and C's immutable chunks stay cached.
 // Usage: pnpm build && pnpm test:offline (both with the same BASE_PATH, default /matika)
 import { execSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -27,16 +28,22 @@ function check(ok, message) {
 	console.log(`ok: ${message}`);
 }
 
-// Build A is the current build/; build B is a rebuild whose chunks live at other URLs.
+// Build A is the current build/; builds B and C are rebuilds whose chunks live at other URLs.
 const tmp = await mkdtemp(join(tmpdir(), 'matika-offline-'));
 const buildA = join(tmp, 'a');
 const buildB = join(tmp, 'b');
+const buildC = join(tmp, 'c');
 await cp(BUILD, buildA, { recursive: true });
-execSync('pnpm build', {
-	stdio: 'ignore',
-	env: { ...process.env, BASE_PATH: BASE, APP_DIR: '_app_b' }
-});
-await cp(BUILD, buildB, { recursive: true });
+for (const [dir, appDir] of [
+	[buildB, '_app_b'],
+	[buildC, '_app_c']
+]) {
+	execSync('pnpm build', {
+		stdio: 'ignore',
+		env: { ...process.env, BASE_PATH: BASE, APP_DIR: appDir }
+	});
+	await cp(BUILD, dir, { recursive: true });
+}
 await rm(BUILD, { recursive: true });
 await cp(buildA, BUILD, { recursive: true });
 
@@ -90,6 +97,37 @@ async function expectLesson(page) {
 	);
 }
 
+async function deploy(page) {
+	await page.evaluate(async () => {
+		const registration = await navigator.serviceWorker.ready;
+		const before = navigator.serviceWorker.controller;
+		const changed = new Promise((r) =>
+			navigator.serviceWorker.addEventListener('controllerchange', r)
+		);
+		await registration.update();
+		if (navigator.serviceWorker.controller === before) await changed;
+		// Controlled tabs switch as soon as the worker activates, before its activate
+		// handler has pruned the stale caches.
+		const worker = navigator.serviceWorker.controller;
+		if (worker.state !== 'activated') {
+			await new Promise((r) =>
+				worker.addEventListener('statechange', () => worker.state === 'activated' && r())
+			);
+		}
+		window.__oldTab = true;
+	});
+}
+
+async function openLessonInPlace(page) {
+	await page.evaluate((href) => {
+		const a = document.createElement('a');
+		a.href = href;
+		document.body.append(a);
+		a.click();
+	}, `${BASE}${LESSON}`);
+	await expectLesson(page);
+}
+
 const browser = await chromium.launch();
 try {
 	const context = await browser.newContext();
@@ -122,26 +160,45 @@ try {
 	await old.reload();
 	await createLearner(old);
 	root = buildB;
-	await old.evaluate(async () => {
-		const registration = await navigator.serviceWorker.ready;
-		const before = navigator.serviceWorker.controller;
-		const changed = new Promise((r) =>
-			navigator.serviceWorker.addEventListener('controllerchange', r)
-		);
-		await registration.update();
-		if (navigator.serviceWorker.controller === before) await changed;
-		window.__oldTab = true;
-	});
-	await old.evaluate((href) => {
-		const a = document.createElement('a');
-		a.href = href;
-		document.body.append(a);
-		a.click();
-	}, `${BASE}${LESSON}`);
-	await expectLesson(old);
+	await deploy(old);
+	await openLessonInPlace(old);
 	check(
 		await old.evaluate(() => window.__oldTab === true),
 		'old tab lazy-loaded the Lesson after a deploy without reloading'
+	);
+
+	// Second deploy: a tab on build B stays open while build C takes over.
+	const onB = await updated.newPage();
+	await onB.goto(`${origin}${BASE}/`);
+	await onB.getByLabel('cambiar de jugador').waitFor();
+	check(
+		await onB.evaluate(() => document.documentElement.outerHTML.includes('/_app_b/')),
+		'second tab runs build B'
+	);
+	root = buildC;
+	await deploy(onB);
+	const cached = await onB.evaluate(async () => {
+		const urls = [];
+		for (const key of await caches.keys()) {
+			if (key === 'matika-fonts') continue;
+			const cache = await caches.open(key);
+			for (const r of await cache.keys()) urls.push(new URL(r.url).pathname);
+		}
+		return urls.filter((p) => p.includes('/immutable/'));
+	});
+	check(!cached.some((p) => p.startsWith(`${BASE}/_app/`)), "build A's chunks pruned");
+	check(
+		cached.some((p) => p.startsWith(`${BASE}/_app_b/`)),
+		"build B's chunks kept"
+	);
+	check(
+		cached.some((p) => p.startsWith(`${BASE}/_app_c/`)),
+		"build C's chunks cached"
+	);
+	await openLessonInPlace(onB);
+	check(
+		await onB.evaluate(() => window.__oldTab === true),
+		'tab on B lazy-loaded the Lesson after the second deploy without reloading'
 	);
 } finally {
 	await browser.close();

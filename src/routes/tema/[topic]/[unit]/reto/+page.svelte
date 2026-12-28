@@ -75,9 +75,10 @@
 
 <style>
 	main {
-		max-width: 700px;
+		max-width: 1000px;
 		margin: 0 auto;
-		padding: 1rem 1.5rem 2rem;
+		padding: 1rem clamp(0.75rem, 3vw, 1.5rem) 2rem;
+		container-type: inline-size;
 		text-align: center;
 		display: flex;
 		flex-direction: column;
