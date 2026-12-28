@@ -1,18 +1,21 @@
 <script lang="ts">
-	import { sketchRect } from '$lib/theme/rough';
+	import { sketchPolygon, sketchRect } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 	import { speak } from '$lib/theme/narration';
-	import { numberWord, placeCount } from '$lib/math/place-value';
-	import { placesFull, placesText } from './activity';
+	import { numberWord, placeCount, placesDown } from '$lib/math/place-value';
+	import { BLOCKS, placesFull, placesText } from './activity';
 
 	/**
-	 * A number as hundreds flats (green squares), tens rods (red) and unit cubes (blue), drawn in a scalable SVG.
-	 * `mode`: `show` just draws it; `group` starts with every cube loose and groups ten at a time;
-	 * `break` breaks one ten into 10 units; `bundle` starts with every ten as a loose rod and groups ten
-	 * rods into a hundred at a time. Calls ondone once grouped or broken.
-	 * With hundreds (or `bundle`) the labels name all three places, zeros included.
+	 * A number as thousand cubes (big purple cubes drawn in 3D), hundreds flats (green squares), tens rods (red)
+	 * and unit cubes (blue). Each cube and flat is its own SVG at one shared scale (`--u` per drawing unit), so
+	 * they wrap onto rows on a narrow screen instead of shrinking.
+	 * `mode`: `show` just draws it; `group` starts with every cube loose and groups ten into a rod at a time;
+	 * `break` breaks one ten into 10 units; `bundle` starts with the top place undone (every hundred as 10 rods,
+	 * every thousand as 10 flats) and groups ten at a time. Calls ondone once grouped or broken.
+	 * With three places or more the labels name every place, zeros included.
 	 */
 	let {
+		thousands = 0,
 		hundreds = 0,
 		tens,
 		units,
@@ -21,6 +24,7 @@
 		compact = false,
 		ondone = () => {}
 	}: {
+		thousands?: number;
 		hundreds?: number;
 		tens: number;
 		units: number;
@@ -33,108 +37,120 @@
 	const U = 20;
 	const GAP = 6;
 	const F = U * 10;
+	const D = 60;
+	const CLASS = ['units', 'tens', 'hundreds', 'thousands'];
+
 	// svelte-ignore state_referenced_locally
-	const wide = hundreds > 0 || mode === 'bundle';
+	const given = [units, tens, hundreds, thousands];
+	/** How many places the picture is about: 2 (tens and units), 3 or 4. */
 	// svelte-ignore state_referenced_locally
-	let h = $state(mode === 'bundle' ? 0 : hundreds);
+	const k = Math.max(2, given.findLastIndex((x) => x > 0) + 1, mode === 'bundle' ? 3 : 0);
+	/** The place that ten pieces of the place below are grouped into, or 0 when nothing is grouped. */
 	// svelte-ignore state_referenced_locally
-	let t = $state(mode === 'group' ? 0 : mode === 'bundle' ? hundreds * 10 + tens : tens);
-	// svelte-ignore state_referenced_locally
-	let u = $state(mode === 'group' ? tens * 10 + units : units);
+	const into = mode === 'group' ? 1 : mode === 'bundle' ? k - 1 : 0;
+	const start = [...given];
+	if (into) {
+		start[into - 1] += start[into] * 10;
+		start[into] = 0;
+	}
+	let c = $state(start);
 	let done = $state(false);
 
-	const looseCols = $derived(u > 10 ? 10 : 5);
-	// Flats go in two rows so the picture stays tall enough to count; rods stay in one row so they never look like a flat.
-	const flatRows = $derived(h > 1 ? 2 : 1);
-	const flatsW = $derived(Math.ceil(h / flatRows) * (F + GAP) + (h ? GAP : 0));
-	const rodRows = 1;
-	const rodsW = $derived(Math.ceil(t / rodRows) * (U + GAP));
-	const looseRows = $derived(Math.ceil(u / looseCols));
-	const width = $derived(Math.max(flatsW + rodsW + (u ? looseCols * U + (t ? 2 * GAP : 0) : 0), U * 5));
-	const height = $derived(
-		Math.max(h || t ? Math.max(h ? flatRows : 0, t ? rodRows : 0) * (F + GAP) - GAP : 0, looseRows * U, U) + 4
-	);
+	const value = $derived(c.reduce((s, x, q) => s + x * 10 ** q, 0));
+	const label = $derived(k > 2 ? placesFull(value, k) : placesText([c[0], c[1]]));
+	const looseCols = $derived(c[0] > 10 ? 10 : 5);
 
-	const flat = (i: number) => {
-		const [x, y] = [Math.floor(i / flatRows) * (F + GAP) + 2, (i % flatRows) * (F + GAP) + 2];
+	const bigCube = (i: number) => {
+		const [x, y, S, o] = [2, 2, F - 2, { stroke: 'var(--thousands)', fillStyle: 'solid' }];
 		return [
-			...sketchRect(x, y, F - 2, F - 2, { seed: i * 11 + 301, stroke: 'var(--hundreds)', fill: '#c4e8cf', fillStyle: 'solid' }),
-			...Array.from({ length: 9 }, (_, k) => [
-				...sketchRect(x, y + (k + 1) * U, F - 2, 0.1, { seed: i * 11 + k + 302, stroke: 'var(--hundreds)', strokeWidth: 1 }),
-				...sketchRect(x + (k + 1) * U, y, 0.1, F - 2, { seed: i * 11 + k + 402, stroke: 'var(--hundreds)', strokeWidth: 1 })
+			...sketchPolygon([[x, y + D], [x + D, y], [x + D + S, y], [x + S, y + D]], { ...o, seed: i * 13 + 501, fill: '#efe3f8' }),
+			...sketchPolygon([[x + S, y + D], [x + S + D, y], [x + S + D, y + S], [x + S, y + D + S]], { ...o, seed: i * 13 + 502, fill: '#c7a9e0' }),
+			...sketchRect(x, y + D, S, S, { ...o, seed: i * 13 + 503, fill: '#dccaef' }),
+			...Array.from({ length: 9 }, (_, j) => [
+				...sketchRect(x, y + D + (j + 1) * U, S, 0.1, { seed: i * 13 + j + 504, stroke: 'var(--thousands)', strokeWidth: 1 }),
+				...sketchRect(x + (j + 1) * U, y + D, 0.1, S, { seed: i * 13 + j + 604, stroke: 'var(--thousands)', strokeWidth: 1 })
 			]).flat()
 		];
 	};
+	const flat = (i: number) => [
+		...sketchRect(2, 2, F - 2, F - 2, { seed: i * 11 + 301, stroke: 'var(--hundreds)', fill: '#c4e8cf', fillStyle: 'solid' }),
+		...Array.from({ length: 9 }, (_, j) => [
+			...sketchRect(2, 2 + (j + 1) * U, F - 2, 0.1, { seed: i * 11 + j + 302, stroke: 'var(--hundreds)', strokeWidth: 1 }),
+			...sketchRect(2 + (j + 1) * U, 2, 0.1, F - 2, { seed: i * 11 + j + 402, stroke: 'var(--hundreds)', strokeWidth: 1 })
+		]).flat()
+	];
 	const rod = (i: number) => {
-		const [x, y] = [flatsW + Math.floor(i / rodRows) * (U + GAP) + 2, (i % rodRows) * (F + GAP) + 2];
+		const x = i * (U + GAP) + 2;
 		return [
-			...sketchRect(x, y, U - 2, U * 10 - 2, { seed: i * 7 + 1, stroke: 'var(--tens)', fill: '#f6c9c5', fillStyle: 'solid' }),
-			...Array.from({ length: 9 }, (_, k) =>
-				sketchRect(x, y + (k + 1) * U, U - 2, 0.1, { seed: i * 7 + k + 2, stroke: 'var(--tens)', strokeWidth: 1 })
-			).flat()
+			...sketchRect(x, 2, U - 2, F - 2, { seed: i * 7 + 1, stroke: 'var(--tens)', fill: '#f6c9c5', fillStyle: 'solid' }),
+			...Array.from({ length: 9 }, (_, j) => sketchRect(x, 2 + (j + 1) * U, U - 2, 0.1, { seed: i * 7 + j + 2, stroke: 'var(--tens)', strokeWidth: 1 })).flat()
 		];
 	};
-	const cube = (i: number) => {
-		const x0 = flatsW + rodsW + (t ? 2 * GAP : 0);
-		const [x, y] = [x0 + (i % looseCols) * U, Math.floor(i / looseCols) * U];
-		return sketchRect(x + 2, y + 2, U - 4, U - 4, { seed: i * 3 + 101, stroke: 'var(--units)', fill: '#c3d6f7', fillStyle: 'solid' });
-	};
+	const cube = (i: number) =>
+		sketchRect((i % looseCols) * U + 2, Math.floor(i / looseCols) * U + 2, U - 4, U - 4, {
+			seed: i * 3 + 101,
+			stroke: 'var(--units)',
+			fill: '#c3d6f7',
+			fillStyle: 'solid'
+		});
 
-	const label = $derived(wide ? placesFull(h * 100 + t * 10 + u) : placesText([u, t]));
+	/** Cubes go two to a row and flats in two rows, so a picture keeps its shape until the screen is too narrow. */
+	const perRow = (q: number) => (q === 3 ? 2 : Math.ceil(c[2] / 2));
 
 	function finish() {
 		done = true;
-		speak(`${label}. ¡Es el ${numberWord(h * 100 + t * 10 + u)}!`);
+		speak(`${label}. ¡Es el ${numberWord(value)}!`);
 		ondone();
 	}
 
-	function bundle() {
-		if (t < 10) return;
-		h += 1;
-		t -= 10;
-		if (t < 10) finish();
-		else speak(placeCount(h, 2));
-	}
-
-	function group() {
-		if (u < 10) return;
-		t += 1;
-		u -= 10;
-		if (u < 10) finish();
-		else speak(placeCount(t, 1));
+	function make() {
+		if (c[into - 1] < 10) return;
+		c[into] += 1;
+		c[into - 1] -= 10;
+		if (c[into - 1] < 10) finish();
+		else speak(placeCount(c[into], into));
 	}
 
 	function breakTen() {
-		if (t < 1 || done) return;
-		t -= 1;
-		u += 10;
+		if (c[1] < 1 || done) return;
+		c[1] -= 1;
+		c[0] += 10;
 		finish();
 	}
 </script>
 
-<div class={['place-blocks', { compact, wide }]}>
-	<svg viewBox="0 0 {width} {height}" role="img" aria-label={label}>
-		{#each Array.from({ length: h }, (_, i) => i) as i (i)}
-			<Sketch paths={flat(i)} />
-		{/each}
-		{#each Array.from({ length: t }, (_, i) => i) as i (i)}
-			<Sketch paths={rod(i)} />
-		{/each}
-		{#each Array.from({ length: u }, (_, i) => i) as i (i)}
-			<Sketch paths={cube(i)} />
-		{/each}
+{#snippet svg(w: number, h: number, paths: ReturnType<typeof flat>)}
+	<svg viewBox="0 0 {w} {h}" style:width="calc({w} * var(--u))" style:height="calc({h} * var(--u))" aria-hidden="true">
+		<Sketch {paths} />
 	</svg>
-	{#if labels && wide}
+{/snippet}
+
+<div class={['place-blocks', { compact, wide: k > 2 }]}>
+	<div class="pieces" role="img" aria-label={label}>
+		{#if c[3]}
+			<div class="group" style:max-width="calc({perRow(3) * (F + D + 4)} * var(--u) + {perRow(3)} * 0.5rem)">
+				{#each Array.from({ length: c[3] }, (_, i) => i) as i (i)}{@render svg(F + D + 4, F + D + 4, bigCube(i))}{/each}
+			</div>
+		{/if}
+		{#if c[2]}
+			<div class="group" style:max-width="calc({perRow(2) * (F + 4)} * var(--u) + {perRow(2)} * 0.5rem)">
+				{#each Array.from({ length: c[2] }, (_, i) => i) as i (i)}{@render svg(F + 4, F + 4, flat(i))}{/each}
+			</div>
+		{/if}
+		{#if c[1]}
+			{@render svg(c[1] * (U + GAP), F + 4, Array.from({ length: c[1] }, (_, i) => rod(i)).flat())}
+		{/if}
+		{#if c[0]}
+			{@render svg(looseCols * U + 4, Math.ceil(c[0] / looseCols) * U + 4, Array.from({ length: c[0] }, (_, i) => cube(i)).flat())}
+		{/if}
+	</div>
+	{#if labels}
 		<p class="count">
-			<b class="hundreds">{placeCount(h, 2)}</b>, <b class="tens">{placeCount(t, 1)}</b> y <b class="units">{placeCount(u, 0)}</b>
+			{#each placesDown(k) as q (q)}<b class={CLASS[q]}>{placeCount(c[q], q)}</b>{q > 1 ? ', ' : q === 1 ? ' y ' : ''}{/each}
 		</p>
-	{:else if labels}
-		<p class="count"><b class="tens">{placeCount(t, 1)}</b> y <b class="units">{placeCount(u, 0)}</b></p>
 	{/if}
-	{#if mode === 'group' && u >= 10}
-		<button class="btn primary" onclick={group}>Hacer una decena</button>
-	{:else if mode === 'bundle' && t >= 10}
-		<button class="btn primary" onclick={bundle}>Hacer una centena</button>
+	{#if into && c[into - 1] >= 10}
+		<button class="btn primary" onclick={make}>Hacer {BLOCKS[into].made}</button>
 	{:else if mode === 'break' && !done}
 		<button class="btn primary" onclick={breakTen}>Romper una decena</button>
 	{/if}
@@ -142,32 +158,41 @@
 
 <style>
 	.place-blocks {
+		--u: min(1.1px, 0.3cqi);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 0.75rem;
-		width: min(100%, 26rem);
+		max-width: 100%;
 	}
-	svg {
-		width: 100%;
-		max-height: 14rem;
-	}
-	.compact svg {
-		max-height: 10rem;
+	.compact {
+		--u: min(0.75px, 0.2cqi);
 	}
 	.wide {
-		width: min(100%, 34rem);
+		--u: min(0.6px, 0.16cqi);
 	}
 	.wide.compact {
-		width: min(100%, 20rem);
+		--u: min(0.4px, 0.12cqi);
 	}
-	.wide.compact svg {
-		max-height: 8rem;
+	.pieces,
+	.group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: center;
+		gap: 0.5rem;
+		max-width: 100%;
+	}
+	svg {
+		flex: none;
 	}
 	.count {
 		margin: 0;
 		font-size: 1.3rem;
 		text-align: center;
+	}
+	.thousands {
+		color: var(--thousands);
 	}
 	.hundreds {
 		color: var(--hundreds);

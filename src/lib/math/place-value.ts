@@ -1,9 +1,9 @@
 import { between, rng } from './random';
 
 /**
- * Place value: tens and units (N2) and hundreds (N4). Places are indexed from the units
- * (0 = units, 1 = tens, 2 = hundreds). A problem about a number of 100 or more, or with three parts,
- * is a hundreds problem (`isHundreds`); N2's two-place problems keep their own diagnosis and text.
+ * Place value: tens and units (N2), hundreds (N4) and thousands (N5). Places are indexed from the units
+ * (0 = units, 1 = tens, 2 = hundreds, 3 = thousands). `placesOf` says how many places a problem works with;
+ * N2's two-place problems keep their own diagnosis and text, three places and more share theirs.
  */
 
 /** How a quantity is drawn: loose cubes to group, base-ten blocks, or just the digits. */
@@ -39,13 +39,15 @@ export const PLACE_MISTAKES = [
 	'place:unknown',
 	'place:swapped',
 	'place:cien',
-	'place:digit-not-total'
+	'place:digit-not-total',
+	'place:un-mil'
 ] as const;
 
 export type PlaceMistake = (typeof PLACE_MISTAKES)[number];
 
-export const PLACE_NAMES = ['unidades', 'decenas', 'centenas', 'millares'];
-export const PLACE_NAME = ['unidad', 'decena', 'centena', 'millar'];
+/** The places as Spanish textbooks name them (UM = unidades de millar). All are feminine: «las», «una», «¿cuántas?». */
+export const PLACE_NAMES = ['unidades', 'decenas', 'centenas', 'unidades de millar'];
+export const PLACE_NAME = ['unidad', 'decena', 'centena', 'unidad de millar'];
 
 /** "1 decena", "3 decenas". */
 export const placeCount = (x: number, place: number) => `${x} ${(x === 1 ? PLACE_NAME : PLACE_NAMES)[place]}`;
@@ -65,8 +67,13 @@ const TENS = ['', '', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', '
 
 const HUNDREDS = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
 
-/** The Spanish word for 0–999: veintiuno, treinta y dos, cien, ciento cinco, quinientos… */
+/** The Spanish word for 0–9999: veintiuno, cien, ciento cinco, mil, tres mil cuarenta… (never «un mil»). */
 export function numberWord(n: number): string {
+	if (n >= 1000) {
+		const m = Math.floor(n / 1000);
+		const head = m === 1 ? 'mil' : `${numberWord(m)} mil`;
+		return n % 1000 ? `${head} ${numberWord(n % 1000)}` : head;
+	}
 	if (n === 100) return 'cien';
 	if (n > 100) return n % 100 ? `${HUNDREDS[Math.floor(n / 100)]} ${numberWord(n % 100)}` : HUNDREDS[n / 100];
 	if (n < 10) return ONES[n];
@@ -104,55 +111,69 @@ export function answerOf(p: PlaceProblem): number {
 /** The whole number a problem asks for, or null when the answer is only a part of it. */
 const targetOf = (p: PlaceProblem) => (p.type === 'place' || p.type === 'split' ? null : answerOf(p));
 
-/** True for N4 problems: a number of 100 or more, or three parts. */
-export function isHundreds(p: PlaceProblem): boolean {
-	if (p.type === 'compose') return p.parts.length > 2 || valueOf(p.parts) >= 100;
-	return p.n >= 100;
+/** How many digits n has (at least 1). */
+export const digitsOf = (n: number) => String(Math.max(0, n)).length;
+
+/** How many places a problem works with: 2 (N2, to 99), 3 (N4, to 999) or 4 (N5, to 9999). */
+export function placesOf(p: PlaceProblem): number {
+	if (p.type === 'compose') return Math.max(2, p.parts.length, digitsOf(valueOf(p.parts)));
+	if (p.type === 'split') return Math.max(2, p.parts.length, digitsOf(p.n));
+	return Math.max(2, digitsOf(p.n));
 }
 
 /** The answer value of the misspelt cien/ciento option for n («cien cinco», «ciento»): never a real number. */
 export const CIEN_SLIP = (n: number) => -n;
 
-/** The «cien»/«ciento» slip for n (100 → «ciento», 105 → «cien cinco»), or null outside 100–199. */
+/**
+ * The «cien»/«ciento» slip for n (100 → «ciento», 105 → «cien cinco»), or the «un mil» slip for 1000–1999
+ * (1205 → «un mil doscientos cinco»); null otherwise.
+ */
 export function cienSlip(n: number): string | null {
+	if (n >= 1000 && n < 2000) return `un ${numberWord(n)}`;
 	if (n === 100) return 'ciento';
 	if (n > 100 && n < 200) return `cien ${numberWord(n - 100)}`;
 	return null;
 }
 
-/** n with one of its zeros dropped: 305 → [35], 300 → [30, 3]. */
+/** n with one of its zeros, its end zeros or all its zeros dropped: 305 → [35], 300 → [30, 3], 7005 → [705, 75]. */
 export function droppedZeros(n: number): number[] {
 	const s = String(n);
 	const out = new Set<number>();
 	for (let i = 1; i < s.length; i++) if (s[i] === '0') out.add(Number(s.slice(0, i) + s.slice(i + 1)));
 	if (/0+$/.test(s)) out.add(Number(s.replace(/0+$/, '')));
+	if (s.includes('0')) out.add(Number(s.replaceAll('0', '')));
 	out.delete(n);
 	return [...out];
 }
 
-/** The other orders of n's digits that are still three-digit numbers: 472 → 247, 274, 427, 724, 742. */
+/** The other orders of n's digits with as many digits as n: 472 → 247, 274, 427, 724, 742. */
 export function swaps(n: number): number[] {
-	const d = String(n).split('');
-	const perms = new Set<number>();
-	for (const [a, b, c] of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]])
-		if (d[a] !== '0') perms.add(Number(d[a] + d[b] + d[c]));
-	perms.delete(n);
-	return [...perms].sort((x, y) => x - y);
+	const perms = new Set<string>();
+	const go = (left: string, out: string) => {
+		if (!left) return void perms.add(out);
+		for (let i = 0; i < left.length; i++) go(left.slice(0, i) + left.slice(i + 1), out + left[i]);
+	};
+	go(String(n), '');
+	const out = [...perms].filter((d) => d[0] !== '0').map(Number);
+	return out.filter((x) => x !== n).sort((x, y) => x - y);
 }
 
-function diagnoseHundreds(p: PlaceProblem, answer: number, c: number): PlaceMistake {
+/** The places of a k-place number, highest first: 3 → [2, 1, 0]. */
+export const placesDown = (k: number) => Array.from({ length: k }, (_, i) => k - 1 - i);
+
+function diagnoseBig(p: PlaceProblem, answer: number, c: number, k: number): PlaceMistake {
 	const n = targetOf(p);
-	if (p.type === 'name' && answer === CIEN_SLIP(p.n)) return 'place:cien';
+	if (p.type === 'name' && answer === CIEN_SLIP(p.n)) return p.n >= 1000 ? 'place:un-mil' : 'place:cien';
 	if (n !== null) {
 		if (droppedZeros(n).includes(answer)) return 'place:missing-zero';
-		if (n >= 100 && swaps(n).includes(answer)) return 'place:swapped';
-		const parts = p.type === 'compose' ? p.parts : [0, 1, 2].map((i) => digitAt(n, i));
+		if (n >= 10 ** (k - 1) && swaps(n).includes(answer)) return 'place:swapped';
+		const parts = p.type === 'compose' ? p.parts : placesDown(k).reverse().map((i) => digitAt(n, i));
 		if (p.type !== 'word' && p.type !== 'name' && parts.slice(1).some((x) => x > 0) && answer === parts.reduce((s, x) => s + x, 0))
 			return 'place:tens-as-units';
 	}
 	if (p.type === 'place') {
 		if (p.place > 0 && (answer === p.n || answer === c * 10 ** p.place)) return 'place:value-not-count';
-		if ([0, 1, 2].some((q) => q !== p.place && digitAt(p.n, q) === answer)) return 'place:wrong-place';
+		if (placesDown(k).some((q) => q !== p.place && digitAt(p.n, q) === answer)) return 'place:wrong-place';
 	}
 	if (p.type === 'split' && p.form === 'places' && answer === digitAt(p.n, p.parts.indexOf(null))) return 'place:digit-not-total';
 	if (Math.abs(answer - c) === 1) return 'place:off-by-one';
@@ -162,7 +183,8 @@ function diagnoseHundreds(p: PlaceProblem, answer: number, c: number): PlaceMist
 export function diagnosePlace(p: PlaceProblem, answer: number): PlaceMistake {
 	const c = answerOf(p);
 	if (answer === c) return 'place:unknown';
-	if (isHundreds(p)) return diagnoseHundreds(p, answer, c);
+	const k = placesOf(p);
+	if (k > 2) return diagnoseBig(p, answer, c, k);
 	const n = targetOf(p);
 	if (n !== null) {
 		if ((p.type === 'word' || p.type === 'name') && teenTy(n) === answer) return 'place:teen-ty';
@@ -237,13 +259,18 @@ export function generateSplit(seed: number, form: 'places' | 'sum'): Extract<Pla
 	return { type: 'split', n, parts: r() < 0.6 ? [null, t * 10] : [u, null], form };
 }
 
-/** A number from lo·100 to hi·100 + 99 with three different digits, none 0. */
-function threeDigit(r: () => number, lo: number, hi: number): number {
+/** A k-digit number led by lo to hi with k different digits, none 0 and none of the lower ones above `max`. */
+function kDigit(r: () => number, k: number, lo: number, hi: number, max = 9): number {
+	const top = 10 ** (k - 1);
 	for (;;) {
-		const n = between(r, lo * 100 + 11, hi * 100 + 99);
-		if (new Set(String(n)).size === 3 && !String(n).includes('0')) return n;
+		const n = between(r, lo * top + (top - 1) / 9, hi * top + top - 1);
+		const s = String(n);
+		if (new Set(s).size === k && !s.includes('0') && [...s.slice(1)].every((c) => Number(c) <= max)) return n;
 	}
 }
+
+/** A number from lo·100 to hi·100 + 99 with three different digits, none 0. */
+const threeDigit = (r: () => number, lo: number, hi: number) => kDigit(r, 3, lo, hi);
 
 /** A hundreds count with lo to hi hundreds; `loose` draws every ten as a loose rod to group into hundreds. */
 export function generateCount3(seed: number, show: Exclude<Show, 'digits'>, lo: number, hi: number): Extract<PlaceProblem, { type: 'count' }> {
@@ -284,16 +311,17 @@ export function generateName3(seed: number): Extract<PlaceProblem, { type: 'name
 }
 
 /**
- * Word choices for a hundreds name problem, in number order: n, the cien/ciento slip, n with a zero
+ * Word choices for a hundreds or thousands name problem, in number order: n, the cien/ciento slip, n with a zero
  * dropped, and digit swaps. Only n's option has n's word; the slip's value is CIEN_SLIP(n).
  */
 export function nameChoices(n: number): { label: string; value: number }[] {
 	if (n < 100) return nameOptions(n).map((v) => ({ label: numberWord(v), value: v }));
+	const top = 10 ** (digitsOf(n) - 1);
 	const opts: { label: string; value: number }[] = [{ label: numberWord(n), value: n }];
 	const slip = cienSlip(n);
 	if (slip) opts.push({ label: slip, value: CIEN_SLIP(n) });
-	for (const v of [...droppedZeros(n), ...swaps(n), n + 100, n - 100])
-		if (opts.length < 3 && v > 0 && v <= 999 && !opts.some((o) => o.value === v)) opts.push({ label: numberWord(v), value: v });
+	for (const v of [...droppedZeros(n), ...swaps(n), n + top, n - top])
+		if (opts.length < 3 && v > 0 && v < top * 10 && !opts.some((o) => o.value === v)) opts.push({ label: numberWord(v), value: v });
 	return opts.sort((a, b) => Math.abs(a.value) - Math.abs(b.value) || a.value - b.value);
 }
 
@@ -309,5 +337,79 @@ export function generateSplit3(seed: number, form: 'hundreds' | 'tens' | 'sum'):
 	if (form === 'tens') return { type: 'split', n, parts: [u, null], form: 'places' };
 	const parts: (number | null)[] = [u, t * 10, h * 100];
 	parts[between(r, 0, 2)] = null;
+	return { type: 'split', n, parts, form: 'sum' };
+}
+
+/** Blocks pictures stay below this, so a phone can show every cube: at most 3 thousands. */
+export const MAX_BLOCKS = 4000;
+/** At most this many loose flats to group into thousands. */
+export const MAX_LOOSE_FLATS = 13;
+
+/**
+ * A thousands count with lo to hi thousands (at most 3) and the other digits to 5, so the picture stays countable;
+ * `loose` keeps the flats to group to MAX_LOOSE_FLATS.
+ */
+export function generateCount4(seed: number, show: Exclude<Show, 'digits'>, lo: number, hi: number): Extract<PlaceProblem, { type: 'count' }> {
+	const r = rng(seed);
+	const top = Math.min(hi, MAX_BLOCKS / 1000 - 1);
+	for (;;) {
+		const n = kDigit(r, 4, Math.min(lo, top), top, 5);
+		if (show === 'blocks' || Math.floor(n / 100) <= MAX_LOOSE_FLATS) return { type: 'count', n, show };
+	}
+}
+
+/** How many thousands (place 3), or which digit is in another place, of a four-digit number. */
+export function generatePlace4(seed: number, show: Show, place?: number): Extract<PlaceProblem, { type: 'place' }> {
+	const r = rng(seed);
+	return { type: 'place', n: show === 'blocks' ? kDigit(r, 4, 1, 3, 5) : kDigit(r, 4, 1, 9), place: place ?? between(r, 0, 3), show };
+}
+
+/**
+ * Thousands, hundreds, tens and units to put together; `zero` empties that place (3 unidades de millar, 0 centenas…).
+ * At most 3 thousands, as guided Steps draw them as blocks.
+ */
+export function generateCompose4(seed: number, zero?: 0 | 1 | 2): Extract<PlaceProblem, { type: 'compose' }> {
+	const n = kDigit(rng(seed), 4, 1, MAX_BLOCKS / 1000 - 1);
+	const parts = [0, 1, 2, 3].map((i) => digitAt(n, i));
+	if (zero !== undefined) parts[zero] = 0;
+	return { type: 'compose', parts };
+}
+
+/** Which lower places a «zero» word empties: 3040, 7005, 2300, 6082, 5601, 4700. */
+const ZEROS = [[0, 2], [1, 2], [0, 1], [2], [1], [0]];
+
+/** A four-digit number to read from its word: any, one with zeros (3040, 7005), round (6000) or 1001–1999 (mil…). */
+export function generateWord4(seed: number, kind: 'any' | 'zero' | 'round' | 'mil' = 'any'): Extract<PlaceProblem, { type: 'word' }> {
+	const r = rng(seed);
+	if (kind === 'mil') return { type: 'word', n: kDigit(r, 4, 1, 1) };
+	if (kind === 'round') return { type: 'word', n: between(r, 1, 9) * 1000 };
+	const n = kDigit(r, 4, 1, 9);
+	if (kind === 'any') return { type: 'word', n };
+	return { type: 'word', n: ZEROS[between(r, 0, ZEROS.length - 1)].reduce((x, q) => x - digitAt(n, q) * 10 ** q, n) };
+}
+
+export function generateName4(seed: number): Extract<PlaceProblem, { type: 'name' }> {
+	const r = rng(seed);
+	const x = r();
+	if (x < 0.35) return { type: 'name', n: kDigit(r, 4, 1, 1) };
+	if (x < 0.65) return { type: 'name', n: generateWord4(seed + 1, 'zero').n };
+	return { type: 'name', n: kDigit(r, 4, 2, 9) };
+}
+
+/**
+ * Split a four-digit number with one part missing: `thousands` 3507 = 3 unidades de millar y _ unidades,
+ * `hundreds` 4725 = _ centenas, 2 decenas y 5 unidades, `sum` 3507 = 3000 + 500 + 7 with one addend missing.
+ * Thousands and sums often have a zero, as in 3507.
+ */
+export function generateSplit4(seed: number, form: 'thousands' | 'hundreds' | 'sum'): Extract<PlaceProblem, { type: 'split' }> {
+	const r = rng(seed);
+	let n = kDigit(r, 4, 1, 9);
+	if (form !== 'hundreds' && r() < 0.5) n -= digitAt(n, 1) * 10;
+	const [u, t, h, m] = [0, 1, 2, 3].map((i) => digitAt(n, i));
+	if (form === 'thousands') return { type: 'split', n, parts: [null, 0, 0, m], form: 'places' };
+	if (form === 'hundreds') return { type: 'split', n, parts: [u, t, null], form: 'places' };
+	const parts: (number | null)[] = [u, t * 10, h * 100, m * 1000];
+	const filled = [0, 1, 2, 3].filter((i) => parts[i]);
+	parts[filled[between(r, 0, filled.length - 1)]] = null;
 	return { type: 'split', n, parts, form: 'sum' };
 }

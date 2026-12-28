@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hasPicture, placeValue } from '$lib/activities/place-value/activity';
-import { answerOf, isHundreds, type PlaceProblem } from '$lib/math/place-value';
+import { answerOf, placesOf, type PlaceProblem } from '$lib/math/place-value';
 import { BUILT } from './built';
 import { checkInN4, CHECK_IN_SIZE, unitN4 } from './n4';
 
@@ -32,7 +32,7 @@ describe('unitN4', () => {
 
 	it('works with numbers to 999 only', () => {
 		for (const s of practice) {
-			expect(isHundreds(s.problem)).toBe(true);
+			expect(placesOf(s.problem)).toBe(3);
 			expect(answerOf(s.problem)).toBeGreaterThanOrEqual(0);
 			expect(answerOf(s.problem)).toBeLessThanOrEqual(999);
 		}
@@ -73,7 +73,7 @@ describe('checkInN4', () => {
 			expect(ps).toHaveLength(CHECK_IN_SIZE);
 			expect(new Set(ps.map(placeValue.key)).size).toBe(CHECK_IN_SIZE);
 			expect(new Set(ps.map((p) => p.type)).size).toBeGreaterThanOrEqual(5);
-			for (const p of ps) expect(isHundreds(p)).toBe(true);
+			for (const p of ps) expect(placesOf(p)).toBe(3);
 		}
 	});
 });
