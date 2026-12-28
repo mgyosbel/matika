@@ -41,7 +41,7 @@ const MARK_PROMPTS = {
 	'wrong-reduced': 'Revisa el número pequeño: si quitas una decena, ¿cuántas quedan?'
 } as const;
 
-const MARK_PROMPTS_MULTI: typeof MARK_PROMPTS = {
+const MARK_PROMPTS_MULTI: Record<keyof typeof MARK_PROMPTS, string> = {
 	'missing-cross':
 		'Mira cada columna, empezando por las unidades. Si arriba hay menos que abajo, tacha la cifra de su izquierda.',
 	'wrong-cross': 'Esa cifra no hace falta romperla. Tócala otra vez para quitar la raya.',

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { feedbackFor, REFUERZO_AFTER_WORKED } from './feedback';
+	import { feedbackFor, guideFor, REFUERZO_AFTER_WORKED } from './feedback';
 	import type { Feedback, Lesson, Step } from './types';
 	import { speak } from '$lib/theme/narration';
 	import { chime } from '$lib/theme/sound';
@@ -24,10 +24,7 @@
 	let step = $derived(steps[index]);
 	let guide = $derived.by(() => {
 		if (step.kind !== 'practice' || step.support !== 'guided' || feedback) return null;
-		const c = checkMarks(step.problem.minuend, step.problem.subtrahend, marks);
-		if (c === 'missing-cross') return '1. ¿Hay bastantes unidades arriba? Si no, tacha una decena.';
-		if (c === 'missing-reduced') return '2. Escribe arriba cuántas decenas quedan.';
-		return '3. Ahora resta, empezando por las unidades.';
+		return guideFor(step.problem, checkMarks(step.problem.minuend, step.problem.subtrahend, marks));
 	});
 	let canContinue = $derived(
 		step.kind === 'explore'
@@ -45,7 +42,7 @@
 		attempt++;
 		if (feedback.kind === 'correct') chime();
 		else speak(feedback.text);
-		if (feedback.kind === 'worked' && ++workedCount >= REFUERZO_AFTER_WORKED) {
+		if (feedback.kind === 'worked' && step.problem.minuend < 1000 && ++workedCount >= REFUERZO_AFTER_WORKED) {
 			workedCount = 0;
 			const { minuend, subtrahend } = step.problem;
 			steps.splice(index + 1, 0, {
