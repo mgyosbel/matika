@@ -1,15 +1,17 @@
-import { answerOf, diagnoseSub, feminine, SUB10_MISTAKES, type SubMistake, type SubProblem, type Thing } from '$lib/math/subtraction10';
+import { answerOf, crossTen, diagnoseSub, feminine, SUB10_MISTAKES, type SubMistake, type SubProblem, type Thing } from '$lib/math/subtraction10';
 import type { Activity, Step, Support } from '$lib/engine/types';
 
 /**
- * Demo Widgets: a ten-frame to take objects away from one by one, a number track to hop back along,
- * a fact family (the same three numbers in two sums and two subtractions), and two ten-frames to compare.
+ * Demo Widgets: a ten-frame (two past 10) to take objects away from one by one, a number track to hop back along,
+ * a fact family (the same three numbers in two sums and two subtractions), two ten-frames to compare,
+ * and crossing back through ten in two moves (down to 10, then the rest).
  */
 export type SubDemo =
 	| { type: 'take'; a: number; b: number; thing?: Thing }
 	| { type: 'back'; a: number; b: number }
 	| { type: 'family'; a: number; b: number }
-	| { type: 'compare'; a: number; b: number };
+	| { type: 'compare'; a: number; b: number }
+	| { type: 'cross'; a: number; b: number };
 
 export type SubStep = Step<SubProblem, SubDemo>;
 
@@ -32,7 +34,27 @@ function smaller(p: SubProblem): string {
 	}
 }
 
+/** Crossing back through ten (S3). Never refers to a picture, so it holds at every support level. */
+function crossHint(p: Extract<SubProblem, { type: 'cross' }>, mistake: SubMistake): string {
+	const { a, b } = p;
+	const { down } = crossTen(p);
+	const first = `Primero baja al 10: ${a} − ${down} = 10.`;
+	switch (mistake) {
+		case 'sub10:ignored-ten':
+			return `No te olvides de la decena: ${a} es 10 y ${down}. ${first} Luego quita lo que queda del ${b}.`;
+		case 'sub10:wrong-split':
+			return `Cuidado: para bajar al 10 ${down === 1 ? 'se usa' : 'se usan'} ${down} del ${b}. Desde el 10 quita solo lo que queda del ${b}.`;
+		case 'sub10:added':
+			return `Parece que has sumado. ${smaller(p)}`;
+		case 'sub10:off-by-one':
+			return `Casi. ${first} Luego quita lo que queda del ${b}.`;
+		default:
+			return `${first} Luego quita lo que queda del ${b}.`;
+	}
+}
+
 function hintFor(p: SubProblem, mistake: SubMistake, support: Support): string {
+	if (p.type === 'cross') return crossHint(p, mistake);
 	const { a, b } = p;
 	const f = feminine(p);
 	const los = f ? 'las' : 'los';
@@ -75,6 +97,10 @@ export function workedSub(p: SubProblem): string {
 	const c = answerOf(p);
 	const eq = `${a} − ${b} = ${c}.`;
 	switch (p.type) {
+		case 'cross': {
+			const { down, rest } = crossTen(p);
+			return `Bajamos al 10: ${a} − ${down} = 10. Del ${b} ${rest === 1 ? 'queda' : 'quedan'} ${rest} por quitar: 10 − ${rest} = ${c}. Así que ${eq}`;
+		}
 		case 'take':
 			return `Había ${a} y quitamos ${b}: quedan ${c}. ${eq}`;
 		case 'missing':
@@ -88,7 +114,7 @@ export function workedSub(p: SubProblem): string {
 	}
 }
 
-/** Subtracting within 10 (S2). No written work. */
+/** Subtracting within 10 (S2) and within 20 (S3). No written work. */
 export const subtraction10: Activity<SubProblem, SubDemo, null> = {
 	id: 'sub10',
 	mistakes: SUB10_MISTAKES,
@@ -102,7 +128,7 @@ export const subtraction10: Activity<SubProblem, SubDemo, null> = {
 	diagnose: (p, { answer }) => diagnoseSub(p, answer),
 	hint: (p, mistake, support) => hintFor(p, mistake as SubMistake, support),
 	worked: workedSub,
-	demoNeedsDone: (w) => w.type === 'take' || w.type === 'back',
+	demoNeedsDone: (w) => w.type === 'take' || w.type === 'back' || w.type === 'cross',
 	refuerzo: (p) => ({
 		kind: 'explore',
 		text: `Vamos a quitar: hay ${p.a} canicas. Quita ${p.b} y cuenta las que quedan.`,

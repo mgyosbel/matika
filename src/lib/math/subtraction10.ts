@@ -1,6 +1,9 @@
 import { between, rng } from './random';
 
-/** Subtraction within 10 (S2 Restas hasta 10). Every problem is a − b, with 1 ≤ b < a ≤ 10. */
+/**
+ * Subtraction within 10 (S2 Restas hasta 10) and within 20 (S3: a `max` of 20 and crossing back through ten).
+ * Every problem is a − b, with 1 ≤ b < a.
+ */
 
 export type { Thing } from './counting';
 import type { Thing } from './counting';
@@ -19,7 +22,9 @@ export type SubProblem =
 	/** A taking-away word problem: TAKE_STORIES[story]. */
 	| { type: 'story'; a: number; b: number; story: number }
 	/** A comparing word problem (¿cuántos más?): COMPARE_STORIES[story]. */
-	| { type: 'compare'; a: number; b: number; story: number };
+	| { type: 'compare'; a: number; b: number; story: number }
+	/** A teen number minus a one-digit number, crossing back through ten: down to 10, then the rest (13 − 5 = 13 − 3 − 2). */
+	| { type: 'cross'; a: number; b: number };
 
 export const SUB10_MISTAKES = [
 	'sub10:counted-start',
@@ -27,16 +32,26 @@ export const SUB10_MISTAKES = [
 	'sub10:added',
 	'sub10:swapped',
 	'sub10:compare-larger',
-	'sub10:unknown'
+	'sub10:unknown',
+	'sub10:ignored-ten',
+	'sub10:wrong-split'
 ] as const;
 
 export type SubMistake = (typeof SUB10_MISTAKES)[number];
 
 export const answerOf = (p: SubProblem) => p.a - p.b;
 
+/** Crossing back through ten: take `down` to reach 10, then the `rest` of b. */
+export const crossTen = (p: { a: number; b: number }) => ({ down: p.a - 10, rest: p.b - (p.a - 10) });
+
 export function diagnoseSub(p: SubProblem, answer: number): SubMistake {
 	const c = answerOf(p);
 	if (answer === c) return 'sub10:unknown';
+	if (p.type === 'cross') {
+		const { down } = crossTen(p);
+		if (answer === p.b - down) return 'sub10:ignored-ten';
+		if (answer === 10 - p.b) return 'sub10:wrong-split';
+	}
 	if (p.type === 'compare' && answer === p.a) return 'sub10:compare-larger';
 	if ((p.type === 'story' || p.type === 'compare' || p.type === 'missing') && answer === p.b) return 'sub10:swapped';
 	if (p.type === 'back' && answer === c + 1) return 'sub10:counted-start';
@@ -56,11 +71,18 @@ export function generateTake(seed: number, max = 10): Extract<SubProblem, { type
 	return { type: 'take', ...pair(r, max), thing: r() < 0.5 ? 'canica' : 'cromo' };
 }
 
-/** From 4 or more, back 1, 2 or 3. */
-export function generateBack(seed: number): Extract<SubProblem, { type: 'back' }> {
+/** From 4 or more (up to max), back 1, 2 or 3. */
+export function generateBack(seed: number, max = 10): Extract<SubProblem, { type: 'back' }> {
 	const r = rng(seed);
 	const b = between(r, 1, 3);
-	return { type: 'back', a: between(r, Math.max(4, b + 1), 10), b };
+	return { type: 'back', a: between(r, Math.max(4, b + 1), max), b };
+}
+
+/** From 11 to 18, take a one-digit number bigger than the units, so the result is below 10. */
+export function generateCross(seed: number): Extract<SubProblem, { type: 'cross' }> {
+	const r = rng(seed);
+	const a = between(r, 11, 18);
+	return { type: 'cross', a, b: between(r, a - 9, 9) };
 }
 
 export function generateDiff(seed: number, max = 10): Extract<SubProblem, { type: 'diff' }> {

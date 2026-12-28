@@ -12,6 +12,7 @@ import { shapesEntry } from './shapes';
 import { solidsEntry } from './solids';
 import { subtractionEntry } from './subtraction';
 import { subtraction10Entry } from './sub10';
+import { to20Entry } from './to20';
 
 /** Every shipped Activity with its view, by id. Registering a new Activity is one line here. */
 export const ACTIVITIES = {
@@ -26,7 +27,8 @@ export const ACTIVITIES = {
 	measure: measureEntry,
 	compare: compareEntry,
 	ruler: rulerEntry,
-	sub10: subtraction10Entry
+	sub10: subtraction10Entry,
+	to20: to20Entry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
