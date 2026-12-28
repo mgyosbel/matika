@@ -38,7 +38,10 @@ export const CLOCK_MISTAKES = [
 	'clock:hour-hand',
 	'clock:menos-as-y',
 	'clock:hour-past-half',
-	'clock:number-as-minutes'
+	'clock:number-as-minutes',
+	// Split from `clock:hour-past-half` by direction; that id no longer fires but stays for old Attempts.
+	'clock:hour-past-half-next',
+	'clock:hour-past-half-prev'
 ] as const;
 export type ClockMistake = (typeof CLOCK_MISTAKES)[number];
 
@@ -95,6 +98,9 @@ export function timeOf({ hour, minute }: Hands): ClockTime {
 	return { h: wrapHour(Math.round((norm(hour) - m / 2) / 30)), m };
 }
 
+/** The number the long hand points at, 1–12. */
+export const numberAt = (m: number) => (m === 0 ? 12 : m / 5);
+
 /** Setting a clock: the long hand on number `minuteAt`, the hour hand on `hour` moved on by those minutes. */
 export const setHands = (hour: number, minuteAt: number): Hands => handsOf({ h: wrapHour(hour), m: (minuteAt % 12) * 5 });
 
@@ -121,15 +127,14 @@ export function diagnoseClock(p: ClockProblem, answer: Hands): ClockMistake {
 	return 'clock:hour-hand';
 }
 
-/** The number the long hand points at, 1–12. */
-const numberAt = (m: number) => (m === 0 ? 12 : m / 5);
 
 /** M4's mistakes, checked after M3's swapped hands and menos cuarto hour. */
 function diagnoseFives({ h, m }: ClockTime, t: ClockTime): ClockMistake | null {
 	if (m > 30 && t.h === nextHour(h) && t.m === 60 - m) return 'clock:menos-as-y';
 	if (m > 0 && m < 30 && t.h === prevHour(h) && t.m === 60 - m) return 'clock:menos-as-y';
 	if (t.h === h && t.m === numberAt(m) && t.m !== m) return 'clock:number-as-minutes';
-	if (m > 30 && t.m === m && (t.h === nextHour(h) || t.h === prevHour(h))) return 'clock:hour-past-half';
+	if (m > 30 && t.m === m && t.h === nextHour(h)) return 'clock:hour-past-half-next';
+	if (m > 30 && t.m === m && t.h === prevHour(h)) return 'clock:hour-past-half-prev';
 	if (m > 0 && m <= 30 && t.m === m && t.h === nextHour(h)) return 'clock:hour-next';
 	return null;
 }
@@ -139,14 +144,11 @@ function wrongFives(time: ClockTime): ClockTime[] {
 	const { h, m } = time;
 	const asMinutes = { h, m: numberAt(m) };
 	const swapped = swappedTime(time);
-	const list =
-		m === 0
-			? [asMinutes, swapped, { h: prevHour(h), m: 0 }, { h: nextHour(h), m: 0 }]
-			: m > 30
-				? [{ h: nextHour(h), m: 60 - m }, { h: nextHour(h), m }, asMinutes, swapped]
-				: m === 30
-					? [{ h: nextHour(h), m }, asMinutes, swapped]
-					: [{ h: prevHour(h), m: 60 - m }, asMinutes, { h: nextHour(h), m }, swapped];
+	let list: ClockTime[];
+	if (m === 0) list = [asMinutes, swapped, { h: prevHour(h), m: 0 }, { h: nextHour(h), m: 0 }];
+	else if (m > 30) list = [{ h: nextHour(h), m: 60 - m }, { h: nextHour(h), m }, asMinutes, swapped];
+	else if (m === 30) list = [{ h: nextHour(h), m }, asMinutes, swapped];
+	else list = [{ h: prevHour(h), m: 60 - m }, asMinutes, { h: nextHour(h), m }, swapped];
 	return list.filter((t) => !eq(t, time));
 }
 
