@@ -10,9 +10,10 @@ import { s7b } from './s7b';
 import { g2 } from './g2';
 import { p1 } from './p1';
 import { e1 } from './e1';
+import { m1 } from './m1';
 
 export type { BuiltUnit } from './unit';
 
-export const BUILT: Record<string, BuiltUnit> = { n1, n2, n4, n5, s1, s6, s7a, s7b, g2, p1, e1 };
+export const BUILT: Record<string, BuiltUnit> = { n1, n2, n4, n5, s1, s6, s7a, s7b, g2, p1, e1, m1 };
 
 export const BUILT_IDS = new Set(Object.keys(BUILT));
