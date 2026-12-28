@@ -90,6 +90,10 @@ _Avoid_: Double borrow, borrowing across zero
 The numbers 1 to 100 in ten rows of ten, so each row is a ten. Used to find, complete and count numbers.
 _Avoid_: Number grid, 100 square
 
+**Tally table** (UI: tabla de palotes):
+One row per category (a picture and its name), with a tally mark (palote) for each object counted. Marks go in groups of 5: four upright and the fifth crossing them. In code, what a table records (fruit, farm animals, weather) is a Survey, never a Topic.
+_Avoid_: Frequency table, chart
+
 **Skip counting** (UI: contar de 2 en 2, de 5 en 5, de 10 en 10):
 Counting by adding the same step each time (2, 4, 6…). A series may start on any number, even an odd one (1, 3, 5…).
 _Avoid_: Jumping, sequences
