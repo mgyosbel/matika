@@ -158,6 +158,14 @@ _Avoid_: Measurement game, size activity
 An everyday thing used to measure a length by laying copies end to end, without gaps or overlaps, and counting them. In code it is `MeasuringUnit`, never "unit" alone, which means a Unit of the curriculum. Smaller measuring units need more copies.
 _Avoid_: Unit (alone), measure
 
+**Ruler** (Activity `ruler`, UI: Longitud; la regla):
+The Activity for length in cm and m (M2): why palmos give different answers, reading a ruler, the metre as 100 cm, choosing cm or m, adding and comparing lengths. The ruler always starts at 0 and a length is read where the thing ends. Things start at 0 on the ruler, except on Steps flagged «¡Más difícil!», where the Learner counts from the start to the end.
+_Avoid_: Measuring tape, scale
+
+**Tira** (UI: tira de 10 cm):
+A 10 cm strip; ten of them make 1 m. Used to count to 100 cm by tens.
+_Avoid_: Bar, segment
+
 **Balanza** (UI: balanza):
 A two-pan balance: the pan that goes down holds the heavier thing. Weight is compared only with a balanza, never by how big a thing looks.
 _Avoid_: Scale, weighing machine

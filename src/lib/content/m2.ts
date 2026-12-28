@@ -79,8 +79,8 @@ export function unitM2(seed = Date.now()): Unit<LengthProblem, LengthDemo> {
 					explore('Lucía y Hugo miden la misma mesa con sus palmos. ¿Les saldrá lo mismo? Toca «Otro».', {
 						type: 'palmos',
 						thing: 'mesa',
-						size: 12,
-						widths: [3, 4]
+						size: 24,
+						widths: [4, 6]
 					}),
 					palmos(seed + 1, 'guided', 'more'),
 					palmos(seed + 2, 'guided', 'less'),
@@ -101,7 +101,7 @@ export function unitM2(seed = Date.now()): Unit<LengthProblem, LengthDemo> {
 				id: 'm2-l2',
 				title: 'Medir con la regla',
 				steps: [
-					explore('Cada centímetro es un espacio entre dos rayas. Cuenta los espacios, no las rayas. Toca «Otro».', {
+					explore('Un centímetro es el espacio entre dos rayas. Cuenta los espacios. Toca «Otro».', {
 						type: 'ruler',
 						thing: 'cinta',
 						length: 9

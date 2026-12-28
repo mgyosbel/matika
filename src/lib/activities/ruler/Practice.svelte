@@ -69,11 +69,11 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.75rem;
-		flex: 0 1 24rem;
+		flex: 0 1 19rem;
 		min-width: 0;
 	}
 	.compact .side {
-		flex-basis: 20rem;
+		flex-basis: 17rem;
 	}
 	.ask {
 		margin: 0;

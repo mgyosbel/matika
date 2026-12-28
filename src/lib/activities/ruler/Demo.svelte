@@ -26,7 +26,7 @@
 
 <div class="col">
 	{#if widget.type === 'palmos'}
-		<div class="card">
+		<div class="card narrow">
 			<Lengths
 				rows={palmosRows(widget.thing, widget.size, widget.widths, [Math.min(shown, counts[0]), Math.max(0, shown - counts[0])], true)}
 				width={widget.size * PALMO_SQUARE}
@@ -68,8 +68,11 @@
 		border: 2px solid var(--ink, #222);
 		box-sizing: border-box;
 	}
+	.card.narrow {
+		width: min(100%, 22rem);
+	}
 	.card.wide {
-		width: min(100%, 34rem);
+		width: min(100%, 28rem);
 	}
 	.count {
 		margin: 0;

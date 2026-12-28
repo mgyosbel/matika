@@ -37,7 +37,7 @@
 	const body = `M-12 0 L${width + 12} 0 L${width + 12} ${RH} L-12 ${RH} Z`;
 </script>
 
-<svg viewBox="-16 -6 {width + 32} {top + RH + 12}" role="img" aria-label={label}>
+<svg viewBox="-16 -6 {width + 48} {top + RH + 12}" role="img" aria-label={label}>
 	{#each things as th, r (r)}
 		<Parts parts={longThing(th.t, th.start * CM, r * ROW + (ROW - H) / 2, th.length * CM, H)} seed={r * 7 + 3} />
 	{/each}
@@ -52,9 +52,9 @@
 		{/each}
 		{#each ticks as i (i)}
 			<line x1={i * CM} y1="0" x2={i * CM} y2="18" class="tick" />
-			<text x={i * CM} y="38" text-anchor="middle" class={['num', { mark: marks.includes(i) }]}>{i}</text>
+			<text x={i * CM} y="40" text-anchor="middle" class={['num', { mark: marks.includes(i) }]}>{i}</text>
 		{/each}
-		<text x={width + 6} y="38" text-anchor="start" class="unit">cm</text>
+		<text x={width + 14} y="38" text-anchor="start" class="unit">cm</text>
 	</g>
 </svg>
 
@@ -71,16 +71,16 @@
 	}
 	.num {
 		font-family: var(--digits);
-		font-size: 15px;
+		font-size: 18px;
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}
 	.num.mark {
 		fill: #c0392b;
-		font-size: 19px;
+		font-size: 22px;
 	}
 	.unit {
-		font-size: 12px;
+		font-size: 14px;
 		fill: var(--ink, #222);
 	}
 	.end {

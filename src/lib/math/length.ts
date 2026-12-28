@@ -130,9 +130,9 @@ export function generatePalmos(seed: number, ask: 'more' | 'less'): Extract<Leng
 export function generateRead(seed: number, shifted = false, max = RULER_CM): Extract<LengthProblem, { type: 'read' }> {
 	const r = rng(seed);
 	const thing = pick(r, RULED);
-	if (!shifted) return { type: 'read', thing, start: 0, length: between(r, 2, max) };
+	if (!shifted) return { type: 'read', thing, start: 0, length: between(r, 4, max) };
 	const start = r() < 0.3 ? 1 : between(r, 2, 6);
-	return { type: 'read', thing, start, length: between(r, 2, Math.min(max, RULER_CM - start)) };
+	return { type: 'read', thing, start, length: between(r, 3, Math.min(max, RULER_CM - start)) };
 }
 
 export function generateDraw(seed: number): Extract<LengthProblem, { type: 'draw' }> {
@@ -154,7 +154,7 @@ export function generateCombine(seed: number, ask: 'sum' | 'diff'): Extract<Leng
 	const a = pick(r, RULED);
 	const b = pick(r, RULED.filter((t) => t !== a));
 	for (;;) {
-		const lengths: [number, number] = [between(r, 2, 12), between(r, 2, 12)];
+		const lengths: [number, number] = [between(r, 3, 12), between(r, 3, 12)];
 		if (Math.abs(lengths[0] - lengths[1]) >= 2 && lengths[0] + lengths[1] <= 20) return { type: 'combine', things: [a, b], lengths, ask };
 	}
 }

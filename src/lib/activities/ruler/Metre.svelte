@@ -10,11 +10,11 @@
 	const rect = (x: number) => `M${x} 0 L${x + W} 0 L${x + W} ${H} L${x} ${H} Z`;
 </script>
 
-<svg viewBox="-14 -26 {10 * W + 28} {H + 58}" role="img" aria-label="1 metro: {filled * 10} cm">
+<svg viewBox="-14 -30 {10 * W + 28} {H + 62}" role="img" aria-label="1 metro: {filled * 10} cm">
 	<line x1="0" y1="-14" x2={10 * W} y2="-14" class="m" />
 	<line x1="0" y1="-20" x2="0" y2="-8" class="m" />
 	<line x1={10 * W} y1="-20" x2={10 * W} y2="-8" class="m" />
-	<text x={5 * W} y="-18" text-anchor="middle" class="label">{cm ? '1 m = 100 cm' : '1 m'}</text>
+	<text x={5 * W} y="-20" text-anchor="middle" class="label">{cm ? '1 m = 100 cm' : '1 m'}</text>
 	{#each strips as i (i)}
 		{#if i < filled}
 			<Parts parts={[{ d: rect(i * W), fill: i % 2 ? '#7fb3f0' : '#f5c542' }]} seed={i * 5 + 1} width={1.6} />
@@ -42,7 +42,7 @@
 		stroke-width: 2;
 	}
 	.label {
-		font-size: 14px;
+		font-size: 18px;
 		fill: var(--ink, #222);
 	}
 	.empty {
@@ -53,18 +53,18 @@
 	}
 	.ten {
 		font-family: var(--digits);
-		font-size: 13px;
+		font-size: 16px;
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}
 	.num {
 		font-family: var(--digits);
-		font-size: 13px;
+		font-size: 15px;
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}
 	.num.on {
 		fill: #c0392b;
-		font-size: 16px;
+		font-size: 19px;
 	}
 </style>
