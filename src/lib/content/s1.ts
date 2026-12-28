@@ -109,7 +109,7 @@ export function unitS1(seed = Date.now()): Unit<AddProblem, AddDemo> {
 				id: 's1-l4',
 				title: 'Los signos + y =',
 				steps: [
-					explore('El signo + significa juntar, y el signo = dice cuánto sale. 3 + 5 = 8 se lee «tres más cinco igual a ocho».', {
+					explore('El signo + significa juntar, y el signo = significa «igual a»: lo de un lado vale lo mismo que lo del otro. 3 + 5 = 8 se lee «tres más cinco igual a ocho».', {
 						type: 'frame',
 						a: 3,
 						b: 5

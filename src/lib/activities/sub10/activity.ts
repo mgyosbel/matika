@@ -56,8 +56,11 @@ function hintFor(p: SubProblem, mistake: SubMistake, support: Support): string {
 			if (p.type === 'take')
 				return support === 'paper' ? `Dibuja ${a}, tacha ${b} y cuenta los que quedan.` : 'Cuenta solo los que no están tachados.';
 			if (p.type === 'missing') return `Cuenta desde ${b} hasta ${a}: ¿cuántos saltos das?`;
-			if (p.type === 'family') return `La suma tiene los mismos tres números. Si a ${a} le quitas ${b}, ¿cuánto queda?`;
-			if (p.type === 'compare') return `Empareja uno a uno: ${a} arriba y ${b} abajo. ¿Cuántos de arriba se quedan sin pareja?`;
+			if (p.type === 'family') return `Piensa en la suma: ¿qué número más ${b} da ${a}? Ese número es lo que queda al quitar ${b} a ${a}.`;
+			if (p.type === 'compare')
+				return support === 'guided'
+					? `Empareja uno a uno: ${a} arriba y ${b} abajo. ¿Cuántos de arriba se quedan sin pareja?`
+					: `¿Cuánto le falta al ${b} para llegar a ${a}? Esa es la diferencia.`;
 			return `Empieza en ${a} y cuenta ${b} hacia atrás.`;
 	}
 }

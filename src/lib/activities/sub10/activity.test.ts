@@ -54,6 +54,27 @@ describe('sub10 Activity', () => {
 				}
 	});
 
+	it('only mentions the stacked frames on guided comparing Steps', () => {
+		const p: SubProblem = { type: 'compare', a: 7, b: 3, story: 0 };
+		expect(subtraction10.hint(p, 'sub10:unknown', 'guided')).toMatch(/arriba/);
+		for (const s of ['independent', 'paper'] as const) expect(subtraction10.hint(p, 'sub10:unknown', s)).not.toMatch(/arriba|abajo/);
+	});
+
+	it('gives a fact-family hint that holds at every support level', () => {
+		const p: SubProblem = { type: 'family', a: 8, b: 5 };
+		for (const s of ['guided', 'independent', 'paper'] as const) {
+			const h = subtraction10.hint(p, 'sub10:unknown', s);
+			expect(h).toContain('más 5 da 8');
+			expect(h).not.toMatch(/Mira|arriba/);
+		}
+	});
+
+	it('hints at what is left when a word problem is answered with the number taken away', () => {
+		const p: SubProblem = { type: 'story', a: 9, b: 2, story: 0 };
+		expect(at(p, 2)).toMatchObject({ kind: 'hint', mistake: 'sub10:swapped' });
+		expect(hintOf(p, 2)).toBe('2 es lo que se quita. La pregunta es cuántos quedan.');
+	});
+
 	it('explains the answer after two wrong tries', () => {
 		expect(at({ type: 'back', a: 8, b: 3 }, 1, 2)).toEqual({ kind: 'worked', text: expect.stringContaining('7, 6, 5') });
 		expect(subtraction10.worked({ type: 'missing', a: 8, b: 5 })).toContain('5 + 3 = 8');

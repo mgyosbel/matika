@@ -116,7 +116,7 @@ export function unitS2(seed = Date.now()): Unit<SubProblem, SubDemo> {
 				title: 'Los signos − y =',
 				steps: [
 					explore(
-						'El signo − significa quitar, y el signo = dice cuánto queda. 9 − 4 = 5 se lee «nueve menos cuatro igual a cinco». Quita 4 canicas.',
+						'El signo − significa quitar, y el signo = significa «igual a»: lo de un lado vale lo mismo que lo del otro. 9 − 4 = 5 se lee «nueve menos cuatro igual a cinco». Quita 4 canicas.',
 						{ type: 'take', a: 9, b: 4 }
 					),
 					diff(30, 'guided'),

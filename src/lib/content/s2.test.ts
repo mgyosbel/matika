@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { subtraction10 } from '$lib/activities/sub10/activity';
 import { answerOf } from '$lib/math/subtraction10';
+import { unitS1 } from './s1';
 import { checkInS2, CHECK_IN_SIZE, unitS2 } from './s2';
 
 describe('unitS2', () => {
@@ -52,6 +53,16 @@ describe('unitS2', () => {
 	it('names the right numbers in guided what-is-missing Steps', () => {
 		for (const s of practice)
 			if (s.problem.type === 'missing' && s.support === 'guided') expect(s.text).toContain(`al ${s.problem.b} para llegar a ${s.problem.a}`);
+	});
+});
+
+describe('the = sign', () => {
+	it('is taught as «igual a», never as where the answer goes, in S1 and S2', () => {
+		const texts = [unitS1(1), unitS2(1)].flatMap((u) => u.lessons.flatMap((l) => l.steps.map((s) => s.text)));
+		const equals = texts.filter((t) => t.includes('signo ='));
+		expect(equals).toHaveLength(2);
+		for (const t of equals) expect(t).toContain('significa «igual a»');
+		for (const t of texts) expect(t).not.toMatch(/=\s*(dice|da) cuánto|después del =/);
 	});
 });
 
