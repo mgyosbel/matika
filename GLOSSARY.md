@@ -213,6 +213,10 @@ _Avoid_: Quebrada (in code), zigzag
 Parallel lines never meet, however far they are extended: they stay the same distance apart. Perpendicular lines meet making a square corner (marked with a small square), whatever way they are turned; being upright is not what makes them perpendicular. In G4, secant means meeting, or meeting once extended, without a square corner, so a pair is exactly one of the three. Short segments that would meet if extended are not parallel. Sides are masculine (lados paralelos), lines feminine (rectas paralelas).
 _Avoid_: Vertical (for perpendicular), cruzadas
 
+**Square name** (Activity `grid`, UI: casilla B3; columna, fila; pista):
+The Activity for G10. A square of a 5 × 5 grid is named letter then number, «B3»: the letter names the column, counted from the left (A–E), and the number names the row, counted from the bottom (1–5), like x then y (ADR 0001). A move (pista) says how many squares and which way, «2 casillas a la derecha»; the starting square never counts. G10 uses square names only, not number pairs.
+_Avoid_: Coordinate pair, (x, y) (until a Unit adds pairs)
+
 **Odd one out** (UI: ¿Cuál es distinta? / ¿Cuál es distinto? for Solids):
 Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
 _Avoid_: Intruder

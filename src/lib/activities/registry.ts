@@ -4,6 +4,7 @@ import { additionEntry } from './addition';
 import { anglesEntry } from './angles';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
+import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
 import { compareEntry } from './compare';
@@ -12,6 +13,7 @@ import { dataEntry } from './data';
 import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
+import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
 import { moneyEntry } from './money';
 import { massEntry } from './mass';
@@ -25,6 +27,7 @@ import { problemsEntry } from './problems';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
+import { perimeterEntry } from './perimeter';
 import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
@@ -47,6 +50,9 @@ export const ACTIVITIES = {
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
 	polygons: polygonsEntry,
+	circle: circleEntry,
+	grid: gridEntry,
+	perimeter: perimeterEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
