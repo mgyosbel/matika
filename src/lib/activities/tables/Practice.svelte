@@ -35,8 +35,8 @@
 		{#if reveal}<p class="verdict">{verdictOf(p)}</p>{/if}
 	</div>
 
-	{#if p.type === 'product' || p.type === 'missing'}
-		<NumberEntry {note} text={entryText(p)} maxLength={p.type === 'product' ? 3 : 2} bind:answer {locked} />
+	{#if p.type === 'product' || p.type === 'missing' || p.type === 'strategy'}
+		<NumberEntry {note} text={entryText(p)} maxLength={p.type === 'missing' ? 2 : 3} bind:answer {locked} />
 	{:else}
 		<div class="choice">
 			{#if note}<p class="note">{note}</p>{/if}
