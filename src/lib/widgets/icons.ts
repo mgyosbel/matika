@@ -1,7 +1,8 @@
 /**
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
- * sit next to their name. Data Widgets (tally tables, E1) use them; pictograms can reuse them.
+ * sit next to their name. Data Widgets (tally tables, E1) and the
+ * balanza and containers of Medida (M1) use them; pictograms can reuse them.
  */
 
 export const ICON_IDS = [
@@ -16,7 +17,17 @@ export const ICON_IDS = [
 	'sol',
 	'nube',
 	'lluvia',
-	'viento'
+	'viento',
+	'globo',
+	'pelota',
+	'lapiz',
+	'goma',
+	'estuche',
+	'botella',
+	'mochila',
+	'vaso',
+	'jarra',
+	'cubo'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -107,5 +118,55 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M30 64 L24 80 M50 64 L44 84 M70 64 L64 80' },
 		{ d: `${dot(24, 92, 3)} ${dot(44, 96, 3)} ${dot(64, 92, 3)}`, fill: '#1f5fd6', solid: true }
 	],
-	viento: [{ d: 'M8 34 L60 34 C74 34 74 14 60 16 C54 18 54 24 56 26 M8 52 L78 52 C94 52 92 76 78 74 C72 72 70 66 72 64 M8 70 L42 70' }]
+	viento: [{ d: 'M8 34 L60 34 C74 34 74 14 60 16 C54 18 54 24 56 26 M8 52 L78 52 C94 52 92 76 78 74 C72 72 70 66 72 64 M8 70 L42 70' }],
+	globo: [
+		{ d: oval(50, 38, 28, 34), fill: '#d62828' },
+		{ d: 'M46 72 L54 72 L50 78 Z', fill: '#d62828', solid: true },
+		{ d: 'M50 78 C42 86 58 90 50 98' }
+	],
+	pelota: [
+		{ d: oval(50, 50, 42, 42), fill: '#fff' },
+		{ d: 'M50 8 C30 28 30 72 50 92 C38 72 38 28 50 8 Z', fill: '#1f5fd6' },
+		{ d: 'M50 8 C70 28 70 72 50 92 C62 72 62 28 50 8 Z', fill: '#f5b301' }
+	],
+	lapiz: [
+		{ d: 'M24 70 L70 24 L82 36 L36 82 Z', fill: '#f5c542' },
+		{ d: 'M24 70 L12 94 L36 82 Z', fill: '#e8c39e' },
+		{ d: 'M15 88 L12 94 L18 91 Z', fill: INK, solid: true },
+		{ d: 'M70 24 L78 16 L90 28 L82 36 Z', fill: '#f4a6b8' }
+	],
+	goma: [
+		{ d: 'M14 40 L54 40 L54 72 L14 72 Z', fill: '#f4a6b8' },
+		{ d: 'M54 40 L86 40 L86 72 L54 72 Z', fill: '#1f5fd6' }
+	],
+	estuche: [
+		{ d: 'M10 40 C10 28 90 28 90 40 L90 74 C90 86 10 86 10 74 Z', fill: '#7fb3f0' },
+		{ d: 'M14 44 C40 38 60 38 86 44' },
+		{ d: dot(70, 50, 4), fill: INK, solid: true }
+	],
+	botella: [
+		{ d: 'M38 4 L62 4 L62 14 L38 14 Z', fill: '#1f5fd6', solid: true },
+		{ d: 'M42 14 L58 14 L58 22 C58 28 68 30 68 40 L68 90 C68 98 32 98 32 90 L32 40 C32 30 42 28 42 22 Z', fill: '#bfe3f5' },
+		{ d: 'M32 54 L68 54 L68 72 L32 72 Z', fill: '#fff' }
+	],
+	mochila: [
+		{ d: 'M38 20 C38 4 62 4 62 20' },
+		{ d: 'M20 32 C20 16 80 16 80 32 L80 88 C80 96 20 96 20 88 Z', fill: '#2e9e48' },
+		{ d: 'M30 58 L70 58 L70 86 L30 86 Z', fill: '#f5b301' },
+		{ d: 'M30 66 L70 66' }
+	],
+	vaso: [
+		{ d: 'M26 14 L74 14 L66 92 L34 92 Z', fill: '#fff' },
+		{ d: 'M29 40 L71 40 L66 92 L34 92 Z', fill: '#7fb3f0' }
+	],
+	jarra: [
+		{ d: 'M72 38 C94 38 94 76 72 78' },
+		{ d: 'M18 24 L74 24 L74 92 L26 92 L26 34 Z', fill: '#fff' },
+		{ d: 'M26 48 L74 48 L74 92 L26 92 Z', fill: '#7fb3f0' }
+	],
+	cubo: [
+		{ d: 'M8 46 C8 8 92 8 92 46' },
+		{ d: 'M6 46 L94 46 L82 94 L18 94 Z', fill: '#f5c542' },
+		{ d: 'M6 46 C30 54 70 54 94 46' }
+	]
 };
