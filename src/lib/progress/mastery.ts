@@ -2,21 +2,36 @@ import { unitStatus } from './progress';
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** A Reto opens this long after the Unit's last Lesson is Completed, or after a failed Reto. */
+/** A Check-in opens this long after the Unit's last Lesson is Completed, or after a failed Check-in. */
 export const CHECK_IN_DELAY_MS = DAY;
-/** A Mastered Unit asks to be re-confirmed with another Reto this long after passing. */
+/** A Mastered Unit asks to be re-confirmed with another Check-in this long after passing. */
 export const RECONFIRM_AFTER_MS = 7 * DAY;
 /** How long a due re-confirmation can wait before the Unit fades to Needs review. */
 export const REVIEW_GRACE_MS = 7 * DAY;
+/** The only place the default Pass mark lives. */
 export const DEFAULT_PASS_MARK = 0.8;
+export const MIN_PASS_MARK = 0.5;
+export const MAX_PASS_MARK = 1;
+
+export const isValidPassMark = (v: unknown): v is number =>
+	typeof v === 'number' && v >= MIN_PASS_MARK && v <= MAX_PASS_MARK;
+
+/** A stored Pass mark brought into range; missing or non-numeric values get the default. */
+export function passMarkOf(v: unknown): number {
+	if (typeof v !== 'number' || Number.isNaN(v)) return DEFAULT_PASS_MARK;
+	return Math.min(MAX_PASS_MARK, Math.max(MIN_PASS_MARK, v));
+}
 
 /** The result of one Unit Check-in (Reto). */
 export type CheckIn = { learnerId: string; unitId: string; at: number; correct: number; total: number; passed: boolean };
 
+/** Earned when a Learner first passes a Unit Check-in; one per Learner and Unit. */
+export type Sticker = { learnerId: string; unitId: string; at: number };
+
 export type MasteryStatus = 'not-started' | 'in-progress' | 'completed' | 'mastered' | 'needs-review';
 
-/** `retoAt`: when the scheduled Reto opens (null if none is scheduled). Test-out is always allowed. */
-export type UnitMastery = { status: MasteryStatus; retoReady: boolean; retoAt: number | null };
+/** `checkInAt`: when the scheduled Check-in opens (null if none is scheduled). Test-out is always allowed. */
+export type UnitMastery = { status: MasteryStatus; checkInReady: boolean; checkInAt: number | null };
 
 export const passes = (correct: number, total: number, passMark: number) => total > 0 && correct / total >= passMark;
 
@@ -27,7 +42,7 @@ export function unitMastery(unit: UnitLike, completions: Done[], checkIns: Check
 	const mine = checkIns.filter((c) => c.unitId === unit.id).sort((a, b) => a.at - b.at);
 	const last = mine.at(-1);
 	const everPassed = mine.some((c) => c.passed);
-	const at = (retoAt: number | null) => ({ retoAt, retoReady: retoAt !== null && now >= retoAt });
+	const at = (checkInAt: number | null) => ({ checkInAt, checkInReady: checkInAt !== null && now >= checkInAt });
 
 	if (last?.passed) {
 		const due = last.at + RECONFIRM_AFTER_MS;
@@ -37,7 +52,7 @@ export function unitMastery(unit: UnitLike, completions: Done[], checkIns: Check
 	if (last && everPassed) return { status: 'needs-review', ...at(last.at + CHECK_IN_DELAY_MS) };
 
 	const status = unitStatus(unit, completions, [], now);
-	if (status !== 'completed') return { status, retoReady: false, retoAt: null };
+	if (status !== 'completed') return { status, checkInReady: false, checkInAt: null };
 	const completedAt = Math.max(
 		...unit.lessons.map((l) => Math.min(...completions.filter((c) => c.unitId === unit.id && c.lessonId === l.id).map((c) => c.at)))
 	);
@@ -45,16 +60,16 @@ export function unitMastery(unit: UnitLike, completions: Done[], checkIns: Check
 	return { status, ...at(opens) };
 }
 
-export type ContinueTarget = { kind: 'reto'; unitId: string } | { kind: 'lesson'; unitId: string; lessonId: string } | null;
+export type ContinueTarget = { kind: 'check-in'; unitId: string } | { kind: 'lesson'; unitId: string; lessonId: string } | null;
 
-/** What Home's "Continue" opens: a ready Reto first, then the next Lesson along the path. */
+/** What Home's "Continue" opens: a ready Check-in first, then the next Lesson along the path. */
 export function continueTarget(
 	units: UnitLike[],
 	mastery: Record<string, UnitMastery>,
 	completions: { unitId: string; lessonId: string }[]
 ): ContinueTarget {
-	const ready = units.find((u) => mastery[u.id]?.retoReady);
-	if (ready) return { kind: 'reto', unitId: ready.id };
+	const ready = units.find((u) => mastery[u.id]?.checkInReady);
+	if (ready) return { kind: 'check-in', unitId: ready.id };
 	for (const u of units) {
 		const s = mastery[u.id]?.status;
 		if (s === 'mastered' || s === 'needs-review') continue;

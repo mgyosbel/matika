@@ -157,8 +157,8 @@
 			{current.avatar} {current.name}
 		</button>
 		{#if next}
-			<a class="continue btn primary" href={next.kind === 'reto' ? `${base}/learn/${next.unitId}/reto` : `${base}/learn/${next.unitId}`}>
-				{next.kind === 'reto' ? '▶ Seguir: ¡Reto!' : '▶ Seguir'}
+			<a class="continue btn primary" href={next.kind === 'check-in' ? `${base}/learn/${next.unitId}/reto` : `${base}/learn/${next.unitId}`}>
+				{next.kind === 'check-in' ? '▶ Seguir: ¡Reto!' : '▶ Seguir'}
 			</a>
 		{/if}
 		<h2>Tema: Suma y resta</h2>
@@ -170,7 +170,7 @@
 						{#if u.id === 's6' && s6 && STATUS[s6.status]}<span aria-label={STATUS_LABEL[s6.status]}>{STATUS[s6.status]}</span>{/if}
 					</a>
 					{#if u.id === 's6' && s6}
-						{#if s6.retoReady}
+						{#if s6.checkInReady}
 							<a class="reto btn" href="{base}/learn/s6/reto">¡Reto!</a>
 						{:else if s6.status !== 'mastered'}
 							<a class="reto btn" href="{base}/learn/s6/reto">Pruébalo</a>

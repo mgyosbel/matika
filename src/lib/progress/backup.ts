@@ -1,8 +1,9 @@
 import { DIAGNOSED_MISTAKES } from '$lib/engine/types';
-import { DEFAULT_PASS_MARK, type CheckIn } from './mastery';
+import { DEFAULT_PASS_MARK, isValidPassMark, type CheckIn, type Sticker } from './mastery';
+import { stickerKey, stickersFrom } from './store';
 import type { Attempt, Bookmark, Learner, LessonCompletion } from './progress';
 
-export const BACKUP_VERSION = 2;
+export const BACKUP_VERSION = 3;
 
 /** Everything stored on the device; the payload of a Backup file. */
 export type ProgressData = {
@@ -11,6 +12,7 @@ export type ProgressData = {
 	completions: LessonCompletion[];
 	bookmarks: Bookmark[];
 	checkIns: CheckIn[];
+	stickers: Sticker[];
 };
 
 export type BackupError = 'not-json' | 'not-matika' | 'unsupported-version' | 'invalid';
@@ -38,7 +40,8 @@ const SHAPES: { [K in keyof ProgressData]: ShapeOf<ProgressData[K][number]> } = 
 	},
 	completions: { learnerId: 'string', unitId: 'string', lessonId: 'string', at: 'number' },
 	bookmarks: { learnerId: 'string', unitId: 'string', lessonId: 'string', step: 'number', seed: 'number', savedAt: 'number' },
-	checkIns: { learnerId: 'string', unitId: 'string', at: 'number', correct: 'number', total: 'number', passed: 'boolean' }
+	checkIns: { learnerId: 'string', unitId: 'string', at: 'number', correct: 'number', total: 'number', passed: 'boolean' },
+	stickers: { learnerId: 'string', unitId: 'string', at: 'number' }
 };
 
 /** Brings an older Backup up to the current format; each step upgrades one version. */
@@ -51,7 +54,9 @@ const MIGRATIONS: Record<number, (r: Record<string, unknown>) => Record<string, 
 			? r.learners.map((l) => (typeof l === 'object' && l !== null ? { passMark: DEFAULT_PASS_MARK, ...l } : l))
 			: r.learners,
 		checkIns: []
-	})
+	}),
+	// v2 → v3: Stickers are saved; earlier passes earn theirs.
+	2: (r) => ({ ...r, version: 3, stickers: Array.isArray(r.checkIns) ? stickersFrom(r.checkIns.filter((c) => pick(c, SHAPES.checkIns)) as CheckIn[]) : r.stickers })
 };
 
 const isKind = (v: unknown, kind: Kind) =>
@@ -90,7 +95,11 @@ export function parseBackup(text: string): { ok: true; data: ProgressData } | { 
 	}
 	const result = data as unknown as ProgressData;
 	const ids = new Set(result.learners.map((l) => l.id));
-	const orphan = [...result.attempts, ...result.completions, ...result.bookmarks, ...result.checkIns].some((x) => !ids.has(x.learnerId));
-	if (orphan || ids.size !== result.learners.length) return { ok: false, error: 'invalid' };
+	const orphan = [...result.attempts, ...result.completions, ...result.bookmarks, ...result.checkIns, ...result.stickers].some(
+		(x) => !ids.has(x.learnerId)
+	);
+	const badPassMark = result.learners.some((l) => !isValidPassMark(l.passMark));
+	const duplicateSticker = new Set(result.stickers.map(stickerKey)).size !== result.stickers.length;
+	if (orphan || badPassMark || duplicateSticker || ids.size !== result.learners.length) return { ok: false, error: 'invalid' };
 	return { ok: true, data: result };
 }
