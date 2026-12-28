@@ -96,7 +96,8 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.5rem;
-		flex: 1 1 16rem;
+		/* The picture takes the spare width first, so the children to tap keep their size. */
+		flex: 3 1 16rem;
 		min-width: 0;
 		max-width: 34rem;
 	}

@@ -119,21 +119,28 @@
 		min-height: 44px;
 		padding: 0.2rem;
 	}
+	/* Up to 5 children stay in one row: each shrinks to a 44 px tap target before the row would wrap. */
+	.holders.share {
+		flex-wrap: nowrap;
+		justify-content: safe center;
+		gap: 0.25rem;
+	}
 	.share .holder {
-		flex: 0 1 clamp(48px, 17cqi, 8rem);
+		flex: 0 1 8rem;
+		min-width: 44px;
 	}
 	.group .holder {
-		flex: 0 1 clamp(44px, 13cqi, 6rem);
+		flex: 0 1 clamp(44px, 18cqi, 8rem);
 	}
 	.holder svg {
 		width: 100%;
 		max-height: 30cqb;
 	}
 	.group .holder svg {
-		max-height: 14cqb;
+		max-height: 18cqb;
 	}
 	button.holder {
-		padding: 0.3rem;
+		padding: 0.2rem;
 	}
 	button.holder:disabled {
 		opacity: 1;
