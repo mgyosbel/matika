@@ -4,6 +4,8 @@ import {
 	COMPARE_STORIES,
 	diagnoseSub,
 	generateBack,
+	generateCross,
+	crossTen,
 	generateCompare,
 	generateDiff,
 	generateFamily,
@@ -91,5 +93,50 @@ describe('stories', () => {
 			for (const b of [1, 2]) expect(storyText({ type: 'story', a: 4, b, story: s })).not.toMatch(/\b1 \w+s\b/);
 		for (let s = 0; s < COMPARE_STORIES.length; s++)
 			expect(storyText({ type: 'compare', a: 4, b: 1, story: s })).not.toMatch(/\b1 \w+s\b/);
+	});
+});
+
+describe('to 20 (S3)', () => {
+	it('counts back within 20 when given a bigger max, and stays within 10 by default', () => {
+		for (const s of SEEDS) {
+			const p = generateBack(s, 20);
+			expect(p.a).toBeLessThanOrEqual(20);
+			expect(answerOf(p)).toBeGreaterThanOrEqual(1);
+			expect(generateBack(s)).toEqual(generateBack(s, 10));
+		}
+		expect(SEEDS.some((s) => generateBack(s, 20).a > 10)).toBe(true);
+	});
+
+	it('crosses back through ten: a teen number minus a one-digit number, landing below 10', () => {
+		for (const s of SEEDS) {
+			const p = generateCross(s);
+			expect(p.a).toBeGreaterThanOrEqual(11);
+			expect(p.a).toBeLessThanOrEqual(18);
+			expect(p.b).toBeLessThanOrEqual(9);
+			expect(p.b).toBeGreaterThan(p.a - 10);
+			expect(answerOf(p)).toBeGreaterThanOrEqual(1);
+			expect(answerOf(p)).toBeLessThanOrEqual(9);
+		}
+	});
+
+	it('goes down to 10 first, then takes the rest', () => {
+		expect(crossTen({ type: 'cross', a: 13, b: 5 })).toEqual({ down: 3, rest: 2 });
+	});
+
+	it('diagnoses ignoring the ten, the wrong split, off by one and adding', () => {
+		const p: SubProblem = { type: 'cross', a: 13, b: 5 };
+		expect(diagnoseSub(p, 2)).toBe('sub10:ignored-ten');
+		expect(diagnoseSub(p, 18)).toBe('sub10:added');
+		expect(diagnoseSub(p, 5)).toBe('sub10:wrong-split');
+		expect(diagnoseSub(p, 7)).toBe('sub10:off-by-one');
+		expect(diagnoseSub(p, 9)).toBe('sub10:off-by-one');
+		expect(diagnoseSub(p, 1)).toBe('sub10:unknown');
+	});
+
+	it('keeps fact families and word problems within 20 with a bigger max', () => {
+		for (const s of SEEDS) {
+			expect(generateFamily(s, 20).a).toBeLessThanOrEqual(20);
+			expect(generateStory(s, 20).a).toBeLessThanOrEqual(20);
+		}
 	});
 });

@@ -8,6 +8,10 @@ import {
 	generateJoin,
 	generateStory,
 	generateSum,
+	generateTeenSum,
+	generateMakeTen,
+	generateDouble,
+	makeTen,
 	STORIES,
 	storyText,
 	type AddProblem
@@ -133,5 +137,76 @@ describe('storyText', () => {
 			expect(t).not.toMatch(/€|euro|céntimo/);
 		}
 		expect(storyText({ type: 'story', a: 1, b: 1, story: 0 })).not.toMatch(/\b1 \w+s\b/);
+	});
+});
+
+describe('to 20 (S3)', () => {
+	it('counts on within 20 when given a bigger max, and stays within 10 by default', () => {
+		for (const s of seeds) {
+			const p = generateCountOn(s, undefined, 20);
+			expect(answerOf(p)).toBeLessThanOrEqual(20);
+			expect(generateCountOn(s)).toEqual(generateCountOn(s, undefined, 10));
+		}
+		expect(seeds.some((s) => answerOf(generateCountOn(s, undefined, 20)) > 10)).toBe(true);
+	});
+
+	it('adds to a teen number without crossing the ten', () => {
+		for (const s of seeds) {
+			const p = generateTeenSum(s);
+			const [big, small] = addends(p);
+			expect(big).toBeGreaterThanOrEqual(10);
+			expect(small).toBeGreaterThanOrEqual(1);
+			expect((big % 10) + small).toBeLessThanOrEqual(9);
+		}
+	});
+
+	it('makes ten: a one-digit sum that crosses the ten, never a double, either way round', () => {
+		const ps = seeds.map(generateMakeTen);
+		for (const p of ps) {
+			expect(p.a).toBeLessThanOrEqual(9);
+			expect(p.b).toBeLessThanOrEqual(9);
+			expect(p.a).not.toBe(p.b);
+			expect(answerOf(p)).toBeGreaterThanOrEqual(11);
+			expect(answerOf(p)).toBeLessThanOrEqual(18);
+		}
+		expect(ps.some((p) => p.a < p.b)).toBe(true);
+		expect(ps.some((p) => p.a > p.b)).toBe(true);
+	});
+
+	it('splits the smaller addend to complete the ten from the bigger', () => {
+		expect(makeTen({ type: 'make-ten', a: 8, b: 5 })).toEqual({ big: 8, small: 5, need: 2, rest: 3 });
+		expect(makeTen({ type: 'make-ten', a: 5, b: 8 })).toEqual({ big: 8, small: 5, need: 2, rest: 3 });
+	});
+
+	it('gives doubles and near-doubles up to 9 + 9 / 9 + 10', () => {
+		const ps = seeds.map((s) => generateDouble(s, s % 2 === 0));
+		for (const p of ps) {
+			expect(Math.abs(p.a - p.b)).toBe(p.near ? 1 : 0);
+			expect(Math.min(p.a, p.b)).toBeGreaterThanOrEqual(2);
+			expect(answerOf(p)).toBeLessThanOrEqual(19);
+		}
+		expect(ps.some((p) => p.near && p.a > p.b)).toBe(true);
+		expect(ps.some((p) => p.near && p.a < p.b)).toBe(true);
+	});
+
+	it('diagnoses ignoring the ten, the wrong split, off by one and mixed-up doubles', () => {
+		const p: AddProblem = { type: 'make-ten', a: 8, b: 5 };
+		expect(diagnoseAdd(p, 3)).toBe('add:ignored-ten');
+		expect(diagnoseAdd(p, 15)).toBe('add:wrong-split');
+		expect(diagnoseAdd(p, 18)).toBe('add:wrong-split');
+		expect(diagnoseAdd(p, 12)).toBe('add:off-by-one');
+		expect(diagnoseAdd(p, 14)).toBe('add:off-by-one');
+		expect(diagnoseAdd(p, 7)).toBe('add:unknown');
+		const near: AddProblem = { type: 'double', a: 6, b: 7, near: true };
+		expect(diagnoseAdd(near, 12)).toBe('add:double-mix');
+		expect(diagnoseAdd(near, 14)).toBe('add:double-mix');
+		expect(diagnoseAdd(near, 1)).toBe('add:subtracted');
+		const double: AddProblem = { type: 'double', a: 6, b: 6, near: false };
+		expect(diagnoseAdd(double, 6)).toBe('add:double-mix');
+		expect(diagnoseAdd(double, 11)).toBe('add:off-by-one');
+	});
+
+	it('keeps word problems within 20 with a bigger max', () => {
+		for (const s of seeds) expect(answerOf(generateStory(s, 20))).toBeLessThanOrEqual(20);
 	});
 });
