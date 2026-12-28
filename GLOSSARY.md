@@ -82,6 +82,18 @@ _Avoid_: Column colours, theme colours
 Regrouping where a column must first receive ten from its left before it can lend to its right, as across a zero (403 − 158: the 0 becomes 9).
 _Avoid_: Double borrow, borrowing across zero
 
+**Hundred chart** (UI: tabla del 100):
+The numbers 1 to 100 in ten rows of ten, so each row is a ten. Used to find, complete and count numbers.
+_Avoid_: Number grid, 100 square
+
+**Skip counting** (UI: contar de 2 en 2, de 5 en 5, de 10 en 10):
+Counting by adding the same step each time (2, 4, 6…). A series may start on any number, even an odd one (1, 3, 5…).
+_Avoid_: Jumping, sequences
+
+**Even / odd** (UI: par / impar):
+A number is even when its objects make pairs with none left over, and odd when one is left over. Even numbers end in 0, 2, 4, 6 or 8.
+_Avoid_: Pair number
+
 ## Progression
 
 **Prerequisite**:

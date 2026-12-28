@@ -57,14 +57,14 @@ export function unitN1(seed = Date.now()): Unit<CountProblem, CountDemo> {
 					count(seed + 1, 'guided', 15, 35),
 					count(seed + 2, 'guided', 30, 50),
 					count(seed + 3, 'independent', 20, 50),
-					count(seed + 4, 'independent', 40, 70),
+					count(seed + 4, 'independent', 40, 65),
 					step('¿Cuántas canicas hay? Fíjate bien al llegar a una caja nueva.', 'independent', {
 						type: 'objects',
 						count: 40,
 						thing: 'canica'
 					}),
-					count(seed + 5, 'independent', 60, 99),
-					count(seed + 6, 'independent', 50, 99)
+					count(seed + 5, 'independent', 55, 70),
+					count(seed + 6, 'independent', 50, 70)
 				]
 			},
 			{
@@ -76,7 +76,7 @@ export function unitN1(seed = Date.now()): Unit<CountProblem, CountDemo> {
 						{ type: 'chart' }
 					),
 					step('¿Qué número se ha escondido en la tabla?', 'guided', { type: 'chart', target: 27 }),
-					step('¿Qué número se ha escondido? Mira el final de la fila de arriba.', 'guided', generateChart(seed + 10, true)),
+					step('¿Qué número se ha escondido? Mira el número de su izquierda.', 'guided', generateChart(seed + 10, true)),
 					step('¿Qué número se ha escondido?', 'guided', generateChart(seed + 11)),
 					step('Mira la tabla: ¿qué número va justo después?', 'guided', { type: 'neighbour', n: 39, dir: 'after' }),
 					step('¿Qué número falta en esta fila?', 'independent', generateChart(seed + 12)),
@@ -101,7 +101,7 @@ export function unitN1(seed = Date.now()): Unit<CountProblem, CountDemo> {
 					skip(seed + 23, 'independent', 10),
 					skip(seed + 24, 'independent', 5),
 					skip(seed + 25, 'independent', 2),
-					skip(seed + 26, 'independent', 5),
+					step('Esta serie empieza en un número impar. ¿Qué número falta?', 'independent', generateSkip(seed + 26, 2, true)),
 					skip(seed + 27, 'paper', 2),
 					skip(seed + 28, 'paper', 5)
 				]

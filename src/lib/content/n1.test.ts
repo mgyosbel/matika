@@ -34,6 +34,14 @@ describe('unitN1', () => {
 		}
 	});
 
+	it('keeps loose objects to count to about 70', () => {
+		for (const s of practice) if (s.problem.type === 'objects') expect(s.problem.count).toBeLessThanOrEqual(70);
+	});
+
+	it('counts by 2 from an odd number at least once', () => {
+		expect(practice.some((s) => s.problem.type === 'skip' && s.problem.step === 2 && s.problem.start % 2 === 1)).toBe(true);
+	});
+
 	it('practises crossing a ten (39 → 40)', () => {
 		expect(practice.some((s) => s.problem.type !== 'objects' && crossesTen(s.problem))).toBe(true);
 	});
