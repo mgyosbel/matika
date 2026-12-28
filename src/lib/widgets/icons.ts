@@ -2,7 +2,7 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1; pictograms and bar charts, E2) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) the everyday solids of Cuerpos geométricos (G3) and the everyday lines of Líneas (G4) use them.
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4) and the scenes of Posición y orientación (G1) use them.
  */
 
 export const ICON_IDS = [
@@ -45,7 +45,10 @@ export const ICON_IDS = [
 	'vias',
 	'cebra',
 	'escalera',
-	'tijeras'
+	'tijeras',
+	'perro',
+	'arbol',
+	'nino'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -285,5 +288,27 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M30 42 L96 80 L34 34 Z', fill: '#bbb', solid: true },
 		{ d: `${oval(18, 70, 12, 9)} ${oval(18, 30, 12, 9)}`, fill: '#d62828' },
 		{ d: dot(36, 50, 3), fill: INK, solid: true }
+	],
+	perro: [
+		{ d: 'M22 30 C10 30 8 52 16 56 C22 52 24 40 22 30 Z M60 30 C72 30 74 52 66 56 C60 52 58 40 60 30 Z', fill: '#8a5a2b', solid: true },
+		{ d: 'M22 30 C22 18 60 18 60 30 L58 52 C54 62 28 62 24 52 Z', fill: '#e0a868', solid: true },
+		{ d: 'M44 58 L84 58 C92 58 92 84 84 84 L46 84 Z', fill: '#e0a868', solid: true },
+		{ d: 'M50 84 L50 96 M62 84 L62 96 M74 84 L74 96 M84 84 L84 96 M88 62 C96 56 96 48 92 44' },
+		eye(34, 38),
+		eye(48, 38),
+		{ d: dot(41, 50, 4), fill: INK, solid: true }
+	],
+	arbol: [
+		{ d: 'M42 62 L58 62 L60 98 L40 98 Z', fill: '#8a5a2b', solid: true },
+		{ d: 'M50 4 C70 4 84 16 82 32 C96 40 92 64 74 66 C66 76 34 76 26 66 C8 64 4 40 18 32 C16 16 30 4 50 4 Z', fill: '#2e9e48', solid: true }
+	],
+	nino: [
+		{ d: oval(50, 20, 15, 16), fill: '#f2d2b0', solid: true },
+		{ d: 'M35 16 C36 2 64 2 65 16 C58 10 42 10 35 16 Z', fill: '#5a3a1a', solid: true },
+		{ d: `${dot(44, 19, 1.8)} ${dot(56, 19, 1.8)}`, fill: INK, solid: true },
+		{ d: 'M45 27 C48 29 52 29 55 27' },
+		{ d: 'M34 40 L66 40 L64 70 L36 70 Z', fill: '#1f5fd6', solid: true },
+		{ d: 'M34 42 L16 64 M66 42 L84 64' },
+		{ d: 'M36 70 L34 74 L42 96 M64 70 L66 74 L58 96' }
 	]
 };

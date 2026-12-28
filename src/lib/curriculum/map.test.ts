@@ -43,7 +43,7 @@ describe('skillTree', () => {
 
 	it('returns nothing to play, with the next Reto time, when only locked Lessons are left', async () => {
 		const store = memoryStore();
-		await completeUnits(store, ['n1', 'n2', 'n3', 's1', 's2', 's6', 'g2', 'g3', 'g4', 'p1', 'e1', 'e2', 'e4', 'm1', 'm2', 'm5']);
+		await completeUnits(store, ['n1', 'n2', 'n3', 's1', 's2', 's6', 'g1', 'g2', 'g3', 'g4', 'p1', 'e1', 'e2', 'e4', 'm1', 'm2', 'm5']);
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.next).toBeNull();
 		expect(map.nextCheckInAt).toBe(1000 + DAY);
