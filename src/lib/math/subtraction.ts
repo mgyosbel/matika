@@ -5,6 +5,8 @@ export type SubtractionMistake =
 	| 'smaller-from-larger'
 	| 'forgot-to-reduce'
 	| 'wrong-column'
+	| 'subtraction:skipped-hundred'
+	| 'subtraction:ten-not-nine'
 	| 'unknown';
 
 function rng(seed: number) {
@@ -101,6 +103,29 @@ export function forgotToReduce(minuend: number, subtrahend: number): number {
 	return columnwise(minuend, subtrahend, (t, b, i) => (needs.has(i) ? t + 10 : t) - b);
 }
 
+/**
+ * Regrouped column by column, optionally skipping the lend out of some places: the digit each
+ * column ends up with is its top digit, plus ten if it receives, minus one if it lends.
+ */
+function regroupedWith(minuend: number, subtrahend: number, keeps: (i: number, top: number[], rec: Set<number>) => boolean) {
+	const top = digits(minuend);
+	const rec = new Set(regroupingColumns(minuend, subtrahend));
+	return columnwise(minuend, subtrahend, (t, b, i) => t + (rec.has(i) ? 10 : 0) - (rec.has(i - 1) && !keeps(i, top, rec) ? 1 : 0) - b);
+}
+
+/** A 0 that receives ten and lends one on, in a Chained regrouping. */
+const lendingZero = (i: number, top: number[], rec: Set<number>) => top[i] === 0 && rec.has(i) && rec.has(i - 1);
+
+/** Chained regrouping where the zeros became 9 but the digit past them was never reduced (403 − 158 → 345). */
+export function skippedHundred(minuend: number, subtrahend: number): number {
+	return regroupedWith(minuend, subtrahend, (i, top, rec) => top[i] > 0 && lendingZero(i - 1, top, rec));
+}
+
+/** Chained regrouping where a 0 that lends was still taken as 10, not 9 (403 − 158 → 255). */
+export function tenInsteadOfNine(minuend: number, subtrahend: number): number {
+	return regroupedWith(minuend, subtrahend, lendingZero);
+}
+
 /** Answers where, in some columns needing Regrouping, the child flipped the digits instead (at least one). */
 function partlySmallerFromLarger(minuend: number, subtrahend: number): Set<number> {
 	const top = digits(minuend);
@@ -141,6 +166,8 @@ export function diagnoseSubtraction(minuend: number, subtrahend: number, answer:
 	if (answer === minuend - subtrahend) return 'correct';
 	if (answer === smallerFromLarger(minuend, subtrahend)) return 'smaller-from-larger';
 	if (answer === forgotToReduce(minuend, subtrahend)) return 'forgot-to-reduce';
+	if (answer === skippedHundred(minuend, subtrahend)) return 'subtraction:skipped-hundred';
+	if (answer === tenInsteadOfNine(minuend, subtrahend)) return 'subtraction:ten-not-nine';
 	if (partlySmallerFromLarger(minuend, subtrahend).has(answer)) return 'smaller-from-larger';
 	if (wrongColumnAnswers(minuend, subtrahend).has(answer)) return 'wrong-column';
 	return 'unknown';
@@ -170,6 +197,35 @@ export function generateSubtraction(template: SubtractionTemplate, seed: number,
 		const mistakes = [smallerFromLarger(minuend, subtrahend), forgotToReduce(minuend, subtrahend)];
 		if (new Set([minuend - subtrahend, ...mistakes]).size !== 3) continue;
 		if (diagnoseSubtraction(minuend, subtrahend, mistakes[1]) !== 'forgot-to-reduce') continue;
+		return { minuend, subtrahend };
+	}
+}
+
+/** Problem templates for Unit S7b: Chained regrouping across one zero (403 − 158) or two (5004 − 1386, 1000 − 267). */
+export type ZeroTemplate = 'one-zero' | 'two-zeros';
+
+/** A fresh problem whose units need Regrouping and whose tens (and hundreds, for 'two-zeros') are 0. */
+export function generateZeroSubtraction(template: ZeroTemplate, seed: number): SubtractionProblem {
+	const r = rng(seed);
+	const pick = (lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
+	const four = template === 'two-zeros';
+	for (;;) {
+		const minuend = four ? pick(1, 9) * 1000 + pick(0, 8) : pick(2, 9) * 100 + pick(0, 8);
+		const subtrahend = pick(four ? 111 : 11, minuend - (four ? 100 : 10));
+		const lo = four ? 2 : 1;
+		const bottom = digits(subtrahend);
+		if (bottom.slice(1, lo + 1).some((d) => !d)) continue;
+		if (regroupingColumns(minuend, subtrahend)[0] !== 0) continue;
+		const answers = [
+			minuend - subtrahend,
+			smallerFromLarger(minuend, subtrahend),
+			forgotToReduce(minuend, subtrahend),
+			skippedHundred(minuend, subtrahend),
+			tenInsteadOfNine(minuend, subtrahend)
+		];
+		if (new Set(answers).size !== answers.length) continue;
+		if (diagnoseSubtraction(minuend, subtrahend, answers[3]) !== 'subtraction:skipped-hundred') continue;
+		if (diagnoseSubtraction(minuend, subtrahend, answers[4]) !== 'subtraction:ten-not-nine') continue;
 		return { minuend, subtrahend };
 	}
 }
