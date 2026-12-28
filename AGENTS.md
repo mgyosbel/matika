@@ -18,6 +18,13 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 - `.github/workflows/ci.yml` runs test, check and build on every PR and push. Pushes to `main` also deploy to GitHub Pages: https://mgyosbel.github.io/matika/
 - The app is served under `/matika`. Every internal link or asset path must use `base` from `$app/paths`.
 
+## Layout
+
+- Tablet landscape is the primary target; phones (390 px wide portrait and landscape) must work too, with no sideways overflow.
+- The Lesson stage and the Reto page are inline-size containers. Widgets size themselves with CSS: `cqi` units, `clamp()`, `flex-wrap` (the picture and the Keypad wrap to stack on a phone) and SVG `viewBox` scaling. Don't measure the screen in JS.
+- Tap targets stay 44 px or larger. Pad small pictures (cubes, rods) out to 44 px buttons. The only exception is the full Hundred chart on a phone, where the ten cells must fit.
+- Before merging layout changes, check screenshots at 390×844, 844×390, 1024×700 and 1280×800.
+
 ## Workflow: issue → worktree → PR → review → merge
 
 1. **Issue first.** Create a GitHub issue (`gh issue create`) with a goal and acceptance criteria before starting any work. Work is tracked only in issues.
