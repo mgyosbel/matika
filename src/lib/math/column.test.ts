@@ -93,12 +93,12 @@ describe('stories', () => {
 		for (const s of SEEDS)
 			for (const op of OPS) {
 				const t = storyText(generateStory(s, op));
-				expect(t).not.toMatch(/\b1 [a-záéíóúñ]+s\b/);
+				expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
 			}
 		for (const op of OPS)
 			for (let story = 0; story < STORIES[op].length; story++) {
 				const t = storyText({ type: 'story', op, a: 21, b: 1, story });
-				expect(t).not.toMatch(/\b1 [a-záéíóúñ]+s\b/);
+				expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
 			}
 	});
 	it('use no money', () => {
