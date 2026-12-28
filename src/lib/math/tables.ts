@@ -46,14 +46,24 @@ export type TablesMistake = (typeof TABLES_MISTAKES)[number] | (typeof TABLES_X3
 
 export const isX3 = (t: Table) => (X3_TABLES as readonly number[]).includes(t);
 
-/** Where a strategy picture splits each group: 2 + 2 (×4), 3 + 3 (×6 as a double) or 5 + 1 (×6 as ×5 and one more). */
-export function splitOf(p: TablesProblem & { type: 'strategy' }): number {
-	if (p.how === 'five') return 5;
-	return p.t / 2;
-}
+/**
+ * Every strategy, as `<table>-<how>`: where its picture splits each group (`split`) and the known table it starts
+ * from (`from`). ×4 is 2 + 2, ×6 as a double 3 + 3, ×6 as ×5 and one more 5 + 1.
+ */
+export const STRATEGIES = {
+	'4-double': { split: 2, from: 2 },
+	'6-double': { split: 3, from: 3 },
+	'6-five': { split: 5, from: 5 }
+} as const;
+export type Plan = keyof typeof STRATEGIES;
+
+export const planOf = (p: { t: number; how: Strategy }) => `${p.t}-${p.how}` as Plan;
+
+/** Where a strategy picture splits each group. */
+export const splitOf = (p: TablesProblem & { type: 'strategy' }): number => STRATEGIES[planOf(p)].split;
 
 /** The known product a strategy starts from: n × 2, n × 3 or n × 5. */
-export const startOf = (p: TablesProblem & { type: 'strategy' }) => p.n * splitOf(p);
+export const startOf = (p: TablesProblem & { type: 'strategy' }) => p.n * STRATEGIES[planOf(p)].from;
 
 /** Whether k is in the table of t (from t × 0 to t × 10): ×10 ends in 0, ×5 in 0 or 5, ×2 is even. */
 export const inTable = (t: PatternTable, k: number) => k >= 0 && k % t === 0 && k <= MAX_TIMES * t;
@@ -186,7 +196,7 @@ export function generateTurn(seed: number, table?: Table, among: readonly Table[
 
 /** n × 4 or n × 6 worked out from a known table, from 2 to 8 groups so the picture stays readable. ×4 only doubles. */
 export function generateStrategy(seed: number, t: 4 | 6, how: Strategy): TablesProblem {
-	if (t === 4 && how === 'five') throw new Error('×4 is worked out as a double of a double');
+	if (!(planOf({ t, how }) in STRATEGIES)) throw new Error(`×${t} is not worked out with ${how}`);
 	const r = rng(seed);
 	return { type: 'strategy', n: between(r, 2, 8), t, how };
 }

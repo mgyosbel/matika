@@ -1,4 +1,4 @@
-import { tables, type TablesDemo, type TablesStep } from '$lib/activities/tables/activity';
+import { tables, type TablesDemo } from '$lib/activities/tables/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import {
@@ -6,51 +6,21 @@ import {
 	generateProduct,
 	generateStrategy,
 	generateTurn,
+	planOf,
 	X3_TABLES,
 	type ProductAsk,
 	type Strategy,
 	type Table,
 	type TablesProblem
 } from '$lib/math/tables';
+import { explore, MISSING_TEXT, PRODUCT_TEXT, rows, step, STRATEGY_TEXT, TURN_TEXT } from './tables-steps';
 import { defineUnit } from './unit';
-
-const step = (text: string, support: Support, problem: TablesProblem): TablesStep => ({ kind: 'practice', text, support, problem });
-const explore = (text: string, widget?: TablesDemo): TablesStep => ({ kind: 'explore', text, widget });
-const rows = (r: number, c: number, caption?: string, split?: number): TablesDemo => ({
-	picture: split ? { rows: r, cols: c, counts: true, split } : { rows: r, cols: c, counts: true },
-	caption
-});
-
-const PRODUCT_TEXT: Record<ProductAsk, Record<Support, string>> = {
-	skip: { guided: 'Cuenta de tantos en tantos como hay en cada grupo.', independent: 'Cuenta los grupos de tantos en tantos.', paper: 'Cuéntalo en tu cuaderno.' },
-	times: { guided: 'Cuenta de tantos en tantos.', independent: 'Multiplica.', paper: 'Escribe la multiplicación en tu cuaderno.' },
-	turned: { guided: 'El orden no cambia el resultado.', independent: 'Multiplica. Puedes darle la vuelta.', paper: 'Escribe la multiplicación en tu cuaderno.' },
-	word: { guided: 'Lee el problema. ¿Cuántos grupos hay y cuántos en cada uno?', independent: 'Lee el problema.', paper: 'Resuélvelo en tu cuaderno.' },
-	table: { guided: 'Escribe la tabla.', independent: 'Escribe la tabla.', paper: 'Escribe la tabla en tu cuaderno.' }
-};
-type Plan = 'x4' | 'x6-double' | 'x6-five';
-const plan = (t: 4 | 6, how: Strategy): Plan => (t === 4 ? 'x4' : how === 'five' ? 'x6-five' : 'x6-double');
-const STRATEGY_TEXT: Record<Plan, Record<Support, string>> = {
-	x4: { guided: 'Usa el doble del doble.', independent: 'Multiplica. Puedes doblar dos veces.', paper: 'Escribe los dos dobles en tu cuaderno.' },
-	'x6-double': { guided: 'Usa el doble de la tabla del 3.', independent: 'Multiplica. Puedes usar el doble de la tabla del 3.', paper: 'Escribe los pasos en tu cuaderno.' },
-	'x6-five': { guided: 'Usa la tabla del 5 y añade uno más en cada grupo.', independent: 'Multiplica. Puedes usar la tabla del 5.', paper: 'Escribe los pasos en tu cuaderno.' }
-};
-const TURN_TEXT: Record<Support, string> = {
-	guided: 'Busca los mismos números en otro orden.',
-	independent: 'Elige la operación.',
-	paper: 'Escríbelo en tu cuaderno.'
-};
-const MISSING_TEXT: Record<Support, string> = {
-	guided: 'Cuenta de tantos en tantos hasta llegar al resultado.',
-	independent: 'Busca el número que falta.',
-	paper: 'Resuélvelo en tu cuaderno.'
-};
 
 /** Unit X3 · Tablas del 3, 4 y 6: each table from equal groups, ×4 and ×6 from known tables, the order, the missing factor and word problems. */
 export function unitX3(seed = Date.now()): Unit<TablesProblem, TablesDemo> {
 	const product = (s: number, support: Support, ask: ProductAsk, t?: Table) =>
 		step(PRODUCT_TEXT[ask][support], support, generateProduct(seed + s, ask, t, X3_TABLES));
-	const strategy = (s: number, support: Support, t: 4 | 6, how: Strategy) => step(STRATEGY_TEXT[plan(t, how)][support], support, generateStrategy(seed + s, t, how));
+	const strategy = (s: number, support: Support, t: 4 | 6, how: Strategy) => step(STRATEGY_TEXT[planOf({ t, how })][support], support, generateStrategy(seed + s, t, how));
 	const turn = (s: number, support: Support) => step(TURN_TEXT[support], support, generateTurn(seed + s, undefined, X3_TABLES));
 	const missing = (s: number, support: Support) => step(MISSING_TEXT[support], support, generateMissing(seed + s, undefined, X3_TABLES));
 
@@ -137,7 +107,10 @@ const MIX: ((seed: number) => TablesProblem)[] = [
 	(s) => generateProduct(s, 'times', 3),
 	(s) => generateProduct(s, 'times', 4),
 	(s) => generateProduct(s, 'times', 6),
-	(s) => [generateStrategy(s, 4, 'double'), generateStrategy(s, 6, 'double'), generateStrategy(s, 6, 'five')][Math.abs(s) % 3],
+	(s) => {
+		const [t, how] = ([[4, 'double'], [6, 'double'], [6, 'five']] as const)[Math.abs(s) % 3];
+		return generateStrategy(s, t, how);
+	},
 	(s) => generateTurn(s, undefined, X3_TABLES),
 	(s) => generateProduct(s, 'turned', undefined, X3_TABLES),
 	(s) => generateMissing(s, undefined, X3_TABLES),

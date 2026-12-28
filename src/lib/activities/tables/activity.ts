@@ -5,12 +5,14 @@ import {
 	diagnoseTables,
 	isCorrectTables,
 	isX3,
+	planOf,
 	splitOf,
 	startOf,
 	tableCount,
 	TABLES_MISTAKES,
 	TABLES_X3_MISTAKES,
 	type PatternTable,
+	type Plan,
 	type TablesMistake,
 	type TablesProblem
 } from '$lib/math/tables';
@@ -42,31 +44,35 @@ export function pictureOf(p: TablesProblem): TablesPicture | null {
 
 type StrategyProblem = TablesProblem & { type: 'strategy' };
 
-/** The strategy as a rule, without its result: true whatever the Learner answered. */
-function ruleOf(p: StrategyProblem): string {
-	const { n, t } = p;
-	if (p.how === 'five') return `${n} × 6 es ${n} × 5 y ${n} más: en cada grupo de 6 hay 5 y 1 más.`;
-	if (t === 4) return `${n} × 4 es el doble del doble: primero el doble de ${n}, y luego el doble otra vez.`;
-	return `${n} × 6 es el doble de ${n} × 3: haz ${n} × 3 y luego el doble.`;
-}
+/**
+ * Each strategy's words: `rule` without its result (true whatever the Learner answered), `text` worked out to the
+ * end, and `caption`, the guided start that leaves the answer to the Learner. `a` is the known product it starts from.
+ */
+const PLAN_TEXT: Record<Plan, { rule: (n: number) => string; text: (n: number, a: number, P: number) => string; caption: (n: number, a: number) => string }> = {
+	'4-double': {
+		rule: (n) => `${n} × 4 es el doble del doble: primero el doble de ${n}, y luego el doble otra vez.`,
+		text: (n, a, P) => `${n} × 4 es el doble del doble: ${n} × 2 = ${a}, y el doble de ${a} es ${a} + ${a} = ${P}.`,
+		caption: (n, a) => `${n} × 2 = ${a}. ¿Y el doble de ${a}?`
+	},
+	'6-double': {
+		rule: (n) => `${n} × 6 es el doble de ${n} × 3: haz ${n} × 3 y luego el doble.`,
+		text: (n, a, P) => `${n} × 6 es el doble de ${n} × 3: ${n} × 3 = ${a}, y el doble de ${a} es ${a} + ${a} = ${P}.`,
+		caption: (n, a) => `${n} × 3 = ${a}. ¿Y el doble de ${a}?`
+	},
+	'6-five': {
+		rule: (n) => `${n} × 6 es ${n} × 5 y ${n} más: en cada grupo de 6 hay 5 y 1 más.`,
+		text: (n, a, P) => `${n} × 6 es ${n} × 5 y ${n} más: ${n} × 5 = ${a}, y ${a} + ${n} = ${P}.`,
+		caption: (n, a) => `${n} × 5 = ${a}. ¿Y ${n} más?`
+	}
+};
 
-/** The strategy worked out to the end. */
-function strategyText(p: StrategyProblem): string {
-	const { n, t } = p;
-	const a = startOf(p);
-	const P = n * t;
-	if (p.how === 'five') return `${n} × 6 es ${n} × 5 y ${n} más: ${n} × 5 = ${a}, y ${a} + ${n} = ${P}.`;
-	if (t === 4) return `${n} × 4 es el doble del doble: ${n} × 2 = ${a}, y el doble de ${a} es ${a} + ${a} = ${P}.`;
-	return `${n} × 6 es el doble de ${n} × 3: ${n} × 3 = ${a}, y el doble de ${a} es ${a} + ${a} = ${P}.`;
-}
+const planText = (p: StrategyProblem) => PLAN_TEXT[planOf(p)];
+const ruleOf = (p: StrategyProblem) => planText(p).rule(p.n);
+const strategyText = (p: StrategyProblem) => planText(p).text(p.n, startOf(p), p.n * p.t);
 
 /** The guided caption under a skip counting or strategy picture. */
 export function guideCaption(p: TablesProblem): string {
-	if (p.type === 'strategy') {
-		const a = startOf(p);
-		if (p.how === 'five') return `${p.n} × 5 = ${a}. ¿Y ${p.n} más?`;
-		return `${p.n} × ${p.t / 2} = ${a}. ¿Y el doble de ${a}?`;
-	}
+	if (p.type === 'strategy') return planText(p).caption(p.n, startOf(p));
 	return p.type === 'product' && p.ask === 'skip' ? `${groupsWord(p.n, p.t)}: cuenta de ${p.t} en ${p.t}.` : '';
 }
 
