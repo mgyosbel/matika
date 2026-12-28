@@ -400,3 +400,16 @@ _Avoid_: «x» or «*» for times, «multiplicado por» as the main reading
 
 **Partial product** (UI: producto parcial, fila):
 In X8, a × one digit of b: the first row is a × b's units, the second a × b's tens, written one place left because it counts tens.
+
+**Multiple** (UI: múltiplo, «28 es múltiplo de 4»):
+A number in the table of another, from × 1 on: the multiples of 4 are 4, 8, 12… In X13 the «pick all» lists stay within the table (up to 10 × n). The same fact is said three ways, always with the multiple first or last as here: «28 es múltiplo de 4», «4 es divisor de 28», «28 es divisible entre 4».
+_Avoid_: «28 es divisible por 4» as the main reading
+
+**Divisor** (UI: divisor, «4 es divisor de 28»):
+A number that divides another exactly (resto 0, X6). Found as the pairs that multiply to it, drawn as rectangles of squares (12: 1 × 12, 2 × 6, 3 × 4). Not to be confused with the divisor of a single division (Remainder), which need not divide exactly.
+
+**Divisibility rule** (UI: regla del 2, del 3…):
+By 2, 5 and 10 the last digit decides; by 3, the sum of all the digits. The rule of 9 is not taught in X13.
+
+**Prime** (UI: número primo) and **Composite** (UI: número compuesto):
+A prime has exactly 2 divisors, 1 and itself, so its squares make only one rectangle; a composite has more. 1 is neither (it has only 1 divisor) and is never asked as either; it may appear in a «pick the primes» list, where picking it is a Diagnosed mistake. 2 is the only even prime.
