@@ -187,6 +187,14 @@ _Avoid_: Figura (for a solid), 3D figure
 A face is a flat surface of a Solid; a curved surface is not a face. A cylinder has 2 faces (circles) and 1 curved surface; a sphere has no faces. A Solid rolls when it has a curved surface. Counting faces, edges and vertices is G12.
 _Avoid_: Cara curva
 
+**Line** (Activity `lines`, UI: línea recta / curva / poligonal; abierta / cerrada):
+The Activity for G4. A straight line never bends; a curved line bends smoothly, without corners; a poligonal line is made of straight pieces joined at corners. A closed line returns to where it started and encloses a region; an open one has two loose ends. A closed poligonal line is a polygon.
+_Avoid_: Quebrada (in code), zigzag
+
+**Parallel / perpendicular / secant** (UI: paralelas / perpendiculares / ni paralelas ni perpendiculares (secantes)):
+Parallel lines never meet, however far they are extended: they stay the same distance apart. Perpendicular lines meet making a square corner (marked with a small square), whatever way they are turned; being upright is not what makes them perpendicular. In G4, secant means meeting, or meeting once extended, without a square corner, so a pair is exactly one of the three. Short segments that would meet if extended are not parallel. Sides are masculine (lados paralelos), lines feminine (rectas paralelas).
+_Avoid_: Vertical (for perpendicular), cruzadas
+
 **Odd one out** (UI: ¿Cuál es distinta? / ¿Cuál es distinto? for Solids):
 Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
 _Avoid_: Intruder
