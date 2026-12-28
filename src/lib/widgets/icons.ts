@@ -2,7 +2,7 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1; pictograms and bar charts, E2) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) and the everyday solids of Cuerpos geométricos (G3) use them.
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) the everyday solids of Cuerpos geométricos (G3) and the everyday lines of Líneas (G4) use them.
  */
 
 export const ICON_IDS = [
@@ -41,7 +41,11 @@ export const ICON_IDS = [
 	'tejado',
 	'lata',
 	'cucurucho',
-	'balon'
+	'balon',
+	'vias',
+	'cebra',
+	'escalera',
+	'tijeras'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -263,5 +267,23 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: oval(50, 50, 42, 42), fill: '#fff', solid: true },
 		{ d: 'M50 34 L64 44 L58 60 L42 60 L36 44 Z', fill: INK, solid: true },
 		{ d: 'M50 34 L50 10 M64 44 L88 38 M58 60 L72 82 M42 60 L28 82 M36 44 L12 38' }
+	],
+	vias: [
+		{ d: 'M2 82 L60 82 L58 90 L0 90 Z M12 62 L70 62 L68 70 L10 70 Z M22 42 L80 42 L78 50 L20 50 Z M32 22 L90 22 L88 30 L30 30 Z', fill: '#8a5a2b' },
+		{ d: 'M4 96 L52 6 L57 6 L9 96 Z M44 96 L92 6 L97 6 L49 96 Z', fill: '#666', solid: true }
+	],
+	cebra: [
+		{ d: 'M2 20 L98 20 L98 80 L2 80 Z', fill: '#888', solid: true },
+		{ d: 'M8 76 L24 24 L34 24 L18 76 Z M30 76 L46 24 L56 24 L40 76 Z M52 76 L68 24 L78 24 L62 76 Z M74 76 L90 24 L96 24 L96 30 L84 76 Z', fill: '#fff', solid: true }
+	],
+	escalera: [
+		{ d: 'M14 96 L40 4 M50 96 L76 4' },
+		{ d: 'M20 76 L56 76 M26 54 L62 54 M32 32 L68 32 M37 12 L73 12', fill: '#c45a24' }
+	],
+	tijeras: [
+		{ d: 'M30 58 L96 18 L34 66 Z', fill: '#bbb', solid: true },
+		{ d: 'M30 42 L96 80 L34 34 Z', fill: '#bbb', solid: true },
+		{ d: `${oval(18, 70, 12, 9)} ${oval(18, 30, 12, 9)}`, fill: '#d62828' },
+		{ d: dot(36, 50, 3), fill: INK, solid: true }
 	]
 };

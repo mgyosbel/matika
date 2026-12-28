@@ -6,6 +6,7 @@ import { compareEntry } from './compare';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { measureEntry } from './measure';
+import { linesEntry } from './lines';
 import { mentalEntry } from './mental';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
@@ -25,6 +26,7 @@ export const ACTIVITIES = {
 	add: additionEntry,
 	shapes: shapesEntry,
 	solids: solidsEntry,
+	lines: linesEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
