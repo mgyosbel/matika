@@ -15,7 +15,7 @@ const QUESTION_TEXT: Record<Exclude<Support, 'paper'>, string> = {
 	independent: '¿Qué pregunta el problema?'
 };
 const MODEL_TEXT: Record<Exclude<Support, 'paper'>, string> = {
-	guided: '¿Qué barras cuentan este problema? Mira qué números van juntos y dónde va el ?.',
+	guided: '¿Qué barras cuentan este problema? Piensa dónde va lo que no sabemos.',
 	independent: 'Elige las barras del problema.'
 };
 const LABEL_TEXT: Record<Exclude<Support, 'paper'>, string> = {
@@ -69,15 +69,15 @@ export function unitS9(seed = Date.now()): Unit<ProblemsProblem, ProblemsDemo> {
 				title: 'Modelos de barras',
 				steps: [
 					explore(
-						'Juntar: las dos partes van abajo y el total arriba, del mismo largo. El total es lo que no sabemos, así que lleva ?.',
+						'Juntar: las dos partes van abajo y el total arriba, del mismo largo. El total es lo que no sabemos: lo marcamos con el signo ?',
 						{ type: 'join', ctx: 0, x: 23, y: 14 }
 					),
 					explore(
-						'Quitar: el total va arriba. Abajo van lo que se va y lo que queda. Lo que queda es lo que no sabemos: ?.',
+						'Quitar: el total va arriba. Abajo van lo que se va y lo que queda. Lo que queda es lo que no sabemos: lo marcamos con el signo ?',
 						{ type: 'separate', ctx: 0, x: 38, y: 15 }
 					),
 					explore(
-						'Parte que falta: sabemos el total y una parte. La otra parte, la que falta, es ?.',
+						'Parte que falta: sabemos el total y una parte. La otra parte, la que falta, lleva el signo ?',
 						{ type: 'part', ctx: 0, x: 57, y: 34 }
 					),
 					explore(

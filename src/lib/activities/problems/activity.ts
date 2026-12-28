@@ -107,17 +107,17 @@ function modelSay(s: Story): string {
 	const [a, b] = (storyParts(s).names ?? ['', '']).map(barOf);
 	switch (s.type) {
 		case 'join':
-			return `Las partes son ${x} y ${y}, y el total es lo que no sabemos: la barra de arriba lleva ?.`;
+			return `Las partes son ${x} y ${y}, y el total, arriba, es lo que no sabemos (?).`;
 		case 'separate':
-			return `El total es ${x}: una parte es ${y}, lo que se va, y la otra es lo que queda, ?.`;
+			return `El total es ${x}: una parte es ${y}, lo que se va, y la otra es lo que queda, que no sabemos (?).`;
 		case 'part':
-			return `El total es ${x}: una parte es ${y}, lo que ya hay, y la otra es lo que falta, ?.`;
+			return `El total es ${x}: una parte es ${y}, lo que ya hay, y la otra es lo que falta, que no sabemos (?).`;
 		case 'compare':
-			return `Se comparan dos barras: ${a} mide ${x} y ${b}, ${y}. Lo que sobra es la diferencia, ?.`;
+			return `Se comparan dos barras: ${a} mide ${x} y ${b}, ${y}. El trozo que sobra es la diferencia, que no sabemos (?).`;
 		case 'more':
-			return `Se comparan dos barras: ${a} mide ${x} y ${b} es más larga, ${y} más. Su largo es ?.`;
+			return `Se comparan dos barras: ${a} mide ${x} y ${b} es más larga, ${y} más. Lo que mide no lo sabemos (?).`;
 		case 'less':
-			return `Se comparan dos barras: ${a} mide ${x} y ${b} es más corta, ${y} menos. Su largo es ?.`;
+			return `Se comparan dos barras: ${a} mide ${x} y ${b} es más corta, ${y} menos. Lo que mide no lo sabemos (?).`;
 	}
 }
 
@@ -210,5 +210,5 @@ export const problems: Activity<ProblemsProblem, ProblemsDemo, null> = {
 export const SOLVE_TEXT: Record<Support, string> = {
 	guided: 'Mira las barras: ¿sumamos o restamos? Escribe la respuesta.',
 	independent: 'Piensa: ¿sumamos o restamos? Escribe la respuesta.',
-	paper: 'Dibuja las barras en tu cuaderno, con los números y el ?. Resuelve y escribe la respuesta.'
+	paper: 'Dibuja las barras en tu cuaderno, con los números y el signo ? en lo que no sabes. Resuelve y escribe la respuesta.'
 };

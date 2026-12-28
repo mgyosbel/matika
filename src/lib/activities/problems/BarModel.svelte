@@ -48,14 +48,7 @@
 	});
 
 	const paths = $derived(
-		boxes.flatMap((b, i) =>
-			sketchRect(b.x, b.y, b.w, ROW, {
-				seed: seed + i,
-				stroke: 'var(--ink)',
-				strokeWidth: 2.5,
-				...(b.dashed ? { strokeLineDash: [8, 7] } : {})
-			})
-		)
+		boxes.flatMap((b, i) => (b.dashed ? [] : sketchRect(b.x, b.y, b.w, ROW, { seed: seed + i, stroke: 'var(--ink)', strokeWidth: 2.5 })))
 	);
 
 	const label = (c: Cell) => (c.role === 'q' ? (reveal ? String(c.value) : '?') : c.role === blank ? null : String(c.value));
@@ -66,6 +59,9 @@
 
 <svg viewBox="0 0 {W} {H}" role="img" aria-label="Barras: {describe}">
 	<Sketch {paths} />
+	{#each boxes.filter((b) => b.dashed) as b, i (i)}
+		<rect class="diff" x={b.x + 2} y={b.y + 1} width={b.w - 3} height={ROW - 2} />
+	{/each}
 	{#if model.kind === 'compare'}
 		{#each model.rows as r, i (i)}
 			<text class="name" x={NAMES - 10} y={4 + i * (ROW + GAP) + ROW / 2}>{r.name}</text>
@@ -105,6 +101,12 @@
 	.name {
 		font-size: 20px;
 		text-anchor: end;
+	}
+	.diff {
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 2.5;
+		stroke-dasharray: 9 7;
 	}
 	.blank {
 		fill: none;
