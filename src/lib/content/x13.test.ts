@@ -193,6 +193,18 @@ describe('unitX13', () => {
 				}
 	});
 
+	it('states only true facts in the L3 rule demos', () => {
+		const texts = unit.lessons[2].steps.flatMap((st) => (st.kind === 'explore' ? [st.text] : []));
+		expect(texts[0]).toContain('74 acaba en 4: es divisible entre 2.');
+		expect(74 % 2).toBe(0);
+		expect(texts[1]).toContain('85 acaba en 5: es divisible entre 5, pero no entre 10.');
+		expect([85 % 5, 85 % 10 === 0]).toEqual([0, false]);
+		expect(texts[2]).toContain('57: 5 + 7 = 12, y 12 está en la tabla del 3, así que 57 es divisible entre 3.');
+		expect([5 + 7, 57 % 3]).toEqual([12, 0]);
+		expect(texts[2]).toContain('13 acaba en 3, pero 1 + 3 = 4: 13 no es divisible entre 3.');
+		expect(13 % 3).not.toBe(0);
+	});
+
 	it('never calls 1 prime or composite, and uses singular and plural right', () => {
 		const all = [0, 1, 7].flatMap(allTexts).join('\n');
 		expect(all).not.toMatch(/\b1 es (primo|compuesto)|\b1 divisores\b|\btiene [2-9] divisor\b|el 1 (es|son) (un número )?primo/);

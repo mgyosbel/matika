@@ -105,7 +105,8 @@ describe('grading and diagnosis', () => {
 	it('names each mistake', () => {
 		expect(pick(mult4, [8, 12])).toBe('divisibility:missed');
 		expect(pick(mult4, [8, 12, 28, 30])).toBe('divisibility:extra');
-		expect(pick(mult4, [2, 8, 12, 28])).toBe('divisibility:swapped');
+		expect(pick(mult4, [2, 8, 12, 28])).toBe('divisibility:extra');
+		expect(pick(mult4, [2])).toBe('divisibility:swapped');
 		expect(pick(primes, [1, 7, 11, 13, 23])).toBe('divisibility:one-prime');
 		expect(pick(primes, [4, 7, 11, 13, 23])).toBe('divisibility:even-prime');
 		expect(diagnose({ type: 'prime', n: 14 }, 1)).toBe('divisibility:even-prime');
@@ -115,6 +116,26 @@ describe('grading and diagnosis', () => {
 		expect(diagnose({ type: 'relation', rel: 'divisible', x: 72, y: 3 }, 0)).toBe('divisibility:rule3-last-digit');
 		expect(diagnose({ type: 'count', n: 12 }, 5)).toBe('divisibility:missed');
 		expect(diagnose({ type: 'count', n: 12 }, 9)).toBe('divisibility:unknown');
+	});
+
+	it('calls a pick list swapped only when the picks are exactly the other kind', () => {
+		const mult6: DivisibilityProblem = { type: 'pick', kind: 'multiple', n: 6, options: [2, 3, 12, 18, 20, 30, 33, 54] };
+		expect(pick(mult6, [2, 12, 18, 30, 54])).toBe('divisibility:extra');
+		expect(pick(mult6, [2, 3])).toBe('divisibility:swapped');
+		const div12: DivisibilityProblem = { type: 'pick', kind: 'divisor', n: 12, options: [1, 2, 3, 4, 5, 6, 7, 12, 24] };
+		expect(pick(div12, [1, 2, 3, 4, 6, 12, 24])).toBe('divisibility:extra');
+		expect(pick(div12, [12, 24])).toBe('divisibility:swapped');
+	});
+
+	it('reads the rule-of-3 slip only from a last digit 3, 6 or 9, never 0', () => {
+		expect(diagnose({ type: 'relation', rel: 'divisible', x: 40, y: 3 }, 1)).toBe('divisibility:unknown');
+		expect(diagnose({ type: 'relation', rel: 'divisible', x: 46, y: 3 }, 1)).toBe('divisibility:rule3-last-digit');
+		for (let s = 0; s < 500; s++)
+			for (const t of [true, false]) {
+				const p = generateRule(s, 3, t, true);
+				if (p.type !== 'relation') throw new Error();
+				expect(p.x % 10).not.toBe(0);
+			}
 	});
 
 	it('follows PRECEDENCE when an answer fits several mistakes', () => {
@@ -127,18 +148,18 @@ describe('grading and diagnosis', () => {
 			n: 3,
 			options: [9, 12, 13, 15, 26, 30, 36, 41]
 		};
-		// Last digits 9, 3, 6, 0, 6 picked: 13 and 26 are wrong, 12 and 15 forgotten.
-		expect(mistakesOf(mult3, [9, 13, 26, 30, 36])).toEqual(['divisibility:rule3-last-digit', 'divisibility:extra']);
-		expect(pick(mult3, [9, 13, 26, 30, 36])).toBe('divisibility:rule3-last-digit');
+		// Last digits 9, 3, 6, 6 picked (30, ending in 0, left out): 13 and 26 are wrong, 12 and 15 forgotten.
+		expect(mistakesOf(mult3, [9, 13, 26, 36])).toEqual(['divisibility:rule3-last-digit', 'divisibility:extra']);
+		expect(pick(mult3, [9, 13, 26, 36])).toBe('divisibility:rule3-last-digit');
 		const mult3b: DivisibilityProblem = {
 			type: 'pick',
 			kind: 'multiple',
 			n: 3,
 			options: [9, 12, 15, 22, 30, 41]
 		};
-		// Only the ones ending in 0, 3, 6 or 9, all right but some forgotten: rule3 before missed.
-		expect(mistakesOf(mult3b, [9, 30])).toEqual(['divisibility:rule3-last-digit', 'divisibility:missed']);
-		expect(pick(mult3b, [9, 30])).toBe('divisibility:rule3-last-digit');
+		// Only the ones ending in 3, 6 or 9, all right but some forgotten: rule3 before missed.
+		expect(mistakesOf(mult3b, [9])).toEqual(['divisibility:rule3-last-digit', 'divisibility:missed']);
+		expect(pick(mult3b, [9])).toBe('divisibility:rule3-last-digit');
 	});
 });
 

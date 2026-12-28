@@ -13,6 +13,7 @@ import {
 	lastDigit,
 	PRIME,
 	PRIME_OPTIONS,
+	RULE_DIGITS,
 	rectanglesOf,
 	YES_NO,
 	type DivisibilityAnswer,
@@ -75,11 +76,22 @@ const usesRule = (
 	y: 2 | 3 | 5 | 10;
 } => p.type === 'relation' && p.rel === 'divisible' && isRuleDivisor(p.y) && p.x >= 10;
 
+/** «0, 2, 4, 6 u 8», «0 o 5», «0»: the last digits of RULE_DIGITS, joined with «o» («u» before 8). */
+export const digitsOr = (d: 2 | 5 | 10) => {
+	const xs = RULE_DIGITS[d];
+	return xs.length < 2 ? String(xs[0]) : `${xs.slice(0, -1).join(', ')} ${xs[xs.length - 1] === 8 ? 'u' : 'o'} ${xs[xs.length - 1]}`;
+};
+/** «0, 2, 4, 6 ni 8», «0 ni 5», «0». */
+const digitsNor = (d: 2 | 5 | 10) => {
+	const xs = RULE_DIGITS[d];
+	return xs.length < 2 ? String(xs[0]) : `${xs.slice(0, -1).join(', ')} ni ${xs[xs.length - 1]}`;
+};
+
 /** The rule for d, true for any number. */
 export const ruleText = (d: 2 | 3 | 5 | 10) =>
 	d === 3
 		? 'Un número es divisible entre 3 si, al sumar todas sus cifras, sale un número de la tabla del 3.'
-		: `Un número es divisible entre ${d} si su última cifra es ${d === 2 ? '0, 2, 4, 6 u 8' : d === 5 ? '0 o 5' : '0'}.`;
+		: `Un número es divisible entre ${d} si su última cifra es ${digitsOr(d)}.`;
 
 /** How to check «x : y», true whatever the answer. */
 function methodHint(p: Extract<DivisibilityProblem, { type: 'relation' }>): string {
@@ -150,8 +162,8 @@ function workedRelation(p: Extract<DivisibilityProblem, { type: 'relation' }>): 
 			const s = digitSum(x);
 			return `Suma sus cifras: ${digitsOf(x).join(' + ')} = ${s}. El ${s} ${s % 3 === 0 ? 'está' : 'no está'} en la tabla del 3, ${ruleVerdict(yes, x, 3)}`;
 		}
-		const ok = p.y === 2 ? '0, 2, 4, 6 u 8' : p.y === 5 ? '0 o 5' : '0';
-		const notOk = p.y === 2 ? '0, 2, 4, 6 ni 8' : p.y === 5 ? '0 ni 5' : '0';
+		const ok = digitsOr(p.y);
+		const notOk = digitsNor(p.y);
 		return `La última cifra de ${x} es ${lastDigit(x)}. ${yes ? `Es ${ok}` : `No es ${notOk}`}, ${ruleVerdict(yes, x, p.y)}`;
 	}
 	// The division that decides it: the bigger number divided by the smaller.

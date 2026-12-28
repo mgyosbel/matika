@@ -101,18 +101,19 @@ export const digitSum = (n: number) => digitsOf(n).reduce((a, b) => a + b, 0);
 export function byRule(d: (typeof RULE_DIVISORS)[number], n: number): boolean {
 	switch (d) {
 		case 2:
-			return [0, 2, 4, 6, 8].includes(lastDigit(n));
 		case 5:
-			return [0, 5].includes(lastDigit(n));
 		case 10:
-			return lastDigit(n) === 0;
+			return RULE_DIGITS[d].includes(lastDigit(n));
 		case 3:
 			return digitSum(n) % 3 === 0;
 	}
 }
 
-/** The rule of 3 misapplied to the last digit. */
-export const lastDigitThree = (n: number) => lastDigit(n) % 3 === 0;
+/** The last digits that make a number divisible by 2, 5 and 10. */
+export const RULE_DIGITS: Record<2 | 5 | 10, readonly number[]> = { 2: [0, 2, 4, 6, 8], 5: [0, 5], 10: [0] };
+
+/** The rule of 3 misapplied to the last digit: it ends in 3, 6 or 9 (a final 0 is left out: it is the rule of 10, not a misread rule of 3). */
+export const lastDigitThree = (n: number) => [3, 6, 9].includes(lastDigit(n));
 
 /** Whether «x es múltiplo de / divisor de / divisible entre y» is true. */
 export const holds = (rel: Rel, x: number, y: number) => (rel === 'divisor' ? divides(x, y) : divides(y, x));
@@ -176,8 +177,10 @@ export function mistakesOf(p: DivisibilityProblem, answer: DivisibilityAnswer): 
 				if (extras.includes(1)) out.push('divisibility:one-prime');
 				if (extras.some((o) => o % 2 === 0 && o !== 2)) out.push('divisibility:even-prime');
 			}
-			if (extras.length && p.kind !== 'prime' && extras.every((o) => belongs(p.kind === 'multiple' ? 'divisor' : 'multiple', p.n, o)))
-				out.push('divisibility:swapped');
+			if (p.kind !== 'prime') {
+				const other = p.options.filter((o) => belongs(p.kind === 'multiple' ? 'divisor' : 'multiple', p.n, o));
+				if (other.length && picked.join() === other.join()) out.push('divisibility:swapped');
+			}
 			if (p.kind === 'multiple' && p.n === 3 && picked.join() === p.options.filter(lastDigitThree).join()) out.push('divisibility:rule3-last-digit');
 			if (missing.length && !extras.length) out.push('divisibility:missed');
 			if (extras.length) out.push('divisibility:extra');
@@ -209,7 +212,7 @@ export function generateRelation(seed: number, rel: Rel, truth: boolean, swapped
 /** «¿Es n divisible entre d?» for d ∈ {2, 3, 5, 10}, n from 10 to 100. For 3, `trap` gives an n whose last digit misleads. */
 export function generateRule(seed: number, d: (typeof RULE_DIVISORS)[number], truth: boolean, trap = false): DivisibilityProblem {
 	const r = rng(seed);
-	const ok = (n: number) => byRule(d, n) === truth && (!trap || lastDigitThree(n) !== truth);
+	const ok = (n: number) => byRule(d, n) === truth && (!trap || (lastDigitThree(n) !== truth && lastDigit(n) !== 0));
 	const pool = Array.from({ length: MAX - 9 }, (_, i) => i + 10).filter(ok);
 	return { type: 'relation', rel: 'divisible', x: pick(r, pool), y: d };
 }
