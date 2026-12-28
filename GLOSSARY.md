@@ -144,6 +144,13 @@ A sum of two numbers one apart, worked from the double of the smaller (6 + 7 = 6
 **To 20** (Activity `to20`, UI: Hasta 20, pasando la decena):
 The Activity for S3. It hands each problem to `add` or `sub10`, so it has no Diagnosed mistakes of its own.
 
+**Column addition and subtraction** (Activity `column`, UI: sumas y restas en columnas):
+The Activity for S4: a two-digit number plus or minus a one- or two-digit number, written units under units under a D / U header, and answered units first. In S4 no column needs Regrouping (sin llevar); S5 (sumas llevando) can add carrying to the same problems.
+_Avoid_: Vertical sum
+
+**Misaligned columns** (Diagnosed mistake `column:misaligned`):
+Writing a one-digit number under the tens (34 + 5 = 84), or a whole ten's digit under the units (34 + 20 = 36).
+
 **Side / vertex** (UI: lado / vértice):
 A side is a straight edge of a flat shape; a vertex is a corner where two sides meet (children call it a pico). A polygon has as many vertices as sides; a circle and an oval have none.
 _Avoid_: Edge, corner, esquina (for the vertex)

@@ -1,6 +1,7 @@
 import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
+import { columnEntry } from './column';
 import { compareEntry } from './compare';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
@@ -28,7 +29,8 @@ export const ACTIVITIES = {
 	compare: compareEntry,
 	ruler: rulerEntry,
 	sub10: subtraction10Entry,
-	to20: to20Entry
+	to20: to20Entry,
+	column: columnEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.

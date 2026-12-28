@@ -16,6 +16,8 @@ export type AddDemo =
 
 export type AddStep = Step<AddProblem, AddDemo>;
 
+const marbles = (k: number) => `${k} ${k === 1 ? 'canica' : 'canicas'}`;
+
 const upFrom = (from: number, k: number) => Array.from({ length: k }, (_, i) => from + i + 1).join(', ');
 
 /** Making ten (S3). Never refers to a picture, so it holds at every support level. */
@@ -120,7 +122,7 @@ export const addition: Activity<AddProblem, AddDemo, null> = {
 		const text =
 			p.type === 'bond'
 				? `Vamos a contar: hay ${a} canicas azules. ¿Cuántas faltan para llenar el marco?`
-				: `Vamos a juntar ${a} y ${b} canicas. Toca cada una para contarlas.`;
+				: `Vamos a juntar ${a === 1 || b === 1 ? `${marbles(a)} y ${marbles(b)}` : `${a} y ${b} canicas`}. Toca cada una para contarlas.`;
 		return { kind: 'explore', text, widget: { type: 'frame', a, b } };
 	},
 	checkInText: 'Piensa y responde.'
