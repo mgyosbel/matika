@@ -1,0 +1,64 @@
+:root {
+	--cell: 34px;
+	--paper: #fdfcf7;
+	--grid: #cfe0f0;
+	--ink: #24324a;
+	--pencil: #6b7280;
+	--units: #2b6cd4;
+	--tens: #d6453d;
+	--hundreds: #2f9e5b;
+	--good: #2f9e5b;
+	--warn: #e08a1e;
+	--hand: 'Patrick Hand', 'Kalam', cursive;
+	--digits: 'Kalam', 'Patrick Hand', cursive;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+	color: var(--ink);
+	font-family: var(--hand);
+	font-size: 22px;
+	background-color: var(--paper);
+	background-image:
+		linear-gradient(var(--grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+	background-size: var(--cell) var(--cell);
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+}
+
+button {
+	font-family: var(--hand);
+	font-size: 1.1rem;
+	color: var(--ink);
+	cursor: pointer;
+}
+
+.btn {
+	background: #fff;
+	border: 2.5px solid var(--ink);
+	border-radius: 14px 18px 12px 16px / 16px 12px 18px 14px;
+	padding: 0.4rem 1.4rem;
+	box-shadow: 3px 3px 0 var(--ink);
+	transition: transform 0.08s;
+}
+
+.btn:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn.primary {
+	background: #ffe27a;
+}
+
+.btn:disabled {
+	opacity: 0.4;
+	pointer-events: none;
+}

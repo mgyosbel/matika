@@ -1,0 +1,113 @@
+# Matika
+
+A Spanish-language math learning app for children aged 7+, where progress is driven by demonstrated skill rather than school year. Terms are English in code; the Spanish UI word is given where it differs.
+
+## People
+
+**Learner**:
+The child using the app. Each Learner has their own progress on a shared device.
+_Avoid_: User, kid, student, child
+
+**Parent**:
+The adult who manages Learners and their settings in the Zona de mayores.
+_Avoid_: Admin, teacher, user
+
+## Content
+
+**Topic** (UI: Tema):
+A broad area of math, such as Números or Suma y resta.
+_Avoid_: Subject, course
+
+**Unit** (UI: Unidad):
+A coherent skill within a Topic; the unit of mastery.
+_Avoid_: Module, chapter, skill
+
+**Lesson** (UI: Lección):
+A 5–10 minute sequence of Steps within a Unit.
+_Avoid_: Session, activity
+
+**Step**:
+One screen with one interaction. Either an Explore Step (show and play, not graded) or a Practice Step (graded answer).
+_Avoid_: Slide, card, question
+
+**Support level**:
+How much a Practice Step helps with the written method: Guided (each mark prompted and required), Independent (marks optional), or Paper.
+_Avoid_: Difficulty, scaffolding mode
+
+**Paper Step** (UI: En tu cuaderno):
+A Practice Step solved in the Learner's real notebook; only the final answer is entered in the app.
+_Avoid_: Offline exercise, homework
+
+**Marks**:
+What the Learner writes while Regrouping: the crossed-out digit and the reduced digit above it.
+_Avoid_: Annotations, notes
+
+**Widget**:
+An interactive tool a Step is built on, such as base-10 blocks or column arithmetic.
+_Avoid_: Component, manipulative
+
+**Problem template**:
+A rule that generates fresh problems within constraints, and recognises Diagnosed mistakes.
+_Avoid_: Question bank, generator
+
+**Diagnosed mistake**:
+A known wrong-answer pattern (e.g. forgot to carry) that triggers a targeted hint.
+_Avoid_: Error, misconception
+
+**Worked explanation**:
+The full solution shown after a Learner fails a Practice Step twice.
+_Avoid_: Solution, answer reveal
+
+**Regrouping** (UI: desagrupar / llevarse):
+Exchanging one unit of a place value for ten of the next lower one, written by crossing out the digit and writing the reduced digit above. The small lent 1 is optional.
+_Avoid_: Borrowing by compensation, pedir prestado
+
+**Chained regrouping**:
+Regrouping where a column must first receive ten from its left before it can lend to its right, as across a zero (403 − 158: the 0 becomes 9).
+_Avoid_: Double borrow, borrowing across zero
+
+## Progression
+
+**Prerequisite**:
+A Unit that must be Completed (or Mastered, where marked) before another Unit unlocks.
+_Avoid_: Dependency, requirement
+
+**Skill tree**:
+The map of all Units and their Prerequisites.
+_Avoid_: Roadmap, course map
+
+**Completed**:
+A Lesson or Unit whose content the Learner has finished.
+_Avoid_: Done, passed
+
+**Mastered**:
+A Unit the Learner has shown they can recall after a delay, by passing its Check-in.
+_Avoid_: Learned, passed, completed
+
+**Needs review**:
+A previously Mastered Unit that the Learner failed in a later Check-in. Nothing is re-locked.
+_Avoid_: Lost, failed, decayed
+
+**Check-in** (UI: Reto):
+A retrieval session without teaching or hints. Scoped as a Unit Check-in, Topic Check-in, or Mixed Check-in.
+_Avoid_: Exam, test, quiz
+
+**Mixed Check-in** (UI: Calentamiento):
+A short daily Check-in mixing recent and fading Units across Topics. Maintains mastery but never grants it.
+_Avoid_: Review, daily quiz
+
+**Placement** (UI: Reto inicial):
+An adaptive Check-in at Learner setup that marks already-known Units as Mastered.
+_Avoid_: Onboarding test, diagnostic
+
+**Test-out** (UI: Pruébalo):
+Taking a Unit Check-in immediately, without the Lessons, to master an already-known Unit.
+_Avoid_: Skip
+
+**Refuerzo**:
+A concrete-stage remedial Step or Prerequisite suggestion offered when a Learner keeps struggling.
+_Avoid_: Remediation, help mode
+
+**Pass mark**:
+The fraction of correct answers needed to pass a Check-in, set per Learner by the Parent.
+_Avoid_: Threshold, score

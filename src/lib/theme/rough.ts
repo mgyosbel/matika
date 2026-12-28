@@ -1,0 +1,15 @@
+import rough from 'roughjs';
+import type { Options } from 'roughjs/bin/core';
+
+const gen = rough.generator();
+
+export type SketchPath = { d: string; stroke: string; strokeWidth: number; fill?: string };
+
+/** Hand-drawn SVG paths, stable for a given seed so shapes don't wobble on re-render. */
+export function sketchRect(x: number, y: number, w: number, h: number, opts: Options = {}): SketchPath[] {
+	return gen.toPaths(gen.rectangle(x, y, w, h, { roughness: 1.2, bowing: 1.5, ...opts }));
+}
+
+export function sketchLine(x1: number, y1: number, x2: number, y2: number, opts: Options = {}): SketchPath[] {
+	return gen.toPaths(gen.line(x1, y1, x2, y2, { roughness: 1.4, ...opts }));
+}

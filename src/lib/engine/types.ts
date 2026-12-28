@@ -1,0 +1,23 @@
+import type { MarksCheck, SubtractionMistake, SubtractionProblem } from '$lib/math/subtraction';
+
+export type Widget =
+	| { type: 'none' }
+	| ({ type: 'blocks' } & SubtractionProblem)
+	| ({ type: 'column-demo' } & SubtractionProblem);
+
+/** How much the app helps on a Practice Step: guided prompts each mark, independent leaves marks optional, paper is solved in the notebook. */
+export type Support = 'guided' | 'independent' | 'paper';
+
+export type Step =
+	| { kind: 'explore'; text: string; widget: Widget }
+	| { kind: 'practice'; text: string; problem: SubtractionProblem; support: Support };
+
+export type Lesson = { id: string; title: string; steps: Step[] };
+
+export type Unit = { id: string; title: string; lessons: Lesson[] };
+
+export type Feedback =
+	| { kind: 'correct' }
+	| { kind: 'marks'; check: Exclude<MarksCheck, 'ok'>; text: string }
+	| { kind: 'hint'; mistake: Exclude<SubtractionMistake, 'correct'> | 'wrong-reduced'; text: string }
+	| { kind: 'worked'; text: string };
