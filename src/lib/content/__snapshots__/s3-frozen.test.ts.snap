@@ -4101,7 +4101,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 11 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 11 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -4168,7 +4168,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 12 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 12 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -4235,7 +4235,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 19 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 19 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -7064,7 +7064,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 10 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 10 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -10027,7 +10027,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 12 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 12 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -10161,7 +10161,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 10 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 10 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -12315,7 +12315,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 12 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 12 canicas. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -12990,7 +12990,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 18 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 18 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -13124,7 +13124,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 16 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 16 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -16020,7 +16020,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 13 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 13 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -18580,7 +18580,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 6 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 6 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -18984,7 +18984,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 12 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 12 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {
@@ -21140,7 +21140,7 @@ exports[`S3 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 13 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 13 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "op": "add",
         "widget": {

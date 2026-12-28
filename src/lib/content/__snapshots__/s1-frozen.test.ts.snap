@@ -3065,7 +3065,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -4139,7 +4139,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -4190,7 +4190,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -4241,7 +4241,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -4292,7 +4292,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -4343,7 +4343,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -4394,7 +4394,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 2 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 2 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 2,
@@ -4445,7 +4445,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 1,
@@ -4496,7 +4496,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 9 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 9 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 9,
@@ -4547,7 +4547,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 8 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 8 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 8,
@@ -4599,7 +4599,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 6 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 6 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 6,
@@ -4911,7 +4911,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -5067,7 +5067,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 2 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 2 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 2,
         "b": 1,
@@ -5119,7 +5119,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -6245,7 +6245,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -6296,7 +6296,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -6347,7 +6347,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -6398,7 +6398,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -6449,7 +6449,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 1,
@@ -6500,7 +6500,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 2 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 2 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 2,
@@ -6551,7 +6551,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 9 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 9 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 9,
@@ -6602,7 +6602,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 8 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 8 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 8,
@@ -6653,7 +6653,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 7 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 7 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 7,
@@ -6965,7 +6965,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -7329,7 +7329,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -8453,7 +8453,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 8 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 8 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 8,
         "b": 1,
@@ -8504,7 +8504,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 8 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 8 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 8,
         "b": 1,
@@ -8555,7 +8555,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -8606,7 +8606,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -8657,7 +8657,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -8708,7 +8708,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -8759,7 +8759,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -8811,7 +8811,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 7 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 7 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 7,
@@ -8863,7 +8863,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 6 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 6 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 6,
@@ -8915,7 +8915,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 5 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 5 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 5,
@@ -8967,7 +8967,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 4 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 4 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 4,
@@ -9175,7 +9175,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 2 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 2 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 2,
         "b": 1,
@@ -10457,7 +10457,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 8 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 8 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 8,
         "b": 1,
@@ -10508,7 +10508,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 8 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 8 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 8,
         "b": 1,
@@ -10559,7 +10559,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 8 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 8 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 8,
         "b": 1,
@@ -10610,7 +10610,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -10661,7 +10661,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -10712,7 +10712,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -10763,7 +10763,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -10814,7 +10814,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -10865,7 +10865,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 5 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 5 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 5,
@@ -10917,7 +10917,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 3 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 3 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 3,
@@ -10969,7 +10969,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 2 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 2 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 2,
@@ -11021,7 +11021,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 2 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 2 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 2,
@@ -11073,7 +11073,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 2 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 2 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 2,
         "b": 1,
@@ -11489,7 +11489,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 4 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 4 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 4,
         "b": 1,
@@ -12563,7 +12563,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -12614,7 +12614,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -12665,7 +12665,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -12716,7 +12716,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 3 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 3 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 3,
@@ -12767,7 +12767,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 2 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 2 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 2,
@@ -12818,7 +12818,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 2 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 2 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 2,
@@ -12869,7 +12869,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 1,
@@ -12920,7 +12920,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 1 y 9 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 1 canica y 9 canicas. Toca cada una para contarlas.",
       "widget": {
         "a": 1,
         "b": 9,
@@ -13335,7 +13335,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -13489,7 +13489,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 5 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 5 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 5,
         "b": 1,
@@ -13592,7 +13592,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -13898,7 +13898,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 5 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 5 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 5,
         "b": 1,
@@ -14307,7 +14307,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 6 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 6 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 6,
         "b": 1,
@@ -14461,7 +14461,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 3 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 3 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 3,
         "b": 1,
@@ -14563,7 +14563,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -14665,7 +14665,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 2 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 2 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 2,
         "b": 1,
@@ -14716,7 +14716,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 9 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 9 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 9,
         "b": 1,
@@ -14972,7 +14972,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 6 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 6 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 6,
         "b": 1,
@@ -15125,7 +15125,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 5 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 5 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 5,
         "b": 1,
@@ -15228,7 +15228,7 @@ exports[`S1 stays unchanged > keeps the same diagnosis, hints, worked examples a
     },
     "refuerzo": {
       "kind": "explore",
-      "text": "Vamos a juntar 4 y 1 canicas. Toca cada una para contarlas.",
+      "text": "Vamos a juntar 4 canicas y 1 canica. Toca cada una para contarlas.",
       "widget": {
         "a": 4,
         "b": 1,
