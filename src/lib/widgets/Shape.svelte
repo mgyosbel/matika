@@ -15,6 +15,7 @@
 		size = 'clamp(11rem, 45cqi, 15rem)',
 		mark,
 		dots = false,
+		solid = false,
 		ondone = () => {}
 	}: {
 		shape: ShapeDraw;
@@ -25,12 +26,14 @@
 		mark?: CountWhat;
 		/** Show the vertices as dots (not tappable). */
 		dots?: boolean;
+		/** A solid fill instead of hatching, where the colour matters. */
+		solid?: boolean;
 		ondone?: () => void;
 	} = $props();
 
 	const R = 100;
 	const pts = $derived(corners(shape).map(([x, y]) => [x * R, y * R] as [number, number]));
-	const opts = $derived({ seed, stroke: 'var(--ink)', strokeWidth: 3, fill, fillStyle: 'hachure', hachureGap: 9, fillWeight: 1.5 });
+	const opts = $derived({ seed, stroke: 'var(--ink)', strokeWidth: 3, fill, fillStyle: solid ? 'solid' : 'hachure', hachureGap: 9, fillWeight: 1.5 });
 	const paths = $derived(
 		sidesOf(shape.kind)
 			? sketchPolygon(pts, opts)
