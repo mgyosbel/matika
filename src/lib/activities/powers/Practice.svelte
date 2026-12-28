@@ -32,7 +32,9 @@
 			{#if support === 'guided'}<p class="hint-line">{factorsText(p.b, p.e)}</p>{/if}
 			<Equation><Power b={p.b} e={p.e} /> = <span class="q">{hole}</span></Equation>
 		{:else if p.type === 'exponent'}
-			<Equation>{factorsText(p.b, p.n)} = <Power b={p.b} e={reveal ? p.n : null} /></Equation>
+			<p class="product">
+				{#each Array.from({ length: p.n - 1 }, (_, i) => i) as i (i)}<span>{p.b} ×</span>{' '}{/each}<span>{p.b} = <Power b={p.b} e={reveal ? p.n : null} /></span>
+			</p>
 		{:else}
 			<p class="ask">¿Cómo se lee?</p>
 			<Equation><Power b={p.b} e={p.e} /></Equation>
@@ -61,6 +63,22 @@
 		gap: 0.5rem;
 		flex: 1 1 12rem;
 		min-width: 0;
+	}
+	.product {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 0.3em;
+		margin: 0;
+		font-family: var(--digits);
+		font-size: clamp(1.5rem, min(7cqi, 12cqb), 2.6rem);
+		font-weight: 700;
+	}
+	.product span {
+		white-space: nowrap;
+	}
+	.product :global(.q) {
+		color: var(--warn);
 	}
 	.hint-line,
 	.ask {
