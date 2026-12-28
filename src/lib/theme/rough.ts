@@ -13,3 +13,7 @@ export function sketchRect(x: number, y: number, w: number, h: number, opts: Opt
 export function sketchLine(x1: number, y1: number, x2: number, y2: number, opts: Options = {}): SketchPath[] {
 	return gen.toPaths(gen.line(x1, y1, x2, y2, { roughness: 1.4, ...opts }));
 }
+
+export function sketchCircle(cx: number, cy: number, d: number, opts: Options = {}): SketchPath[] {
+	return gen.toPaths(gen.circle(cx, cy, d, { roughness: 1, ...opts }));
+}
