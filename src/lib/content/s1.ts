@@ -36,7 +36,7 @@ const SUM_TEXT: Record<Support, string> = {
 	paper: 'Copia la suma en tu cuaderno y resuélvela.'
 };
 const STORY_TEXT: Record<Support, string> = {
-	guided: 'Lee el problema. Mira las canicas para ayudarte.',
+	guided: 'Lee el problema. Mira el dibujo para ayudarte: cada bolita es una cosa del problema.',
 	independent: 'Lee el problema y piensa: ¿qué juntamos?',
 	paper: 'Escribe la suma del problema en tu cuaderno y resuélvela.'
 };
@@ -163,7 +163,7 @@ const MIX: ((seed: number) => AddProblem)[] = [
 
 /** Fresh problems for the S1 Unit Check-in (UI: Reto): a mix of every problem type but joining. */
 export function checkInS1(seed = Date.now()): AddProblem[] {
-	return checkInProblems(addition, (s) => MIX[(((s - seed) % MIX.length) + MIX.length) % MIX.length](s), seed, CHECK_IN_SIZE);
+	return checkInProblems(addition, (s, i) => MIX[i % MIX.length](s), seed, CHECK_IN_SIZE);
 }
 
 export const s1 = defineUnit({ activity: addition, unit: unitS1, checkIn: checkInS1 });

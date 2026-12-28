@@ -39,6 +39,11 @@ describe('checkInProblems', () => {
 		expect(ps).toHaveLength(5);
 		expect(new Set(ps.map(nextNumber.key)).size).toBe(2);
 	});
+	it('passes each try its index, whatever the seed', () => {
+		const tries: number[] = [];
+		checkInProblems(nextNumber, (s, i) => (tries.push(i), { from: s }), 1000, 3);
+		expect(tries).toEqual([0, 1, 2]);
+	});
 });
 
 describe('Diagnosed mistake registry', () => {
