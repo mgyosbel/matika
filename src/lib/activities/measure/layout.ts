@@ -1,5 +1,5 @@
 import { CHILDREN } from './activity';
-import { nameOf, rowUnits, UNITS, type LongThing, type MeasureProblem, type UnitKind } from '$lib/math/measure';
+import { nameOf, rowUnits, UNITS, type LongThing, type MeasureProblem, type MeasuringUnit } from '$lib/math/measure';
 import type { LengthRow } from './Lengths.svelte';
 
 /** A length picture: its rows, width, squared paper and start lines, all in viewBox px. */
@@ -17,7 +17,7 @@ export const spread = (n: number, w: number, length: number) =>
 	n === 1 ? [0] : Array.from({ length: n }, (_, i) => (i * (length - w)) / (n - 1));
 
 /** A thing measured with `size` units laid end to end, optionally numbered. */
-export function measured(thing: LongThing, unit: UnitKind, size: number, shown = size, numbers = false): LengthLayout {
+export function measured(thing: LongThing, unit: MeasuringUnit, size: number, shown = size, numbers = false): LengthLayout {
 	const width = size * UNIT_W;
 	return {
 		rows: [{ thing: { t: thing, x: 0, w: width } }, { units: { u: unit, xs: endToEnd(shown, UNIT_W), w: UNIT_W, numbers } }],

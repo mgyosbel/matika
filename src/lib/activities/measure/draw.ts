@@ -1,8 +1,8 @@
 import type { IconPart } from '$lib/widgets/icons';
-import type { LongThing, TallThing, UnitKind } from '$lib/math/measure';
+import type { LongThing, TallThing, MeasuringUnit } from '$lib/math/measure';
 
 /**
- * Path data for the M1 pictures, drawn by hand through Rough.js in `Measure.svelte`. Long things lie in a
+ * Path data for the M1 pictures, drawn by hand through Rough.js in `Parts.svelte`. Long things lie in a
  * box (x, y, w, h) and must reach exactly from x to x + w, so lengths can be compared fairly.
  */
 
@@ -88,7 +88,7 @@ export function tallThing(t: TallThing, x: number, floor: number, w: number, h: 
 }
 
 /** One non-standard unit filling the box (x, y, w, h). */
-export function unitPart(u: UnitKind, x: number, y: number, w: number, h: number): IconPart[] {
+export function unitPart(u: MeasuringUnit, x: number, y: number, w: number, h: number): IconPart[] {
 	switch (u) {
 		case 'cubito':
 			return [{ d: rect(x + 0.5, y, w - 1, h), fill: '#9fd4a8' }];

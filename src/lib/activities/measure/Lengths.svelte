@@ -1,11 +1,11 @@
 <script lang="ts" module>
-	import type { LongThing, UnitKind } from '$lib/math/measure';
+	import type { LongThing, MeasuringUnit } from '$lib/math/measure';
 
 	/** One row of a length picture: a thing from x to x + w, or units at xs (each w wide), in viewBox px. */
 	export type LengthRow = {
 		label?: string;
 		thing?: { t: LongThing; x: number; w: number };
-		units?: { u: UnitKind; xs: number[]; w: number; numbers?: boolean };
+		units?: { u: MeasuringUnit; xs: number[]; w: number; numbers?: boolean };
 	};
 </script>
 
@@ -39,7 +39,7 @@
 	const total = $derived(LABEL + width + 12);
 </script>
 
-<svg viewBox="-6 -4 {total} {height + 8}" role="img" aria-label={label} style:max-width="{total * 1.6}px">
+<svg viewBox="-6 -4 {total} {height + 8}" role="img" aria-label={label} style:max-width="{total * 1.3}px">
 	{#if grid}
 		{#each Array.from({ length: Math.floor(width / grid) + 1 }, (_, i) => i) as i (i)}
 			<line x1={LABEL + i * grid} y1="0" x2={LABEL + i * grid} y2={height} class="grid" />

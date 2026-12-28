@@ -65,7 +65,7 @@
 		padding: 0.6rem 2rem;
 	}
 	.card {
-		width: min(100%, 34rem);
+		width: min(100%, 26rem);
 		background: #fff;
 		padding: 0.75rem;
 		border-radius: 1rem;
@@ -73,12 +73,12 @@
 		box-sizing: border-box;
 	}
 	.card.narrow {
-		width: min(100%, 22rem);
+		width: min(100%, 16rem);
 	}
 	.count {
 		margin: 0;
 		font-family: var(--digits);
-		font-size: 2.2rem;
+		font-size: 1.8rem;
 		font-weight: 700;
 	}
 </style>

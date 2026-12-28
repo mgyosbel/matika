@@ -65,14 +65,14 @@
 		gap: 0.75rem;
 	}
 	.compact .side {
-		flex-basis: 22rem;
+		flex-basis: 17rem;
 	}
 	.side {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 0.75rem;
-		flex: 0 1 24rem;
+		flex: 0 1 19rem;
 		min-width: 0;
 	}
 	.ask {
@@ -82,10 +82,9 @@
 	}
 	.options {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
+		flex-direction: column;
+		align-items: stretch;
 		gap: 0.75rem;
-		max-width: 22rem;
 	}
 	.note {
 		width: 100%;

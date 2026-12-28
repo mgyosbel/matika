@@ -56,7 +56,7 @@
 	}
 	.picture.compare:has(> svg),
 	.picture.weigh {
-		width: min(100%, 18rem);
+		width: min(100%, 15rem);
 	}
 	.compact.weigh,
 	.compact.compare:has(> svg) {
@@ -74,10 +74,10 @@
 		overflow: visible;
 	}
 	.compare > svg {
-		height: clamp(8rem, 24cqi, 11rem);
+		height: clamp(7rem, 20cqi, 9rem);
 	}
 	.compact.compare > svg {
-		height: clamp(7rem, 22cqi, 9rem);
+		height: clamp(6rem, 18cqi, 8rem);
 	}
 	.vessels {
 		display: flex;

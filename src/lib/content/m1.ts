@@ -43,7 +43,7 @@ const unaligned = (seed: number, support: Support, ask: Ask) => step(UNALIGNED_T
 const ORDER_TEXT: Record<Support, string> = {
 	guided: 'Empiezan en la misma raya. Mira dónde acaba cada uno.',
 	independent: 'Ordénalos en tu cabeza del más corto al más largo.',
-	paper: 'Dibuja en tu cuaderno los tres, uno debajo de otro, empezando en la misma raya. Luego responde.'
+	paper: 'Dibújalos en tu cuaderno, empezando en la misma raya.'
 };
 const order = (seed: number, support: Support, ask: Ask | 'middle') => step(ORDER_TEXT[support], support, generateOrder(seed, ask));
 
@@ -71,7 +71,7 @@ const unitSize = (seed: number, support: Support, ask: Ask) => step(UNIT_TEXT[su
 const WEIGH_TEXT: Record<Support, string> = {
 	guided: 'El lado de la balanza que baja es el que pesa más. El que sube pesa menos.',
 	independent: 'Mira la balanza.',
-	paper: 'Dibuja la balanza en tu cuaderno y escribe «más» debajo de lo que pesa más. Luego responde.'
+	paper: 'Dibuja la balanza en tu cuaderno. Luego responde.'
 };
 const weigh = (seed: number, support: Support, ask: Ask, bigLight = false) => step(WEIGH_TEXT[support], support, generateWeigh(seed, ask, bigLight));
 
@@ -99,7 +99,7 @@ export function unitM1(seed = Date.now()): Unit<MeasureProblem, MeasureDemo> {
 				id: 'm1-l1',
 				title: 'Más largo, más corto',
 				steps: [
-					explore('¿Qué es más largo? La cinta acaba más a la derecha, pero empieza más tarde. Toca «Alinear» para que empiecen en la misma raya.', {
+					explore('La cinta acaba más a la derecha, pero empieza más tarde. Toca «Alinear».', {
 						type: 'align',
 						things: ['lapiz', 'cinta'],
 						sizes: [8, 5],
@@ -122,7 +122,7 @@ export function unitM1(seed = Date.now()): Unit<MeasureProblem, MeasureDemo> {
 				id: 'm1-l2',
 				title: 'Medir con clips y palmos',
 				steps: [
-					explore('Medimos el lápiz con clips. Toca «Otro» y pon los clips uno detrás de otro, sin huecos y sin montarlos.', {
+					explore('Medimos el lápiz con clips, sin huecos y sin montarlos. Toca «Otro».', {
 						type: 'lay',
 						thing: 'lapiz',
 						unit: 'clip',

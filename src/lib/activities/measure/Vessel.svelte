@@ -39,19 +39,19 @@
 		align-items: center;
 	}
 	.big {
-		width: clamp(3.5rem, 11cqi, 5rem);
-		height: clamp(3.5rem, 11cqi, 5rem);
+		width: clamp(3rem, 9cqi, 4rem);
+		height: clamp(3rem, 9cqi, 4rem);
 	}
 	.compact .big {
-		width: clamp(3.5rem, 12cqi, 4.5rem);
-		height: clamp(3.5rem, 12cqi, 4.5rem);
+		width: clamp(2.8rem, 8cqi, 3.5rem);
+		height: clamp(2.8rem, 8cqi, 3.5rem);
 	}
 	.name {
 		font-size: 1.1rem;
 	}
 	.glasses {
 		display: grid;
-		grid-template-columns: repeat(5, auto);
+		grid-auto-flow: column;
 		gap: 0.15rem 0.3rem;
 		min-width: 2rem;
 	}
@@ -61,8 +61,8 @@
 		align-items: center;
 	}
 	.g {
-		width: clamp(1.5rem, 5cqi, 2rem);
-		height: clamp(1.5rem, 5cqi, 2rem);
+		width: clamp(1.1rem, 3.2cqi, 1.6rem);
+		height: clamp(1.1rem, 3.2cqi, 1.6rem);
 	}
 	.num {
 		font-family: var(--digits);
