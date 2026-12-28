@@ -111,7 +111,7 @@
 			gap: 0.5rem;
 		}
 		.picture :global(.ten-frame) {
-			width: min(100%, 26rem, 45cqh);
+			width: min(100%, 26rem, 42cqh);
 		}
 	}
 	/* A short stage (a phone on its side): the picture sits beside the answer. */

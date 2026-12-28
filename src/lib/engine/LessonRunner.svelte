@@ -249,5 +249,9 @@
 		.footer {
 			min-height: 0;
 		}
+		.footer .btn {
+			padding-block: 0.1rem;
+			min-height: 44px;
+		}
 	}
 </style>

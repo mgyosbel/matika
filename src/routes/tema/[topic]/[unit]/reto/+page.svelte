@@ -118,6 +118,10 @@
 		h1 {
 			display: none;
 		}
+		main > .btn {
+			padding-block: 0.1rem;
+			min-height: 44px;
+		}
 	}
 	.result {
 		display: flex;
