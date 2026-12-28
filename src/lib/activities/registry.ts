@@ -10,6 +10,7 @@ import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { equalityEntry } from './equality';
 import { groupsEntry } from './groups';
+import { moneyEntry } from './money';
 import { measureEntry } from './measure';
 import { linesEntry } from './lines';
 import { mentalEntry } from './mental';
@@ -54,6 +55,7 @@ export const ACTIVITIES = {
 	position: positionEntry,
 	clock: clockEntry,
 	groups: groupsEntry,
+	money: moneyEntry,
 	tables: tablesEntry
 };
 
