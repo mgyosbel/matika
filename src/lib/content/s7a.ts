@@ -80,7 +80,7 @@ export function unitS7a(seed = Date.now()): Unit {
 						text: 'Otra: 543 − 267. Primero las unidades, luego las decenas.',
 						widget: { type: 'column-demo', minuend: 543, subtrahend: 267 }
 					},
-					story('Ahora tú, paso a paso. Encima de las decenas tendrás que escribir un número de dos cifras.', 643, 275, 'guided'),
+					story('Ahora tú, paso a paso. Tacha cada cifra que rompas y escribe encima solo una cifra: la que queda. La decena que recibe no se escribe.', 643, 275, 'guided'),
 					practice('two-regroupings', seed + 11, 'guided'),
 					practice('two-regroupings', seed + 12, 'guided'),
 					story('Un álbum tiene 432 cromos y ya tienes 178. ¿Cuántos te faltan?', 432, 178, 'independent'),
