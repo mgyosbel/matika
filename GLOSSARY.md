@@ -239,6 +239,10 @@ _Avoid_: Scale, weighing machine
 A container (botella, jarra, cubo) and how much water it holds, counted as the equal vasos it fills.
 _Avoid_: Volume (for M1), vessel
 
+**Chance** (Activity `chance`, UI: seguro, posible, imposible; más probable, menos probable):
+The Activity for E4. Everyday events come from a small reviewed list, never generated text. Drawing one ball from a bag without looking: seguro only when every ball has the colour, imposible only when none does, otherwise posible. «Más/menos probable» compares two colours in one bag whose counts differ by 2 or more. Balls carry a letter and a fill pattern as well as a colour. No numeric probabilities (E5).
+_Avoid_: Probability, likely (as a number), random
+
 ## Progression
 
 **Prerequisite**:
