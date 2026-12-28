@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { UnitMastery } from '$lib/progress/mastery';
-import { startedMastery, topicSummary, unitStatuses } from './status';
+import { lessonsPlayable, startedMastery, topicSummary, unitStatuses } from './status';
 
 const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 
@@ -60,6 +60,21 @@ describe('unitStatuses', () => {
 		const s = unitStatuses(built, { s6: m('mastered'), s7a: m('in-progress') });
 		expect(s.s6).toBe('mastered');
 		expect(s.s7a).toBe('in-progress');
+	});
+});
+
+describe('lessonsPlayable', () => {
+	const built = new Set(['s6', 's7a']);
+
+	it('blocks the Lessons of a locked Unit', () => {
+		expect(lessonsPlayable(unitStatuses(built, {}).s7a)).toBe(false);
+		expect(lessonsPlayable('coming-soon')).toBe(false);
+	});
+
+	it('opens them by Prerequisites, manual unlock or test-out', () => {
+		expect(lessonsPlayable(unitStatuses(built, { s6: m('mastered') }).s7a)).toBe(true);
+		expect(lessonsPlayable(unitStatuses(built, {}, new Set(['s7a'])).s7a)).toBe(true);
+		expect(lessonsPlayable(unitStatuses(built, { s7a: m('mastered') }).s7a)).toBe(true);
 	});
 });
 
