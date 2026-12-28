@@ -126,7 +126,8 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 						b: 5,
 						e: 3
 					}),
-					read(40, 'guided', [2, 3]),
+					read(40, 'guided', 2),
+					read(49, 'guided', 3),
 					exponent(41, 'guided'),
 					higher(42, 'guided'),
 					read(43, 'independent', 4),

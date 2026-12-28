@@ -109,10 +109,7 @@ describe('unitX14', () => {
 		for (let seed = 0; seed < 300; seed++) {
 			const [, , l3, l4] = unitX14(seed).lessons;
 			const reads = l3.steps.flatMap((s) => (s.kind === 'practice' && s.problem.type === 'read' ? [s.problem.e] : []));
-			expect(reads).toHaveLength(3);
-			expect(reads).toContain(4);
-			expect(reads).toContain(5);
-			expect(reads.filter((e) => e === 2 || e === 3)).toHaveLength(1);
+			expect([...reads].sort()).toEqual([2, 3, 4, 5]);
 			for (const s of l4.steps) if (s.kind === 'practice') expect(s.problem.b).toBe(10);
 			const kinds = new Set(l4.steps.flatMap((s) => (s.kind === 'practice' ? [s.problem.type] : [])));
 			expect(kinds).toEqual(new Set(['value', 'exponent', 'read']));
