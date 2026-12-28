@@ -4,6 +4,7 @@ import { feedbackFor, MAX_ATTEMPTS } from './feedback';
 import { nextNumber } from './next-number.fixture';
 import { distinctMistakes } from './registry';
 import { defineActivity, type ActivityView } from './view';
+import { isAnswer, type Activity } from './types';
 
 const p = { from: 41 };
 const at = (answer: number, attempt: number) => ({ answer, attempt, support: 'independent' as const, work: null });
@@ -62,5 +63,28 @@ describe('defineActivity', () => {
 		const wrong = {} as ActivityView<{ minuend: number; subtrahend: number }, undefined, null>;
 		// @ts-expect-error the view's problem type differs from the Activity's
 		defineActivity(nextNumber, wrong);
+	});
+});
+
+describe('an Activity with a richer answer', () => {
+	const pair: Activity<{ a: number }, undefined, null, { x: number; y: number }> = {
+		id: 'pair-fixture',
+		mistakes: ['pair-fixture:swapped'],
+		initialWork: () => null,
+		key: (q) => String(q.a),
+		isCorrect: (q, { x, y }) => x === q.a && y === q.a + 1,
+		diagnose: () => 'pair-fixture:swapped',
+		hint: () => 'Al revés.',
+		worked: () => 'Así.',
+		checkInText: 'Responde.'
+	};
+	it('grades and diagnoses the answer object', () => {
+		const at = (answer: { x: number; y: number }) => ({ answer, attempt: 1, support: 'independent' as const, work: null });
+		expect(feedbackFor(pair, { a: 1 }, at({ x: 1, y: 2 }))).toEqual({ kind: 'correct' });
+		expect(feedbackFor(pair, { a: 1 }, at({ x: 2, y: 1 }))).toMatchObject({ kind: 'hint', mistake: 'pair-fixture:swapped' });
+	});
+	it('only JSON-safe answers can be stored', () => {
+		for (const ok of [3, 'las tres', null, { hour: 75, minute: 180 }, [1, [true]]]) expect(isAnswer(ok)).toBe(true);
+		for (const bad of [undefined, NaN, Infinity, new Date(0), { f: () => 1 }, [undefined]]) expect(isAnswer(bad)).toBe(false);
 	});
 });

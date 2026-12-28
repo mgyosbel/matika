@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { activityEntry } from '$lib/activities/registry';
 	import { BUILT } from '$lib/content/built';
+	import type { Answer } from '$lib/engine/types';
 	import { unitPath } from '$lib/curriculum/map';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
 	import { progressStore, requireLearner } from '$lib/progress/device';
@@ -21,7 +22,7 @@
 
 	let index = $state(0);
 	let correct = $state(0);
-	let answer = $state<number | null>(null);
+	let answer = $state<Answer | null>(null);
 	let result = $state<{ passed: boolean } | null>(null);
 
 	const ready = (async () => {
