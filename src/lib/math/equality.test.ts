@@ -69,19 +69,24 @@ describe('generators', () => {
 	const numbers = (p: EqProblem) => sides(p).flatMap((s) => [s.a, s.b].filter((n): n is number => typeof n === 'number'));
 
 	it('make blanks with one whole answer from 1 to 20, numbers within 20, and graded as no mistake', () => {
+		const bad: unknown[] = [];
 		for (const form of BLANK_FORMS)
 			for (let seed = 0; seed < 300; seed++) {
 				const p = generateBlank(seed, form);
 				const x = answerOf(p);
-				expect(x).toBeGreaterThanOrEqual(1);
-				expect(x).toBeLessThanOrEqual(20);
-				for (const n of numbers(p)) expect(n >= 1 && n <= 20).toBe(true);
 				const [l, r] = sides(p);
-				expect(sideValue(l, x)).toBe(sideValue(r, x));
-				expect(sideValue(l, x)).toBeLessThanOrEqual(20);
-				expect(diagnoseEquality(p, x)).toBe('equality:unknown');
-				for (let y = 0; y <= 40; y++) if (y !== x) expect(sideValue(l, y) === sideValue(r, y)).toBe(false);
+				const ok =
+					x >= 1 &&
+					x <= 20 &&
+					numbers(p).every((n) => n >= 1 && n <= 20) &&
+					sideValue(l, x) === sideValue(r, x) &&
+					sideValue(l, x) <= 20 &&
+					diagnoseEquality(p, x) === 'equality:unknown';
+				let others = 0;
+				for (let y = 0; y <= 40; y++) if (y !== x && sideValue(l, y) === sideValue(r, y)) others++;
+				if (!ok || others > 0) bad.push({ form, seed, p });
 			}
+		expect(bad).toEqual([]);
 	});
 
 	it('make true-or-false items that are clearly true or clearly false, as asked', () => {

@@ -15,6 +15,7 @@ import {
 	type ColumnProblem
 } from '$lib/math/column';
 import { column } from './activity';
+import { expectNoMatch } from '$lib/testing/texts';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const problems: ColumnProblem[] = Array.from({ length: 60 }, (_, s) =>
@@ -59,14 +60,14 @@ describe('column Activity', () => {
 	});
 
 	it('gives hints that hold at every support level: no picture, no answer given away', () => {
+		const bad: string[] = [];
 		for (const p of problems)
 			for (const m of COLUMN_MISTAKES)
 				for (const s of SUPPORTS) {
 					const h = column.hint(p, m, s);
-					expect(h.length).toBeGreaterThan(10);
-					expect(h).not.toMatch(/\b(mira|toca|dibujo|bloques|barras|cubos|marco)\b/i);
-					expect(h).not.toContain(`= ${answerOf(p)}`);
+					if (h.length <= 10 || /\b(mira|toca|dibujo|bloques|barras|cubos|marco)\b/i.test(h) || h.includes(`= ${answerOf(p)}`)) bad.push(h);
 				}
+		expect(bad).toEqual([]);
 	});
 
 	it('gives hint arithmetic that adds up to the right answer, across seeds', () => {
@@ -130,12 +131,13 @@ describe('column Activity', () => {
 			(column.refuerzo!(p) as { text: string }).text
 		]);
 		texts.push(column.checkInText);
-		for (const t of texts) {
-			expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-			expect(t).not.toMatch(/\b1 (decenas|unidades|cubos|barras)\b/);
-			expect(t).not.toMatch(/\b(0|[2-9]|\d\d) (decena|unidad)\b(?!es)/);
-			expect(t).not.toMatch(/=\s*(dice|da) cuánto|después del =/);
-		}
+		expectNoMatch(
+			texts,
+			/\p{Extended_Pictographic}/u,
+			/\b1 (decenas|unidades|cubos|barras)\b/,
+			/\b(0|[2-9]|\d\d) (decena|unidad)\b(?!es)/,
+			/=\s*(dice|da) cuánto|después del =/,
+		);
 	});
 
 	it('names the misaligned digit as units', () => {

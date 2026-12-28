@@ -6,6 +6,7 @@ import { answerOf, COLUMN_MISTAKES, needsRegrouping, storyText } from '$lib/math
 import type { UnitMastery } from '$lib/progress/mastery';
 import { BUILT } from './built';
 import { checkInS4, CHECK_IN_SIZE, unitS4 } from './s4';
+import { expectNoMatch } from '$lib/testing/texts';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const practice = (seed: number) => unitS4(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
@@ -73,12 +74,13 @@ describe('unitS4', () => {
 					if (s.problem.type === 'story') texts.push(storyText(s.problem));
 					for (const m of COLUMN_MISTAKES) for (const sup of SUPPORTS) texts.push(column.hint(s.problem, m, sup));
 				}
-		for (const t of texts) {
-			expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-			expect(t).not.toMatch(/=\s*(dice|da) cuánto|después del =/);
-			expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
-		}
-	}, 30_000);
+		expectNoMatch(
+			texts,
+			/\p{Extended_Pictographic}/u,
+			/=\s*(dice|da) cuánto|después del =/,
+			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
+		);
+	});
 
 	it('only mentions blocks where the Step shows them', () => {
 		for (let seed = 0; seed < 20; seed++)

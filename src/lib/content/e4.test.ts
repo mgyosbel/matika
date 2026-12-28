@@ -4,6 +4,7 @@ import { MAX_BALLS } from '$lib/activities/chance/bag-layout';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import { answerOf, CHANCE_MISTAKES, classifyBag, COLOURS, EVENTS, total, type ChanceProblem } from '$lib/math/chance';
+import { expectNoMatch } from '$lib/testing/texts';
 import { BUILT } from './built';
 import { checkInE4, CHECK_IN_SIZE, EXPLORED, unitE4 } from './e4';
 
@@ -95,14 +96,14 @@ describe('unitE4', () => {
 	});
 
 	it('uses no emoji or numbers as probabilities, and agrees in number and gender', () => {
-		for (let seed = 0; seed < 20; seed++)
-			for (const t of allTexts(seed)) {
-				expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-				expect(t).not.toMatch(/%|\d\/\d/);
-				expect(t, t).not.toMatch(/\b1 bolas\b|\b([02-9]|\d\d) bola\b/);
-				expect(t, t).not.toMatch(/bolas (roja|azul|verde)\b|bola (rojas|azules|verdes)\b/);
-				expect(t, t).not.toMatch(/undefined|NaN/);
-			}
+		expectNoMatch(
+			Array.from({ length: 20 }, (_, seed) => allTexts(seed)).flat(),
+			/\p{Extended_Pictographic}/u,
+			/%|\d\/\d/,
+			/\b1 bolas\b|\b([02-9]|\d\d) bola\b/,
+			/bolas (roja|azul|verde)\b|bola (rojas|azules|verdes)\b/,
+			/undefined|NaN/
+		);
 	});
 
 	it('gives a hint naming the right class and a Refuerzo for every problem', () => {

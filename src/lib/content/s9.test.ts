@@ -6,6 +6,7 @@ import { answerOfStory, barModel, isTrue, PROBLEMS_MISTAKES, solveModel, storyPa
 import type { UnitMastery } from '$lib/progress/mastery';
 import { BUILT } from './built';
 import { checkInS9, CHECK_IN_SIZE, unitS9 } from './s9';
+import { expectNoMatch } from '$lib/testing/texts';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const practice = (seed: number) => unitS9(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
@@ -83,13 +84,14 @@ describe('unitS9', () => {
 					if (r) texts.push(r.text);
 					for (const m of PROBLEMS_MISTAKES) for (const sup of SUPPORTS) texts.push(problems.hint(p, m, sup));
 				}
-		for (const t of texts) {
-			expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-			expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
-			expect(t).not.toMatch(/\b([02-9]|\d\d) (cromo|niño|gorrión|canica|página|vaso|gol|vez|pegatina|paloma|pulsera)\b/);
-			expect(t).not.toMatch(/€|euro|dinero/);
-		}
-	}, 30_000);
+		expectNoMatch(
+			texts,
+			/\p{Extended_Pictographic}/u,
+			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
+			/\b([02-9]|\d\d) (cromo|niño|gorrión|canica|página|vaso|gol|vez|pegatina|paloma|pulsera)\b/,
+			/€|euro|dinero/,
+		);
+	});
 
 	it('never offers a correct answer as a wrong option', () => {
 		for (let seed = 0; seed < 60; seed++)

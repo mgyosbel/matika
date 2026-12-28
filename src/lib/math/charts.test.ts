@@ -95,19 +95,24 @@ describe('diagnoseChart', () => {
 
 describe('generators', () => {
 	it('keep pictogram rows short enough to draw and give distinct counts', () => {
+		const bad: unknown[] = [];
 		for (let seed = 0; seed < 200; seed++)
 			for (const survey of SURVEY_IDS)
 				for (const chart of [pict1, pict2, bars, { kind: 'bars', labels: 2 } as const])
 					for (const type of ['how-many', 'most', 'least', 'difference', 'total'] as const) {
 						const p = generateChartQuestion(seed, survey, chart, type);
 						const cs = p.question.table.rows.map((r) => r.count);
-						expect(new Set(cs).size).toBe(cs.length);
-						for (const c of cs) expect(c).toBeGreaterThanOrEqual(1);
-						if (chart.kind === 'pictogram') for (const c of cs) expect(iconsOf(c, chart.scale).whole).toBeLessThanOrEqual(7);
-						else expect(Math.max(...cs)).toBeLessThanOrEqual(chart.labels === 1 ? 10 : 16);
-						if (p.question.type === 'difference') expect(answerOfChart(p)).toBeGreaterThan(0);
-						if (p.question.type === 'total') expect(answerOfChart(p)).toBeLessThanOrEqual(30);
+						const ok =
+							new Set(cs).size === cs.length &&
+							cs.every((c) => c >= 1) &&
+							(chart.kind === 'pictogram'
+								? cs.every((c) => iconsOf(c, chart.scale).whole <= 7)
+								: Math.max(...cs) <= (chart.labels === 1 ? 10 : 16)) &&
+							(p.question.type !== 'difference' || answerOfChart(p) > 0) &&
+							(p.question.type !== 'total' || answerOfChart(p) <= 30);
+						if (!ok) bad.push({ seed, survey, chart, type, counts: cs });
 					}
+		expect(bad).toEqual([]);
 	});
 	it('gives at least one half icon when reading 1 icon = 2', () => {
 		for (let seed = 0; seed < 200; seed++) {

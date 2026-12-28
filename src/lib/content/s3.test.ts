@@ -6,6 +6,7 @@ import { answerOf as addAnswer, storyText as addStory } from '$lib/math/addition
 import { answerOf as subAnswer, storyText as subStory } from '$lib/math/subtraction10';
 import { BUILT } from './built';
 import { checkInS3, CHECK_IN_SIZE, unitS3 } from './s3';
+import { expectNoMatch } from '$lib/testing/texts';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 
@@ -79,13 +80,14 @@ describe('unitS3', () => {
 						for (const m of muts) for (const sup of SUPPORTS) texts.push(to20.hint(s.problem, m, sup));
 					}
 				}
-		for (const t of texts) {
-			expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-			expect(t).not.toMatch(/=\s*(dice|da) cuánto|después del =/);
-			expect(t).not.toMatch(/\b1 (saltos|canicas|cromos|niños|palomas|churros|goles|croquetas|gorriones)\b/);
-			expect(t).not.toMatch(/quedan 1\b/);
-		}
-	}, 30_000);
+		expectNoMatch(
+			texts,
+			/\p{Extended_Pictographic}/u,
+			/=\s*(dice|da) cuánto|después del =/,
+			/\b1 (saltos|canicas|cromos|niños|palomas|churros|goles|croquetas|gorriones)\b/,
+			/quedan 1\b/,
+		);
+	});
 });
 
 describe('checkInS3', () => {

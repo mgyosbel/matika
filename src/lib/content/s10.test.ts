@@ -7,6 +7,7 @@ import { midOf, twoStepAnswer, twoStepModels, twoStepParts, twoStepText, TWO_STE
 import type { UnitMastery } from '$lib/progress/mastery';
 import { BUILT } from './built';
 import { checkInS10, CHECK_IN_SIZE, unitS10 } from './s10';
+import { expectNoMatch } from '$lib/testing/texts';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const practice = (seed: number) => unitS10(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
@@ -83,13 +84,14 @@ describe('unitS10', () => {
 					for (const m of PROBLEMS_MISTAKES) for (const sup of SUPPORTS) texts.push(problems.hint(p, m, sup));
 					texts.push(problems.prompt!(p, { support: s.support, work: null }) ?? '', problems.prompt!(p, { support: s.support, work: 0 }) ?? '');
 				}
-		for (const t of texts) {
-			expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-			expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
-			expect(t).not.toMatch(/\b([02-9]|\d\d) (cromo|niño|canica|gol|paloma|pulsera|pegatina)\b/);
-			expect(t).not.toMatch(/€|euro|dinero|precio|cuesta/);
-		}
-	}, 30_000);
+		expectNoMatch(
+			texts,
+			/\p{Extended_Pictographic}/u,
+			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
+			/\b([02-9]|\d\d) (cromo|niño|canica|gol|paloma|pulsera|pegatina)\b/,
+			/€|euro|dinero|precio|cuesta/,
+		);
+	});
 
 	it('never offers a correct answer as a wrong option', () => {
 		for (let seed = 0; seed < 60; seed++)
