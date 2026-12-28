@@ -39,7 +39,7 @@ export function question(p: LengthProblem): string {
 		case 'draw':
 			return '¿En qué número de la regla acaba tu raya?';
 		case 'metre':
-			return p.have === 0 ? '¿Cuántos centímetros tiene 1 metro?' : `Tenemos ${cm(p.have)} de cuerda. ¿Cuántos centímetros faltan para 1 metro?`;
+			return p.have === 0 ? '¿Cuántos centímetros tiene 1\u00a0metro?' : `Tenemos ${cm(p.have)} de cuerda. ¿Cuántos centímetros faltan para 1\u00a0metro?`;
 		case 'unit':
 			return `¿Cuánto mide, más o menos, ${the(UNIT_THINGS[p.thing])}?`;
 		case 'combine': {
