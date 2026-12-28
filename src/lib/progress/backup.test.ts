@@ -40,6 +40,11 @@ describe('backup', () => {
 		bad.attempts[0].mistake = 'made-up';
 		expect(parseBackup(JSON.stringify(bad))).toEqual({ ok: false, error: 'invalid' });
 	});
+	it('accepts every Diagnosed mistake an Activity can report', () => {
+		const ok = JSON.parse(toBackup(data, 1));
+		ok.attempts[0] = { ...ok.attempts[0], correct: false, mistake: 'wrong-column' };
+		expect(parseBackup(JSON.stringify(ok))).toMatchObject({ ok: true });
+	});
 	it('migrates a version 1 copy: default Pass mark and no Check-ins', () => {
 		const v1 = JSON.parse(toBackup(data, 1));
 		v1.version = 1;

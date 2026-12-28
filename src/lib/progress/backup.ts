@@ -1,4 +1,4 @@
-import { DIAGNOSED_MISTAKES } from '$lib/engine/types';
+import { isDiagnosedMistake } from '$lib/activities/registry';
 import { DEFAULT_PASS_MARK, isValidPassMark, type CheckIn, type Sticker } from './mastery';
 import { stickerKey, stickersFrom } from './store';
 import type { Attempt, Bookmark, Learner, LessonCompletion } from './progress';
@@ -60,7 +60,7 @@ const MIGRATIONS: Record<number, (r: Record<string, unknown>) => Record<string, 
 };
 
 const isKind = (v: unknown, kind: Kind) =>
-	kind === 'mistake' ? v === null || (DIAGNOSED_MISTAKES as readonly unknown[]).includes(v) : typeof v === kind;
+	kind === 'mistake' ? v === null || isDiagnosedMistake(v) : typeof v === kind;
 
 function pick(value: unknown, shape: Shape): Record<string, unknown> | null {
 	if (typeof value !== 'object' || value === null) return null;

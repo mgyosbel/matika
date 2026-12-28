@@ -25,7 +25,7 @@ describe('unitS7a', () => {
 	it('every practice problem needs Regrouping and never crosses a zero', () => {
 		for (const l of unit.lessons)
 			for (const s of l.steps) {
-				const p = s.kind === 'practice' ? s.problem : s.widget.type === 'none' ? null : s.widget;
+				const p = s.kind === 'practice' ? s.problem : (s.widget ?? null);
 				if (!p) continue;
 				expect(p.minuend - p.subtrahend).toBeGreaterThan(0);
 				expect(regroupingColumns(p.minuend, p.subtrahend).length).toBeGreaterThan(0);

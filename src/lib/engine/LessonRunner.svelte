@@ -1,16 +1,15 @@
-<script lang="ts">
+<script lang="ts" generics="P, D, W">
 	import { base } from '$app/paths';
-	import { feedbackFor, guideFor, REFUERZO_AFTER_WORKED } from './feedback';
+	import { feedbackFor, REFUERZO_AFTER_WORKED } from './feedback';
 	import { lessonStepAt } from './refuerzo';
-	import type { AttemptResult, Feedback, Lesson, Step } from './types';
+	import type { Activity, AttemptResult, Feedback, Lesson, Step } from './types';
+	import type { ActivityView } from './view';
 	import { speak } from '$lib/theme/narration';
 	import { chime } from '$lib/theme/sound';
-	import BaseTenBlocks from '$lib/widgets/BaseTenBlocks.svelte';
-	import ColumnSubtraction from '$lib/widgets/ColumnSubtraction.svelte';
-	import PaperAnswer from '$lib/widgets/PaperAnswer.svelte';
-	import { checkMarks, type RegroupingMarks } from '$lib/math/subtraction';
 
 	let {
+		activity,
+		view,
 		lesson,
 		exit,
 		start = 0,
@@ -18,7 +17,9 @@
 		onstep = () => {},
 		onattempt = () => {}
 	}: {
-		lesson: Lesson;
+		activity: Activity<P, D, W>;
+		view: ActivityView<P, D, W>;
+		lesson: Lesson<P, D>;
 		/** Where the end screen returns to (the Lesson's Unit), without base. */
 		exit: string;
 		/** Step index (in lesson.steps) to resume at. */
@@ -29,7 +30,8 @@
 		onattempt?: (attempt: AttemptResult) => void;
 	} = $props();
 
-	let steps: Step[] = $state([...lesson.steps]);
+	// svelte-ignore state_referenced_locally
+	let steps: Step<P, D>[] = $state([...lesson.steps]);
 	// svelte-ignore state_referenced_locally
 	let index = $state(Math.min(Math.max(start, 0), lesson.steps.length - 1));
 	/** Positions of Refuerzo Steps inserted into `steps`, so progress maps back to lesson.steps. */
@@ -38,19 +40,20 @@
 	let attempt = $state(0);
 	let feedback = $state<Feedback | null>(null);
 	let answer = $state<number | null>(null);
-	let marks = $state<RegroupingMarks>({ crossed: [], reduced: {} });
+	// svelte-ignore state_referenced_locally
+	let work = $state<W>(activity.initialWork());
 	let exploreDone = $state(false);
 	let workedCount = $state(0);
 	let done = $state(false);
 
 	let step = $derived(steps[index]);
 	let guide = $derived.by(() => {
-		if (step.kind !== 'practice' || step.support !== 'guided' || feedback) return null;
-		return guideFor(step.problem, checkMarks(step.problem.minuend, step.problem.subtrahend, marks));
+		if (step.kind !== 'practice' || feedback) return null;
+		return activity.guide?.(step.problem, { support: step.support, work }) ?? null;
 	});
 	let canContinue = $derived(
 		step.kind === 'explore'
-			? step.widget.type !== 'blocks' || exploreDone
+			? step.widget === undefined || !activity.demoNeedsDone?.(step.widget) || exploreDone
 			: feedback?.kind === 'correct' || feedback?.kind === 'worked'
 	);
 
@@ -59,9 +62,9 @@
 
 	function check() {
 		if (step.kind !== 'practice' || answer === null) return;
-		const next = feedbackFor(step.problem, { answer, attempt: attempt + 1, support: step.support, marks });
+		const next = feedbackFor(activity, step.problem, { answer, attempt: attempt + 1, support: step.support, work });
 		feedback = next;
-		if (next.kind === 'marks') return speak(next.text);
+		if (next.kind === 'prompt') return speak(next.text);
 		attempt++;
 		onattempt({
 			step: lessonStep,
@@ -69,17 +72,14 @@
 			correct: next.kind === 'correct',
 			mistake: next.kind === 'hint' ? next.mistake : null
 		});
-		if (feedback.kind === 'correct') chime();
-		else speak(feedback.text);
-		if (feedback.kind === 'worked' && step.problem.minuend < 1000 && ++workedCount >= REFUERZO_AFTER_WORKED) {
+		if (next.kind === 'correct') chime();
+		else speak(next.text);
+		if (next.kind !== 'worked') return;
+		const refuerzo = activity.refuerzo?.(step.problem);
+		if (refuerzo && ++workedCount >= REFUERZO_AFTER_WORKED) {
 			workedCount = 0;
-			const { minuend, subtrahend } = step.problem;
 			inserted.push(index + 1);
-			steps.splice(index + 1, 0, {
-				kind: 'explore',
-				text: `Vamos a verlo con cubitos. Tenemos ${minuend} y quitamos ${subtrahend}.`,
-				widget: { type: 'blocks', minuend, subtrahend }
-			});
+			steps.splice(index + 1, 0, refuerzo);
 		}
 	}
 
@@ -94,7 +94,7 @@
 		attempt = 0;
 		feedback = null;
 		answer = null;
-		marks = { crossed: [], reduced: {} };
+		work = activity.initialWork();
 		exploreDone = false;
 	}
 </script>
@@ -117,19 +117,15 @@
 		<div class="stage">
 			{#key index}
 				{#if step.kind === 'explore'}
-					{#if step.widget.type === 'blocks'}
-						<BaseTenBlocks minuend={step.widget.minuend} subtrahend={step.widget.subtrahend} ondone={() => (exploreDone = true)} />
-					{:else if step.widget.type === 'column-demo'}
-						<ColumnSubtraction minuend={step.widget.minuend} subtrahend={step.widget.subtrahend} reveal locked />
+					{#if step.widget !== undefined}
+						<view.Demo widget={step.widget} ondone={() => (exploreDone = true)} />
 					{/if}
-				{:else if step.support === 'paper' && feedback?.kind !== 'worked'}
-					<PaperAnswer problem={step.problem} bind:answer locked={feedback?.kind === 'correct'} />
 				{:else}
-					<ColumnSubtraction
-						minuend={step.problem.minuend}
-						subtrahend={step.problem.subtrahend}
+					<view.Practice
+						problem={step.problem}
+						support={step.support}
 						bind:answer
-						bind:marks
+						bind:work
 						reveal={feedback?.kind === 'worked'}
 						locked={feedback?.kind === 'correct' || feedback?.kind === 'worked'}
 					/>
@@ -142,7 +138,7 @@
 				<p class="bubble guide"><span class="mascot">✏️</span> {guide}</p>
 			{/if}
 			{#if feedback}
-				<p class="bubble" class:good={feedback.kind === 'correct'} class:guide={feedback.kind === 'marks'}>
+				<p class="bubble" class:good={feedback.kind === 'correct'} class:guide={feedback.kind === 'prompt'}>
 					<span class="mascot">✏️</span>
 					{feedback.kind === 'correct' ? '¡Muy bien!' : feedback.text}
 				</p>

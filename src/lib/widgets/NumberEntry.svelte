@@ -1,15 +1,16 @@
 <script lang="ts">
-	import { formatNumber, type SubtractionProblem } from '$lib/math/subtraction';
 	import Keypad from './Keypad.svelte';
 
+	/** A shared answer Widget: shows `text` with a box, and types a whole number into it with the Keypad. */
 	let {
-		problem,
+		text,
+		note,
+		maxLength,
 		answer = $bindable(null),
 		locked = false
-	}: { problem: SubtractionProblem; answer?: number | null; locked?: boolean } = $props();
+	}: { text: string; note?: string; maxLength: number; answer?: number | null; locked?: boolean } = $props();
 
 	let typed = $state('');
-	const maxLen = String(problem.minuend).length;
 
 	$effect(() => {
 		answer = typed === '' ? null : Number(typed);
@@ -18,15 +19,15 @@
 	function key(k: string) {
 		if (locked) return;
 		if (k === '⌫') typed = typed.slice(0, -1);
-		else if (typed.length < maxLen) typed += k;
+		else if (typed.length < maxLength) typed += k;
 	}
 </script>
 
 <div class="paper">
 	<div class="card">
-		<div class="note">✏️ En tu cuaderno</div>
+		{#if note}<div class="note">{note}</div>{/if}
 		<div class="sum">
-			{formatNumber(problem.minuend)} − {formatNumber(problem.subtrahend)} = <span class="box">{typed}</span>
+			{text} <span class="box">{typed}</span>
 		</div>
 	</div>
 	{#if !locked}<Keypad onkey={key} />{/if}
