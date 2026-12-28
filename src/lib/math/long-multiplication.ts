@@ -17,7 +17,19 @@ export type LongMulProblem =
 	/** About how much: b × a with a rounded to the nearest hundred (3 × 212 → 3 × 200). */
 	| { type: 'estimate'; a: number; b: number }
 	/** A word problem: STORIES[story] with b groups of a. */
-	| { type: 'story'; a: number; b: number; story: number };
+	| { type: 'story'; a: number; b: number; story: number }
+	/** X8: b × a with a two-digit b, split by place value: 26 × 34 = 6 × 34 + 20 × 34. */
+	| { type: 'partials'; a: number; b: number }
+	/** X8: b × a in columns with two partial products, the second shifted one place, and their sum. */
+	| { type: 'long'; a: number; b: number }
+	/** X8: about how much, b rounded to the ten and a to the hundred (26 × 312 → 30 × 300). */
+	| { type: 'long-estimate'; a: number; b: number }
+	/** X8: a word problem, STORIES[story] with b groups of a and a two-digit b. */
+	| { type: 'long-story'; a: number; b: number; story: number };
+
+/** The X8 problems: a two-digit b. */
+export type LongMulX8Problem = Extract<LongMulProblem, { type: 'partials' | 'long' | 'long-estimate' | 'long-story' }>;
+export const isX8 = (p: LongMulProblem): p is LongMulX8Problem => p.type === 'partials' || p.type === 'long' || p.type === 'long-estimate' || p.type === 'long-story';
 
 export const LONG_MUL_MISTAKES = [
 	/** A carry never added to the next column; the last column written whole (3 × 27 → 61). */
@@ -36,16 +48,27 @@ export const LONG_MUL_MISTAKES = [
 	'long-multiplication:table-fact-hundreds',
 	/** Added instead of multiplied (3 × 27 → 30). */
 	'long-multiplication:wrong-op',
-	'long-multiplication:unknown'
+	'long-multiplication:unknown',
+	/** X8: the second partial product written under the first, not shifted one place (26 × 34 → 204 + 68). */
+	'long-multiplication:not-shifted',
+	/** X8: the second row multiplied by the units digit again (26 × 34 → 204 + 2040). */
+	'long-multiplication:units-twice',
+	/** X8: the first row's carries added again in the second row. */
+	'long-multiplication:carries-reused',
+	/** X8: the partial products added without carrying (456 + 2280 → 2636). */
+	'long-multiplication:partials-added-wrong'
 ] as const;
 
 export type LongMulMistake = (typeof LONG_MUL_MISTAKES)[number];
 
-/** When an answer fits two faulty algorithms, the first one here names it: the carry slips before a table fact. */
-export const PRECEDENCE = LONG_MUL_MISTAKES.filter((m) => m !== 'long-multiplication:unknown') as Exclude<
-	LongMulMistake,
-	'long-multiplication:unknown'
->[];
+type Known = Exclude<LongMulMistake, 'long-multiplication:unknown'>;
+const X8_MISTAKES = LONG_MUL_MISTAKES.slice(LONG_MUL_MISTAKES.indexOf('long-multiplication:unknown') + 1) as Known[];
+
+/**
+ * When an answer fits two faulty algorithms, the first one here names it: X8's slips with the two rows first (they
+ * never apply to X7's one-digit problems, so X7's diagnosis is unchanged), then the carry before a table fact.
+ */
+export const PRECEDENCE: Known[] = [...X8_MISTAKES, ...(LONG_MUL_MISTAKES.filter((m) => m !== 'long-multiplication:unknown' && !X8_MISTAKES.includes(m as Known)) as Known[])];
 
 export const TABLE_FACT: LongMulMistake[] = [
 	'long-multiplication:table-fact-units',
@@ -56,8 +79,19 @@ export const TABLE_FACT: LongMulMistake[] = [
 /** a rounded to the nearest hundred. */
 export const estimateOf = (a: number) => Math.round(a / 100) * 100;
 
+/** b rounded to the nearest ten. */
+export const roundTens = (b: number) => Math.round(b / 10) * 10;
+
 export function answerOf(p: LongMulProblem): number {
+	if (p.type === 'long-estimate') return roundTens(p.b) * estimateOf(p.a);
 	return p.type === 'estimate' ? p.b * estimateOf(p.a) : p.b * p.a;
+}
+
+/** b × a as Spain writes it (X8): the first row is a × the units of b, the second a × its tens, shifted one place. */
+export function partialProducts(a: number, b: number) {
+	const units = b % 10;
+	const tens = Math.floor(b / 10);
+	return { units, tens, first: a * units, second: a * tens, shifted: 10 * a * tens, total: a * b };
 }
 
 /** The digits of n, units first. */
@@ -95,8 +129,42 @@ function run(digits: number[], col: (d: number, carry: number, place: number) =>
 	return written(values);
 }
 
+/** Adds column by column, units first, dropping every carry; the last column written whole. */
+function addWithoutCarry(x: number, y: number): number {
+	const xs = digitsOf(x);
+	const ys = digitsOf(y);
+	const n = Math.max(xs.length, ys.length);
+	return written(Array.from({ length: n }, (_, i) => (xs[i] ?? 0) + (ys[i] ?? 0)));
+}
+
+/** X8's faulty algorithms, over each row of b × a and their sum. */
+function faultyX8(p: LongMulX8Problem): Record<Known, number[]> {
+	const { a, b } = p;
+	const right = answerOf(p);
+	const keep = (xs: number[]) => [...new Set(xs)].filter((x) => x !== right && x >= 0);
+	const out = Object.fromEntries(PRECEDENCE.map((m) => [m, [] as number[]])) as Record<Known, number[]>;
+	if (p.type === 'long-estimate') {
+		out['long-multiplication:lost-zeros'] = keep([10, 100].filter((k) => right % k === 0).map((k) => right / k));
+		return out;
+	}
+	const { units, tens, first, second } = partialProducts(a, b);
+	const ds = digitsOf(a);
+	const carriesIn = columnSteps(a, units).map((s) => s.carryIn);
+	out['long-multiplication:not-shifted'] = keep([first + second]);
+	out['long-multiplication:units-twice'] = keep([first + 10 * first]);
+	out['long-multiplication:carries-reused'] = keep(carriesIn.some((c) => c > 0) ? [first + 10 * run(ds, (d, c, i) => d * tens + c + carriesIn[i])] : []);
+	out['long-multiplication:partials-added-wrong'] = keep([addWithoutCarry(first, 10 * second)]);
+	const perRow = PRECEDENCE.filter((m) => !X8_MISTAKES.includes(m) && m !== 'long-multiplication:wrong-op' && m !== 'long-multiplication:lost-zeros');
+	const rowUnits = faultyProducts({ type: 'column', a, b: units });
+	const rowTens = faultyProducts({ type: 'column', a, b: tens });
+	for (const m of perRow) out[m] = keep([...rowUnits[m].map((v) => v + 10 * second), ...rowTens[m].map((v) => first + 10 * v)]);
+	out['long-multiplication:wrong-op'] = keep([a + b]);
+	return out;
+}
+
 /** The answers each faulty algorithm gives, simulated over the digits of a; never the right product. */
-export function faultyProducts(p: LongMulProblem): Record<Exclude<LongMulMistake, 'long-multiplication:unknown'>, number[]> {
+export function faultyProducts(p: LongMulProblem): Record<Known, number[]> {
+	if (isX8(p)) return faultyX8(p);
 	const { a, b } = p;
 	const right = answerOf(p);
 	const factor = p.type === 'estimate' ? estimateOf(a) : a;
@@ -119,7 +187,11 @@ export function faultyProducts(p: LongMulProblem): Record<Exclude<LongMulMistake
 		'long-multiplication:table-fact-units': keep(tableFact(0)),
 		'long-multiplication:table-fact-tens': keep(tableFact(1)),
 		'long-multiplication:table-fact-hundreds': keep(tableFact(2)),
-		'long-multiplication:wrong-op': keep([factor + b])
+		'long-multiplication:wrong-op': keep([factor + b]),
+		'long-multiplication:not-shifted': [],
+		'long-multiplication:units-twice': [],
+		'long-multiplication:carries-reused': [],
+		'long-multiplication:partials-added-wrong': []
 	};
 }
 
@@ -145,6 +217,53 @@ export function productSheet(a: number, b: number) {
 export function sheetProduct(typed: string[], width: number): number | null {
 	if (typed[0] === '') return null;
 	return Number(typed.slice(0, width).reverse().join(''));
+}
+
+/**
+ * X8's column sheet for b × a: three rows of `width` places (the first partial product, the second shifted one place
+ * with its units left blank, and the sum), then a carry cell per row and place. Cell `r * width + place` is a digit,
+ * `3 * width + r * width + place` a carry. Only the cells the product needs are typed, units first, each carry just
+ * before the column it goes to. `correct` holds each cell's digit.
+ */
+export function longSheet(a: number, b: number) {
+	const width = String(a).length + 2;
+	const { units, tens, first, shifted, total } = partialProducts(a, b);
+	const order: number[] = [];
+	const correct: string[] = Array(6 * width).fill('');
+	const digit = (r: number, place: number, d: number) => {
+		order.push(r * width + place);
+		correct[r * width + place] = String(d);
+	};
+	const carry = (r: number, place: number, c: number) => {
+		if (c === 0) return;
+		order.push(3 * width + r * width + place);
+		correct[3 * width + r * width + place] = String(c);
+	};
+	const row = (r: number, m: number, shift: number) => {
+		const steps = columnSteps(a, m);
+		const value = a * m;
+		for (let i = 0; i < String(value).length; i++) {
+			if (i > 0 && i < steps.length) carry(r, i + shift, steps[i - 1].carryOut);
+			digit(r, i + shift, Math.floor(value / 10 ** i) % 10);
+		}
+	};
+	row(0, units, 0);
+	row(1, tens, 1);
+	let c = 0;
+	for (let i = 0; i < String(total).length; i++) {
+		if (i > 0) carry(2, i, c);
+		const sum = (Math.floor(first / 10 ** i) % 10) + (Math.floor(shifted / 10 ** i) % 10) + c;
+		c = Math.floor(sum / 10);
+		digit(2, i, sum % 10);
+	}
+	return { width, cells: 6 * width, order, correct };
+}
+
+/** The product on the X8 sheet: the sum row only, never the partial products or the carries. Null while its units are missing. */
+export function longSheetProduct(typed: string[], width: number): number | null {
+	const sum = typed.slice(2 * width, 3 * width);
+	if (sum[0] === '') return null;
+	return Number(sum.reverse().join(''));
 }
 
 /** Word problems: b groups of a, every noun plural (b ≥ 2, a ≥ 12). */
@@ -197,4 +316,45 @@ export function generateLongMulEstimate(seed: number): Extract<LongMulProblem, {
 export function generateLongMulStory(seed: number, digits: 2 | 3): Extract<LongMulProblem, { type: 'story' }> {
 	const { a, b } = generateLongMulColumn(seed, digits);
 	return { type: 'story', a, b, story: pick(rng(seed + 7), STORIES.map((_, i) => i)) };
+}
+
+/** A two-digit b whose units, 2 to 9, carry with a's units. */
+function twoDigitB(r: () => number, a: number): number {
+	for (;;) {
+		const b = 10 * between(r, 1, 9) + between(r, 2, 9);
+		if ((a % 10) * (b % 10) >= 10) return b;
+	}
+}
+
+/** X8: b × a two-digit numbers, to split into b's units and tens. */
+export function generateLongMulPartials(seed: number): Extract<LongMulProblem, { type: 'partials' }> {
+	const { a, b } = generateLongMulLong(seed, 2);
+	return { type: 'partials', a, b };
+}
+
+/** X8: b × a in columns, b of two digits and a of `digits` 2 or 3 (product ≤ 98 901, N5). */
+export function generateLongMulLong(seed: number, digits: 2 | 3): Extract<LongMulProblem, { type: 'long' }> {
+	const r = rng(seed);
+	for (;;) {
+		const a = digits === 2 ? between(r, 12, 99) : between(r, 101, 999);
+		if (a % 10 < 2) continue;
+		return { type: 'long', a, b: twoDigitB(r, a) };
+	}
+}
+
+/** X8: about how much, a three-digit a and a two-digit b, never on a tie or rounding to 100 or 1000. */
+export function generateLongMulLongEstimate(seed: number): Extract<LongMulProblem, { type: 'long-estimate' }> {
+	const r = rng(seed);
+	for (;;) {
+		const a = between(r, 111, 949);
+		const b = between(r, 12, 94);
+		if (a % 10 === 0 || b % 10 < 2 || b % 10 === 5 || a % 100 === 50) continue;
+		return { type: 'long-estimate', a, b };
+	}
+}
+
+/** X8: a word problem, b of two digits and a of `digits`. */
+export function generateLongMulLongStory(seed: number, digits: 2 | 3): Extract<LongMulProblem, { type: 'long-story' }> {
+	const { a, b } = generateLongMulLong(seed, digits);
+	return { type: 'long-story', a, b, story: pick(rng(seed + 7), STORIES.map((_, i) => i)) };
 }
