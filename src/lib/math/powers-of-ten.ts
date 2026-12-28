@@ -182,10 +182,15 @@ const euros = (x: number) => `${formatNumber(x)}\u00a0€`;
 export const STORIES: { op: Op; ks: number[]; text: (n: number, k: number) => string }[] = [
 	{ op: 'divide', ks: [1, 2], text: (n, k) => `Tienes ${euros(n)} en billetes de ${euros(10 ** k)}. ¿Cuántos billetes son?` },
 	{ op: 'times', ks: [1, 2, 3], text: (n, k) => `En una caja caben ${formatNumber(10 ** k)} lápices. ¿Cuántos lápices hay en ${formatNumber(n)} cajas llenas?` },
-	{ op: 'times', ks: [1], text: (n) => `Un billete de 10\u00a0€ vale lo mismo que 10 monedas de 1\u00a0€. ¿Cuántas monedas de 1\u00a0€ valen lo mismo que ${n} billetes de 10\u00a0€?` },
+	{ op: 'times', ks: [1], text: (n) => `Un billete de 10\u00a0€ vale lo mismo que 10 monedas de 1\u00a0€. ¿Cuántas monedas de 1\u00a0€ valen lo mismo que ${formatNumber(n)} billetes de 10\u00a0€?` },
 	{ op: 'divide', ks: [1, 2, 3], text: (n, k) => `Repartimos ${formatNumber(n)} cromos en ${formatNumber(10 ** k)} sobres, los mismos en cada uno. ¿Cuántos cromos hay en cada sobre?` },
-	{ op: 'times', ks: [2], text: (n) => `Un paquete de folios trae 100 hojas. ¿Cuántas hojas hay en ${n} paquetes?` }
+	{ op: 'times', ks: [2], text: (n) => `Un paquete de folios trae 100 hojas. ¿Cuántas hojas hay en ${formatNumber(n)} paquetes?` },
+	{ op: 'times', ks: [2], text: (n) => `1 m = 100 cm. Una cuerda mide ${formatNumber(n)} m. ¿Cuántos cm mide?` },
+	{ op: 'divide', ks: [2], text: (n) => `1 m = 100 cm. Un camino mide ${formatNumber(n)} cm. ¿Cuántos metros mide?` }
 ];
+
+/** The number a shift problem shows on the chart: 34, or 34 × 10^k to divide. */
+export const shiftExample = (op: Op, k: number) => (op === 'times' ? 34 : 34 * 10 ** k);
 
 export const storyText = (p: Extract<PowersProblem, { type: 'story' }>) => STORIES[p.story].text(p.n, p.k);
 

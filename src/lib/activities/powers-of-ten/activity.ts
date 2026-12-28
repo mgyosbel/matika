@@ -9,6 +9,7 @@ import {
 	POWERS_OF_TEN_MISTAKES,
 	separatorAsZero,
 	shifted,
+	shiftExample,
 	SHIFT_OPTIONS,
 	storyText,
 	type Op,
@@ -58,8 +59,8 @@ const shiftHint = (op: Op, k: number) => `Al ${verb(op, k)}, cada cifra pasa ${p
 function separatorHint(p: PowersProblem): string {
 	const o = opOf(p);
 	if (o && o.op === 'divide' && separatorAsZero(o.n) !== null)
-		return `El espacio pequeño de ${f(o.n)} no es un cero: solo separa los millares para leerlo mejor. ${shiftHint(o.op, o.k)}`;
-	return `El espacio pequeño entre los millares y las centenas no es un cero: solo ayuda a leer el número. Cuenta bien cuántas cifras tiene tu resultado.`;
+		return `El espacio pequeño de ${f(o.n)} no es un cero: solo separa las unidades de millar de las centenas para leerlo mejor. ${shiftHint(o.op, o.k)}`;
+	return `El espacio pequeño entre las unidades de millar y las centenas no es un cero: solo ayuda a leer el número. Cuenta bien cuántas cifras tiene tu resultado.`;
 }
 
 function multipleHint(p: Extract<PowersProblem, { type: 'multiple' }>, mistake: PowersMistake): string {
@@ -71,7 +72,7 @@ function multipleHint(p: Extract<PowersProblem, { type: 'multiple' }>, mistake: 
 		case 'powers-of-ten:separator-zero':
 			return separatorHint(p);
 		case 'powers-of-ten:wrong-zeros':
-			return `Cuidado con los ceros: ${whole} ${b} × ${a} = ${a * b}, así que son ${a * b} ${PLACE_NAMES[k]}. ¿Cuántas unidades son?`;
+			return `Cuidado con los ceros: ${whole} Al multiplicar ${b} × ${a} te salen ${PLACE_NAMES[k]}, no unidades. Luego mueve cada cifra ${places(k)} a la izquierda.`;
 	}
 	return `${whole} Multiplica ${b} × ${a} y luego mueve cada cifra ${places(k)} a la izquierda.`;
 }
@@ -135,7 +136,7 @@ export function refuerzoOf(p: PowersProblem): PowersStep {
 			widget: { type: 'chart', n: a * b, k, op: 'times' }
 		};
 	}
-	const o = p.type === 'shift' ? { op: p.op, k: p.k, n: p.op === 'times' ? 34 : 34 * 10 ** p.k } : opOf(p)!;
+	const o = p.type === 'shift' ? { op: p.op, k: p.k, n: shiftExample(p.op, p.k) } : opOf(p)!;
 	const example = p.type === 'shift' ? ` Por ejemplo, con el ${f(o.n)}.` : '';
 	return {
 		kind: 'explore',

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, SHIFT_OPTIONS, type PowersProblem } from '$lib/math/powers-of-ten';
+	import { answerOf, SHIFT_OPTIONS, shiftExample, type PowersProblem } from '$lib/math/powers-of-ten';
 	import { formatNumber } from '$lib/math/format';
 	import { PLACE_NAMES } from '$lib/math/place-value';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
@@ -32,7 +32,7 @@
 	<div class="picture">
 		{#if p.type === 'shift'}
 			{#if guided}
-				<PlaceChart n={p.op === 'times' ? 34 : 34 * 10 ** p.k} k={p.k} op={p.op} hidden={!reveal} />
+				<PlaceChart n={shiftExample(p.op, p.k)} k={p.k} op={p.op} hidden={!reveal} />
 			{/if}
 			<p class="story">{questionOf(p)}</p>
 		{:else if p.type === 'story'}

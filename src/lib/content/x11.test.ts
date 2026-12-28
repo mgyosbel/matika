@@ -137,6 +137,21 @@ describe('unitX11', () => {
 		);
 	});
 
+	it('links to measures, stating 1 m = 100 cm, with the × and : mistakes', () => {
+		const texts = unit.lessons[3].steps.flatMap((s) => (s.kind === 'practice' && s.problem.type === 'story' ? [questionOf(s.problem)] : []));
+		expect(texts.filter((t) => t.startsWith('1 m = 100 cm.'))).toHaveLength(2);
+		const cm: PowersProblem = { type: 'story', op: 'times', n: 3, k: 2, story: 5 };
+		expect(questionOf(cm)).toBe('1 m = 100 cm. Una cuerda mide 3 m. ¿Cuántos cm mide?');
+		expect(powersOfTen.diagnose(cm, { support: 'independent', work: null, answer: 30 })).toBe('powers-of-ten:wrong-zeros');
+		const m: PowersProblem = { type: 'story', op: 'divide', n: 300, k: 2, story: 6 };
+		expect(answerOf(m)).toBe(3);
+		expect(powersOfTen.diagnose(m, { support: 'independent', work: null, answer: 30000 })).toBe('powers-of-ten:wrong-op');
+	});
+
+	it('names the place «unidades de millar», never «millares»', () => {
+		for (const seed of [0, 1, 7]) expect(allTexts(seed).join('\n')).not.toMatch(/millares/);
+	});
+
 	it('uses the singular for one place and one zero', () => {
 		const all = [0, 1, 7].flatMap(allTexts).join('\n');
 		expect(all).not.toMatch(/\b1 lugares\b|\b1 ceros\b|\b1 (decenas|centenas|unidades)\b/);
