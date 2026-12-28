@@ -98,6 +98,10 @@ _Avoid_: Double borrow, borrowing across zero
 The numbers 1 to 100 in ten rows of ten, so each row is a ten. Used to find, complete and count numbers.
 _Avoid_: Number grid, 100 square
 
+**Place-value chart** (UI: tabla de valores):
+One column per place, headed CM, DM, UM, C, D, U, one digit per cell. × 10, 100 or 1000 moves every digit 1, 2 or 3 places left and : moves them right; the zeros at the end only fill the places left empty.
+_Avoid_: Adding zeros (as the rule), place-value table
+
 **Tally table** (UI: tabla de palotes):
 One row per category (a picture and its name), with a tally mark (palote) for each object counted. Marks go in groups of 5: four upright and the fifth crossing them. In code, what a table records (fruit, farm animals, weather) is a Survey, never a Topic.
 _Avoid_: Frequency table, chart
