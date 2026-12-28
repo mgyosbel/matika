@@ -127,7 +127,7 @@ function remQuestion(p: Remainder): string {
 			return `Hay ${countText(p)}. En cada ${c.one} caben ${d}. ¿${cap(cuantos(c.fem))} ${c.many} hacen falta para guardar${art(it.fem)} tod${it.fem ? 'as' : 'os'}?`;
 		}
 		case 'check':
-			return `Comprueba ${remText(T, d)}: divisor × cociente + resto.`;
+			return `Comprueba ${remText(T, d)}: cociente × divisor + resto.`;
 		case 'largest':
 			return `Dividimos entre ${d}. ¿Cuál es el resto más grande que puede sobrar?`;
 	}
@@ -163,7 +163,7 @@ export function guideCaption(p: ShareProblem): string {
 		case 'rembare':
 			return `Busca en la tabla del ${d} el número más grande que no pase de ${T}.`;
 		case 'check':
-			return `Multiplica ${d} × ${quotientOf(p)} y súmale ${remainderOf(p)}.`;
+			return `Multiplica ${quotientOf(p)} × ${d} y súmale ${remainderOf(p)}.`;
 		case 'largest':
 			return `El resto siempre es menor que ${d}.`;
 		case 'needed': {
@@ -232,7 +232,7 @@ function remMethod(p: Remainder): string {
 		case 'rembare':
 			return `Busca en la tabla del ${d} el número más grande que no pase de ${T}. Lo que falta hasta ${T} es el resto, y siempre es menor que ${d}.`;
 		case 'check':
-			return `Multiplica el divisor por el cociente, ${d} × ${quotientOf(p)}, y súmale el resto, ${remainderOf(p)}.`;
+			return `Multiplica el cociente por el divisor, ${quotientOf(p)} × ${d}, y súmale el resto, ${remainderOf(p)}.`;
 		case 'largest':
 			return `El resto siempre es menor que el divisor: si sobraran ${d} o más, llegaría para otro grupo de ${d}.`;
 		case 'needed': {
@@ -266,13 +266,13 @@ function remHint(p: Remainder, mistake: ShareMistake): string {
 			return how;
 		case 'share:remainder-ignored':
 			if (p.type === 'needed') return `Con ${nounText(q, c!)} no cabe todo: sobra algo. ${how}`;
-			if (p.type === 'check') return `${d} × ${q} = ${d * q}, pero falta sumar el resto. ${how}`;
+			if (p.type === 'check') return `${q} × ${d} = ${d * q}, pero falta sumar el resto. ${how}`;
 			return `${divText(T, d)} no es exacta: sí sobra algo. ${how}`;
 		case 'share:remainder-too-big':
 			return `El resto siempre es menor que el divisor, ${d}: si sobran ${d} o más, todavía llega para ${share ? 'otra vuelta' : `otro grupo de ${d}`}. ${how}`;
 		case 'share:off-by-group':
 			if (p.type === 'needed') return `Mira bien ${art(c!.fem)} ${c!.many}: ${c!.fem ? 'ninguna' : 'ninguno'} debe quedar vací${c!.fem ? 'a' : 'o'}. ${how}`;
-			if (p.type === 'check') return `Revisa la multiplicación ${d} × ${q}. ${how}`;
+			if (p.type === 'check') return `Revisa la multiplicación ${q} × ${d}. ${how}`;
 			return share
 				? `Fíjate en las vueltas: si quedan ${d} o más, llega para otra vuelta; si no llegan para todos, esa vuelta no se da. ${how}`
 				: `Fíjate en los grupos: si quedan ${d} o más, cabe otro grupo de ${d}; si no llegan a ${d}, ese grupo no se hace. ${how}`;
@@ -345,9 +345,9 @@ function remWorked(p: Remainder): string {
 		case 'largest':
 			return `El resto siempre es menor que el divisor. Al dividir entre ${d} puede sobrar ${orList(Array.from({ length: d }, (_, i) => i))}; si sobraran ${d}, llegaría para otro grupo. El más grande es ${d - 1}.`;
 		case 'check':
-			return `Multiplicamos el divisor por el cociente: ${d} × ${q} = ${d * q}. Sumamos el resto: ${d * q} + ${r} = ${T}. Da el dividendo, ${T}, así que la división está bien.`;
+			return `Multiplicamos el cociente por el divisor: ${q} × ${d} = ${d * q}. Sumamos el resto: ${d * q} + ${r} = ${T}. Da el dividendo, ${T}, así que la división está bien.`;
 		case 'rembare':
-			return `Buscamos en la tabla del ${d}: ${d} × ${q} = ${d * q} no pasa de ${T}, pero ${d} × ${q + 1} = ${d * (q + 1)} sí. El cociente es ${q} y el resto, ${T} − ${d * q} = ${r}. ${rt}.`;
+			return `Buscamos en la tabla del ${d}: ${q} × ${d} = ${d * q} no pasa de ${T}, pero ${q + 1} × ${d} = ${d * (q + 1)} sí. El cociente es ${q} y el resto, ${T} − ${d * q} = ${r}. ${rt}.`;
 		case 'needed': {
 			const it = SHARE_ITEMS[p.item];
 			const c = it.container;
@@ -380,7 +380,7 @@ function remRefuerzo(p: Remainder): ShareStep {
 		case 'check':
 			return {
 				kind: 'explore',
-				text: `${divText(T, d)}: ¿cuántos grupos de ${d} caben en ${T}? Señala cada grupo y cuenta: hay ${q}, ${d} × ${q} = ${d * q}. Fuera ${leftText(r)}, menos de ${d}: ${checkText(T, d)} = ${T}.`,
+				text: `${divText(T, d)}: ¿cuántos grupos de ${d} caben en ${T}? Señala cada grupo y cuenta: hay ${q}, ${q} × ${d} = ${d * q}. Fuera ${leftText(r)}, menos de ${d}: ${checkText(T, d)} = ${T}.`,
 				widget: { picture: groups('galleta', Array.from({ length: q }, () => d), r), caption }
 			};
 		case 'needed': {
@@ -388,7 +388,7 @@ function remRefuerzo(p: Remainder): ShareStep {
 			const c = it.container;
 			return {
 				kind: 'explore',
-				text: `Aquí están ${art(it.fem)} ${T} ${it.many} en ${c.many} de ${d}: ${fullText(q, c)} y ${unText(c)} más para ${art(it.fem)} ${r} que sobra${r === 1 ? '' : 'n'}. Señala cada ${c.one} y cuenta: ${nounText(q + 1, c)}.`,
+				text: `Aquí están ${art(it.fem)} ${T} ${it.many} en ${c.many} de ${d}: ${fullText(q, c)} y ${unText(c)} más para ${r === 1 ? `${it.fem ? 'la' : 'el'} que sobra` : `${art(it.fem)} ${r} que sobran`}. Señala cada ${c.one} y cuenta: ${nounText(q + 1, c)}.`,
 				widget: { picture: groups(p.item, [...Array.from({ length: q }, () => d), r], 0), caption: `${q} + 1 = ${q + 1}` }
 			};
 		}

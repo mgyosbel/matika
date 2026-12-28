@@ -83,7 +83,7 @@ export function unitX6(seed = Date.now()): Unit<ShareProblem, ShareDemo> {
 						shared(5, 3, 2, '17 : 5 = 3 y sobran 2')
 					),
 					explore('El resto siempre es menor que el divisor. Si sobraran 5 o más, llegaría para dar otra vuelta a los 5 niños.'),
-					explore('Así se comprueba una división: divisor × cociente + resto = dividendo. 5 × 3 + 2 = 17: está bien.', { caption: '5 × 3 + 2 = 17' }),
+					explore('Así se comprueba una división: cociente × divisor + resto = dividendo. 3 grupos de 5 y 2 más: 3 × 5 + 2 = 17. Está bien.', { caption: '3 × 5 + 2 = 17' }),
 					largest(11, 'guided'),
 					check(12, 'guided'),
 					largest(13, 'independent'),
@@ -98,8 +98,8 @@ export function unitX6(seed = Date.now()): Unit<ShareProblem, ShareDemo> {
 				title: 'Dividir con las tablas',
 				steps: [
 					explore(
-						'30 : 7. Busca en la tabla del 7 el número más grande que no pase de 30: 7 × 4 = 28, y 7 × 5 = 35 se pasa. El cociente es 4. Hasta 30 faltan 2: es el resto. 30 : 7 = 4 y sobran 2.',
-						{ caption: '7 × 4 + 2 = 30' }
+						'30 : 7. Busca en la tabla del 7 el número más grande que no pase de 30: 4 × 7 = 28, y 5 × 7 = 35 se pasa. El cociente es 4. Hasta 30 faltan 2: es el resto. 30 : 7 = 4 y sobran 2.',
+						{ caption: '4 × 7 + 2 = 30' }
 					),
 					bare(21, 'guided', 'quotient', 3),
 					bare(21, 'guided', 'remainder', 3),

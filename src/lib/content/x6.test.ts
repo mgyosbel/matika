@@ -70,7 +70,7 @@ describe('unitX6', () => {
 		expect(allTexts(1).join(' ')).not.toMatch(/÷|\//);
 	});
 
-	it('always has dividendo = divisor × cociente + resto with 0 < resto < divisor ≤ 9, using the tables up to ×9', () => {
+	it('always has dividendo = cociente × divisor + resto with 0 < resto < divisor ≤ 9, using the tables up to ×9', () => {
 		for (let seed = 0; seed < 100; seed++)
 			for (const p of problems(seed)) {
 				expect(REMAINDER_DIVISORS).toContain(p.divisor);
@@ -126,6 +126,29 @@ describe('unitX6', () => {
 				expect(share.worked(p)).toContain(String(answerOf(p)));
 				expect(verdictOf(p)).toContain(String(answerOf(p)));
 			}
+	});
+
+	it('writes every check as cociente × divisor + resto, the order of GLOSSARY Division', () => {
+		for (let seed = 0; seed < 30; seed++)
+			for (const p of problems(seed)) {
+				if (p.type === 'largest') continue;
+				for (const t of textsOf(p))
+					for (const [, a, b, c] of t.matchAll(/(\d+) × (\d+) \+ (\d+)/g)) expect([+a, +b, +c], t).toEqual([quotientOf(p), p.divisor, remainderOf(p)]);
+				if (p.type === 'check') expect(entryText(p)).toBe(`${quotientOf(p)} × ${p.divisor} + ${remainderOf(p)} =`);
+			}
+		const explores = unit.lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'explore' ? [s.text, s.widget?.caption ?? ''] : []))).join(' ');
+		expect(explores).toContain('3 × 5 + 2 = 17');
+		expect(explores).toContain('4 × 7 + 2 = 30');
+		expect(explores).toContain('4 × 7 = 28');
+		expect(explores).not.toMatch(/5 × 3 \+ 2|7 × 4/);
+	});
+
+	it('says «para el que sobra» with 1 left over and «para los 2 que sobran» otherwise', () => {
+		const text = (total: number) => share.refuerzo!({ type: 'needed', total, divisor: 5, item: 'huevo' })!.text;
+		expect(text(16)).toContain('para el que sobra.');
+		expect(text(17)).toContain('para los 2 que sobran.');
+		expect(share.refuerzo!({ type: 'needed', total: 16, divisor: 5, item: 'galleta' })!.text).toContain('para la que sobra.');
+		expectNoMatch(Array.from({ length: 20 }, (_, seed) => allTexts(seed)).flat(), /\b(los|las) 1 que/);
 	});
 
 	it('uses no emoji, and agrees in number and gender', () => {

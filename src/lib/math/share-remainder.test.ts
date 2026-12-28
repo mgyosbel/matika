@@ -128,7 +128,7 @@ describe('generators with a remainder', () => {
 		generateCheck(seed)
 	];
 
-	it('always has dividendo = divisor × cociente + resto, with 0 < resto < divisor', () => {
+	it('always has dividendo = cociente × divisor + resto, with 0 < resto < divisor', () => {
 		for (let seed = 0; seed < 1000; seed++)
 			for (const p of all(seed)) {
 				const q = quotientOf(p);

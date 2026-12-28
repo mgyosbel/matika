@@ -53,7 +53,7 @@ export type ShareProblem =
 	| { type: 'rembare'; total: number; divisor: number; find: RemFind }
 	/** How many containers are needed for everything: one more than the full ones. */
 	| { type: 'needed'; total: number; divisor: number; item: ShareItem }
-	/** The check dividendo = divisor × cociente + resto: the answer is the dividendo. */
+	/** The check cociente × divisor + resto = dividendo: the answer is the dividendo. */
 	| { type: 'check'; total: number; divisor: number }
 	/** The largest resto when dividing by `divisor`; `total` is unused (0). */
 	| { type: 'largest'; total: number; divisor: number };
@@ -89,8 +89,8 @@ export function leftText(r: number, w?: Noun): string {
 }
 /** A division with its remainder in words: «17 : 5 = 3 y sobran 2» (ADR 0001). */
 export const remText = (total: number, divisor: number) => `${divText(total, divisor)} = ${Math.floor(total / divisor)} y ${leftText(total % divisor)}`;
-/** The check of a division: «5 × 3 + 2». */
-export const checkText = (total: number, divisor: number) => `${divisor} × ${Math.floor(total / divisor)} + ${total % divisor}`;
+/** The check of a division, cociente × divisor + resto as in GLOSSARY's Division (3 grupos de 5 y 2 más): «3 × 5 + 2». */
+export const checkText = (total: number, divisor: number) => `${Math.floor(total / divisor)} × ${divisor} + ${total % divisor}`;
 
 export function answerOf(p: ShareProblem): number {
 	switch (p.type) {
