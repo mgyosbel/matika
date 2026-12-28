@@ -12,7 +12,6 @@
 		problem: p,
 		support,
 		answer = $bindable(null),
-		work = $bindable(null),
 		reveal = false,
 		locked = false,
 		compact = false
@@ -20,13 +19,11 @@
 		problem: CountProblem;
 		support: Support;
 		answer?: number | null;
-		work?: null;
 		reveal?: boolean;
 		locked?: boolean;
 		/** Smaller pictures, for the narrower Check-in page. */
 		compact?: boolean;
 	} = $props();
-	void work;
 
 	const c = $derived(answerOf(p));
 	const hole = $derived(reveal ? c : null);

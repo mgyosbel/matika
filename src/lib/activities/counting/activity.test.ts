@@ -50,6 +50,7 @@ describe('counting Activity', () => {
 
 	it('keys problems so a Check-in avoids repeats', () => {
 		expect(counting.key({ type: 'parity', n: 7 })).not.toBe(counting.key({ type: 'parity', n: 8 }));
+		expect(counting.key({ type: 'neighbour', n: 7, dir: 'after' })).toBe(counting.key({ dir: 'after', n: 7, type: 'neighbour' }));
 		expect(counting.key({ type: 'chart', target: 7 })).not.toBe(counting.key({ type: 'objects', count: 7, thing: 'cromo' }));
 	});
 

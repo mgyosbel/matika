@@ -76,7 +76,18 @@ describe('diagnoseCount', () => {
 		const p: CountProblem = { type: 'skip', start: 5, step: 5, length: 5, hole: 2 };
 		expect(d(p, 11)).toBe('count:skip-step');
 		expect(d(p, 19)).toBe('count:skip-step');
-		expect(d(p, 20)).toBe('count:skip-step');
+	});
+
+	it('counts an answer exactly one step off as off-by-one', () => {
+		const p: CountProblem = { type: 'skip', start: 5, step: 5, length: 5, hole: 2 };
+		expect(d(p, 20)).toBe('count:off-by-one');
+		expect(d(p, 10)).toBe('count:off-by-one');
+	});
+
+	it('counts a hidden ten in the chart answered ±10 as off-by-ten, not a ten-crossing', () => {
+		expect(d({ type: 'chart', target: 40 }, 30)).toBe('count:off-by-ten');
+		expect(d({ type: 'chart', target: 40 }, 50)).toBe('count:off-by-ten');
+		expect(d({ type: 'chart', target: 40 }, 310)).toBe('count:ten-crossing');
 	});
 
 	it('spots even and odd swapped', () => {
@@ -125,6 +136,14 @@ describe('generators', () => {
 				expect(p.hole).toBeLessThan(p.length);
 				expect(p.start + step * (p.length - 1)).toBeLessThanOrEqual(100);
 			}
+	});
+
+	it('skip: a count by 2 can start on an odd number', () => {
+		for (const s of seeds) {
+			const p = generateSkip(s, 2, true);
+			expect(p.start % 2).toBe(1);
+			expect(p.start + 2 * (p.length - 1)).toBeLessThanOrEqual(100);
+		}
 	});
 
 	it('parity: within range and both kinds appear', () => {

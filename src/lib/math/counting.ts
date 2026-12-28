@@ -1,3 +1,5 @@
+import { between, rng } from './random';
+
 /** Counting to 100 (N1): counting objects, the hundred chart, skip counting and even/odd. */
 
 export type Thing = 'canica' | 'cromo';
@@ -31,15 +33,6 @@ export const COUNT_MISTAKES = [
 
 export type CountMistake = (typeof COUNT_MISTAKES)[number];
 
-function rng(seed: number) {
-	let s = (seed * 2654435761 + 1) >>> 0;
-	return () => {
-		s = (s * 1664525 + 1013904223) >>> 0;
-		return s / 2 ** 32;
-	};
-}
-
-const between = (r: () => number, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
 
 export function answerOf(p: CountProblem): number {
 	switch (p.type) {
@@ -67,12 +60,16 @@ export function crossesTen(p: CountProblem): boolean {
 	return answerOf(p) % 10 === 0;
 }
 
-/** 39 → 30, 50 or "3 10"; 40 ← 30 or 49. */
+/** Writing a new ten as the old tens followed by 10: after 39, "310" instead of 40. */
+const concatenatedTen = (c: number, answer: number) => answer === Number(`${c / 10 - 1}10`);
+
+/** A slip when crossing a ten: 39 → 30, 50 or "310"; 40 ← 30 or 49. In the chart and series, ±10 is a row slip (off-by-ten). */
 function tenSlip(p: CountProblem, answer: number): boolean {
 	if (!crossesTen(p)) return false;
 	const c = answerOf(p);
 	if (p.type === 'neighbour' && p.dir === 'before') return answer === c - 9 || answer === c + 10 || answer === c - 10;
-	return answer === c - 10 || answer === c + 10 || answer === Number(`${c / 10 - 1}10`);
+	if (p.type === 'neighbour') return answer === c - 10 || answer === c + 10 || concatenatedTen(c, answer);
+	return concatenatedTen(c, answer);
 }
 
 export function diagnoseCount(p: CountProblem, answer: number): CountMistake {
@@ -82,7 +79,8 @@ export function diagnoseCount(p: CountProblem, answer: number): CountMistake {
 	if (p.type === 'skip') {
 		const prev = c - p.step;
 		const next = c + p.step;
-		if (answer === prev + 1 || answer === next - 1 || Math.abs(answer - c) === p.step) return 'count:skip-step';
+		if (Math.abs(answer - c) === p.step) return 'count:off-by-one';
+		if (answer === prev + 1 || answer === next - 1) return 'count:skip-step';
 		return tenSlip(p, answer) ? 'count:ten-crossing' : 'count:unknown';
 	}
 	if (p.type === 'neighbour' && answer === (p.dir === 'after' ? p.n - 1 : p.n + 1)) return 'count:wrong-direction';
@@ -116,10 +114,11 @@ export function generateNeighbour(seed: number, crossing = false): Extract<Count
 	return { type: 'neighbour', dir, n };
 }
 
-export function generateSkip(seed: number, step: SkipStep): Extract<CountProblem, { type: 'skip' }> {
+/** A series of 5 terms by `step`, up to 100; `odd` starts a count by 2 on an odd number (1, 3, 5…). */
+export function generateSkip(seed: number, step: SkipStep, odd = false): Extract<CountProblem, { type: 'skip' }> {
 	const r = rng(seed);
 	const length = 5;
-	const start = step * between(r, step === 10 ? 1 : 0, Math.floor(100 / step) - length + 1) || step;
+	const start = odd && step === 2 ? 2 * between(r, 0, 45) + 1 : step * between(r, 1, Math.floor(100 / step) - length + 1);
 	return { type: 'skip', start, step, length, hole: between(r, 1, length - 1) };
 }
 

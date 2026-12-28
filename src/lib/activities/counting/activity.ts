@@ -18,7 +18,9 @@ function hintFor(p: CountProblem, mistake: CountMistake, support: Support): stri
 				? support === 'paper'
 					? 'Te has saltado uno o has contado uno dos veces. Cuenta otra vez, despacio.'
 					: 'Te has saltado uno o has contado uno dos veces. Toca cada uno al contarlo, sin repetir.'
-				: 'Casi. Te has pasado por uno. Di los números en voz alta, de uno en uno.';
+				: p.type === 'skip'
+					? `Casi: te has pasado un salto. Cuenta los saltos de ${p.step} en ${p.step} desde el principio.`
+					: 'Casi. Te has pasado por uno. Di los números en voz alta, de uno en uno.';
 		case 'count:off-by-ten':
 			return p.type === 'objects'
 				? 'Revisa los grupos de diez: cuenta 10, 20, 30… y luego los sueltos.'
@@ -82,7 +84,11 @@ export const counting: Activity<CountProblem, CountDemo, null> = {
 	id: 'count',
 	mistakes: COUNT_MISTAKES,
 	initialWork: () => null,
-	key: (p) => `${p.type}:${JSON.stringify(Object.values(p).slice(1))}`,
+	key: (p) =>
+		Object.entries(p)
+			.sort(([a], [b]) => a.localeCompare(b))
+			.map(([k, v]) => `${k}=${v}`)
+			.join(';'),
 	isCorrect: (p, answer) => answer === answerOf(p),
 	diagnose: (p, { answer }) => diagnoseCount(p, answer),
 	hint: (p, mistake, support) => hintFor(p, mistake as CountMistake, support),
