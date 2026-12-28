@@ -29,7 +29,7 @@
 	}
 </script>
 
-<figure class={['pict', { compact }]}>
+<figure class={['pict', { compact, building: edit }]}>
 	{#if title}<figcaption>{survey.title}</figcaption>{/if}
 	<table>
 		<tbody>
@@ -144,6 +144,9 @@
 		font-size: 0.85rem;
 		font-weight: 700;
 		color: var(--warn);
+	}
+	.building th {
+		font-size: 0.9em;
 	}
 	.editing {
 		background: #fff6d6;

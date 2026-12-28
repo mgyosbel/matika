@@ -87,7 +87,7 @@
 
 <figure class={['bars', { compact }]}>
 	{#if title}<figcaption>{survey.title}</figcaption>{/if}
-	<svg viewBox="0 0 {width} {TOP + height + FOOT}" style:--k={width / 294} role="img" aria-label="{survey.title}: gráfico de barras">
+	<svg viewBox="0 0 {width} {TOP + height + FOOT}" style:--ar={width / (TOP + height + FOOT)} role="img" aria-label="{survey.title}: gráfico de barras">
 		{#each grid as g (g.n)}
 			<line x1={AXIS} x2={width - 4} y1={g.y} y2={g.y} class={['gridline', { labelled: g.labelled }]} />
 			{#if g.labelled}<text x={AXIS - 6} y={g.y} class="tick">{g.n}</text>{/if}
@@ -128,16 +128,14 @@
 		font-weight: 700;
 		font-size: clamp(1rem, 3.5cqi, 1.25rem);
 	}
+	/* As tall as the screen allows, and no wider than the stage: the width follows the chart's own aspect ratio. */
 	svg {
 		display: block;
-		width: calc(var(--k) * clamp(12rem, 34cqi, 20rem));
-		max-width: 100%;
 		height: auto;
-		max-height: min(40vh, 22rem);
+		width: min(100%, 22rem, calc(clamp(11rem, 36vh, 20rem) * var(--ar)));
 	}
 	.compact svg {
-		width: calc(var(--k) * clamp(12rem, 40cqi, 17rem));
-		max-height: min(34vh, 18rem);
+		width: min(100%, 20rem, calc(clamp(10rem, 30vh, 16rem) * var(--ar)));
 	}
 	.gridline {
 		stroke: var(--grid);
@@ -178,7 +176,7 @@
 		}
 		svg,
 		.compact svg {
-			max-height: 52vh;
+			width: min(100%, calc(48vh * var(--ar)));
 		}
 	}
 </style>

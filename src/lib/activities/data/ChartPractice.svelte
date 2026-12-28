@@ -63,7 +63,7 @@
 				{/if}
 			{/if}
 		</div>
-		<p class="ask">{question(p)}</p>
+		<p class={['ask', { wide: p.type !== 'chart' && !paper }]}>{question(p)}</p>
 	</div>
 	{#if choice && p.type === 'chart'}
 		{@const t = SURVEYS[table.survey]}
@@ -112,9 +112,12 @@
 	}
 	.ask {
 		margin: 0;
-		font-size: 1.4rem;
+		font-size: 1.3rem;
 		text-align: center;
-		max-width: 20rem;
+		max-width: 21rem;
+	}
+	.ask.wide {
+		max-width: none;
 	}
 	.options {
 		display: flex;

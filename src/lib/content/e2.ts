@@ -13,13 +13,18 @@ const PICT2: Chart = { kind: 'pictogram', scale: 2 };
 const BARS1: Chart = { kind: 'bars', labels: 1 };
 const BARS2: Chart = { kind: 'bars', labels: 2 };
 
+const PAPER_READ = {
+	pictogram: 'Escribe en tu cuaderno el número de cada fila y responde.',
+	bars: 'Escribe en tu cuaderno el número de cada barra y responde.'
+};
+
 function readText(chart: Chart, support: Support): string {
 	if (chart.kind === 'pictogram') {
-		if (support === 'paper') return 'Copia el pictograma en tu cuaderno y escribe al lado de cada fila su número. Luego responde.';
+		if (support === 'paper') return PAPER_READ.pictogram;
 		if (chart.scale === 1) return support === 'guided' ? 'Debajo de cada dibujo ves cuántos llevas.' : 'Cuenta los dibujos de la fila.';
 		return support === 'guided' ? 'Cada dibujo vale 2 y medio dibujo vale 1. Debajo de cada dibujo ves cuántos llevas.' : 'Mira la clave: cada dibujo vale 2 y medio dibujo vale 1.';
 	}
-	if (support === 'paper') return 'Copia el gráfico en tu cuaderno, en papel cuadriculado, y escribe encima de cada barra su número. Luego responde.';
+	if (support === 'paper') return PAPER_READ.bars;
 	if (support === 'guided') return 'Sigue la línea de puntos desde arriba de la barra hasta los números.';
 	return chart.labels === 1 ? 'Mira dónde acaba la barra.' : 'Los números van de 2 en 2: cada línea sin número está en medio de dos números.';
 }
@@ -27,6 +32,7 @@ function readText(chart: Chart, support: Support): string {
 function questionText(chart: Chart, type: TableQuestionType, support: Support): string {
 	const unit = chart.kind === 'bars' ? 'barras' : 'filas';
 	if (type === 'how-many') return readText(chart, support);
+	if (support === 'paper') return PAPER_READ[chart.kind];
 	if (support !== 'guided') return chart.kind === 'pictogram' && chart.scale === 2 ? 'Lee bien la pregunta. Cada dibujo vale 2.' : 'Lee bien la pregunta.';
 	switch (type) {
 		case 'most':
@@ -42,16 +48,17 @@ function questionText(chart: Chart, type: TableQuestionType, support: Support): 
 const ask = (seed: number, support: Support, survey: SurveyId, chart: Chart, type: TableQuestionType, size = 3) =>
 	step(questionText(chart, type, support), support, generateChartQuestion(seed, survey, chart, type, size));
 
+/** Build Steps use the fruit and farm surveys: their short names keep the tally table, the chart and its buttons on one row on a tablet. */
 const BUILD_PICT: Record<1 | 2, Record<Support, string>> = {
 	1: {
 		guided: 'Toca + para poner un dibujo por cada palote. Debajo de cada dibujo ves cuántos llevas.',
 		independent: 'Dibuja la fila que te preguntan: un dibujo por cada uno.',
-		paper: 'En tu cuaderno, dibuja el pictograma de la tabla: un dibujo por cada uno. Luego responde.'
+		paper: 'Dibuja el pictograma en tu cuaderno: un dibujo por cada uno.'
 	},
 	2: {
 		guided: 'Cada dibujo vale 2: toca + para poner un dibujo por cada 2 palotes. Debajo de cada dibujo ves cuántos llevas.',
 		independent: 'Dibuja la fila que te preguntan. Cada dibujo vale 2.',
-		paper: 'En tu cuaderno, dibuja el pictograma de la tabla: cada dibujo vale 2. Luego responde.'
+		paper: 'Dibuja el pictograma en tu cuaderno: cada dibujo vale 2.'
 	}
 };
 const buildPict = (seed: number, support: Support, survey: SurveyId, scale: 1 | 2) => step(BUILD_PICT[scale][support], support, generateBuildPictogram(seed, survey, scale));
@@ -59,7 +66,7 @@ const buildPict = (seed: number, support: Support, survey: SurveyId, scale: 1 | 
 const BUILD_BAR: Record<Support, string> = {
 	guided: 'Cuenta los palotes de la fila. Toca + hasta que la barra llegue a la línea de ese número.',
 	independent: 'Haz la barra que te preguntan: empieza en el 0.',
-	paper: 'En tu cuaderno, en papel cuadriculado, dibuja el gráfico de barras de la tabla. Empieza en el 0. Luego responde.'
+	paper: 'Dibuja el gráfico de barras en tu cuaderno, desde el 0.'
 };
 const buildBar = (seed: number, support: Support, survey: SurveyId) => step(BUILD_BAR[support], support, generateBuildBar(seed, survey));
 
@@ -85,7 +92,7 @@ export function unitE2(seed = Date.now()): Unit<DataOrChartProblem, DataDemo> {
 					ask(seed + 5, 'independent', 'granja', PICT1, 'most'),
 					ask(seed + 6, 'independent', 'fruta', PICT1, 'least', 4),
 					buildPict(seed + 7, 'independent', 'fruta', 1),
-					buildPict(seed + 8, 'independent', 'tiempo', 1),
+					buildPict(seed + 8, 'independent', 'granja', 1),
 					buildPict(seed + 9, 'paper', 'granja', 1)
 				]
 			},
@@ -105,7 +112,7 @@ export function unitE2(seed = Date.now()): Unit<DataOrChartProblem, DataDemo> {
 					ask(seed + 14, 'independent', 'granja', PICT2, 'how-many'),
 					ask(seed + 15, 'independent', 'fruta', PICT2, 'most'),
 					buildPict(seed + 16, 'independent', 'granja', 2),
-					buildPict(seed + 17, 'independent', 'tiempo', 2),
+					buildPict(seed + 17, 'independent', 'fruta', 2),
 					buildPict(seed + 18, 'paper', 'fruta', 2)
 				]
 			},
@@ -126,7 +133,7 @@ export function unitE2(seed = Date.now()): Unit<DataOrChartProblem, DataDemo> {
 					ask(seed + 25, 'independent', 'tiempo', BARS2, 'how-many', 4),
 					ask(seed + 26, 'independent', 'granja', BARS1, 'least'),
 					buildBar(seed + 27, 'independent', 'fruta'),
-					buildBar(seed + 28, 'independent', 'tiempo'),
+					buildBar(seed + 28, 'independent', 'granja'),
 					buildBar(seed + 29, 'paper', 'granja')
 				]
 			},
