@@ -2,6 +2,7 @@
 	import { bagText, COLOURS, LETTER, type Balls, type Colour } from '$lib/math/chance';
 	import { sketchCircle, sketchPath } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
+	import { BAG_PATH, BALL_R, ballLayout } from './bag-layout';
 
 	/**
 	 * A hand-drawn bag of balls, grouped by colour. Each colour has its own fill (solid, hatched, cross-hatched)
@@ -16,15 +17,8 @@
 	};
 
 	const list = $derived(COLOURS.flatMap((c) => Array.from({ length: balls[c] }, () => c)));
-	const R = 26;
-	const PER_ROW = 4;
-	const pos = (i: number, n: number) => {
-		const row = Math.floor(i / PER_ROW);
-		const inRow = Math.min(PER_ROW, n - row * PER_ROW);
-		const col = i % PER_ROW;
-		return { x: 160 + (col - (inRow - 1) / 2) * (2 * R + 10), y: 220 - row * (2 * R + 8) };
-	};
-	const bag = sketchPath('M50 84 C18 125 14 252 52 264 L268 264 C306 252 302 125 270 84 C240 70 80 70 50 84 Z', {
+	const pos = $derived(ballLayout(list.length));
+	const bag = sketchPath(BAG_PATH, {
 		seed: 3,
 		stroke: 'var(--ink)',
 		strokeWidth: 3,
@@ -34,12 +28,12 @@
 	const tie = sketchPath('M110 80 C130 58 190 58 210 80 M140 66 L130 40 M180 66 L190 40', { seed: 5, stroke: 'var(--ink)', strokeWidth: 3 });
 	const drawn = $derived(
 		list.map((c, i) => {
-			const { x, y } = pos(i, list.length);
+			const { x, y } = pos[i];
 			return {
 				c,
 				x,
 				y,
-				paths: sketchCircle(x, y, 2 * R, {
+				paths: sketchCircle(x, y, 2 * BALL_R, {
 					seed: 11 + i,
 					stroke: 'var(--ink)',
 					strokeWidth: 2.5,

@@ -6,6 +6,7 @@ import {
 	generateCompare,
 	generateDesign,
 	generateEvent,
+	EVENTS,
 	IMPOSIBLE,
 	POSIBLE,
 	SEGURO,
@@ -32,9 +33,15 @@ const COMPARE_TEXT: Record<Support, string> = {
 	paper: 'Sacamos una bola sin mirar. Escribe la respuesta en tu cuaderno.'
 };
 
+/** The events the L1 explore Steps answer: Practice never asks them again. */
+export const EXPLORED = [1, 4, 10].map((i) => {
+	if (!['Después del lunes llegará el martes.', 'Mañana lloverá.', 'Una vaca volará como un pájaro.'].includes(EVENTS[i].text)) throw new Error('EXPLORED is out of date');
+	return i;
+});
+
 /** Unit E4 · Seguro, posible, imposible: everyday events, then a bag of balls, then which colour is more likely. */
 export function unitE4(seed = Date.now()): Unit<ChanceProblem, ChanceDemo> {
-	const event = (nth: number, support: Support, cls: number) => step(EVENT_TEXT[support], support, generateEvent(seed + cls, cls, nth));
+	const event = (nth: number, support: Support, cls: number) => step(EVENT_TEXT[support], support, generateEvent(seed + cls, cls, nth, EXPLORED));
 	const bag = (s: number, support: Support, kind: 'seguro' | 'posible' | 'imposible' | 'raro') =>
 		step(BAG_TEXT[support], support, generateBag(seed + s, kind));
 	const compare = (s: number, support: Support, ask: 'more' | 'less') => step(COMPARE_TEXT[support], support, generateCompare(seed + s, ask));

@@ -54,6 +54,10 @@ export const CHANCE_MISTAKES = [
 	'chance:posible-as-seguro',
 	'chance:unlikely-as-imposible',
 	'chance:ignored-counts',
+	'chance:imposible-as-posible',
+	'chance:seguro-as-posible',
+	'chance:design-not-imposible',
+	'chance:design-not-seguro',
 	'chance:misread'
 ] as const;
 export type ChanceMistake = (typeof CHANCE_MISTAKES)[number];
@@ -117,13 +121,13 @@ export function generateBag(seed: number, kind: 'seguro' | 'posible' | 'imposibl
 	return { type: 'bag', balls, target };
 }
 
-/** Two colours whose counts differ by at least 2, 1 to 7 balls each, at most 9 in all. */
+/** Two colours whose counts differ by at least 2, at most 8 balls in all so they fit the bag. */
 export function generateCompare(seed: number, ask: 'more' | 'less'): CompareProblem {
 	const r = rng(seed);
 	const a = pick(r, COLOURS);
 	const b = pick(r, others(a));
 	const lo = between(r, 1, 3);
-	const hi = between(r, lo + 2, Math.min(7, 9 - lo));
+	const hi = between(r, lo + 2, 8 - lo);
 	const balls = empty();
 	const aHigh = r() < 0.5;
 	balls[a] = aHigh ? hi : lo;
@@ -131,9 +135,12 @@ export function generateCompare(seed: number, ask: 'more' | 'less'): CompareProb
 	return { type: 'compare', balls, pair: [a, b], ask };
 }
 
-/** An event of the given class from the reviewed list; the same seed with another `nth` gives another event. */
-export function generateEvent(seed: number, cls: number, nth = 0): EventProblem {
-	const ids = EVENTS.flatMap((e, i) => (e.cls === cls ? [i] : []));
+/**
+ * An event of the given class from the reviewed list, other than those in `skip`;
+ * the same seed with another `nth` gives another event.
+ */
+export function generateEvent(seed: number, cls: number, nth = 0, skip: readonly number[] = []): EventProblem {
+	const ids = EVENTS.flatMap((e, i) => (e.cls === cls && !skip.includes(i) ? [i] : []));
 	return { type: 'event', event: ids[(Math.floor(rng(seed)() * ids.length) + nth) % ids.length] };
 }
 
@@ -149,11 +156,12 @@ export function diagnoseChance(p: ChanceProblem, answer: number): ChanceMistake 
 		case 'compare':
 			return 'chance:ignored-counts';
 		case 'design':
-			// Some target balls where none may be: a few still can come out. Fewer than all where all must be: another can come out.
-			return p.want === 'imposible' ? 'chance:unlikely-as-imposible' : 'chance:posible-as-seguro';
+			return p.want === 'imposible' ? 'chance:design-not-imposible' : 'chance:design-not-seguro';
 		default:
 			if (c === POSIBLE && answer === SEGURO) return 'chance:posible-as-seguro';
 			if (c === POSIBLE && answer === IMPOSIBLE) return 'chance:unlikely-as-imposible';
+			if (c === IMPOSIBLE && answer === POSIBLE) return 'chance:imposible-as-posible';
+			if (c === SEGURO && answer === POSIBLE) return 'chance:seguro-as-posible';
 			return 'chance:misread';
 	}
 }

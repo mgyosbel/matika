@@ -57,6 +57,7 @@ describe('generators', () => {
 				const p = generateCompare(s, ask);
 				const [a, b] = p.pair.map((c) => p.balls[c]);
 				expect(Math.abs(a - b)).toBeGreaterThanOrEqual(2);
+				expect(a + b).toBeLessThanOrEqual(8);
 				expect(Math.min(a, b)).toBeGreaterThanOrEqual(1);
 				const other = COLOURS.filter((c) => !p.pair.includes(c));
 				for (const c of other) expect(p.balls[c]).toBe(0);
@@ -88,6 +89,11 @@ describe('diagnoseChance', () => {
 		expect(diagnoseChance(generateBag(1, 'raro'), IMPOSIBLE)).toBe('chance:unlikely-as-imposible');
 		const c = generateCompare(3, 'more');
 		expect(diagnoseChance(c, COLOURS.indexOf(c.pair.find((x) => COLOURS.indexOf(x) !== answerOf(c))!))).toBe('chance:ignored-counts');
+		expect(diagnoseChance(generateDesign(1, 'imposible'), 2)).toBe('chance:design-not-imposible');
+		expect(diagnoseChance(generateDesign(1, 'seguro'), 1)).toBe('chance:design-not-seguro');
+		expect(diagnoseChance(generateBag(1, 'imposible'), POSIBLE)).toBe('chance:imposible-as-posible');
+		expect(diagnoseChance(generateBag(1, 'seguro'), POSIBLE)).toBe('chance:seguro-as-posible');
+		expect(diagnoseChance(generateBag(1, 'seguro'), IMPOSIBLE)).toBe('chance:misread');
 		for (let s = 0; s < 30; s++) {
 			const p = generateBag(s, 'seguro');
 			expect(CHANCE_MISTAKES).toContain(diagnoseChance(p, POSIBLE));

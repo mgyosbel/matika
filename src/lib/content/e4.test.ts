@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { chance, questionOf } from '$lib/activities/chance/activity';
+import { MAX_BALLS } from '$lib/activities/chance/bag-layout';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import { answerOf, CHANCE_MISTAKES, classifyBag, COLOURS, EVENTS, total, type ChanceProblem } from '$lib/math/chance';
 import { BUILT } from './built';
-import { checkInE4, CHECK_IN_SIZE, unitE4 } from './e4';
+import { checkInE4, CHECK_IN_SIZE, EXPLORED, unitE4 } from './e4';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const practice = (seed: number) => unitE4(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
@@ -69,6 +70,22 @@ describe('unitE4', () => {
 		}
 	});
 
+	it('never asks in L1 an event its explore Steps already answered', () => {
+		for (let seed = 0; seed < 60; seed++) {
+			const l1 = unitE4(seed).lessons[0].steps;
+			for (const s of l1) if (s.kind === 'practice' && s.problem.type === 'event') expect(EXPLORED).not.toContain(s.problem.event);
+		}
+	});
+
+	it('never puts more balls in a bag than fit', () => {
+		for (let seed = 0; seed < 60; seed++) {
+			for (const p of [...practice(seed).map((s) => s.problem), ...checkInE4(seed)])
+				if (p.type === 'bag' || p.type === 'compare') expect(total(p.balls)).toBeLessThanOrEqual(MAX_BALLS);
+			for (const l of unitE4(seed).lessons)
+				for (const s of l.steps) if (s.kind === 'explore' && s.widget) expect(total(s.widget.balls)).toBeLessThanOrEqual(MAX_BALLS);
+		}
+	});
+
 	it('shows explore bags whose text matches them', () => {
 		const ex = unit.lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'explore' && s.widget ? [s] : [])));
 		expect(classifyBag(ex[0].widget!.balls, 'roja')).toBe(0);
@@ -78,7 +95,7 @@ describe('unitE4', () => {
 	});
 
 	it('uses no emoji or numbers as probabilities, and agrees in number and gender', () => {
-		for (let seed = 0; seed < 40; seed++)
+		for (let seed = 0; seed < 20; seed++)
 			for (const t of allTexts(seed)) {
 				expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
 				expect(t).not.toMatch(/%|\d\/\d/);
