@@ -357,6 +357,9 @@ _Avoid_: Sets, lots of, «multiplicado por» as the main reading
 The products of one number from ×1 to ×10, written as equal groups of it: the table of 5 is 1 × 5, 2 × 5 … 10 × 5 (X2). ×0 is explained, not practised, in X2.
 _Avoid_: Times table drills, speed rounds
 
+**Table strategy** (code: `Plan`, such as `9-ten`):
+A harder table worked out from known ones, drawn by splitting each group in its picture (X3, X4): ×4 doubles ×2, ×6 doubles ×3 or is ×5 and 1 more, ×7 is ×5 and ×2, ×8 doubles three times, and ×9 is ×10 less one group (one from each group of 10, so 7 × 9 = 70 − 7, never 70 − 1).
+
 **Division** (UI: dividir, «12 : 3», read «12 entre 3»):
 Exact division, written with «:» (ADR 0001), never «÷». It has two meanings, Sharing and Grouping, always named and kept apart (X5). The link to the tables follows Equal groups: 12 : 3 = 4 because 4 × 3 = 12 (4 grupos de 3). No remainders until X6.
 _Avoid_: ÷, «dividido por» as the main reading
