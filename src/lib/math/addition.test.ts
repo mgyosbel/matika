@@ -45,8 +45,14 @@ describe('diagnoseAdd', () => {
 
 	it('spots counting the first addend again when counting on', () => {
 		expect(diagnoseAdd(p('count-on', 6, 3), 8)).toBe('add:recount-first');
-		expect(diagnoseAdd(p('sum', 2, 5), 6)).toBe('add:recount-first');
-		expect(diagnoseAdd(p('sum', 2, 5), 8)).toBe('add:off-by-one');
+		expect(diagnoseAdd(p('count-on', 2, 5), 6)).toBe('add:recount-first');
+		expect(diagnoseAdd(p('count-on', 2, 5), 8)).toBe('add:off-by-one');
+	});
+
+	it('calls one less off-by-one when the child was not asked to count on', () => {
+		expect(diagnoseAdd(p('sum', 2, 5), 6)).toBe('add:off-by-one');
+		expect(diagnoseAdd({ type: 'story', a: 2, b: 5, story: 0 }, 6)).toBe('add:off-by-one');
+		expect(diagnoseAdd({ type: 'turn', a: 2, b: 5 }, 6)).toBe('add:off-by-one');
 	});
 
 	it('spots taking away instead of adding', () => {
@@ -60,6 +66,11 @@ describe('diagnoseAdd', () => {
 		expect(diagnoseAdd(b, 6)).toBe('add:bond-mix');
 		expect(diagnoseAdd(b, 8)).toBe('add:bond-mix');
 		expect(diagnoseAdd(b, 13)).toBe('add:unknown');
+	});
+
+	it('leaves other wrong bond answers unknown', () => {
+		const b: AddProblem = { type: 'bond', part: 3, whole: 10 };
+		for (const x of [0, 1, 4, 5, 9, 10]) expect(diagnoseAdd(b, x)).toBe('add:unknown');
 	});
 
 	it('is unknown otherwise', () => {

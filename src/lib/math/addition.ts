@@ -1,6 +1,9 @@
 import { between, rng } from './random';
 
-/** Addition (S1 Sumas hasta 10; S3–S5 extend it to bigger numbers). */
+/**
+ * Addition within 10 (S1 Sumas hasta 10). It extends to S3 once TenFrame gets a second frame and the
+ * hard-coded 10s are parameters; S4/S5 (column addition, carrying) will most likely be a separate Activity.
+ */
 
 export type { Thing } from './counting';
 import type { Thing } from './counting';
@@ -37,8 +40,8 @@ export function diagnoseAdd(p: AddProblem, answer: number): AddMistake {
 	const c = answerOf(p);
 	if (answer === c) return 'add:unknown';
 	if (p.type === 'bond')
-		return answer === p.part || Math.abs(answer - c) === 1 || (answer >= 0 && answer <= p.whole) ? 'add:bond-mix' : 'add:unknown';
-	if (p.type !== 'join' && answer === c - 1) return 'add:recount-first';
+		return answer === p.part || Math.abs(answer - c) === 1 ? 'add:bond-mix' : 'add:unknown';
+	if (p.type === 'count-on' && answer === c - 1) return 'add:recount-first';
 	if (Math.abs(answer - c) === 1) return 'add:off-by-one';
 	if (p.a !== p.b && answer === Math.abs(p.a - p.b)) return 'add:subtracted';
 	return 'add:unknown';
