@@ -185,6 +185,11 @@
 		font-size: 1.25em;
 		text-align: center;
 	}
+	.static {
+		vertical-align: baseline;
+		min-height: 1.2em;
+		line-height: 1.2;
+	}
 	button.box {
 		min-height: 44px;
 		border: 3px dashed var(--ink);
