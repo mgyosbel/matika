@@ -23,5 +23,6 @@
 	},
 	"dependencies": {
 		"roughjs": "^4.6.6"
-	}
+	},
+	"packageManager": "pnpm@9.15.0"
 }
