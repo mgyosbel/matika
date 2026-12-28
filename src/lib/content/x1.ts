@@ -15,7 +15,7 @@ const EQUAL_TEXT: Record<Support, string> = {
 	paper: 'Cuenta en tu cuaderno cuántos hay en cada grupo.'
 };
 const TOTAL_TEXT: Record<TotalAsk, Record<Support, string>> = {
-	count: { guided: 'Cuenta de tantos en tantos como hay en cada grupo.', independent: 'Cuenta los grupos iguales.', paper: 'Cuéntalo y escribe el total en tu cuaderno.' },
+	count: { guided: 'Cuenta de tantos en tantos como hay en cada grupo.', independent: '¿Cuántos hay en total?', paper: 'Cuéntalo y escribe el total en tu cuaderno.' },
 	sum: { guided: 'Suma lo que hay en cada grupo.', independent: 'Suma los grupos iguales.', paper: 'Escribe la suma en tu cuaderno.' },
 	times: { guided: 'El primer número son los grupos; el segundo, cuántos hay en cada uno.', independent: 'Multiplica.', paper: 'Escribe la multiplicación en tu cuaderno.' },
 	array: { guided: 'Cuenta fila a fila.', independent: '¿Cuántas sillas hay?', paper: 'Escribe la multiplicación en tu cuaderno.' },

@@ -1,6 +1,8 @@
 import type { Activity, Step, Support } from '$lib/engine/types';
 import {
+	all,
 	answerOf,
+	article,
 	countText,
 	diagnoseGroups,
 	EQUAL,
@@ -8,6 +10,8 @@ import {
 	groupsWord,
 	GROUPS_MISTAKES,
 	ITEMS,
+	noPicture,
+	sameNumber,
 	skipCount,
 	sumText,
 	type GroupsItem,
@@ -25,13 +29,14 @@ export type GroupsDemo = { picture: GroupsPicture; caption?: string };
 
 export type GroupsStep = Step<GroupsProblem, GroupsDemo>;
 
-const art = (item: GroupsItem) => (ITEMS[item].fem ? 'las' : 'los');
 const cuantos = (item: GroupsItem) => (ITEMS[item].fem ? 'Cuántas' : 'Cuántos');
-const mismos = (item: GroupsItem) => (ITEMS[item].fem ? 'las mismas' : 'los mismos');
+
+/** Totals asked before × is taught are shown as sums; the rest as products. */
+const asSum = (p: GroupsProblem) => p.type === 'total' && (p.ask === 'count' || p.ask === 'sum');
 
 /** The picture a problem shows, or null when it has none (word problems and drawing in the notebook). */
 export function pictureOf(p: GroupsProblem): GroupsPicture | null {
-	return p.type === 'total' && (p.ask === 'word' || p.ask === 'draw') ? null : refuerzoPicture(p);
+	return p.type === 'total' && noPicture(p.ask) ? null : refuerzoPicture(p);
 }
 
 /** The picture of a problem in Refuerzo: word problems and drawings get theirs too. */
@@ -39,6 +44,14 @@ export function refuerzoPicture(p: GroupsProblem): GroupsPicture {
 	if (p.type === 'equal') return { kind: 'groups', sizes: p.sizes, item: p.item };
 	if (ITEMS[p.item].container.shape === 'row') return { kind: 'array', rows: p.groups, cols: p.size, item: p.item };
 	return { kind: 'groups', sizes: Array.from({ length: p.groups }, () => p.size), item: p.item };
+}
+
+/** The guided caption under a total's picture: «4 grupos de 3» (or «4 filas de 3») and how to count. */
+export function guideCaption(p: GroupsProblem): string {
+	if (p.type !== 'total' || noPicture(p.ask)) return '';
+	const c = ITEMS[p.item].container;
+	const head = c.shape === 'row' ? `${p.groups} ${c.many} de ${p.size}` : groupsWord(p.groups, p.size);
+	return `${head}: cuenta de ${p.size} en ${p.size}.`;
 }
 
 function wordText(g: number, s: number, item: GroupsItem): string {
@@ -63,12 +76,11 @@ export function questionOf(p: GroupsProblem): string {
 	const items = ITEMS[p.item];
 	switch (p.type) {
 		case 'equal':
-			return `¿Hay ${mismos(p.item)} ${items.many} en cada ${items.container.one}?`;
+			return `¿Hay ${sameNumber(p.item)}?`;
 		case 'expression':
-			return `¿Qué operación cuenta ${art(p.item)} ${items.many}?`;
+			return `¿Qué operación cuenta ${article(items)} ${items.many}?`;
 		case 'total':
-			if (p.ask === 'word') return wordText(p.groups, p.size, p.item);
-			if (p.ask === 'draw') return `Dibuja ${groupsWord(p.groups, p.size)} círculos. ¿Cuántos círculos has dibujado?`;
+			if (p.ask === 'word' || p.ask === 'draw') return wordText(p.groups, p.size, p.item);
 			if (p.ask === 'times') return `¿Cuánto es ${p.groups} × ${p.size}?`;
 			if (p.ask === 'sum') return `¿Cuánto es ${sumText(p.groups, p.size)}?`;
 			return `¿${cuantos(p.item)} ${items.many} hay?`;
@@ -78,33 +90,35 @@ export function questionOf(p: GroupsProblem): string {
 /** What goes before the answer box. */
 export function entryText(p: GroupsProblem): string {
 	if (p.type !== 'total') return '';
-	if (p.ask === 'times') return `${p.groups} × ${p.size} =`;
-	return 'En total:';
+	return p.ask === 'times' ? `${p.groups} × ${p.size} =` : 'En total:';
 }
 
 /** The line shown with the answer once it is checked. */
 export function verdictOf(p: GroupsProblem): string {
 	if (p.type === 'equal') return answerOf(p) === EQUAL ? 'Son grupos iguales.' : 'No son grupos iguales.';
 	const n = p.groups * p.size;
-	if (p.type === 'expression') return `${p.groups} × ${p.size} = ${n}`;
-	return p.ask === 'count' || p.ask === 'sum' ? `${sumText(p.groups, p.size)} = ${n}` : `${p.groups} × ${p.size} = ${n}`;
+	return asSum(p) ? `${sumText(p.groups, p.size)} = ${n}` : `${p.groups} × ${p.size} = ${n}`;
 }
 
 function hintFor(p: GroupsProblem, mistake: GroupsMistake, support: Support): string {
 	const items = ITEMS[p.item];
 	const c = items.container;
-	if (p.type === 'equal') return `Cuenta ${art(p.item)} ${items.many} de cada ${c.one}. Son grupos iguales solo si en ${c.fem ? 'todas' : 'todos'} hay ${mismos(p.item)}.`;
+	if (p.type === 'equal')
+		return `Cuenta ${article(items)} ${items.many} de cada ${c.one}. Son grupos iguales solo si hay ${sameNumber(p.item)}.`;
 	const { groups: g, size: s } = p;
 	if (p.type === 'expression') {
 		if (mistake === 'groups:added') return `Con + solo juntas ${g} y ${s}. Busca la operación de ${g} veces ${s}.`;
-		return `En la operación, el primer número cuenta ${c.fem ? 'las' : 'los'} ${c.many} y el segundo ${art(p.item)} ${items.many} de cada ${c.one}.`;
+		if (mistake === 'groups:size-off') return `Cuenta ${article(items)} ${items.many} de ${c.fem ? 'una' : 'un'} ${c.one}: ese es el segundo número.`;
+		return `Cuenta ${article(c)} ${c.many}: ese es el primer número.`;
 	}
 	const hay = `Hay ${groupsOf(g, s, p.item)}.`;
 	switch (mistake) {
 		case 'groups:added':
 			return `No sumes ${g} y ${s}. ${hay} Suma ${s} ${g} veces.`;
 		case 'groups:counted-groups':
-			return `Has contado ${c.fem ? 'las' : 'los'} ${c.many}. Cuenta ${art(p.item)} ${items.many}: hay ${countText(s, p.item)} en cada ${c.one}.`;
+			return `${g} es el número de ${c.many}. Cuenta ${article(items)} ${items.many}: hay ${countText(s, p.item)} en cada ${c.one}.`;
+		case 'groups:counted-one-group':
+			return `${s} es lo que hay en ${c.fem ? 'una' : 'un'} ${c.one}. Cuenta ${article(items)} ${items.many} de ${all(c)} ${article(c)} ${c.many}.`;
 		case 'groups:group-off':
 			return `Hay ${g} ${c.many}, ni más ni menos. Cuenta de ${s} en ${s}, una vez por cada ${c.one}.`;
 		case 'groups:miscount':
@@ -121,20 +135,19 @@ export function workedGroups(p: GroupsProblem): string {
 		if (answerOf(p) === EQUAL) return `Hay ${countText(p.sizes[0], p.item)} en cada ${c.one}: son grupos iguales.`;
 		const counts = p.sizes.map((n) => countText(n, p.item));
 		const list = counts.slice(0, -1).join(', ') + ' y ' + counts[counts.length - 1];
-		return `Contamos cada ${c.one}: ${list}. No en ${c.fem ? 'todas' : 'todos'} hay ${mismos(p.item)}: no son grupos iguales.`;
+		return `Contamos cada ${c.one}: ${list}. No hay ${sameNumber(p.item)}: no son grupos iguales.`;
 	}
 	const { groups: g, size: s } = p;
 	const n = g * s;
 	const count = `Hay ${groupsOf(g, s, p.item)}. Contamos de ${s} en ${s}: ${skipCount(g, s)}.`;
 	if (p.type === 'expression') return `${count} Son ${g} veces ${s}: ${g} × ${s} = ${n}.`;
-	if (p.ask === 'count') return `${count} Hay ${countText(n, p.item)}.`;
-	if (p.ask === 'sum') return `${count} ${sumText(g, s)} = ${n}.`;
+	if (asSum(p)) return `${count} ${sumText(g, s)} = ${n}: hay ${countText(n, p.item)}.`;
 	return `${count} ${g} × ${s} = ${n}: hay ${countText(n, p.item)}.`;
 }
 
 function refuerzoFor(p: GroupsProblem): GroupsStep {
 	const picture = refuerzoPicture(p);
-	if (p.type === 'equal') return { kind: 'explore', text: `Cuenta ${art(p.item)} ${ITEMS[p.item].many} de cada ${ITEMS[p.item].container.one}. ${workedGroups(p)}`, widget: { picture } };
+	if (p.type === 'equal') return { kind: 'explore', text: `Cuenta ${article(ITEMS[p.item])} ${ITEMS[p.item].many} de cada ${ITEMS[p.item].container.one}. ${workedGroups(p)}`, widget: { picture } };
 	const { groups: g, size: s } = p;
 	const c = ITEMS[p.item].container;
 	return {

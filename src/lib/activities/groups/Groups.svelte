@@ -84,7 +84,7 @@
 	);
 </script>
 
-<svg class="groups" viewBox="-6 -6 {layout.w + 12} {layout.h + 12}" role="img" aria-label={label}>
+<svg class={['groups', { array: picture.kind === 'array' }]} viewBox="-6 -6 {layout.w + 12} {layout.h + 12}" role="img" aria-label={label}>
 	{#each layout.holders as h, i (i)}<Sketch paths={h} />{/each}
 	{#each layout.items as p, i (i)}
 		<g transform="translate({p.x + 3} {p.y + 3}) scale({(CELL - 6) / 100})"><Sketch paths={itemPaths} /></g>
@@ -96,5 +96,13 @@
 		width: 100%;
 		max-width: 34rem;
 		max-height: 40cqb;
+	}
+	.array {
+		max-height: 55cqb;
+	}
+	@media (orientation: portrait) and (max-width: 600px) {
+		.array {
+			max-height: 40cqb;
+		}
 	}
 </style>

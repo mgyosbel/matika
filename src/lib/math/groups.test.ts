@@ -60,9 +60,18 @@ describe('diagnoseGroups', () => {
 		expect(diagnoseGroups(p, 15)).toBe('groups:group-off');
 		expect(diagnoseGroups(p, 9)).toBe('groups:group-off');
 		expect(diagnoseGroups(p, 11)).toBe('groups:miscount');
+		expect(diagnoseGroups(p, 3)).toBe('groups:counted-one-group');
 		expect(diagnoseGroups(p, 30)).toBe('groups:other');
-		for (const m of ['groups:added', 'groups:counted-groups', 'groups:group-off', 'groups:miscount', 'groups:other'])
+		for (const m of ['groups:added', 'groups:counted-groups', 'groups:counted-one-group', 'groups:group-off', 'groups:size-off', 'groups:miscount', 'groups:other'])
 			expect(GROUPS_MISTAKES).toContain(m);
+	});
+
+	it('settles answers that fit two patterns by a fixed order: added, counted groups, one group, group off, miscount', () => {
+		expect(diagnoseGroups(total(3, 3), 6)).toBe('groups:added');
+		expect(diagnoseGroups(total(4, 2), 6)).toBe('groups:added');
+		expect(diagnoseGroups(total(3, 3), 3)).toBe('groups:counted-groups');
+		expect(diagnoseGroups(total(5, 2), 8)).toBe('groups:group-off');
+		expect(diagnoseGroups(total(5, 2), 12)).toBe('groups:group-off');
 	});
 
 	it('tells equal from unequal mistakes apart', () => {
@@ -75,6 +84,19 @@ describe('diagnoseGroups', () => {
 		if (p.type !== 'expression') throw new Error();
 		const plus = p.options.findIndex((o) => o.op === '+');
 		expect(diagnoseGroups(p, plus)).toBe('groups:added');
+		const q: GroupsProblem = {
+			type: 'expression',
+			groups: 3,
+			size: 4,
+			item: 'galleta',
+			options: [
+				{ op: '×', a: 3, b: 4 },
+				{ op: '×', a: 4, b: 4 },
+				{ op: '×', a: 3, b: 5 }
+			]
+		};
+		expect(diagnoseGroups(q, 1)).toBe('groups:group-off');
+		expect(diagnoseGroups(q, 2)).toBe('groups:size-off');
 	});
 });
 

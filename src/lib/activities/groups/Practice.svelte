@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { EQUAL, exprText, groupsWord, NOT_EQUAL, type GroupsProblem } from '$lib/math/groups';
+	import { EQUAL, exprText, NOT_EQUAL, type GroupsProblem } from '$lib/math/groups';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
-	import { entryText, pictureOf, questionOf, verdictOf } from './activity';
+	import { entryText, guideCaption, pictureOf, questionOf, verdictOf } from './activity';
 	import Groups from './Groups.svelte';
 
 	let {
@@ -19,18 +19,14 @@
 	const options = $derived(
 		p.type === 'equal'
 			? [
-					{ label: 'Sí, son iguales', value: EQUAL },
-					{ label: 'No, no son iguales', value: NOT_EQUAL }
+					{ label: 'Sí', value: EQUAL },
+					{ label: 'No', value: NOT_EQUAL }
 				]
 			: p.type === 'expression'
 				? p.options.map((o, i) => ({ label: exprText(o), value: i }))
 				: []
 	);
-	const caption = $derived(
-		support === 'guided' && p.type === 'total' && p.ask !== 'draw' && p.ask !== 'word'
-			? `${p.item === 'silla' ? `${p.groups} filas de ${p.size}` : groupsWord(p.groups, p.size)}: cuenta de ${p.size} en ${p.size}.`
-			: ''
-	);
+	const caption = $derived(support === 'guided' ? guideCaption(p) : '');
 </script>
 
 <div class="practice">
@@ -89,15 +85,5 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.5rem;
-	}
-	.choice :global(.choices) {
-		flex-direction: column;
-		gap: 0.6rem;
-	}
-	.choice :global(.choice) {
-		font-family: inherit;
-		font-size: clamp(1.2rem, 5cqi, 1.6rem);
-		min-height: 48px;
-		min-width: 9em;
 	}
 </style>
