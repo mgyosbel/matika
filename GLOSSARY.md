@@ -26,6 +26,10 @@ _Avoid_: Subject, course
 A coherent skill within a Topic; the unit of mastery.
 _Avoid_: Module, chapter, skill
 
+**Place** (UI: unidades, decenas, centenas, millares):
+A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit.
+_Avoid_: Column (except in written column work)
+
 **Lesson** (UI: Lección):
 A 5–10 minute sequence of Steps within a Unit.
 _Avoid_: Session, activity
