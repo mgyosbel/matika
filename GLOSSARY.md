@@ -413,3 +413,7 @@ By 2, 5 and 10 the last digit decides; by 3, the sum of all the digits. The rule
 
 **Prime** (UI: número primo) and **Composite** (UI: número compuesto):
 A prime has exactly 2 divisors, 1 and itself, so its squares make only one rectangle; a composite has more. 1 is neither (it has only 1 divisor) and is never asked as either; it may appear in a «pick the primes» list, where picking it is a Diagnosed mistake. 2 is the only even prime.
+
+**Power** (Activity `powers`, UI: potencia; base, exponente):
+The Activity for X14: a base multiplied by itself as many times as the exponent says, 4² = 4 × 4 = 16. Written with a real superscript exponent (ADR 0001) and read «cuatro al cuadrado», «dos al cubo», «tres a la cuarta», «dos a la quinta»; that reading is its accessible label, and every spoken text says «4 al cuadrado», never a superscript character. Squares are drawn as square arrays of dots, cubes as layers of cubes. Scope: squares up to 10², cubes up to 5³, 2⁴, 2⁵, 3⁴ and 10² to 10⁴ (X11's place value); exponents from 2 to 5. The child types the value or the missing exponent on the Keypad, or picks how a power is read from the same four readings. Its Diagnosed mistakes, in this precedence: base-times-exponent (4² = 8, which is also 4 + 4: repeated addition of the base is base × exponent), swapped (2³ = 9), factor-off (one factor too many or too few), added (4² = 6), misread.
+_Avoid_: «elevado a» as the main reading, «4^2», «4**2»
