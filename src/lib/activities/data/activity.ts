@@ -23,8 +23,6 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** "1 pera", "12 días de sol". */
 export const categoryCount = (survey: SurveyId, i: number, n: number) => `${n} ${n === 1 ? cat(survey, i).one : cat(survey, i).many}`;
-/** "🍎 manzanas", for labels. */
-export const categoryLabel = (survey: SurveyId, i: number) => `${cat(survey, i).emoji} ${cat(survey, i).many}`;
 const marks = (n: number) => (n === 1 ? '1 palote' : `${n} palotes`);
 const how = (feminine: boolean) => (feminine ? 'Cuántas' : 'Cuántos');
 const article = (c: Category) => (c.feminine ? 'las' : 'los');
@@ -78,11 +76,11 @@ function hintFor(p: DataProblem, mistake: DataMistake): string {
 		case 'data:wrong-row':
 			if (p.type === 'sort-count') {
 				const c = cat(p.survey, p.target);
-				return `Ese número es el de otro grupo. Cuenta solo ${article(c)} ${c.emoji} ${c.many}.`;
+				return `Ese número es el de otro grupo. Cuenta solo ${article(c)} ${c.many}.`;
 			}
 			if (p.type === 'how-many') {
 				const { c } = rowOf(p.table, p.row);
-				return `Ese número es el de otra fila. Busca la fila de ${article(c)} ${c.emoji} ${c.many} y cuenta sus palotes.`;
+				return `Ese número es el de otra fila. Busca la fila de ${article(c)} ${c.many} y cuenta sus palotes.`;
 			}
 			break;
 		case 'data:more-less-swapped':
@@ -110,13 +108,13 @@ function hintFor(p: DataProblem, mistake: DataMistake): string {
 	switch (p.type) {
 		case 'sort-count': {
 			const c = cat(p.survey, p.target);
-			return `Busca solo ${article(c)} ${c.emoji} ${c.many} y ${c.feminine ? 'señálalas' : 'señálalos'} con el dedo mientras cuentas.`;
+			return `Busca solo ${article(c)} ${c.many} y ${c.feminine ? 'señálalas' : 'señálalos'} con el dedo mientras cuentas.`;
 		}
 		case 'tally-read':
 			return 'Cuenta los grupos tachados de 5 en 5 y luego sigue con los palotes sueltos.';
 		case 'how-many': {
 			const { c } = rowOf(p.table, p.row);
-			return `Busca la fila de ${article(c)} ${c.emoji} ${c.many}. Cuenta sus grupos de 5 en 5 y luego los sueltos.`;
+			return `Busca la fila de ${article(c)} ${c.many}. Cuenta sus grupos de 5 en 5 y luego los sueltos.`;
 		}
 		case 'most':
 			return 'Cuenta los palotes de cada fila y compara: ¿cuál tiene más?';
@@ -137,19 +135,19 @@ export function workedData(p: DataProblem): string {
 		case 'sort-count': {
 			const k = cat(p.survey, p.target);
 			const seq = Array.from({ length: c }, (_, i) => i + 1).join(', ');
-			return `Contamos solo ${article(k)} ${k.emoji} ${k.many}: ${seq}. ${cap(SURVEYS[p.survey].verb)} ${categoryCount(p.survey, p.target, c)}.`;
+			return `Contamos solo ${article(k)} ${k.many}: ${seq}. ${cap(SURVEYS[p.survey].verb)} ${categoryCount(p.survey, p.target, c)}.`;
 		}
 		case 'how-many': {
 			const t = p.table.survey;
 			const { c: k, i } = rowOf(p.table, p.row);
-			return `En la fila de ${k.emoji} ${k.many} ${readTally(c)}. ${cap(SURVEYS[t].verb)} ${categoryCount(t, i, c)}.`;
+			return `En la fila de ${k.many} ${readTally(c)}. ${cap(SURVEYS[t].verb)} ${categoryCount(t, i, c)}.`;
 		}
 		case 'most':
 		case 'least': {
 			const t = p.table.survey;
 			const { c: k, n } = rowOf(p.table, c);
 			const word = p.type === 'most' ? 'más' : 'menos';
-			return `La fila de ${k.emoji} ${k.many} es la que tiene ${word} palotes: ${n}. ${cap(SURVEYS[t].verb)} ${word} ${k.many}.`;
+			return `La fila de ${k.many} es la que tiene ${word} palotes: ${n}. ${cap(SURVEYS[t].verb)} ${word} ${k.many}.`;
 		}
 		case 'difference': {
 			const t = p.table.survey;

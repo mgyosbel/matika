@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
 	import { answerOf, SURVEYS, type DataProblem } from '$lib/math/data';
+	import Icon from '$lib/widgets/Icon.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import { question } from './activity';
 	import Tally from './Tally.svelte';
@@ -33,7 +34,7 @@
 		{#if p.type === 'sort-count'}
 			<div class="pile" role="img" aria-label={SURVEYS[p.survey].title}>
 				{#each p.items as item, i (i)}
-					<span class="item">{SURVEYS[p.survey].categories[item].emoji}</span>
+					<span class="item"><Icon id={SURVEYS[p.survey].categories[item].icon} size="100%" seed={i + 1} /></span>
 				{/each}
 			</div>
 		{:else if p.type === 'tally-read'}
@@ -59,7 +60,7 @@
 					disabled={locked}
 					onclick={() => (answer = i)}
 				>
-					<span class="emoji" aria-hidden="true">{t.categories[row.category].emoji}</span>
+					<Icon id={t.categories[row.category].icon} size="2.5rem" />
 					{t.categories[row.category].many}
 				</button>
 			{/each}
@@ -105,11 +106,12 @@
 		border-radius: 1rem;
 	}
 	.item {
-		font-size: clamp(2rem, 8cqi, 2.8rem);
-		line-height: 1.1;
+		width: clamp(2.5rem, 10cqi, 3.5rem);
+		height: clamp(2.5rem, 10cqi, 3.5rem);
 	}
 	.compact .item {
-		font-size: clamp(1.8rem, 7cqi, 2.2rem);
+		width: clamp(2.2rem, 9cqi, 2.8rem);
+		height: clamp(2.2rem, 9cqi, 2.8rem);
 	}
 	.card {
 		background: #fff;
@@ -133,9 +135,6 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-	}
-	.emoji {
-		font-size: 1.8rem;
 	}
 	.picked {
 		background: #ffe27a;

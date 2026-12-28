@@ -1,30 +1,46 @@
 <script lang="ts">
 	import { tallyGroups } from '$lib/math/data';
+	import { sketchLine } from '$lib/theme/rough';
+	import Sketch from '$lib/theme/Sketch.svelte';
 
 	/**
-	 * Tally marks in groups of 5, Spain style: four upright marks and a fifth crossing them.
+	 * Tally marks drawn by hand in groups of 5, Spain style: four upright marks and a fifth crossing them.
 	 * Each group can wrap to the next line; `labels` writes the running count under each full group.
 	 */
 	let { count, labels = false, size = 3 }: { count: number; labels?: boolean; size?: number } = $props();
 
+	const GROUP = 5;
+	/** Drawing units (viewBox): the space between marks, the box height and the margin round the marks. */
+	const GAP = 10;
+	const HEIGHT = 44;
+	const MARGIN = 4;
+	/** How far the crossing mark's ends stay from the top and bottom. */
+	const CROSS_INSET = 10;
+	const UPRIGHT = GROUP - 1;
+	const widthOf = (marks: number) => (marks === GROUP ? (UPRIGHT - 1) * GAP + 2 * MARGIN : (marks - 1) * GAP + 2 * MARGIN);
+
 	const groups = $derived.by(() => {
 		const { fives, loose } = tallyGroups(count);
-		return [...Array(fives).fill(5), ...(loose ? [loose] : [])] as number[];
+		return [...Array(fives).fill(GROUP), ...(loose ? [loose] : [])] as number[];
 	});
+
+	function draw(marks: number, g: number) {
+		const opts = { seed: g * GROUP + 1, stroke: 'var(--ink)', strokeWidth: 4 };
+		const lines = Array.from({ length: Math.min(marks, UPRIGHT) }, (_, i) =>
+			sketchLine(MARGIN + i * GAP, MARGIN, MARGIN + i * GAP, HEIGHT - MARGIN, { ...opts, seed: opts.seed + i })
+		).flat();
+		if (marks === GROUP) lines.push(...sketchLine(0, HEIGHT - CROSS_INSET, widthOf(GROUP), CROSS_INSET, { ...opts, seed: opts.seed + UPRIGHT }));
+		return lines;
+	}
 </script>
 
 <span class="tally" style:--h="{size}rem" role="img" aria-label="{count} {count === 1 ? 'palote' : 'palotes'}">
-	{#each groups as n, g (g)}
+	{#each groups as marks, g (g)}
 		<span class="group">
-			<svg viewBox="0 0 {n === 5 ? 48 : n * 10 + 4} 44" style:width="calc(var(--h) * {(n === 5 ? 48 : n * 10 + 4) / 44})">
-				{#each Array(Math.min(n, 4)) as _, i (i)}
-					<line x1={6 + i * 10} y1="4" x2={6 + i * 10} y2="40" />
-				{/each}
-				{#if n === 5}
-					<line class="cross" x1="1" y1="34" x2="45" y2="10" />
-				{/if}
+			<svg viewBox="0 0 {widthOf(marks)} {HEIGHT}" style:width="calc(var(--h) * {widthOf(marks) / HEIGHT})">
+				<Sketch paths={draw(marks, g)} />
 			</svg>
-			{#if labels && n === 5}<span class="label">{5 * (g + 1)}</span>{/if}
+			{#if labels && marks === GROUP}<span class="label">{GROUP * (g + 1)}</span>{/if}
 		</span>
 	{/each}
 </span>
@@ -44,11 +60,7 @@
 	svg {
 		height: var(--h);
 		display: block;
-	}
-	line {
-		stroke: var(--ink, #222);
-		stroke-width: 4;
-		stroke-linecap: round;
+		overflow: visible;
 	}
 	.label {
 		font-family: var(--digits);

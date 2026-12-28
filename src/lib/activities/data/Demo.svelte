@@ -2,6 +2,7 @@
 	import { speak } from '$lib/theme/narration';
 	import { SURVEYS, type DataTable } from '$lib/math/data';
 	import { type DataDemo } from './activity';
+	import Icon from '$lib/widgets/Icon.svelte';
 	import Tally from './Tally.svelte';
 	import TallyTable from './TallyTable.svelte';
 
@@ -32,7 +33,7 @@
 	{#if widget.type === 'build' && table}
 		<div class="pile" aria-label="Por clasificar">
 			{#each widget.items.slice(shown) as item, i (shown + i)}
-				<span class="item">{SURVEYS[widget.survey].categories[item].emoji}</span>
+				<span class="item"><Icon id={SURVEYS[widget.survey].categories[item].icon} size="100%" seed={shown + i + 1} /></span>
 			{/each}
 			{#if done}<span class="empty">✓</span>{/if}
 		</div>
@@ -66,7 +67,8 @@
 		max-width: min(100cqi, 30rem);
 	}
 	.item {
-		font-size: clamp(1.8rem, 7cqi, 2.4rem);
+		width: clamp(2.2rem, 9cqi, 3rem);
+		height: clamp(2.2rem, 9cqi, 3rem);
 	}
 	.empty {
 		font-size: 2rem;

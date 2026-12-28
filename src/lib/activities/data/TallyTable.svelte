@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { SURVEYS, type DataTable } from '$lib/math/data';
+	import Icon from '$lib/widgets/Icon.svelte';
 	import Tally from './Tally.svelte';
 
 	/** A tally table: one row per category, each with its picture and name, its tally marks and, with `numbers`, its count. */
@@ -20,7 +21,7 @@
 		{#each table.rows as row, i (row.category)}
 			{@const c = survey.categories[row.category]}
 			<tr class={{ hl: highlight === i }}>
-				<th scope="row"><span class="emoji" aria-hidden="true">{c.emoji}</span> {c.many}</th>
+				<th scope="row"><span class="name"><Icon id={c.icon} size={compact ? '2rem' : '2.5rem'} /> {c.many}</span></th>
 				<td><Tally count={row.count} {labels} size={compact ? 2 : 2.4} /></td>
 				{#if numbers}<td class="n">{row.count}</td>{/if}
 			</tr>
@@ -49,9 +50,10 @@
 	th {
 		font-weight: 600;
 	}
-	.emoji {
-		font-size: 1.6em;
-		vertical-align: middle;
+	.name {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
 	}
 	td {
 		min-width: clamp(3rem, 18cqi, 7rem);
@@ -69,5 +71,28 @@
 	.compact th,
 	.compact td {
 		padding: 0.25rem 0.4rem;
+	}
+	/* Phone landscape: keep the table short so the question and answer stay beside it. */
+	@media (max-height: 500px) {
+		.data {
+			font-size: 1rem;
+		}
+		caption {
+			padding-bottom: 0.2rem;
+		}
+		th,
+		td {
+			padding: 0.15rem 0.4rem;
+		}
+		td {
+			min-width: 3rem;
+		}
+		.data :global(.tally) {
+			--h: 1.7rem !important;
+		}
+		.data :global(.name svg) {
+			width: 1.8rem !important;
+			height: 1.8rem !important;
+		}
 	}
 </style>

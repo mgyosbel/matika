@@ -1,9 +1,10 @@
+import type { IconId } from '$lib/widgets/icons';
 import { between, rng } from './random';
 
 /** Collecting data (E1): sorting objects into categories, tally marks and questions about a tally table. */
 
-/** One category of a survey: a picture and its name, so it never relies on colour alone. */
-export type Category = { emoji: string; one: string; many: string; feminine: boolean };
+/** One category of a survey: its name, with the id of the picture drawn next to it (never colour alone). */
+export type Category = { icon: IconId; one: string; many: string; feminine: boolean };
 
 /** What a tally table records: the fruit at break time, the animals on a farm… with its categories and how to ask about them. */
 export type Survey = {
@@ -29,10 +30,10 @@ export const SURVEYS = {
 		most: '¿De qué fruta hay más?',
 		least: '¿De qué fruta hay menos?',
 		categories: [
-			{ emoji: '🍎', one: 'manzana', many: 'manzanas', feminine: true },
-			{ emoji: '🍌', one: 'plátano', many: 'plátanos', feminine: false },
-			{ emoji: '🍊', one: 'naranja', many: 'naranjas', feminine: true },
-			{ emoji: '🍐', one: 'pera', many: 'peras', feminine: true }
+			{ icon: 'manzana', one: 'manzana', many: 'manzanas', feminine: true },
+			{ icon: 'platano', one: 'plátano', many: 'plátanos', feminine: false },
+			{ icon: 'naranja', one: 'naranja', many: 'naranjas', feminine: true },
+			{ icon: 'pera', one: 'pera', many: 'peras', feminine: true }
 		]
 	},
 	granja: {
@@ -44,10 +45,10 @@ export const SURVEYS = {
 		most: '¿De qué animal hay más?',
 		least: '¿De qué animal hay menos?',
 		categories: [
-			{ emoji: '🐄', one: 'vaca', many: 'vacas', feminine: true },
-			{ emoji: '🐖', one: 'cerdo', many: 'cerdos', feminine: false },
-			{ emoji: '🐔', one: 'gallina', many: 'gallinas', feminine: true },
-			{ emoji: '🐑', one: 'oveja', many: 'ovejas', feminine: true }
+			{ icon: 'vaca', one: 'vaca', many: 'vacas', feminine: true },
+			{ icon: 'cerdo', one: 'cerdo', many: 'cerdos', feminine: false },
+			{ icon: 'gallina', one: 'gallina', many: 'gallinas', feminine: true },
+			{ icon: 'oveja', one: 'oveja', many: 'ovejas', feminine: true }
 		]
 	},
 	tiempo: {
@@ -59,10 +60,10 @@ export const SURVEYS = {
 		most: '¿Qué tiempo hizo más días?',
 		least: '¿Qué tiempo hizo menos días?',
 		categories: [
-			{ emoji: '☀️', one: 'día de sol', many: 'días de sol', feminine: false },
-			{ emoji: '☁️', one: 'día nublado', many: 'días nublados', feminine: false },
-			{ emoji: '🌧️', one: 'día de lluvia', many: 'días de lluvia', feminine: false },
-			{ emoji: '💨', one: 'día de viento', many: 'días de viento', feminine: false }
+			{ icon: 'sol', one: 'día de sol', many: 'días de sol', feminine: false },
+			{ icon: 'nube', one: 'día nublado', many: 'días nublados', feminine: false },
+			{ icon: 'lluvia', one: 'día de lluvia', many: 'días de lluvia', feminine: false },
+			{ icon: 'viento', one: 'día de viento', many: 'días de viento', feminine: false }
 		]
 	}
 } as const satisfies Record<string, Survey>;

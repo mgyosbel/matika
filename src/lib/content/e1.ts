@@ -19,7 +19,7 @@ const explore = (text: string, widget?: DataDemo): DataStep => ({ kind: 'explore
 
 const SORT_TEXT: Record<Support, string> = {
 	guided: 'Señala con el dedo cada dibujo que te preguntan y cuenta en voz alta.',
-	independent: 'Cuenta solo las que te preguntan.',
+	independent: 'Cuenta solo lo que te preguntan.',
 	paper: 'En tu cuaderno, haz una tabla con una fila para cada dibujo y pon un palote por cada uno. Luego responde.'
 };
 const sort = (seed: number, support: Support, survey: SurveyId, size = 3) => step(SORT_TEXT[support], support, generateSortCount(seed, survey, size));
