@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { SubtractionProblem } from '$lib/math/subtraction';
+	import { formatNumber, type SubtractionProblem } from '$lib/math/subtraction';
 	import Keypad from './Keypad.svelte';
 
 	let {
@@ -26,7 +26,7 @@
 	<div class="card">
 		<div class="note">✏️ En tu cuaderno</div>
 		<div class="sum">
-			{problem.minuend} − {problem.subtrahend} = <span class="box">{typed}</span>
+			{formatNumber(problem.minuend)} − {formatNumber(problem.subtrahend)} = <span class="box">{typed}</span>
 		</div>
 	</div>
 	{#if !locked}<Keypad onkey={key} />{/if}

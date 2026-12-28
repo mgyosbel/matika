@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { checkMarks, diagnoseSubtraction, generateRegroupingSubtraction, regroupingColumns } from './subtraction';
+import {
+	checkMarks,
+	diagnoseSubtraction,
+	expectedReduced,
+	forgotToReduce,
+	formatNumber,
+	generateRegroupingSubtraction,
+	generateSubtraction,
+	regroupingColumns,
+	smallerFromLarger
+} from './subtraction';
 
 describe('checkMarks', () => {
 	// 52 - 27: the tens (place 1) lend; the reduced tens digit is 4
@@ -75,5 +85,118 @@ describe('diagnoseSubtraction', () => {
 
 	it('falls back to unknown', () => {
 		expect(diagnoseSubtraction(62, 28, 99)).toBe('unknown');
+	});
+});
+
+const noZeros = (n: number) => !String(n).includes('0');
+
+describe('generateSubtraction (S7a templates)', () => {
+	const seeds = Array.from({ length: 300 }, (_, i) => i);
+
+	it('one-regrouping: 3 digits, exactly one Regrouping, in units or tens', () => {
+		const places = new Set<number>();
+		for (const seed of seeds) {
+			const { minuend, subtrahend } = generateSubtraction('one-regrouping', seed);
+			expect(minuend).toBeGreaterThanOrEqual(100);
+			expect(minuend).toBeLessThan(1000);
+			expect(subtrahend).toBeGreaterThanOrEqual(100);
+			expect(minuend - subtrahend).toBeGreaterThanOrEqual(100);
+			const cols = regroupingColumns(minuend, subtrahend);
+			expect(cols).toHaveLength(1);
+			places.add(cols[0]);
+		}
+		expect([...places].sort()).toEqual([0, 1]);
+	});
+
+	it('one-regrouping can be pinned to a place', () => {
+		for (const seed of seeds.slice(0, 50)) {
+			const p = generateSubtraction('one-regrouping', seed, 1);
+			expect(regroupingColumns(p.minuend, p.subtrahend)).toEqual([1]);
+		}
+	});
+
+	it('two-regroupings: 3 digits, Regrouping in units and tens, no zeros to cross', () => {
+		for (const seed of seeds) {
+			const { minuend, subtrahend } = generateSubtraction('two-regroupings', seed);
+			expect(minuend).toBeGreaterThanOrEqual(100);
+			expect(minuend).toBeLessThan(1000);
+			expect(regroupingColumns(minuend, subtrahend)).toEqual([0, 1]);
+			expect(noZeros(minuend)).toBe(true);
+			expect(minuend - subtrahend).toBeGreaterThanOrEqual(100);
+		}
+	});
+
+	it('four-digits: 4 digits, at least two Regroupings, no zeros to cross', () => {
+		for (const seed of seeds) {
+			const { minuend, subtrahend } = generateSubtraction('four-digits', seed);
+			expect(minuend).toBeGreaterThanOrEqual(1000);
+			expect(minuend).toBeLessThan(10000);
+			expect(subtrahend).toBeGreaterThanOrEqual(1000);
+			expect(minuend - subtrahend).toBeGreaterThanOrEqual(1000);
+			expect(regroupingColumns(minuend, subtrahend).length).toBeGreaterThanOrEqual(2);
+			expect(noZeros(minuend)).toBe(true);
+		}
+	});
+
+	it('keeps the common mistakes recognisable (distinct from each other and the answer)', () => {
+		for (const t of ['one-regrouping', 'two-regroupings', 'four-digits'] as const) {
+			for (const seed of seeds) {
+				const { minuend: m, subtrahend: s } = generateSubtraction(t, seed);
+				expect(diagnoseSubtraction(m, s, smallerFromLarger(m, s))).toBe('smaller-from-larger');
+				expect(diagnoseSubtraction(m, s, forgotToReduce(m, s))).toBe('forgot-to-reduce');
+			}
+		}
+	});
+
+	it('is deterministic per seed', () => {
+		expect(generateSubtraction('four-digits', 3)).toEqual(generateSubtraction('four-digits', 3));
+	});
+});
+
+describe('diagnoseSubtraction with 3–4 digits', () => {
+	it('spots smaller-from-larger in every column', () => {
+		// 452 - 127: |2-7|=5, 5-2=3, 4-1=3 → 335
+		expect(diagnoseSubtraction(452, 127, 335)).toBe('smaller-from-larger');
+	});
+
+	it('spots smaller-from-larger in just one of the columns', () => {
+		// 432 - 178 = 254. Units regrouped right (12-8=4, tens 3→2), tens flipped |2-7|=5, hundreds 4-1=3 → 354
+		expect(diagnoseSubtraction(432, 178, 354)).toBe('smaller-from-larger');
+	});
+
+	it('spots forgot-to-reduce', () => {
+		// 463 - 127 = 336: 13-7=6, 6-2=4, 4-1=3 → 346
+		expect(diagnoseSubtraction(463, 127, 346)).toBe('forgot-to-reduce');
+		// 432 - 178: 12-8=4, 13-7=6, 4-1=3 → 364
+		expect(diagnoseSubtraction(432, 178, 364)).toBe('forgot-to-reduce');
+	});
+
+	it('spots reducing the wrong column', () => {
+		// 463 - 127 = 336. Units regrouped, but the hundreds reduced instead of the tens: 6, 6-2=4, 3-1=2 → 246
+		expect(diagnoseSubtraction(463, 127, 246)).toBe('wrong-column');
+		// 5 342 - 1 126 = 4 216: the tens should lend; reduced the hundreds instead → 4 126
+		expect(diagnoseSubtraction(5342, 1126, 4126)).toBe('wrong-column');
+	});
+
+	it('works with 4 digits', () => {
+		// 5 324 - 1 186 = 4 138
+		expect(diagnoseSubtraction(5324, 1186, 4138)).toBe('correct');
+		expect(diagnoseSubtraction(5324, 1186, 4262)).toBe('smaller-from-larger');
+		expect(diagnoseSubtraction(5324, 1186, 4248)).toBe('forgot-to-reduce');
+	});
+});
+
+describe('expectedReduced with two Regroupings', () => {
+	it('a column that lends and receives ends with its reduced digit plus ten', () => {
+		// 432 - 178: tens 3 → 2, then receives ten → 12; hundreds 4 → 3
+		expect(expectedReduced(432, 178)).toEqual(new Map([[1, 12], [2, 3]]));
+	});
+});
+
+describe('formatNumber', () => {
+	it('uses a thin space as the thousands separator', () => {
+		expect(formatNumber(5024)).toBe('5\u202f024');
+		expect(formatNumber(432)).toBe('432');
+		expect(formatNumber(12345)).toBe('12\u202f345');
 	});
 });

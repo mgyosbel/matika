@@ -9,30 +9,45 @@
 	}: { minuend: number; subtrahend: number; ondone: () => void } = $props();
 
 	const U = 22;
-	type Ten = { id: number; removed: boolean };
-	type One = { id: number; removed: boolean; fresh: boolean };
+	const H = 10; // a hundred is a 10 × 10 flat of small squares
+	const NAMES = ['unidades', 'decenas', 'centenas'];
+	const ONE = ['unidad', 'decena', 'centena'];
+	type Piece = { id: number; removed: boolean; fresh: boolean };
 
 	let nextId = 0;
-	let tens: Ten[] = $state(
-		Array.from({ length: Math.floor(minuend / 10) }, () => ({ id: nextId++, removed: false }))
-	);
-	let ones: One[] = $state(
-		Array.from({ length: minuend % 10 }, () => ({ id: nextId++, removed: false, fresh: false }))
-	);
+	const make = (n: number, fresh = false): Piece[] =>
+		Array.from({ length: n }, () => ({ id: nextId++, removed: false, fresh }));
+	// pieces[place], 0 = units, 1 = tens, 2 = hundreds
+	let pieces: Piece[][] = $state([minuend % 10, Math.floor(minuend / 10) % 10, Math.floor(minuend / 100)].map((n) => make(n)));
 
-	const needOnes = subtrahend % 10;
-	const needTens = Math.floor(subtrahend / 10);
-	let removedOnes = $derived(ones.filter((o) => o.removed).length);
-	let removedTens = $derived(tens.filter((t) => t.removed).length);
-	let phase = $derived(removedOnes < needOnes ? 'ones' : removedTens < needTens ? 'tens' : 'done');
-	let freeOnes = $derived(ones.filter((o) => !o.removed).length);
-	let shortOfOnes = $derived(phase === 'ones' && freeOnes < needOnes - removedOnes);
+	const need = [subtrahend % 10, Math.floor(subtrahend / 10) % 10, Math.floor(subtrahend / 100)];
+	let removed = $derived(pieces.map((ps) => ps.filter((x) => x.removed).length));
+	let free = $derived(pieces.map((ps) => ps.filter((x) => !x.removed).length));
+	let phase = $derived([0, 1, 2].find((p) => removed[p] < need[p]) ?? 3);
+	let short = $derived(phase < 3 && free[phase] < need[phase] - removed[phase]);
+	/** The place to break next: the nearest one to the left of `phase` that still has pieces. */
+	let breakable = $derived(short ? [1, 2].find((q) => q > phase && free[q] > 0) : undefined);
 	let shake = $state(false);
 
-	const tenShape = (id: number) =>
+	const tenShape = (id: number, fresh: boolean) =>
 		Array.from({ length: 10 }, (_, i) =>
-			sketchRect(2, 2 + i * U, U - 4, U - 4, { seed: id * 31 + i + 1, stroke: 'var(--tens)', fill: '#f6c9c5', fillStyle: 'solid' })
+			sketchRect(2, 2 + i * U, U - 4, U - 4, {
+				seed: id * 31 + i + 1,
+				stroke: 'var(--tens)',
+				fill: fresh ? '#fadcd9' : '#f6c9c5',
+				fillStyle: 'solid'
+			})
 		).flat();
+	const hundredShape = (id: number) => {
+		const s = H * 10;
+		return [
+			...sketchRect(2, 2, s, s, { seed: id * 17 + 1, stroke: 'var(--hundreds)', fill: '#c9ebd5', fillStyle: 'solid' }),
+			...Array.from({ length: 9 }, (_, i) => [
+				...sketchLine(2, 2 + (i + 1) * H, 2 + s, 2 + (i + 1) * H, { seed: id * 17 + i + 2, stroke: 'var(--hundreds)', strokeWidth: 1 }),
+				...sketchLine(2 + (i + 1) * H, 2, 2 + (i + 1) * H, 2 + s, { seed: id * 17 + i + 12, stroke: 'var(--hundreds)', strokeWidth: 1 })
+			]).flat()
+		];
+	};
 	const oneShape = (id: number, fresh: boolean) =>
 		sketchRect(2, 2, U - 4, U - 4, {
 			seed: id + 1,
@@ -45,22 +60,16 @@
 		...sketchLine(w, 0, 0, h, { seed: id + 9, stroke: 'var(--ink)', strokeWidth: 2.5 })
 	];
 
-	function tapTen(t: Ten) {
-		if (t.removed) return;
-		if (phase === 'ones') {
-			if (!shortOfOnes) return nudge();
-			tens = tens.filter((x) => x !== t);
-			ones = [...ones, ...Array.from({ length: 10 }, () => ({ id: nextId++, removed: false, fresh: true }))];
-		} else if (phase === 'tens') {
-			t.removed = true;
-			if (removedTens === needTens) ondone();
+	function tap(place: number, piece: Piece) {
+		if (piece.removed) return;
+		if (place === breakable) {
+			pieces[place] = pieces[place].filter((x) => x !== piece);
+			pieces[place - 1] = [...pieces[place - 1], ...make(10, true)];
+			return;
 		}
-	}
-
-	function tapOne(o: One) {
-		if (o.removed || phase !== 'ones') return nudge();
-		o.removed = true;
-		if (removedOnes === needOnes && needTens === 0) ondone();
+		if (place !== phase || short) return nudge();
+		piece.removed = true;
+		if (phase === 3) ondone();
 	}
 
 	function nudge() {
@@ -71,31 +80,43 @@
 
 <div class="blocks">
 	<p class="status" class:shake>
-		{#if shortOfOnes}
-			¡No hay bastantes unidades! Toca una <b class="t">decena</b> para romperla en 10.
-		{:else if phase === 'ones'}
-			Quita <b class="u">{needOnes - removedOnes}</b> unidades: tócalas.
-		{:else if phase === 'tens'}
-			Ahora quita <b class="t">{needTens - removedTens}</b> decenas.
+		{#if short && breakable !== undefined}
+			¡No hay bastantes {NAMES[breakable - 1]}! Toca una <b class={`p${breakable}`}>{ONE[breakable]}</b> para romperla en 10.
+		{:else if phase < 3}
+			{phase > 0 ? 'Ahora quita' : 'Quita'}
+			<b class={`p${phase}`}>{need[phase] - removed[phase]}</b>
+			{NAMES[phase]}{phase === 0 ? ': tócalas' : ''}.
 		{:else}
 			¡Quedan <b>{minuend - subtrahend}</b>!
 		{/if}
 	</p>
 
 	<div class="area">
+		{#if pieces[2].length}
+			<div class="hundreds">
+				{#each pieces[2] as h (h.id)}
+					<button class="piece" class:gone={h.removed} onclick={() => tap(2, h)} aria-label="centena">
+						<svg width={H * 10 + 4} height={H * 10 + 4}>
+							<Sketch paths={hundredShape(h.id)} />
+							{#if h.removed}<Sketch paths={cross(h.id, H * 10 + 4, H * 10 + 4)} />{/if}
+						</svg>
+					</button>
+				{/each}
+			</div>
+		{/if}
 		<div class="tens">
-			{#each tens as t (t.id)}
-				<button class="piece" class:gone={t.removed} onclick={() => tapTen(t)} aria-label="decena">
+			{#each pieces[1] as t (t.id)}
+				<button class="piece" class:gone={t.removed} class:fresh={t.fresh} onclick={() => tap(1, t)} aria-label="decena">
 					<svg width={U} height={U * 10}>
-						<Sketch paths={tenShape(t.id)} />
+						<Sketch paths={tenShape(t.id, t.fresh)} />
 						{#if t.removed}<Sketch paths={cross(t.id, U, U * 10)} />{/if}
 					</svg>
 				</button>
 			{/each}
 		</div>
 		<div class="ones">
-			{#each ones as o (o.id)}
-				<button class="piece" class:gone={o.removed} class:fresh={o.fresh} onclick={() => tapOne(o)} aria-label="unidad">
+			{#each pieces[0] as o (o.id)}
+				<button class="piece" class:gone={o.removed} class:fresh={o.fresh} onclick={() => tap(0, o)} aria-label="unidad">
 					<svg width={U} height={U}>
 						<Sketch paths={oneShape(o.id, o.fresh)} />
 						{#if o.removed}<Sketch paths={cross(o.id, U, U)} />{/if}
@@ -118,11 +139,19 @@
 		margin: 0;
 		text-align: center;
 	}
-	.u {
+	.p0 {
 		color: var(--units);
 	}
-	.t {
+	.p1 {
 		color: var(--tens);
+	}
+	.p2 {
+		color: var(--hundreds);
+	}
+	.hundreds {
+		display: grid;
+		grid-template-columns: repeat(3, auto);
+		gap: 8px;
 	}
 	.area {
 		display: flex;

@@ -1,6 +1,11 @@
 export type SubtractionProblem = { minuend: number; subtrahend: number };
 
-export type SubtractionMistake = 'correct' | 'smaller-from-larger' | 'forgot-to-reduce' | 'unknown';
+export type SubtractionMistake =
+	| 'correct'
+	| 'smaller-from-larger'
+	| 'forgot-to-reduce'
+	| 'wrong-column'
+	| 'unknown';
 
 function rng(seed: number) {
 	let s = (seed * 2654435761 + 1) >>> 0;
@@ -11,6 +16,11 @@ function rng(seed: number) {
 }
 
 const digits = (n: number) => String(n).split('').reverse().map(Number);
+
+/** Spain notation: a narrow no-break (thin) space between thousands, e.g. 5 024. */
+export function formatNumber(n: number): string {
+	return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+}
 
 /** 2-digit minus 2-digit where the units column needs Regrouping. */
 export function generateRegroupingSubtraction(seed: number): SubtractionProblem {
@@ -75,11 +85,86 @@ export function checkMarks(minuend: number, subtrahend: number, marks: Regroupin
 	return 'ok';
 }
 
+/** Every column taken as smaller-from-larger, never regrouping. */
+export function smallerFromLarger(minuend: number, subtrahend: number): number {
+	return columnwise(minuend, subtrahend, (t, b) => Math.abs(t - b));
+}
+
+/** Regrouped where needed, but no lending digit was reduced. */
+export function forgotToReduce(minuend: number, subtrahend: number): number {
+	const needs = new Set(regroupingColumns(minuend, subtrahend));
+	return columnwise(minuend, subtrahend, (t, b, i) => (needs.has(i) ? t + 10 : t) - b);
+}
+
+/** Answers where, in some columns needing Regrouping, the child flipped the digits instead (at least one). */
+function partlySmallerFromLarger(minuend: number, subtrahend: number): Set<number> {
+	const top = digits(minuend);
+	const bottom = digits(subtrahend);
+	const out = new Set<number>();
+	const walk = (i: number, lent: number, acc: number, flipped: boolean) => {
+		if (i === top.length) return void (flipped && out.add(acc));
+		const t = top[i] - lent;
+		const b = bottom[i] ?? 0;
+		if (t >= b) return walk(i + 1, 0, acc + (t - b) * 10 ** i, flipped);
+		walk(i + 1, 1, acc + (t + 10 - b) * 10 ** i, flipped);
+		walk(i + 1, 0, acc + Math.abs(t - b) * 10 ** i, true);
+	};
+	walk(0, 0, 0, false);
+	return out;
+}
+
+/** Answers where one lending column was left alone and a different column was reduced instead. */
+function wrongColumnAnswers(minuend: number, subtrahend: number): Set<number> {
+	const top = digits(minuend);
+	const bottom = digits(subtrahend);
+	const receivers = regroupingColumns(minuend, subtrahend);
+	const out = new Set<number>();
+	for (const r of receivers) {
+		for (let j = 1; j < top.length; j++) {
+			if (j === r + 1) continue;
+			const cols = top.map((t, i) => {
+				const lent = receivers.filter((x) => x + 1 === i && x !== r).length + (i === j ? 1 : 0);
+				return t + (receivers.includes(i) ? 10 : 0) - lent - (bottom[i] ?? 0);
+			});
+			if (cols.every((d) => d >= 0 && d <= 9)) out.add(cols.reduce((a, d, i) => a + d * 10 ** i, 0));
+		}
+	}
+	return out;
+}
+
 export function diagnoseSubtraction(minuend: number, subtrahend: number, answer: number): SubtractionMistake {
 	if (answer === minuend - subtrahend) return 'correct';
-	if (answer === columnwise(minuend, subtrahend, (t, b) => Math.abs(t - b))) return 'smaller-from-larger';
-	const needs = new Set(regroupingColumns(minuend, subtrahend));
-	if (answer === columnwise(minuend, subtrahend, (t, b, i) => (needs.has(i) ? t + 10 : t) - b))
-		return 'forgot-to-reduce';
+	if (answer === smallerFromLarger(minuend, subtrahend)) return 'smaller-from-larger';
+	if (answer === forgotToReduce(minuend, subtrahend)) return 'forgot-to-reduce';
+	if (partlySmallerFromLarger(minuend, subtrahend).has(answer)) return 'smaller-from-larger';
+	if (wrongColumnAnswers(minuend, subtrahend).has(answer)) return 'wrong-column';
 	return 'unknown';
+}
+
+/** Problem templates for Unit S7a. None has a zero to cross (that is S7b). */
+export type SubtractionTemplate = 'one-regrouping' | 'two-regroupings' | 'four-digits';
+
+const TEMPLATES: Record<SubtractionTemplate, { digits: number; ok: (cols: number[], place?: number) => boolean }> = {
+	'one-regrouping': { digits: 3, ok: (c, place) => c.length === 1 && c[0] < 2 && (place === undefined || c[0] === place) },
+	'two-regroupings': { digits: 3, ok: (c) => c.length === 2 && c[0] === 0 && c[1] === 1 },
+	'four-digits': { digits: 4, ok: (c) => c.length >= 2 }
+};
+
+/** A fresh problem for `template`; `place` pins the single Regrouping of 'one-regrouping' (0 = units, 1 = tens). */
+export function generateSubtraction(template: SubtractionTemplate, seed: number, place?: number): SubtractionProblem {
+	const r = rng(seed);
+	const { digits: n, ok } = TEMPLATES[template];
+	const lo = 10 ** (n - 1);
+	const pickDigit = (min: number) => min + Math.floor(r() * (10 - min));
+	const number = (min: number) =>
+		Array.from({ length: n }, (_, i) => pickDigit(i === 0 ? 1 : min)).reduce((a, d) => a * 10 + d, 0);
+	for (;;) {
+		const minuend = number(1);
+		const subtrahend = number(0);
+		if (minuend - subtrahend < lo || !ok(regroupingColumns(minuend, subtrahend), place)) continue;
+		const mistakes = [smallerFromLarger(minuend, subtrahend), forgotToReduce(minuend, subtrahend)];
+		if (new Set([minuend - subtrahend, ...mistakes]).size !== 3) continue;
+		if (diagnoseSubtraction(minuend, subtrahend, mistakes[1]) !== 'forgot-to-reduce') continue;
+		return { minuend, subtrahend };
+	}
 }
