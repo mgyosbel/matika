@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { unitS6 } from '$lib/content/s6';
 
 	const units = [
@@ -16,7 +17,7 @@
 	<div class="path">
 		{#each units as u (u.id)}
 			{#if u.available}
-				<a class="unit btn primary" href="/learn/{u.id}">{u.title}</a>
+				<a class="unit btn primary" href="{base}/learn/{u.id}">{u.title}</a>
 			{:else}
 				<span class="unit btn locked">🔒 {u.title}</span>
 			{/if}
