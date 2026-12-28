@@ -1,5 +1,6 @@
 import type { Activity, Step } from '$lib/engine/types';
 import { digital, phrase, type ClockTime } from '$lib/math/clock';
+import { cap } from '../clock/activity';
 import {
 	DURATION_MISTAKES,
 	diagnoseDuration,
@@ -24,7 +25,6 @@ export type DurationDemo = { type: 'count'; from: number; to: number; fives?: tr
 
 export type DurationStep = Step<DurationProblem, DurationDemo>;
 
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** «las 10:45», «la 1:30». */
 export const atTime = (t: ClockTime) => `${t.h === 1 ? 'la' : 'las'} ${digital(t)}`;
 const said = (t: ClockTime, words?: boolean) => (words ? phrase(t) : atTime(t));
@@ -57,7 +57,8 @@ export function question(p: DurationProblem): string {
 	}
 }
 
-const unitLabel = (n: number, unit: number) => `${n} ${n === 1 ? TIME_UNITS[unit].slice(0, -1) : TIME_UNITS[unit]}`;
+const UNIT_ONE = ['segundo', 'minuto', 'hora'] as const;
+const unitLabel = (n: number, unit: number) => `${n} ${n === 1 ? UNIT_ONE[unit] : TIME_UNITS[unit]}`;
 
 /** The multiple-choice labels by answer value, or null when the answer is typed. */
 export function options(p: DurationProblem): { label: string; value: number }[] | null {
@@ -80,7 +81,7 @@ export const convertText = (p: Extract<DurationProblem, { type: 'convert' }>) =>
 	p.what === 'h-min' ? `${dur(p.n * 60 + p.m)} =` : `${p.n}\u00a0min${p.m ? ` y ${p.m}\u00a0s` : ''} =`;
 
 const COUNT_ON = 'primero las horas enteras y luego de 5 en 5 minutos';
-const UNITS_SIZE = 'Un segundo es muy poco: lo que dura una palmada. Un minuto son 60 segundos. Una hora son 60 minutos.';
+export const UNITS_SIZE = 'Un segundo es muy poco: lo que dura una palmada. Un minuto son 60 segundos. Una hora son 60 minutos.';
 
 function hintFor(p: DurationProblem, mistake: DurationMistake): string {
 	const back = p.type === 'start';
@@ -155,15 +156,22 @@ export function workedDuration(p: DurationProblem): string {
 		case 'split': {
 			const h = Math.floor(p.minutes / 60);
 			const m = p.minutes % 60;
-			const steps = Array.from({ length: h }, (_, i) => `${(i + 1) * 60} minutos ${i ? 'son 2 horas' : 'son 1 hora'}`).join('; ');
+			const steps = Array.from({ length: h }, (_, i) => `${(i + 1) * 60} minutos son ${durWords((i + 1) * 60)}`).join('; ');
 			return `${steps}. De ${p.minutes} minutos sobran ${durWords(m)}: ${dur(p.minutes)}.`;
 		}
 		case 'unit': {
 			const t = THINGS[p.thing];
-			return `${cap(t.name)} dura unos ${unitLabel(t.n, t.unit)}. ${UNITS_SIZE}`.replace('unos 1 ', 'más o menos 1 ');
+			return `${cap(t.name)} dura ${t.n === 1 ? 'más o menos' : t.unit === 2 ? 'unas' : 'unos'} ${unitLabel(t.n, t.unit)}. ${UNITS_SIZE}`;
 		}
 	}
 }
+
+/** The long hand going once round the clock, 5 minutes a tap: 1 hora, 60 minutos. */
+const ONE_HOUR: DurationStep = {
+	kind: 'explore',
+	text: 'Toca «Siguiente» y cuenta de 5 en 5: la aguja larga da una vuelta entera en 1 hora, 60 minutos.',
+	widget: { type: 'count', from: 180, to: 240, fives: true }
+};
 
 function refuerzo(p: DurationProblem): DurationStep | null {
 	switch (p.type) {
@@ -187,9 +195,9 @@ function refuerzo(p: DurationProblem): DurationStep | null {
 			};
 		case 'convert':
 			if (p.what === 'min-s') return { kind: 'explore', text: 'Cuenta despacio hasta 60: eso es 1 minuto, 60 segundos. 2 minutos son 60 + 60 = 120 segundos.' };
-			return { kind: 'explore', text: 'Toca «Siguiente» y cuenta de 5 en 5: la aguja larga da una vuelta entera en 1 hora, 60 minutos.', widget: { type: 'count', from: 180, to: 240, fives: true } };
+			return ONE_HOUR;
 		case 'split':
-			return { kind: 'explore', text: 'Toca «Siguiente» y cuenta de 5 en 5: la aguja larga da una vuelta entera en 1 hora, 60 minutos.', widget: { type: 'count', from: 180, to: 240, fives: true } };
+			return ONE_HOUR;
 		case 'unit':
 			return { kind: 'explore', text: UNITS_SIZE };
 	}

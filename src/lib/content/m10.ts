@@ -1,4 +1,4 @@
-import { duration, type DurationDemo, type DurationStep } from '$lib/activities/duration/activity';
+import { duration, UNITS_SIZE, type DurationDemo, type DurationStep } from '$lib/activities/duration/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import { generateDuration, type DurationKind, type DurationProblem, type DurationType, type Story } from '$lib/math/duration';
@@ -36,7 +36,7 @@ const SPLIT: Texts = {
 	paper: 'Escribe la cuenta en tu cuaderno. Luego elige la respuesta.'
 };
 const UNIT: Texts = {
-	guided: 'Un segundo es muy poco, lo que dura una palmada. Un minuto son 60 segundos. Una hora son 60 minutos.',
+	guided: UNITS_SIZE,
 	independent: 'Piensa cuánto tarda de verdad.',
 	paper: 'Escribe en tu cuaderno algo que dure segundos, algo que dure minutos y algo que dure horas. Luego elige la respuesta.'
 };

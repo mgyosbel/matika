@@ -68,6 +68,7 @@ describe('unitM10', () => {
 					for (const support of SUPPORTS) {
 						const h = duration.hint(p, m, support);
 						expect(h).not.toMatch(/undefined|NaN/);
+						expect(h.length).toBeGreaterThan(20);
 						expect(h).not.toMatch(EMOJI);
 						// Each hint fits its problem kind.
 						if (p.type === 'start') expect(h).not.toMatch(/hacia delante|después de las/);
@@ -93,6 +94,12 @@ describe('unitM10', () => {
 				// «90 min» and «1 h y 30 min» are the same: every duration is written one way only.
 				if (p.type === 'elapsed' || p.type === 'split') for (const x of o) expect(x.label).toBe(dur(x.value));
 			}
+	});
+
+	it('builds its worked text, not patches it', () => {
+		expect(duration.worked({ type: 'split', minutes: 130, options: [] })).toBe('60 minutos son 1 hora; 120 minutos son 2 horas. De 130 minutos sobran 10 minutos: 2\u00a0h y 10\u00a0min.');
+		expect(duration.worked({ type: 'unit', thing: 'palmada', options: [] })).toMatch(/^Dar una palmada dura más o menos 1 segundo\./);
+		expect(duration.worked({ type: 'unit', thing: 'cole', options: [] })).toMatch(/^Un día de cole dura unas 5 horas\./);
 	});
 
 	it('writes singular units for one', () => {

@@ -17,8 +17,8 @@
 	const passed = $derived(now - widget.from);
 
 	const W = 320;
-	const x = (v: number) => 20 + ((W - 40) * (v - widget.from)) / (widget.to - widget.from);
-	const line = sketchLine(20, 40, W - 20, 40, { seed: 4, stroke: 'var(--ink)', strokeWidth: 3, roughness: 0.6 });
+	const x = (v: number) => 36 + ((W - 72) * (v - widget.from)) / (widget.to - widget.from);
+	const line = sketchLine(36, 40, W - 36, 40, { seed: 4, stroke: 'var(--ink)', strokeWidth: 3, roughness: 0.6 });
 	const arcs = $derived(
 		stops.slice(1, shown + 1).map((v, i) => {
 			const a = x(stops[i]);
@@ -44,12 +44,12 @@
 			<button class="btn primary" disabled={done} onclick={more}>Siguiente</button>
 		</div>
 	</div>
-	<svg class="line" viewBox="0 0 {W} 64" role="img" aria-label="línea del tiempo">
+	<svg class="line" viewBox="0 0 {W} 72" role="img" aria-label="línea del tiempo">
 		<Sketch paths={line} />
 		{#each arcs as d, i (i)}<path {d} fill="none" stroke="var(--units, #2b6cd4)" stroke-width="2.5" />{/each}
 		<circle cx={x(now)} cy="40" r="6" fill="var(--warn, #e07a2e)" />
-		<text x={x(widget.from)} y="60">{digital(timeAt(widget.from))}</text>
-		<text x={x(widget.to)} y="60">{digital(timeAt(widget.to))}</text>
+		<text x={x(widget.from)} y="66">{digital(timeAt(widget.from))}</text>
+		<text x={x(widget.to)} y="66">{digital(timeAt(widget.to))}</text>
 	</svg>
 </div>
 
@@ -98,7 +98,7 @@
 	}
 	text {
 		font-family: var(--digits, sans-serif);
-		font-size: 13px;
+		font-size: 18px;
 		font-weight: 700;
 		text-anchor: middle;
 		fill: var(--ink, #222);

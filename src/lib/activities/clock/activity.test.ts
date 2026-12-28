@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { handsOf, setHands, type ClockProblem, type Hands } from '$lib/math/clock';
+import { CLOCK_MISTAKES, handsOf, setHands, type ClockProblem, type Hands } from '$lib/math/clock';
 import { clock, options, question } from './activity';
 
 const hint = (p: ClockProblem, answer: Hands) => clock.hint(p, clock.diagnose(p, { support: 'independent', work: null, answer }), 'independent');
@@ -72,5 +72,19 @@ describe('clock Activity in 5-minute steps (M4)', () => {
 		const r = clock.refuerzo!(r5(3, 20));
 		expect(r).toMatchObject({ kind: 'explore', widget: { type: 'times', times: [0, 5, 10, 15, 20].map((m) => ({ h: 3, m })) } });
 		expect(r!.text).toMatch(/de 5 en 5/);
+	});
+});
+
+describe('clock hints', () => {
+	it('has a non-empty hint for every mistake, with or without fives, at every support level', () => {
+		const ps: ClockProblem[] = [
+			read(3, 45),
+			{ type: 'read', time: { h: 3, m: 50 }, options: [], fives: true },
+			{ type: 'set', time: { h: 2, m: 50 }, show: 'digital', fives: true },
+			{ type: 'pick', time: { h: 1, m: 15 }, show: 'phrase', options: [] }
+		];
+		for (const p of ps)
+			for (const m of CLOCK_MISTAKES)
+				for (const s of ['guided', 'independent', 'paper'] as const) expect(clock.hint(p, m, s).length, `${m} ${JSON.stringify(p)}`).toBeGreaterThan(20);
 	});
 });

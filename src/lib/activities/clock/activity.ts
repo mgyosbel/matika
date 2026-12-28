@@ -82,8 +82,10 @@ const COUNT_FIVES = 'Cuenta de 5 en 5 desde el 12 hasta la aguja larga: en el 1 
 /** True when the time is shown or answered only in digits, where «y» and «menos» are never said. */
 const digitsOnly = (p: ClockProblem) => p.type === 'digital' || ((p.type === 'set' || p.type === 'pick') && p.show === 'digital');
 
-/** M4's hints, where they differ from M3's. */
-function hintFives(p: ClockProblem, m: ClockMistake): string | null {
+/** M4's own mistakes, only diagnosed on problems with `fives`. */
+type FivesMistake = 'clock:menos-as-y' | 'clock:hour-past-half' | 'clock:hour-past-half-next' | 'clock:hour-past-half-prev' | 'clock:number-as-minutes';
+
+function hintFivesOnly(p: ClockProblem, m: FivesMistake): string {
 	switch (m) {
 		case 'clock:menos-as-y':
 			if (digitsOnly(p))
@@ -97,6 +99,18 @@ function hintFives(p: ClockProblem, m: ClockMistake): string | null {
 			return 'Con «menos» se dice la hora que va a llegar: pasada la media, la aguja corta está cerca de ese número siguiente.';
 		case 'clock:number-as-minutes':
 			return `El número al que apunta la aguja larga no son los minutos. ${COUNT_FIVES}`;
+	}
+}
+
+/** M4's hints, where they differ from M3's. */
+function hintFives(p: ClockProblem, m: ClockMistake): string | null {
+	switch (m) {
+		case 'clock:menos-as-y':
+		case 'clock:hour-past-half':
+		case 'clock:hour-past-half-next':
+		case 'clock:hour-past-half-prev':
+		case 'clock:number-as-minutes':
+			return hintFivesOnly(p, m);
 		case 'clock:minute-hand':
 			return `Mira bien la aguja larga y fina: marca los minutos. ${COUNT_FIVES}`;
 		case 'clock:hour-on-number':
@@ -135,7 +149,7 @@ function hintQuarters(p: ClockProblem, m: ClockMistake): string {
 		case 'clock:hour-past-half-next':
 		case 'clock:hour-past-half-prev':
 		case 'clock:number-as-minutes':
-			return hintFives({ ...p, fives: true }, m) ?? '';
+			return hintFivesOnly(p, m);
 	}
 }
 
