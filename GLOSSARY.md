@@ -310,3 +310,7 @@ _Avoid_: Save, checkpoint, session
 **Backup** (UI: copia):
 A versioned JSON file with all Learner profiles and progress on the device, for export and import.
 _Avoid_: Dump, sync, save file
+
+**Bar model** (UI: barras, modelo de barras):
+A hand-drawn picture of a word problem (S9), roughly to scale. Part–part–whole: the whole bar on top and its two parts below, ending together. Comparison: one named bar per side, the shorter one followed by the dashed difference, so both rows end together. Every bar carries a number or the unknown, «?». Story kinds: juntar, quitar, parte que falta, comparar.
+_Avoid_: Tape diagram, strip diagram
