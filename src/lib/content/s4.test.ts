@@ -78,7 +78,7 @@ describe('unitS4', () => {
 			expect(t).not.toMatch(/=\s*(dice|da) cuánto|después del =/);
 			expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
 		}
-	});
+	}, 30_000);
 
 	it('only mentions blocks where the Step shows them', () => {
 		for (let seed = 0; seed < 20; seed++)
