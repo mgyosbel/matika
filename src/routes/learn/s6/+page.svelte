@@ -8,6 +8,8 @@
 
 	const learnerId = currentLearnerId();
 	const store = progressStore();
+	// A Bookmark marks a Lesson left mid-way, so only start saving one after the first Attempt.
+	let bookmarking = false;
 
 	const ready = (async () => {
 		if (!learnerId) {
@@ -17,8 +19,10 @@
 		const lessonId = unitS6(0).lessons[0].id;
 		const resume = resumeStep(await store.bookmark(learnerId, 's6', lessonId), Date.now());
 		const seed = resume?.seed ?? Date.now();
+		bookmarking = resume !== null;
 		return { unit: unitS6(seed), seed, start: resume?.step ?? 0 };
 	})();
+
 </script>
 
 {#await ready then r}
@@ -28,8 +32,12 @@
 		<LessonRunner
 			{lesson}
 			start={r.start}
-			onstep={(step) => store.saveBookmark({ ...ids, step, seed: r.seed, savedAt: Date.now() })}
-			onattempt={(a) => store.recordAttempt({ ...ids, ...a, at: Date.now() })}
+			onstep={(step) => bookmarking && store.saveBookmark({ ...ids, step, seed: r.seed, savedAt: Date.now() })}
+			onattempt={(a) => {
+				store.recordAttempt({ ...ids, ...a, at: Date.now() });
+				if (!bookmarking) store.saveBookmark({ ...ids, step: a.step, seed: r.seed, savedAt: Date.now() });
+				bookmarking = true;
+			}}
 			oncomplete={() => store.completeLesson({ ...ids, at: Date.now() })}
 		/>
 	{/if}
