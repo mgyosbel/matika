@@ -57,14 +57,23 @@ export function unitS6(seed = Date.now()): Unit {
 	};
 }
 
-export const RETO_SIZE = 8;
+export const CHECK_IN_SIZE = 8;
+const MAX_TRIES = 200;
 
-/** Fresh problems for the S6 Unit Check-in (Reto): answer only, no repeats. */
-export function retoS6(seed = Date.now()): SubtractionProblem[] {
+/**
+ * Fresh problems for the S6 Unit Check-in (UI: Reto): answer only, no repeats while
+ * enough distinct problems exist. Gives up after a bounded number of tries and fills
+ * the rest with repeats, so it always terminates.
+ */
+export function checkInS6(
+	seed = Date.now(),
+	generate: (seed: number) => SubtractionProblem = generateRegroupingSubtraction
+): SubtractionProblem[] {
 	const out: SubtractionProblem[] = [];
-	for (let i = 0; out.length < RETO_SIZE; i++) {
-		const p = generateRegroupingSubtraction(seed + i);
+	for (let i = 0; out.length < CHECK_IN_SIZE && i < MAX_TRIES; i++) {
+		const p = generate(seed + i);
 		if (!out.some((q) => q.minuend === p.minuend && q.subtrahend === p.subtrahend)) out.push(p);
 	}
+	for (let i = 0; out.length < CHECK_IN_SIZE; i++) out.push(out.length ? out[i % out.length] : generate(seed + i));
 	return out;
 }

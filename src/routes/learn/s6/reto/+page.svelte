@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
-	import { retoS6, unitS6 } from '$lib/content/s6';
+	import { checkInS6, unitS6 } from '$lib/content/s6';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
 	import { currentLearnerId, progressStore } from '$lib/progress/device';
 	import { speak } from '$lib/theme/narration';
@@ -10,7 +10,7 @@
 	const learnerId = currentLearnerId();
 	const store = progressStore();
 	const unitId = unitS6(0).id;
-	const problems = retoS6();
+	const problems = checkInS6();
 
 	let index = $state(0);
 	let correct = $state(0);
