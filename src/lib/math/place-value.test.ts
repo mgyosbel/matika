@@ -11,6 +11,7 @@ import {
 	generateWord,
 	nameOptions,
 	numberWord,
+	placeCount,
 	reversed,
 	valueOf,
 	type PlaceProblem
@@ -59,6 +60,9 @@ describe('place value', () => {
 		expect(valueOf([17, 3])).toBe(47);
 		expect(reversed(47)).toBe(74);
 		expect(reversed(40)).toBe(4);
+		expect(placeCount(1, 1)).toBe('1 decena');
+		expect(placeCount(3, 1)).toBe('3 decenas');
+		expect(placeCount(1, 0)).toBe('1 unidad');
 	});
 
 	it('answers each problem type', () => {
@@ -85,8 +89,19 @@ describe('diagnosePlace', () => {
 	it('spots tens counted as units', () => {
 		expect(d({ type: 'count', n: 34, show: 'blocks' }, 7)).toBe('place:tens-as-units');
 		expect(d({ type: 'compose', parts: [7, 4] }, 11)).toBe('place:tens-as-units');
-		expect(d({ type: 'place', n: 47, place: 1, show: 'digits' }, 40)).toBe('place:tens-as-units');
-		expect(d({ type: 'place', n: 47, place: 1, show: 'digits' }, 47)).toBe('place:tens-as-units');
+	});
+
+	it('spots a value given when a count of tens was asked', () => {
+		expect(d({ type: 'place', n: 47, place: 1, show: 'digits' }, 40)).toBe('place:value-not-count');
+		expect(d({ type: 'place', n: 47, place: 1, show: 'digits' }, 47)).toBe('place:value-not-count');
+	});
+
+	it('spots units over 9 left unregrouped', () => {
+		expect(d({ type: 'compose', parts: [17, 3] }, 37)).toBe('place:unregrouped');
+	});
+
+	it('spots a dropped zero in round tens', () => {
+		expect(d({ type: 'word', n: 30 }, 3)).toBe('place:missing-zero');
 	});
 
 	it('spots the other place', () => {

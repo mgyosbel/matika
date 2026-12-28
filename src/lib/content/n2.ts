@@ -44,7 +44,7 @@ export function unitN2(seed = Date.now()): Unit<PlaceProblem, PlaceDemo> {
 				steps: [
 					explore('Las decenas van en rojo y las unidades en azul. Las decenas se escriben a la izquierda.', { type: 'blocks', n: 47 }),
 					explore('Mira el 74: tiene 7 decenas y 4 unidades. ¡No es lo mismo que el 47!', { type: 'blocks', n: 74 }),
-					step('Cuenta las barras rojas de 10 en 10.', 'guided', { type: 'place', n: 36, place: 1, show: 'blocks' }),
+					step('Cuenta las barras rojas.', 'guided', { type: 'place', n: 36, place: 1, show: 'blocks' }),
 					step('Cuenta los cubos azules sueltos.', 'guided', generatePlace(seed + 10, 'blocks', 0)),
 					step('Las decenas son la cifra roja.', 'guided', generatePlace(seed + 11, 'digits', 1)),
 					step('¿Qué número es?', 'guided', generateCount(seed + 12, 'blocks', 21, 89)),

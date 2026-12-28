@@ -1,8 +1,8 @@
 import { between, rng } from './random';
 
 /**
- * Place value (N2: tens and units). A number is read by places: index 0 = units, 1 = tens,
- * so N4 (centenas) and N5 (millares) extend it by adding places, not new problem types.
+ * Place value (N2: tens and units). Places are indexed from the units (0 = units, 1 = tens), so
+ * N4 (centenas) and N5 (millares) can build on it; the generators and diagnosis still assume two places.
  */
 
 /** How a quantity is drawn: loose cubes to group, base-ten blocks, or just the digits. */
@@ -31,6 +31,9 @@ export const PLACE_MISTAKES = [
 	'place:wrong-place',
 	'place:teen-ty',
 	'place:split-ten',
+	'place:value-not-count',
+	'place:unregrouped',
+	'place:missing-zero',
 	'place:off-by-one',
 	'place:unknown'
 ] as const;
@@ -39,6 +42,9 @@ export type PlaceMistake = (typeof PLACE_MISTAKES)[number];
 
 export const PLACE_NAMES = ['unidades', 'decenas', 'centenas', 'millares'];
 export const PLACE_NAME = ['unidad', 'decena', 'centena', 'millar'];
+
+/** "1 decena", "3 decenas". */
+export const placeCount = (x: number, place: number) => `${x} ${(x === 1 ? PLACE_NAME : PLACE_NAMES)[place]}`;
 
 export const digitAt = (n: number, place: number) => Math.floor(n / 10 ** place) % 10;
 
@@ -87,7 +93,7 @@ export function answerOf(p: PlaceProblem): number {
 	}
 }
 
-/** The number written as tens and units only (two places). */
+/** The whole number a problem asks for, or null when the answer is only a part of it. */
 const targetOf = (p: PlaceProblem) => (p.type === 'place' || p.type === 'split' ? null : answerOf(p));
 
 export function diagnosePlace(p: PlaceProblem, answer: number): PlaceMistake {
@@ -96,13 +102,15 @@ export function diagnosePlace(p: PlaceProblem, answer: number): PlaceMistake {
 	const n = targetOf(p);
 	if (n !== null) {
 		if ((p.type === 'word' || p.type === 'name') && teenTy(n) === answer) return 'place:teen-ty';
+		if (n % 10 === 0 && answer === n / 10) return 'place:missing-zero';
+		if (p.type === 'compose' && p.parts[0] > 9 && answer === p.parts[1] * 10 + (p.parts[0] % 10)) return 'place:unregrouped';
 		if (n >= 10 && reversed(n) !== n && answer === reversed(n)) return 'place:reversed';
 		const parts = p.type === 'compose' ? p.parts : [n % 10, Math.floor(n / 10)];
 		if (p.type !== 'word' && p.type !== 'name' && parts[1] > 0 && answer === parts.reduce((s, x) => s + x, 0))
 			return 'place:tens-as-units';
 	}
 	if (p.type === 'place') {
-		if (answer === p.n || answer === c * 10 ** p.place) return 'place:tens-as-units';
+		if (p.place > 0 && (answer === p.n || answer === c * 10 ** p.place)) return 'place:value-not-count';
 		if (answer !== c && [0, 1].some((q) => q !== p.place && digitAt(p.n, q) === answer)) return 'place:wrong-place';
 	}
 	if (p.type === 'split' && p.form === 'places' && c >= 10 && answer === c % 10) return 'place:split-ten';

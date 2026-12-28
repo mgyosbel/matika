@@ -1,3 +1,4 @@
+import { placeCount, PLACE_NAMES } from '$lib/math/place-value';
 import {
 	checkMarks,
 	lendingZeros,
@@ -92,10 +93,6 @@ export function guideFor(problem: SubtractionProblem, check: MarksCheck): string
 	return '3. Ahora resta, empezando por las unidades.';
 }
 
-const PLACES = ['unidades', 'decenas', 'centenas', 'millares'];
-const PLACE = ['unidad', 'decena', 'centena', 'millar'];
-/** "1 millar", "3 millares". */
-const count = (n: number, place: number) => `${n} ${(n === 1 ? PLACE : PLACES)[place]}`;
 const THE = ['las unidades', 'las decenas', 'las centenas', 'los millares'];
 const ONE = ['una unidad', 'una decena', 'una centena', 'un millar'];
 
@@ -113,7 +110,7 @@ export function workedExplanation(problem: SubtractionProblem): string {
 function workedExplanationMulti({ minuend: m, subtrahend: s }: SubtractionProblem): string {
 	const top = String(m).split('').reverse().map(Number);
 	const bottom = String(s).split('').reverse().map(Number);
-	const parts = top.map((d, i) => count(d, i)).reverse();
+	const parts = top.map((d, i) => placeCount(d, i)).reverse();
 	let text = `Mira: ${formatNumber(m)} son ${parts.slice(0, -1).join(', ')} y ${parts.at(-1)}. `;
 	const cur = [...top];
 	for (let i = 0; i < top.length; i++) {
@@ -123,7 +120,7 @@ function workedExplanationMulti({ minuend: m, subtrahend: s }: SubtractionProble
 			cur[i + 1] -= 1;
 			text +=
 				`En ${THE[i]}, ${t} es menos que ${b}: rompemos ${ONE[i + 1]}, ` +
-				`así que ${THE[i + 1]} quedan en ${cur[i + 1]} y tenemos ${t + 10} ${PLACES[i]}. ` +
+				`así que ${THE[i + 1]} quedan en ${cur[i + 1]} y tenemos ${t + 10} ${PLACE_NAMES[i]}. ` +
 				`${t + 10} − ${b} = ${t + 10 - b}. `;
 		} else if (t < b) {
 			// Chained regrouping: break the first non-zero digit, then each 0 receives ten and lends one (it stays 9).
@@ -133,7 +130,7 @@ function workedExplanationMulti({ minuend: m, subtrahend: s }: SubtractionProble
 			text += `En ${THE[i]}, ${t} es menos que ${b}, pero en ${zeros} hay 0. `;
 			for (let j = k; j > i; j--) {
 				cur[j] -= 1;
-				text += `Rompemos ${ONE[j]}: ${THE[j]} quedan en ${cur[j]} y tenemos ${j - 1 === i ? t + 10 : 10} ${PLACES[j - 1]}. `;
+				text += `Rompemos ${ONE[j]}: ${THE[j]} quedan en ${cur[j]} y tenemos ${j - 1 === i ? t + 10 : 10} ${PLACE_NAMES[j - 1]}. `;
 				if (j - 1 > i) cur[j - 1] += 10;
 			}
 			text += `${t + 10} − ${b} = ${t + 10 - b}. `;

@@ -35,6 +35,26 @@ describe('placeValue Activity', () => {
 		if (f.kind === 'hint') expect(f.text).toContain('decenas');
 	});
 
+	it('says off-by-one is one too many or too few, with no context', () => {
+		expect(placeValue.hint({ type: 'word', n: 47 }, 'place:off-by-one', 'independent')).toBe('Casi. Te falta o te sobra uno.');
+	});
+
+	it('asks for the count of tens, not their value', () => {
+		const f = at({ type: 'place', n: 36, place: 1, show: 'digits' }, 30);
+		expect(f).toMatchObject({ kind: 'hint', mistake: 'place:value-not-count' });
+		if (f.kind === 'hint') expect(f.text).toContain('cuántas decenas, no cuánto valen');
+	});
+
+	it('uses the singular for one ten in worked explanations', () => {
+		const w = placeValue.worked({ type: 'split', n: 25, parts: [null, 1], form: 'places' });
+		expect(w).toContain('1 decena ');
+		expect(w).not.toContain('1 decenas');
+	});
+
+	it('says the word aloud in the Refuerzo for word problems', () => {
+		expect(placeValue.refuerzo!({ type: 'word', n: 47 })!.text).toContain('cuarenta y siete');
+	});
+
 	it('hints at teen/ty words', () => {
 		const f = at({ type: 'word', n: 17 }, 70);
 		expect(f).toMatchObject({ kind: 'hint', mistake: 'place:teen-ty' });

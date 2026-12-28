@@ -2,7 +2,7 @@
 	import { sketchRect } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 	import { speak } from '$lib/theme/narration';
-	import { numberWord } from '$lib/math/place-value';
+	import { numberWord, placeCount } from '$lib/math/place-value';
 	import { placesText } from './activity';
 
 	/**
@@ -63,7 +63,7 @@
 		t += 1;
 		u -= 10;
 		if (u < 10) finish();
-		else speak(`${t} ${t === 1 ? 'decena' : 'decenas'}`);
+		else speak(placeCount(t, 1));
 	}
 
 	function breakTen() {
@@ -84,7 +84,7 @@
 		{/each}
 	</svg>
 	{#if labels}
-		<p class="count"><b class="tens">{t} {t === 1 ? 'decena' : 'decenas'}</b> y <b class="units">{u} {u === 1 ? 'unidad' : 'unidades'}</b></p>
+		<p class="count"><b class="tens">{placeCount(t, 1)}</b> y <b class="units">{placeCount(u, 0)}</b></p>
 	{/if}
 	{#if mode === 'group' && u >= 10}
 		<button class="btn primary" onclick={group}>Hacer una decena</button>

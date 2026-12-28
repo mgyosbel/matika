@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, digitAt, nameOptions, numberWord, PLACE_NAME, PLACE_NAMES, type PlaceProblem } from '$lib/math/place-value';
+	import { answerOf, digitAt, nameOptions, numberWord, placeCount, PLACE_NAMES, type PlaceProblem } from '$lib/math/place-value';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import PlaceBlocks from './PlaceBlocks.svelte';
@@ -59,8 +59,8 @@
 				<PlaceBlocks tens={p.parts[1]} units={p.parts[0]} labels={false} {compact} />
 			{/if}
 			<p class="ask">
-				<b class="tens">{p.parts[1]} {p.parts[1] === 1 ? 'decena' : 'decenas'}</b> y
-				<b class="units">{p.parts[0]} {p.parts[0] === 1 ? 'unidad' : 'unidades'}</b>
+				<b class="tens">{placeCount(p.parts[1], 1)}</b> y
+				<b class="units">{placeCount(p.parts[0], 0)}</b>
 			</p>
 		{:else if p.type === 'word'}
 			<p class="word">«{numberWord(p.n)}»</p>
@@ -80,7 +80,7 @@
 				{#if p.form === 'places'}
 					{p.n} =
 					{#each [1, 0] as i (i)}
-						<b class={i === 1 ? 'tens' : 'units'}>{i === missing ? (reveal ? answerOf(p) : '?') : p.parts[i]} {p.parts[i] === 1 ? PLACE_NAME[i] : PLACE_NAMES[i]}</b>{i === 1 ? ' y ' : ''}
+						<b class={i === 1 ? 'tens' : 'units'}>{i === missing ? `${reveal ? answerOf(p) : '?'} ${PLACE_NAMES[i]}` : placeCount(p.parts[i] ?? 0, i)}</b>{i === 1 ? ' y ' : ''}
 					{/each}
 				{:else}
 					{p.n} = {missing === 1 ? '?' : p.parts[1]} + {missing === 0 ? '?' : p.parts[0]}
