@@ -3,10 +3,16 @@
 	import Sketch from '$lib/theme/Sketch.svelte';
 
 	/**
-	 * A number track from 0 to `to`: `from` is circled, and `hops` arcs (+1 each) jump on from it.
+	 * A number track from 0 to `to`: `from` is circled, and `hops` arcs (+1 each, or −1 each with `back`) jump on from it.
 	 * `hidden` shows "?" in place of that number. Scales to its container.
 	 */
-	let { from, hops = 0, hidden, to = 10 }: { from: number; hops?: number; hidden?: number; to?: number } = $props();
+	let {
+		from,
+		hops = 0,
+		hidden,
+		to = 10,
+		back = false
+	}: { from: number; hops?: number; hidden?: number; to?: number; back?: boolean } = $props();
 
 	const C = 90;
 	const W = $derived(C * (to + 1) + 8);
@@ -25,8 +31,10 @@
 		)
 	);
 	const cx = (n: number) => 4 + n * C + C / 2;
-	const arc = (n: number) => `M ${cx(n)} ${TOP - 4} Q ${cx(n) + C / 2} ${TOP - 60} ${cx(n + 1)} ${TOP - 4}`;
-	const head = (n: number) => sketchLine(cx(n + 1) - 12, TOP - 18, cx(n + 1), TOP - 4, { seed: n + 40, stroke: 'var(--good)', strokeWidth: 4 });
+	const d = $derived(back ? -1 : 1);
+	const arc = (n: number) => `M ${cx(n)} ${TOP - 4} Q ${cx(n) + (d * C) / 2} ${TOP - 60} ${cx(n + d)} ${TOP - 4}`;
+	const head = (n: number) =>
+		sketchLine(cx(n + d) - d * 12, TOP - 18, cx(n + d), TOP - 4, { seed: n + 40, stroke: 'var(--good)', strokeWidth: 4 });
 </script>
 
 <svg class="track" viewBox="0 0 {W} {H}" role="img" aria-label="Recta del 0 al {to}">
@@ -34,10 +42,10 @@
 	{#each Array.from({ length: to + 1 }, (_, n) => n) as n (n)}
 		<text x={cx(n)} y={TOP + C / 2} class={{ num: true, from: n === from, q: n === hidden }}>{n === hidden ? '?' : n}</text>
 	{/each}
-	{#each Array.from({ length: hops }, (_, k) => from + k) as n (n)}
+	{#each Array.from({ length: hops }, (_, k) => from + d * k) as n (n)}
 		<path d={arc(n)} fill="none" stroke="var(--good)" stroke-width="4" />
 		<Sketch paths={head(n)} />
-		<text x={cx(n) + C / 2} y={TOP - 40} class="plus">+1</text>
+		<text x={cx(n) + (d * C) / 2} y={TOP - 40} class="plus">{back ? '−1' : '+1'}</text>
 	{/each}
 </svg>
 

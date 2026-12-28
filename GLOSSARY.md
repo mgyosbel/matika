@@ -134,6 +134,16 @@ _Avoid_: Counting up
 Two numbers that make 10 together (3 and 7). Found as the empty boxes of a Ten-frame.
 _Avoid_: Friends of ten, complements
 
+**Making ten** (UI: completar la decena):
+Adding across 10 by completing the ten from the bigger number first, then adding what is left of the other (8 + 5 = 8 + 2 + 3 = 13). Subtracting back across 10 goes down to 10 first (UI: bajar al 10): 13 − 5 = 13 − 3 − 2 = 8. Shown on two Ten-frames.
+_Avoid_: Bridging, puentear
+
+**Near-double** (UI: casi un doble):
+A sum of two numbers one apart, worked from the double of the smaller (6 + 7 = 6 + 6 + 1).
+
+**To 20** (Activity `to20`, UI: Hasta 20, pasando la decena):
+The Activity for S3. It hands each problem to `add` or `sub10`, so it has no Diagnosed mistakes of its own.
+
 **Side / vertex** (UI: lado / vértice):
 A side is a straight edge of a flat shape; a vertex is a corner where two sides meet (children call it a pico). A polygon has as many vertices as sides; a circle and an oval have none.
 _Avoid_: Edge, corner, esquina (for the vertex)

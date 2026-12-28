@@ -43,7 +43,7 @@ describe('skillTree', () => {
 
 	it('returns nothing to play, with the next Reto time, when only locked Lessons are left', async () => {
 		const store = memoryStore();
-		await completeUnits(store, ['n1', 'n2', 'n3', 's1', 's6', 'g2', 'g3', 'p1', 'e1', 'e2', 'm1', 'm2']);
+		await completeUnits(store, ['n1', 'n2', 'n3', 's1', 's2', 's6', 'g2', 'g3', 'p1', 'e1', 'e2', 'm1', 'm2']);
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.next).toBeNull();
 		expect(map.nextCheckInAt).toBe(1000 + DAY);
@@ -52,7 +52,7 @@ describe('skillTree', () => {
 	it('still sends Seguir to S7a when the Parent unlocked it by hand', async () => {
 		const store = memoryStore();
 		await store.addLearner(learnerOf({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, unlocked: ['s7a'] }));
-		await completeUnits(store, ['n1', 'n2', 'n3', 's1', 's6', 'g2']);
+		await completeUnits(store, ['n1', 'n2', 'n3', 's1', 's2', 's6', 'g2']);
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.next).toEqual({ kind: 'lesson', unitId: 's7a', lessonId: 's7a-l1' });
 	});
@@ -62,6 +62,14 @@ describe('skillTree', () => {
 		expect((await skillTree(store, 'a', 0)).statuses.s1).toBe('locked');
 		await completeUnits(store, ['n1']);
 		expect((await skillTree(store, 'a', 2000)).statuses.s1).toBe('available');
+	});
+
+	it('locks S2 until S1 is Completed', async () => {
+		const store = memoryStore();
+		await completeUnits(store, ['n1']);
+		expect((await skillTree(store, 'a', 2000)).statuses.s2).toBe('locked');
+		await completeUnits(store, ['s1']);
+		expect((await skillTree(store, 'a', 3000)).statuses.s2).toBe('available');
 	});
 
 	it('opens G2 to a new Learner: it has no Prerequisites', async () => {

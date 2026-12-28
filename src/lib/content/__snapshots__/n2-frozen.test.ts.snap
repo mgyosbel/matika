@@ -5026,9 +5026,9 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "Te pregunto cuántas decenas, no cuánto valen. Cuenta las decenas: una, dos, tres…",
       ],
       [
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
       ],
       [
         "Te falta el 0. veintiuno son 2.1 decenas y 0 unidades: se escribe 21.",
@@ -5062,7 +5062,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "blocks",
       },
     },
-    "worked": "11 unidades son 1 decena y 1 unidades. En total, 2 decenas y 1 unidad: 21, veintiuno.",
+    "worked": "11 unidades son 1 decena y 1 unidad. En total, 2 decenas y 1 unidad: 21, veintiuno.",
   },
   {
     "diagnose": "place:unknown,place:split-ten,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -5136,7 +5136,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "break",
       },
     },
-    "worked": "Rompemos una decena de 21: quedan 1 decena y 1 + 10 = 11 unidades.",
+    "worked": "Rompemos una decena de 21: queda 1 decena y 1 + 10 = 11 unidades.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:tens-as-units,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:reversed,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -7476,7 +7476,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "break",
       },
     },
-    "worked": "Rompemos una decena de 21: quedan 1 decena y 1 + 10 = 11 unidades.",
+    "worked": "Rompemos una decena de 21: queda 1 decena y 1 + 10 = 11 unidades.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unregrouped,place:reversed,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -7512,9 +7512,9 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "Te pregunto cuántas decenas, no cuánto valen. Cuenta las decenas: una, dos, tres…",
       ],
       [
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
       ],
       [
         "Te falta el 0. veintiuno son 2.1 decenas y 0 unidades: se escribe 21.",
@@ -7548,7 +7548,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "blocks",
       },
     },
-    "worked": "11 unidades son 1 decena y 1 unidades. En total, 2 decenas y 1 unidad: 21, veintiuno.",
+    "worked": "11 unidades son 1 decena y 1 unidad. En total, 2 decenas y 1 unidad: 21, veintiuno.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:split-ten,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -7622,7 +7622,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "break",
       },
     },
-    "worked": "Rompemos una decena de 24: quedan 1 decena y 4 + 10 = 14 unidades.",
+    "worked": "Rompemos una decena de 24: queda 1 decena y 4 + 10 = 14 unidades.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:tens-as-units,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:reversed,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -14934,7 +14934,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "break",
       },
     },
-    "worked": "Rompemos una decena de 23: quedan 1 decena y 3 + 10 = 13 unidades.",
+    "worked": "Rompemos una decena de 23: queda 1 decena y 3 + 10 = 13 unidades.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unregrouped,place:reversed,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -14970,9 +14970,9 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "Te pregunto cuántas decenas, no cuánto valen. Cuenta las decenas: una, dos, tres…",
       ],
       [
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
       ],
       [
         "Te falta el 0. veintiuno son 2.1 decenas y 0 unidades: se escribe 21.",
@@ -15006,7 +15006,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "blocks",
       },
     },
-    "worked": "11 unidades son 1 decena y 1 unidades. En total, 2 decenas y 1 unidad: 21, veintiuno.",
+    "worked": "11 unidades son 1 decena y 1 unidad. En total, 2 decenas y 1 unidad: 21, veintiuno.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:split-ten,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -15080,7 +15080,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "break",
       },
     },
-    "worked": "Rompemos una decena de 27: quedan 1 decena y 7 + 10 = 17 unidades.",
+    "worked": "Rompemos una decena de 27: queda 1 decena y 7 + 10 = 17 unidades.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:tens-as-units,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:reversed,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
@@ -15823,9 +15823,9 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "Te pregunto cuántas decenas, no cuánto valen. Cuenta las decenas: una, dos, tres…",
       ],
       [
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
-        "11 unidades son 1 decena y 1 unidades. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
+        "11 unidades son 1 decena y 1 unidad. ¡Súmale esa decena a las decenas!",
       ],
       [
         "Te falta el 0. cuarenta y uno son 4.1 decenas y 0 unidades: se escribe 41.",
@@ -15859,7 +15859,7 @@ exports[`N2 stays unchanged > keeps the same diagnosis, hints, worked examples a
         "type": "blocks",
       },
     },
-    "worked": "11 unidades son 1 decena y 1 unidades. En total, 4 decenas y 1 unidad: 41, cuarenta y uno.",
+    "worked": "11 unidades son 1 decena y 1 unidad. En total, 4 decenas y 1 unidad: 41, cuarenta y uno.",
   },
   {
     "diagnose": "place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:off-by-one,place:unknown,place:off-by-one,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:teen-ty,place:reversed,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown,place:unknown",
