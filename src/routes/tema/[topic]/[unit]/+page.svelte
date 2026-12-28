@@ -1,11 +1,10 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
 	import { BUILT } from '$lib/content/built';
 	import { unitInfo } from '$lib/curriculum/catalogue';
 	import { STATUS_ICON, STATUS_LABEL } from '$lib/curriculum/labels';
-	import { learnerMap, lessonPath, checkInPath, topicPath } from '$lib/curriculum/map';
-	import { currentLearnerId, progressStore } from '$lib/progress/device';
+	import { skillTree, lessonPath, checkInPath, topicPath } from '$lib/curriculum/map';
+	import { progressStore, requireLearner } from '$lib/progress/device';
 	import type { UnitMastery } from '$lib/progress/mastery';
 	import BackButton from '$lib/theme/BackButton.svelte';
 
@@ -15,10 +14,10 @@
 	let lessons = $derived(built.unit(0).lessons);
 
 	async function load(unitId: string) {
-		const learnerId = currentLearnerId();
-		if (!learnerId) return void (await goto(`${base}/`, { replaceState: true }));
+		const learnerId = await requireLearner();
+		if (!learnerId) return;
 		const store = progressStore();
-		const [map, completions] = await Promise.all([learnerMap(store, learnerId, Date.now()), store.completions(learnerId)]);
+		const [map, completions] = await Promise.all([skillTree(store, learnerId, Date.now()), store.completions(learnerId)]);
 		const done = new Set(completions.filter((c) => c.unitId === unitId).map((c) => c.lessonId));
 		return { done, status: map.statuses[unitId], mastery: map.mastery[unitId] as UnitMastery | undefined, statuses: map.statuses };
 	}
