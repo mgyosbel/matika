@@ -96,6 +96,18 @@ export const COMPARE_STORIES: ((a: number, b: number) => string)[] = [
 	(a, b) => `Martina ha leído ${a} cuentos y su hermano ha leído ${n(b, 'cuento', 'cuentos')}. ¿Cuántos cuentos más ha leído Martina?`
 ];
 
+/** Whether each story counts feminine things (croquetas, canicas, ventanas), in the order of the lists above. */
+const TAKE_FEMININE = [false, true, false, false];
+const COMPARE_FEMININE = [true, true, false];
+
+/** Whether the things counted in a problem are feminine, so its hints say «cuántas» / «las». Bare numbers count as masculine. */
+export function feminine(p: SubProblem): boolean {
+	if (p.type === 'take') return p.thing === 'canica';
+	if (p.type === 'story') return TAKE_FEMININE[p.story];
+	if (p.type === 'compare') return COMPARE_FEMININE[p.story];
+	return false;
+}
+
 export const storyText = (p: Extract<SubProblem, { type: 'story' | 'compare' }>) =>
 	(p.type === 'story' ? TAKE_STORIES : COMPARE_STORIES)[p.story](p.a, p.b);
 

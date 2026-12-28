@@ -33,8 +33,8 @@ describe('sub10 Activity', () => {
 	});
 
 	it('hints at what the question asks in word problems', () => {
-		expect(hintOf({ type: 'story', a: 9, b: 2, story: 1 }, 2)).toContain('cuántos quedan');
-		expect(hintOf({ type: 'compare', a: 7, b: 3, story: 0 }, 7)).toContain('cuántos más');
+		expect(hintOf({ type: 'story', a: 9, b: 2, story: 1 }, 2)).toContain('cuántas quedan');
+		expect(hintOf({ type: 'compare', a: 7, b: 3, story: 2 }, 7)).toContain('cuántos más');
 	});
 
 	it('uses singular and plural correctly in hints', () => {
@@ -73,6 +73,20 @@ describe('sub10 Activity', () => {
 		const p: SubProblem = { type: 'story', a: 9, b: 2, story: 0 };
 		expect(at(p, 2)).toMatchObject({ kind: 'hint', mistake: 'sub10:swapped' });
 		expect(hintOf(p, 2)).toBe('2 es lo que se quita. La pregunta es cuántos quedan.');
+	});
+
+	it('matches the gender of the things counted', () => {
+		expect(hintOf({ type: 'story', a: 9, b: 2, story: 1 }, 2)).toContain('cuántas quedan');
+		expect(hintOf({ type: 'story', a: 9, b: 2, story: 0 }, 2)).toContain('cuántos quedan');
+		expect(hintOf({ type: 'compare', a: 7, b: 3, story: 0 }, 7)).toContain('cuántas más');
+		expect(hintOf({ type: 'compare', a: 7, b: 3, story: 2 }, 7)).toContain('cuántos más');
+		const canicas: SubProblem = { type: 'take', a: 7, b: 3, thing: 'canica' };
+		const cromos: SubProblem = { type: 'take', a: 7, b: 3, thing: 'cromo' };
+		for (const m of subtraction10.mistakes)
+			for (const s of ['guided', 'independent', 'paper'] as const) {
+				expect(subtraction10.hint(canicas, m, s)).not.toMatch(/\b(los|tachados|uno|cuántos)\b/i);
+				expect(subtraction10.hint(cromos, m, s)).not.toMatch(/\b(las|tachadas|una|cuántas)\b/i);
+			}
 	});
 
 	it('explains the answer after two wrong tries', () => {
