@@ -93,10 +93,10 @@
 			min-width: 0;
 			flex-shrink: 1;
 		}
-		/* The answer side takes what's left, but never less than its narrowest layout. */
+		/* The answer side takes what's left, but never less than its narrowest layout, nor so narrow
+		   that text answers break a word a line. */
 		.content > :global(.practice > :not(:first-child)) {
-			flex: 1 1 0;
-			min-width: min-content;
+			flex: 1 0 min(10rem, 25%);
 		}
 	}
 	.more {

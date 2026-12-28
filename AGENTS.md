@@ -10,7 +10,7 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 
 ## Commands
 
-- `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`: all three must pass before pushing. CI also runs `pnpm test:offline` and `pnpm test:layout` (about 5 minutes) on the build.
+- `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`: all three must pass before pushing. CI also runs `pnpm test:offline`, and `pnpm test:layout` as one job per size.
 - Local Node is 20; CI uses 22. Use `/tmp` for scratch files.
 
 ## Deploy
@@ -30,7 +30,7 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
   - Never measure the viewport in JS. Only Fit measures, and only its own box and content.
   - Give a Practice root the `practice` class: the stage makes it full width and sets its column gap.
 - **Keypad.** On tablets it has 3 columns of 64 px keys, and `pnpm test:layout` fails if a key there is smaller or the stage shrinks at all. Phones held upright use 4 columns of 48 px or more, and short phones in landscape use 44 px keys.
-- **Tap targets** stay 44 px or larger, and `pnpm test:layout` fails on any smaller one. Pad small pictures (cubes, rods) out to 44 px buttons. Objects you only look at, such as N1's counters without a running count, are one SVG picture rather than buttons, so the stage's height can shrink them. There are two exceptions:
+- **Tap targets** stay 44 px or larger, and `pnpm test:layout` fails on any smaller one. Pad small pictures (cubes, rods) out to 44 px buttons. N1's counters without a running count stay tap-to-tick buttons on tablets. On phones, and always in the N1 Reto, they are one SVG picture instead, so the stage's height can shrink them. A CSS phone media query picks which one shows, never JS. There are two exceptions:
   - The full Hundred chart on a phone, where the ten cells must fit.
   - N1 L1's Steps with 30 to 50 objects to count by tapping, on a phone. That can't fit at 44 px, so only the stage scrolls, with its cue. `pnpm test:layout` allows only this case, and everything else on those screens must still pass.
 - **Pictures** are hand-drawn Rough.js icons from `src/lib/widgets/icons.ts`. Never use device emoji in Step pictures, hints or TTS text. The existing pencil in the «En tu cuaderno» note is fine.

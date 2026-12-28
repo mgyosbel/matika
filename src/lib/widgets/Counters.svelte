@@ -23,8 +23,9 @@
 		Array.from({ length: Math.ceil(count / 10) }, (_, f) => ({ f, n: Math.min(10, count - f * 10) }))
 	);
 	let marked: boolean[] = $state([]);
-	// Without the running count the objects are only a picture: one SVG, two frames a row from three
-	// frames up, that the stage's height can shrink (no tap targets to keep at 44 px).
+	// Without the running count, on a phone (and always in the Reto) the objects are only a picture: one
+	// SVG, two frames a row from three frames up, that the stage's height can shrink (no tap targets to
+	// keep at 44 px). Larger screens keep the tap-to-tick buttons; CSS picks which one shows.
 	const FW = C * 5 + 8;
 	const FH = C * 2 + 8;
 	const GAP = 16;
@@ -61,7 +62,7 @@
 <div class="counters">
 	{#if !counter}
 		<svg
-			class="picture"
+			class={['picture', { always: compact }]}
 			viewBox="0 0 {picW} {picH}"
 			style:width="min({picW}px, 100%, calc(60cqb * {picW / picH}))"
 			role="img"
@@ -76,8 +77,9 @@
 				</g>
 			{/each}
 		</svg>
-	{:else}
-		<div class={['frames', { wide: count > (compact ? 20 : 40) }]} style:--frame="{C * 5 + 8}px">
+	{/if}
+	{#if counter || !compact}
+		<div class={['frames', { wide: count > (compact ? 20 : 40), taps: !counter }]} style:--frame="{C * 5 + 8}px">
 			{#each frames as { f, n } (f)}
 				<div class="frame" style:width="{C * 5 + 8}px" style:height="{C * 2 + 8}px">
 					<svg class="bg" width={C * 5 + 8} height={C * 2 + 8}><Sketch paths={frameShape(f, n === 10)} /></svg>
@@ -143,6 +145,17 @@
 	}
 	.picture {
 		height: auto;
+	}
+	.picture:not(.always) {
+		display: none;
+	}
+	@media (max-height: 500px), (orientation: portrait) and (max-width: 600px) {
+		.picture:not(.always) {
+			display: block;
+		}
+		.frames.taps {
+			display: none;
+		}
 	}
 	.frame {
 		position: relative;
