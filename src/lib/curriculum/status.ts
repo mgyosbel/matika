@@ -25,9 +25,9 @@ export function unitStatuses(built: Set<string>, mastery: Record<string, UnitMas
 				(p) => !built.has(p.unit) || (p.mastered ? MET_MASTERED : MET_COMPLETED).includes(status(p.unit))
 			);
 			const s = status(u.id);
-			// A passed Reto (test-out) unlocks the Unit itself.
-			if (MET_MASTERED.includes(s)) return [u.id, s];
-			return [u.id, !unlocked ? 'locked' : s === 'not-started' ? 'available' : s];
+			// A passed Reto (test-out) shows even when the Prerequisites are not met.
+			const shown: UnitStatus = s === 'not-started' ? 'available' : s;
+			return [u.id, !unlocked && !MET_MASTERED.includes(s) ? 'locked' : shown];
 		})
 	);
 }
