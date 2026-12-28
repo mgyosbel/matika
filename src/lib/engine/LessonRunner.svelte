@@ -157,14 +157,14 @@
 	.runner {
 		max-width: 1000px;
 		margin: 0 auto;
-		padding: 1rem 1.5rem;
+		padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
 	}
 	.prompt {
-		font-size: 1.3rem;
+		font-size: clamp(1.1rem, 5cqi, 1.3rem);
 		margin: 0.5rem 0;
 		line-height: 1.4;
 	}
@@ -172,8 +172,13 @@
 		background: none;
 		border: none;
 		font-size: 1.1rem;
+		min-width: 44px;
+		min-height: 44px;
+		vertical-align: middle;
 	}
 	.stage {
+		/* Widgets size themselves to this with cqi units and flex-wrap (see AGENTS.md, Layout). */
+		container-type: inline-size;
 		flex: 1;
 		display: flex;
 		align-items: center;
@@ -182,12 +187,13 @@
 	.footer {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		justify-content: flex-end;
-		gap: 1.5rem;
+		gap: 1rem 1.5rem;
 		min-height: 4.5rem;
 	}
 	.bubble {
-		flex: 1;
+		flex: 1 1 14rem;
 		margin: 0;
 		padding: 0.6rem 1rem;
 		background: #fff6d6;

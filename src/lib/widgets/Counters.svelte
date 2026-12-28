@@ -17,8 +17,8 @@
 		ondone = () => {}
 	}: { count: number; thing: Thing; counter?: boolean; locked?: boolean; compact?: boolean; ondone?: () => void } = $props();
 
-	/** One object's cell: smaller when there are many, or in a Check-in. */
-	const C = $derived(compact ? 26 : count > 40 ? 34 : 40);
+	/** One object's cell, which is also its tap target (44px at least). */
+	const C = 44;
 	const frames = $derived(
 		Array.from({ length: Math.ceil(count / 10) }, (_, f) => ({ f, n: Math.min(10, count - f * 10) }))
 	);
@@ -51,7 +51,7 @@
 </script>
 
 <div class="counters">
-	<div class={["frames", { wide: count > 40 && !compact }]}>
+	<div class={['frames', { wide: count > (compact ? 20 : 40) }]} style:--frame="{C * 5 + 8}px">
 		{#each frames as { f, n } (f)}
 			<div class="frame" style:width="{C * 5 + 8}px" style:height="{C * 2 + 8}px">
 				<svg class="bg" width={C * 5 + 8} height={C * 2 + 8}><Sketch paths={frameShape(f, n === 10)} /></svg>
@@ -85,12 +85,16 @@
 		gap: 0.5rem;
 	}
 	.frames {
-		display: grid;
-		grid-template-columns: auto;
+		display: flex;
+		flex-direction: column;
 		gap: 8px 16px;
 	}
+	/* Two frames a row when there is room; one under the other on a phone. */
 	.frames.wide {
-		grid-template-columns: auto auto;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		max-width: calc(var(--frame) * 2 + 16px);
 	}
 	.frame {
 		position: relative;

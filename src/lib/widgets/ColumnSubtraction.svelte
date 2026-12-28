@@ -165,19 +165,19 @@
 
 <style>
 	.wrap {
+		/* One column-subtraction cell: the old 1.6× scale, now laid out for real so it can wrap. */
+		--c: calc(var(--cell) * 1.6);
 		display: flex;
-		gap: calc(var(--cell) * 2);
+		flex-wrap: wrap;
+		gap: 1.5rem calc(var(--cell) * 2);
 		align-items: center;
 		justify-content: center;
 	}
 	.sheet {
 		display: grid;
-		grid-template-columns: repeat(var(--cols), var(--cell));
-		grid-auto-rows: var(--cell);
+		grid-template-columns: repeat(var(--cols), var(--c));
+		grid-auto-rows: var(--c);
 		font-family: var(--digits);
-		transform: scale(1.6);
-		transform-origin: center;
-		margin: calc(var(--cell) * 1.2);
 	}
 	.cell {
 		display: flex;
@@ -191,7 +191,7 @@
 		touch-action: none;
 	}
 	.digit {
-		font-size: 28px;
+		font-size: calc(var(--c) * 0.82);
 		font-weight: 700;
 	}
 	.sign {
@@ -212,25 +212,25 @@
 	.pencil-box {
 		color: var(--pencil);
 		font-family: var(--digits);
-		font-size: 18px;
+		font-size: calc(var(--c) * 0.53);
 		font-weight: 400;
 		animation: write 0.3s ease-out;
 	}
 	.pencil-box {
-		min-width: 22px;
-		height: 24px;
+		min-width: 44px;
+		height: 44px;
 		padding: 0;
 		background: none;
 		border: none;
 		border-radius: 4px;
 	}
 	.pencil-box.empty {
-		border: 1.5px dashed var(--pencil);
+		border: 2.5px dashed var(--pencil);
 	}
 	.lent {
 		position: absolute;
-		left: 0;
-		top: 2px;
+		left: 2px;
+		top: 3px;
 	}
 	.crossed {
 		position: relative;
@@ -238,15 +238,15 @@
 	.crossed::after {
 		content: '';
 		position: absolute;
-		left: -4px;
-		right: -4px;
+		left: -6px;
+		right: -6px;
 		top: 50%;
-		border-top: 2.5px solid var(--ink);
+		border-top: 4px solid var(--ink);
 		transform: rotate(-35deg);
 		animation: strike 0.25s ease-out;
 	}
 	.under {
-		border-bottom: 3px solid var(--ink);
+		border-bottom: 5px solid var(--ink);
 	}
 	.answer {
 		color: var(--ink);

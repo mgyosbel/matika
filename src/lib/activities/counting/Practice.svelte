@@ -37,7 +37,7 @@
 			<Counters count={p.count} thing={p.thing} counter={support === 'guided'} {locked} {compact} />
 		{:else if p.type === 'chart'}
 			{#if support === 'guided'}
-				<HundredChart hidden={reveal ? undefined : p.target} size={40} />
+				<HundredChart hidden={reveal ? undefined : p.target} />
 			{:else if support === 'independent'}
 				<HundredChart hidden={reveal ? undefined : p.target} rows={[row(p.target), row(p.target)]} size={44} />
 			{:else}

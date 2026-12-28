@@ -133,8 +133,10 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 1rem;
+		max-width: 100%;
 	}
 	.status {
+		max-width: 100%;
 		min-height: 2.4em;
 		margin: 0;
 		text-align: center;
@@ -155,24 +157,36 @@
 	}
 	.area {
 		display: flex;
-		gap: 2.5rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1.5rem 2.5rem;
 		align-items: flex-end;
+		max-width: 100%;
 	}
+	/* Rods and cubes are 22px wide; their buttons pad out to 44px tap targets. */
 	.tens {
 		display: flex;
-		gap: 10px;
+		flex-wrap: wrap;
+		justify-content: center;
+		row-gap: 8px;
 	}
 	.ones {
 		display: grid;
-		grid-template-columns: repeat(5, 22px);
-		gap: 6px;
-		max-width: 160px;
+		grid-template-columns: repeat(5, 44px);
 	}
 	.piece {
 		background: none;
 		border: none;
 		padding: 0;
 		line-height: 0;
+	}
+	.tens .piece,
+	.ones .piece {
+		min-width: 44px;
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 	.gone {
 		opacity: 0.45;

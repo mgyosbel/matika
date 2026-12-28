@@ -41,7 +41,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 10px;
-		max-width: 560px;
+		max-width: min(560px, 100%);
 		align-items: flex-start;
 	}
 	.odd {
@@ -51,6 +51,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 6px;
-		max-width: 480px;
+		max-width: min(480px, 100%);
 	}
 </style>

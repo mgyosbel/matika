@@ -11,7 +11,7 @@
 		hidden,
 		step,
 		rows = [0, 9],
-		size = 42
+		size = 44
 	}: { hidden?: number; step?: number; rows?: [number, number]; size?: number } = $props();
 
 	const nRows = $derived(rows[1] - rows[0] + 1);
@@ -32,13 +32,13 @@
 	}
 </script>
 
-<div class="chart" style:width="{W + 4}px" style:height="{H + 4}px" style:--size="{size}px">
-	<svg width={W + 4} height={H + 4}><Sketch paths={grid} /></svg>
+<div class="chart" style:--max="{size}px" style:--rows={nRows}>
+	<svg viewBox="0 0 {W + 4} {H + 4}" preserveAspectRatio="none"><Sketch paths={grid} /></svg>
 	{#each cells as n, i (n)}
 		<button
 			class={['cell', { hop: step !== undefined && n % step === 0, hole: n === hidden, lit: lit === n }]}
-			style:left="{2 + (i % 10) * size}px"
-			style:top="{2 + Math.floor(i / 10) * size}px"
+			style:left="calc(2px + {i % 10} * var(--size))"
+			style:top="calc(2px + {Math.floor(i / 10)} * var(--size))"
 			onclick={() => tap(n)}
 			aria-label={n === hidden ? 'hueco' : String(n)}
 		>
@@ -48,12 +48,18 @@
 </div>
 
 <style>
+	/* Ten cells always fit the width: on a phone they shrink below `size` (only the chart does). */
 	.chart {
+		--size: min(var(--max), (100cqi - 4px) / 10);
 		position: relative;
+		width: calc(var(--size) * 10 + 4px);
+		height: calc(var(--size) * var(--rows) + 4px);
 	}
 	svg {
 		position: absolute;
 		inset: 0;
+		width: 100%;
+		height: 100%;
 		pointer-events: none;
 	}
 	.cell {
