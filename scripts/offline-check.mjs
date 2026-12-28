@@ -12,8 +12,8 @@ import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_PATH ?? '/matika';
 const BUILD = new URL('../build', import.meta.url).pathname;
-// N1 has no Prerequisites, so it is open for a new Learner.
-const LESSON = '/tema/numeros/n1/l1';
+// S6 is a Keypad Lesson behind S5, so createLearner opens it for the test Learner by hand.
+const LESSON = '/tema/suma-y-resta/s6/l1';
 const TYPES = {
 	'.html': 'text/html',
 	'.js': 'text/javascript',
@@ -84,6 +84,22 @@ async function createLearner(page) {
 	await page.getByLabel('nombre').fill('Ana');
 	await page.getByRole('button', { name: '¡Listo!' }).click();
 	await page.getByLabel('cambiar de jugador').waitFor();
+	await page.evaluate(
+		() =>
+			new Promise((resolve, reject) => {
+				const r = indexedDB.open('matika');
+				r.onerror = () => reject(r.error);
+				r.onsuccess = () => {
+					const tx = r.result.transaction('learners', 'readwrite');
+					const learners = tx.objectStore('learners');
+					learners.getAll().onsuccess = (e) => {
+						for (const l of e.target.result) learners.put({ ...l, unlocked: ['s6'] });
+					};
+					tx.oncomplete = () => resolve();
+					tx.onerror = () => reject(tx.error);
+				};
+			})
+	);
 }
 
 async function expectLesson(page) {
@@ -92,7 +108,7 @@ async function expectLesson(page) {
 	const prompt = page.locator('.prompt');
 	await prompt.waitFor();
 	check(
-		(await prompt.innerText()).includes('Vamos a contar canicas'),
+		(await prompt.innerText()).includes('Tenemos 42 '),
 		'"Lecciones" back button and first Step shown'
 	);
 }

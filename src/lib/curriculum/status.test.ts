@@ -30,10 +30,12 @@ describe('unitStatuses', () => {
 		expect(unitStatuses(built, { s6: m('needs-review') }).s7a).toBe('available');
 	});
 
-	it('shows a locked Unit as Mastered once its Reto is passed (test-out)', () => {
+	it('keeps a Unit open once started or tested out, even when its Prerequisites are not met', () => {
 		expect(unitStatuses(built, { s7a: m('mastered') }).s7a).toBe('mastered');
 		expect(unitStatuses(built, { s7a: m('needs-review') }).s7a).toBe('needs-review');
-		expect(unitStatuses(built, { s7a: m('completed') }).s7a).toBe('locked');
+		expect(unitStatuses(built, { s7a: m('completed') }).s7a).toBe('completed');
+		expect(unitStatuses(built, { s7a: m('in-progress') }).s7a).toBe('in-progress');
+		expect(unitStatuses(built, {}).s7a).toBe('locked');
 	});
 
 	it('accepts Completed for a plain Prerequisite', () => {

@@ -15,7 +15,6 @@ async function completeUnits(store: ReturnType<typeof memoryStore>, ids: string[
 describe('skillTree', () => {
 	it('shows S6 as started from a fresh Bookmark, and S7a locked behind it', async () => {
 		const store = memoryStore();
-		await store.addLearner(learnerOf({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, unlocked: ['s6'] }));
 		await store.saveBookmark({ learnerId: 'a', unitId: 's6', lessonId: 's6-l1', step: 2, seed: 1, savedAt: 1000 });
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.statuses.s6).toBe('in-progress');
@@ -90,6 +89,16 @@ describe('skillTree', () => {
 		expect((await skillTree(store, 'a', 2000)).statuses.e2).toBe('locked');
 		await completeUnits(store, ['n2', 'n3']);
 		expect((await skillTree(store, 'a', 2000)).statuses.e2).toBe('available');
+	});
+
+	it('keeps S6 playable once started, with S5 not started, and continues at its Bookmark', async () => {
+		const store = memoryStore();
+		await store.saveBookmark({ learnerId: 'a', unitId: 's6', lessonId: 's6-l1', step: 3, seed: 1, savedAt: 1000 });
+		const map = await skillTree(store, 'a', 2000);
+		expect(map.statuses.s5).toBe('locked');
+		expect(map.statuses.s6).toBe('in-progress');
+		expect(lessonsPlayable(map.statuses.s6)).toBe(true);
+		expect(map.next).toEqual({ kind: 'lesson', unitId: 's6', lessonId: 's6-l1' });
 	});
 
 	it('shows a new Learner S6 locked behind S5', async () => {
