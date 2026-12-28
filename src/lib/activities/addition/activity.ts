@@ -52,7 +52,7 @@ export function workedAdd(p: AddProblem): string {
 	return `${steps} ${p.a} + ${p.b} = ${c}.`;
 }
 
-/** Adding within 10 (S1), with room for S3–S5. No written work. */
+/** Adding within 10 (S1). No written work. */
 export const addition: Activity<AddProblem, AddDemo, null> = {
 	id: 'add',
 	mistakes: ADD_MISTAKES,

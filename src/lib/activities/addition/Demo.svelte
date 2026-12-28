@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Equation from './Equation.svelte';
 	import NumberTrack from '$lib/widgets/NumberTrack.svelte';
 	import TenFrame from '$lib/widgets/TenFrame.svelte';
 	import { speak } from '$lib/theme/narration';
@@ -6,6 +7,7 @@
 
 	let { widget, ondone }: { widget: AddDemo; ondone: () => void } = $props();
 
+	const TEN = 10;
 	let hops = $state(0);
 	let turned = $state(false);
 	const big = $derived(widget.type === 'track' ? Math.max(widget.a, widget.b) : 0);
@@ -20,8 +22,8 @@
 		if (hops === by) ondone();
 	}
 	function nextBond() {
-		bond = (bond % 9) + 1;
-		speak(`${bond} y ${10 - bond}, diez.`);
+		bond = (bond % (TEN - 1)) + 1;
+		speak(`${bond} y ${TEN - bond}, ${TEN}.`);
 	}
 	function turn(a: number, b: number) {
 		turned = !turned;
@@ -34,17 +36,17 @@
 		<TenFrame a={widget.a} b={widget.b} thing={widget.thing} counter {ondone} />
 	{:else if widget.type === 'track'}
 		<NumberTrack from={big} {hops} />
-		<p class="sum">{widget.a} + {widget.b} = {hops === small ? big + small : '?'}</p>
+		<Equation>{widget.a} + {widget.b} = {hops === small ? big + small : '?'}</Equation>
 		{#if hops < small}
 			<button class="btn primary" onclick={() => hop(big, small)}>Saltar +1</button>
 		{/if}
 	{:else if widget.type === 'bonds'}
-		<TenFrame a={bond} b={10 - bond} />
-		<p class="sum">{bond} + {10 - bond} = 10</p>
+		<TenFrame a={bond} b={TEN - bond} />
+		<Equation>{bond} + {TEN - bond} = {TEN}</Equation>
 		<button class="btn primary" onclick={nextBond}>Otro amigo</button>
 	{:else}
 		<TenFrame a={x} b={y} />
-		<p class="sum">{x} + {y} = {x + y}</p>
+		<Equation>{x} + {y} = {x + y}</Equation>
 		<button class="btn primary" onclick={() => turn(widget.a, widget.b)}>Dar la vuelta</button>
 	{/if}
 </div>
@@ -56,12 +58,6 @@
 		align-items: center;
 		gap: 1rem;
 		width: 100%;
-	}
-	.sum {
-		margin: 0;
-		font-family: var(--digits);
-		font-size: clamp(2rem, 8vw, 3rem);
-		font-weight: 700;
 	}
 	.btn {
 		font-size: 1.5rem;

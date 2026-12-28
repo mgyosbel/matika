@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
 	import { addends, answerOf, storyText, type AddProblem } from '$lib/math/addition';
+	import Equation from './Equation.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import NumberTrack from '$lib/widgets/NumberTrack.svelte';
 	import TenFrame from '$lib/widgets/TenFrame.svelte';
@@ -31,7 +32,7 @@
 			<p class="story">{storyText(p)}</p>
 		{/if}
 		{#if p.type === 'turn'}
-			<p class="sum known">{p.b} + {p.a} = {c}</p>
+			<Equation known>{p.b} + {p.a} = {c}</Equation>
 		{/if}
 
 		{#if p.type === 'count-on'}
@@ -47,9 +48,9 @@
 		{/if}
 
 		{#if p.type === 'bond'}
-			<p class="sum">{p.part} + <span class="q">{hole}</span> = {p.whole}</p>
+			<Equation>{p.part} + <span class="q">{hole}</span> = {p.whole}</Equation>
 		{:else if p.type !== 'story' && (p.type !== 'join' || support !== 'guided')}
-			<p class="sum">{p.a} + {p.b} = <span class="q">{hole}</span></p>
+			<Equation>{p.a} + {p.b} = <span class="q">{hole}</span></Equation>
 		{/if}
 	</div>
 
@@ -74,23 +75,9 @@
 		min-width: 0;
 		max-width: 44rem;
 	}
-	.sum {
-		margin: 0;
-		font-family: var(--digits);
-		font-size: clamp(2.2rem, 8vw, 3.2rem);
-		font-weight: 700;
-		white-space: nowrap;
-	}
-	.known {
-		color: var(--pencil);
-		font-size: clamp(1.6rem, 6vw, 2.2rem);
-	}
-	.q {
-		color: var(--warn);
-	}
 	.story {
 		margin: 0;
-		font-size: clamp(1.2rem, 4vw, 1.5rem);
+		font-size: clamp(1.2rem, 5cqi, 1.5rem);
 		line-height: 1.4;
 		max-width: 32rem;
 		text-align: center;
