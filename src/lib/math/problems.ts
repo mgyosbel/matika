@@ -88,7 +88,7 @@ export const STORIES: Record<StoryType, Context[]> = {
 	],
 	compare: [
 		{
-			statement: (x, y) => `Esta temporada, Pablo ha marcado ${x} goles y Sara ha marcado ${y} goles.`,
+			statement: (x, y) => `Pablo ha marcado ${x} goles y Sara ha marcado ${y} goles.`,
 			question: '¿Cuántos goles más que Sara ha marcado Pablo?',
 			known: ['¿Cuántos goles ha marcado Pablo?', '¿Cuántos goles ha marcado Sara?'],
 			frame: ['Pablo ha marcado', 'goles más que Sara.'],

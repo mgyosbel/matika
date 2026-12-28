@@ -81,7 +81,7 @@
 <style>
 	svg {
 		width: 100%;
-		max-width: 30rem;
+		max-width: 26rem;
 		height: auto;
 		display: block;
 	}

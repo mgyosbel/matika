@@ -50,6 +50,14 @@
 				{reveal}
 			/>
 		{/if}
+		{#if typing}
+			{#if support === 'paper'}<div class="note">En tu cuaderno</div>{/if}
+			{#if p.task === 'solve'}
+				<p class="frame">{t.frame[0]} <span class="box">{shown}</span> {t.frame[1]}</p>
+			{:else}
+				<p class="frame">Hueco: <span class="box">{shown}</span></p>
+			{/if}
+		{/if}
 	</div>
 	{#if p.task === 'question'}
 		<div class="options" role="radiogroup" aria-label="La pregunta del problema">
@@ -80,12 +88,6 @@
 		</div>
 	{:else}
 		<div class="entry">
-			{#if support === 'paper'}<div class="note">En tu cuaderno</div>{/if}
-			{#if p.task === 'solve'}
-				<p class="frame">{t.frame[0]} <span class="box">{shown}</span> {t.frame[1]}</p>
-			{:else}
-				<p class="frame">Hueco: <span class="box">{shown}</span></p>
-			{/if}
 			{#if !locked}<Keypad onkey={key} />{/if}
 		</div>
 	{/if}
@@ -104,15 +106,15 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: clamp(0.4rem, 2cqi, 1rem);
+		gap: clamp(0.3rem, 2cqi, 1rem);
 		flex: 1 1 18rem;
 		min-width: 0;
 		max-width: 34rem;
 	}
 	.story {
 		margin: 0;
-		font-size: clamp(1.1rem, 4.5cqi, 1.4rem);
-		line-height: 1.4;
+		font-size: clamp(1.05rem, 4.3cqi, 1.4rem);
+		line-height: 1.3;
 		text-align: center;
 	}
 	.options {
@@ -147,6 +149,7 @@
 		outline: 3px dashed var(--ink);
 	}
 	.entry {
+		flex: 0 0 auto;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -158,7 +161,8 @@
 	}
 	.frame {
 		margin: 0;
-		font-size: clamp(1.2rem, 5cqi, 1.6rem);
+		font-size: clamp(1.1rem, 4.5cqi, 1.6rem);
+		line-height: 1.3;
 		text-align: center;
 	}
 	.box {
@@ -176,6 +180,33 @@
 		}
 		.entry {
 			gap: 0.25rem;
+		}
+		.picture {
+			flex-basis: 14rem;
+		}
+		.story {
+			font-size: 1rem;
+			line-height: 1.25;
+		}
+		.picture :global(svg) {
+			max-width: 17rem;
+		}
+		.frame {
+			font-size: 1.1rem;
+		}
+		.picture {
+			gap: 0.2rem;
+		}
+		.options {
+			gap: 0.4rem;
+		}
+		.models :global(svg) {
+			max-width: 15rem;
+			margin: 0 auto;
+		}
+		.pick {
+			font-size: 1rem;
+			padding-block: 0.2rem;
 		}
 	}
 </style>
