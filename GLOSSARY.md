@@ -102,6 +102,10 @@ _Avoid_: Frequency table, chart
 What a Tally table records: its categories (each a name with a hand-drawn icon) and how to ask about them. Code-only word; a Survey is not a Topic.
 _Avoid_: Topic, dataset
 
+**Number line** (UI: recta numérica):
+A line with evenly spaced ticks, numbers growing to the right; each tick is a rayita.
+_Avoid_: Ruler, scale
+
 **Skip counting** (UI: contar de 2 en 2, de 5 en 5, de 10 en 10):
 Counting by adding the same step each time (2, 4, 6…). A series may start on any number, even an odd one (1, 3, 5…).
 _Avoid_: Jumping, sequences

@@ -33,7 +33,7 @@
 </script>
 
 {#snippet num(n: number)}
-	{#if guided}<span class="tens">{tu(n)[0]}</span><span class="units">{tu(n)[1]}</span>{:else}{n}{/if}
+	<span>{#if guided}<span class="tens">{tu(n)[0]}</span><span class="units">{tu(n)[1]}</span>{:else}{n}{/if}</span>
 {/snippet}
 
 <div class={['practice', { compact }]}>

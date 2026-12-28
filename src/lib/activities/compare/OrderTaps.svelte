@@ -64,7 +64,6 @@
 	}
 	.slots {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
 		gap: 0.4rem;
@@ -73,8 +72,8 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: clamp(3.2rem, 14cqi, 4.5rem);
-		height: clamp(3.2rem, 14cqi, 4.5rem);
+		width: clamp(44px, 14cqi, 4.5rem);
+		height: clamp(44px, 14cqi, 4.5rem);
 		border: 3px dashed var(--pencil);
 		border-radius: 0.6rem;
 		font-family: var(--digits);
@@ -88,7 +87,7 @@
 	}
 	.sign {
 		font-family: var(--digits);
-		font-size: 2rem;
+		font-size: clamp(1.4rem, 6cqi, 2rem);
 		font-weight: 700;
 	}
 	.choices {

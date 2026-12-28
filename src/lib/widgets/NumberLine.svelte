@@ -60,14 +60,14 @@
 	}
 	text {
 		font-family: var(--digits);
-		font-size: 28px;
+		font-size: 32px;
 		font-weight: 700;
 		text-anchor: middle;
 		fill: var(--ink);
 	}
 	.hole {
 		fill: var(--warn);
-		font-size: 34px;
+		font-size: 38px;
 	}
 	.mark {
 		fill: var(--units);
