@@ -117,6 +117,12 @@
 	.picture :global(.ten-frames) {
 		width: min(100%, 36rem, 80vh);
 	}
+	/* Short landscape phones: the stage has the full height, so the objects stay 44 px to tap. */
+	@media (max-height: 500px) {
+		.picture :global(.ten-frame) {
+			width: min(100%, 26rem, 60vh);
+		}
+	}
 	.pair :global(.ten-frame) {
 		width: 100%;
 	}

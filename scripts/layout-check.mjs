@@ -5,6 +5,7 @@
 // overflows sideways.
 // Usage: pnpm build && pnpm test:layout (both with the same BASE_PATH, default /matika)
 // UNITS=n1,s1 and SIZES=844x390 narrow the walk down.
+// STATS=1 prints each screen's stage scale and smallest tap target.
 // SHOTS=<dir> also saves a screenshot per Step and a contact sheet per size into <dir>.
 import { createServer } from 'node:http';
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';

@@ -124,6 +124,13 @@
 		main > :global(*) {
 			grid-column: 2;
 		}
+		main > :global(.top-bar) {
+			flex-wrap: wrap;
+			gap: 0.4rem;
+		}
+		main > :global(.top-bar .progress) {
+			flex-basis: 100%;
+		}
 		main > :global(.fit) {
 			grid-column: 1;
 			grid-row: 1 / -1;
