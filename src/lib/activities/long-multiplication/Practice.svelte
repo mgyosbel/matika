@@ -1,10 +1,12 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, estimateOf, storyText, type LongMulProblem } from '$lib/math/long-multiplication';
+	import { answerOf, estimateOf, roundTens, storyText, type LongMulProblem } from '$lib/math/long-multiplication';
 	import { formatNumber } from '$lib/math/format';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import Equation from '$lib/widgets/Equation.svelte';
 	import { questionOf } from './activity';
+	import AreaParts from './AreaParts.svelte';
+	import ColumnLong from './ColumnLong.svelte';
 	import ColumnProduct from './ColumnProduct.svelte';
 	import MulBlocks from './MulBlocks.svelte';
 
@@ -29,10 +31,12 @@
 
 {#if p.type === 'column' && (support !== 'paper' || reveal)}
 	<ColumnProduct a={p.a} b={p.b} bind:answer {reveal} {locked} />
+{:else if p.type === 'long' && (support !== 'paper' || reveal)}
+	<ColumnLong a={p.a} b={p.b} bind:answer {reveal} {locked} />
 {:else}
 	<div class="practice">
 		<div class="picture">
-			{#if p.type === 'story'}
+			{#if p.type === 'story' || p.type === 'long-story'}
 				<p class="story">{storyText(p)}</p>
 			{:else}
 				{#if (p.type === 'tens' || p.type === 'split') && guided}
@@ -44,6 +48,13 @@
 					</p>
 				{:else if p.type === 'estimate' && guided}
 					<p class="split">{formatNumber(p.a)} → {estimateOf(p.a)}</p>
+				{:else if p.type === 'partials' && guided}
+					<AreaParts a={p.a} b={p.b} />
+					<p class="split">
+						<span class="units">{p.b % 10}</span> × {p.a} + <span class="tens">{p.b - (p.b % 10)}</span> × {p.a}
+					</p>
+				{:else if p.type === 'long-estimate' && guided}
+					<p class="split">{p.b} → {roundTens(p.b)} &nbsp; {formatNumber(p.a)} → {estimateOf(p.a)}</p>
 				{/if}
 				<Equation>{questionOf(p)} <span class="q">{hole}</span></Equation>
 			{/if}
