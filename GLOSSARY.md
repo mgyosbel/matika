@@ -50,6 +50,10 @@ _Avoid_: Annotations, notes
 An interactive tool a Step is built on, such as base-10 blocks or column arithmetic.
 _Avoid_: Component, manipulative
 
+**Activity**:
+One problem kind (such as column subtraction) and everything the engine needs to teach it: its problems and Problem templates, its Widgets, grading, Diagnosed mistakes, hints per Support level, Worked explanation, Refuerzo and Check-in. Every Unit's Steps use one Activity.
+_Avoid_: Exercise type, game, mode
+
 **Problem template**:
 A rule that generates fresh problems within constraints, and recognises Diagnosed mistakes.
 _Avoid_: Question bank, generator

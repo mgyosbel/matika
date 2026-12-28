@@ -1,5 +1,8 @@
 import { formatNumber as f, generateSubtraction, type SubtractionTemplate } from '$lib/math/subtraction';
-import type { Step, Support, Unit } from '$lib/engine/types';
+import { subtraction, type SubtractionDemo, type SubtractionStep } from '$lib/activities/subtraction/activity';
+import type { Support, Unit } from '$lib/engine/types';
+import type { SubtractionProblem } from '$lib/math/subtraction';
+import { defineUnit } from './unit';
 
 const TEXT: Record<Support, string> = {
 	guided: 'Hazlo tú, paso a paso. Mira cada columna, empezando por las unidades.',
@@ -7,14 +10,14 @@ const TEXT: Record<Support, string> = {
 	paper: 'Copia la resta en tu cuaderno, en columna, y resuélvela allí. Luego escribe el resultado.'
 };
 
-const practice = (template: SubtractionTemplate, seed: number, support: Support, place?: number): Step => ({
+const practice = (template: SubtractionTemplate, seed: number, support: Support, place?: number): SubtractionStep => ({
 	kind: 'practice',
 	text: TEXT[support],
 	support,
 	problem: generateSubtraction(template, seed, place)
 });
 
-const story = (text: string, minuend: number, subtrahend: number, support: Support): Step => ({
+const story = (text: string, minuend: number, subtrahend: number, support: Support): SubtractionStep => ({
 	kind: 'practice',
 	text,
 	support,
@@ -22,7 +25,7 @@ const story = (text: string, minuend: number, subtrahend: number, support: Suppo
 });
 
 /** Unit S7a · Varias llevadas. Each Lesson fades support: blocks → demo → guided → independent → paper. */
-export function unitS7a(seed = Date.now()): Unit {
+export function unitS7a(seed = Date.now()): Unit<SubtractionProblem, SubtractionDemo> {
 	return {
 		id: 's7a',
 		title: 'Varias llevadas',
@@ -123,3 +126,6 @@ export function unitS7a(seed = Date.now()): Unit {
 		]
 	};
 }
+
+// Not wired to progress yet (#16).
+export const s7a = defineUnit({ activity: subtraction, unit: unitS7a, tracked: false });

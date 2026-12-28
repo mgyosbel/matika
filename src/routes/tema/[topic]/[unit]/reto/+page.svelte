@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
+	import { VIEWS } from '$lib/activities/views';
 	import { BUILT } from '$lib/content/built';
 	import { unitPath } from '$lib/curriculum/map';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
 	import { currentLearnerId, progressStore } from '$lib/progress/device';
 	import BackButton from '$lib/theme/BackButton.svelte';
 	import { speak } from '$lib/theme/narration';
-	import PaperAnswer from '$lib/widgets/PaperAnswer.svelte';
 
 	let { data } = $props();
 
@@ -16,6 +16,8 @@
 	// svelte-ignore state_referenced_locally
 	const { unitId } = data;
 	const built = BUILT[unitId];
+	const { activity } = built;
+	const CheckIn = VIEWS[activity.id].CheckIn;
 	const problems = built.checkIn!();
 
 	let index = $state(0);
@@ -33,13 +35,12 @@
 	})();
 
 	$effect(() => {
-		if (!result) speak('Resuelve la resta en tu cuaderno y escribe el resultado.');
+		if (!result) speak(activity.checkInText);
 	});
 
 	async function next(passMark: number) {
 		if (answer === null || !learnerId) return;
-		const p = problems[index];
-		if (answer === p.minuend - p.subtrahend) correct++;
+		if (activity.isCorrect(problems[index], answer)) correct++;
 		answer = null;
 		if (index < problems.length - 1) return void index++;
 		const passed = passes(correct, problems.length, passMark);
@@ -66,9 +67,9 @@
 				</div>
 			{:else}
 				<p class="count">{index + 1} de {problems.length}</p>
-				<p>Resuelve la resta en tu cuaderno y escribe el resultado.</p>
+				<p>{activity.checkInText}</p>
 				{#key index}
-					<PaperAnswer problem={problems[index]} bind:answer />
+					<CheckIn problem={problems[index]} bind:answer />
 				{/key}
 				<button class="btn primary" disabled={answer === null} onclick={() => next(r.passMark)}>Siguiente</button>
 			{/if}

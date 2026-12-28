@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
+	import { VIEWS } from '$lib/activities/views';
 	import { BUILT } from '$lib/content/built';
 	import { unitPath } from '$lib/curriculum/map';
 	import LessonRunner from '$lib/engine/LessonRunner.svelte';
@@ -18,13 +19,15 @@
 		const learnerId = await requireLearner();
 		if (!learnerId) return null;
 		const built = BUILT[unitId];
+		const activity = built.activity;
+		const view = VIEWS[activity.id];
 		// Untracked Units (S7a, #16) play without saving progress.
-		if (!built.tracked) return { ref: null, lesson: built.unit().lessons[index], seed: 0, start: 0 };
+		if (!built.tracked) return { activity, view, ref: null, lesson: built.unit().lessons[index], seed: 0, start: 0 };
 		const ref: LessonRef = { learnerId, unitId, lessonId };
 		const resume = resumeStep(await store.bookmark(ref), Date.now());
 		const seed = resume?.seed ?? Date.now();
 		bookmarking = resume !== null;
-		return { ref, lesson: built.unit(seed).lessons[index], seed, start: resume?.step ?? 0 };
+		return { activity, view, ref, lesson: built.unit(seed).lessons[index], seed, start: resume?.step ?? 0 };
 	};
 	let ready = $derived(load(data.unitId, data.lessonId, data.index));
 
@@ -39,6 +42,8 @@
 	{#if r}
 		{#key r}
 			<LessonRunner
+				activity={r.activity}
+				view={r.view}
 				lesson={r.lesson}
 				exit={unitPath(data.unitId)}
 				start={r.start}

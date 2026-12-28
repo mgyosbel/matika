@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { checkInProblems } from './check-in';
+import { feedbackFor, MAX_ATTEMPTS } from './feedback';
+import { nextNumber } from './next-number.fixture';
+import { distinctMistakes } from './registry';
+
+const p = { from: 41 };
+const at = (answer: number, attempt: number) => ({ answer, attempt, support: 'independent' as const, work: null });
+
+describe('feedbackFor with any Activity', () => {
+	it('marks the right answer correct', () => {
+		expect(feedbackFor(nextNumber, p, at(42, 1))).toEqual({ kind: 'correct' });
+	});
+	it('gives the Activity hint for its Diagnosed mistake on the first try', () => {
+		expect(feedbackFor(nextNumber, p, at(40, 1))).toEqual({
+			kind: 'hint',
+			mistake: 'went-back',
+			text: 'Ese va antes. ¿Cuál va después?'
+		});
+	});
+	it('gives the Worked explanation on the last try', () => {
+		expect(feedbackFor(nextNumber, p, at(7, MAX_ATTEMPTS))).toEqual({ kind: 'worked', text: 'Después del 41 viene el 42.' });
+	});
+	it('asks for the written step first when the Activity prompts, without grading', () => {
+		const prompting = { ...nextNumber, prompt: () => 'Primero señala el número.' };
+		expect(feedbackFor(prompting, p, at(42, 1))).toEqual({ kind: 'prompt', text: 'Primero señala el número.' });
+	});
+});
+
+describe('checkInProblems', () => {
+	it('draws distinct problems by the Activity key', () => {
+		const ps = checkInProblems(nextNumber, (s) => ({ from: s % 5 }), 0, 4);
+		expect(ps).toHaveLength(4);
+		expect(new Set(ps.map(nextNumber.key)).size).toBe(4);
+	});
+	it('terminates with repeats when fewer distinct problems exist', () => {
+		const ps = checkInProblems(nextNumber, (s) => ({ from: s % 2 }), 0, 5);
+		expect(ps).toHaveLength(5);
+		expect(new Set(ps.map(nextNumber.key)).size).toBe(2);
+	});
+});
+
+describe('Diagnosed mistake registry', () => {
+	it('collects every Activity mistake', () => {
+		expect(distinctMistakes([nextNumber])).toEqual(new Set(['went-back', 'next-unknown']));
+	});
+	it('rejects an id claimed by two Activities', () => {
+		expect(() => distinctMistakes([nextNumber, { ...nextNumber, id: 'other' }])).toThrow(/went-back/);
+	});
+});

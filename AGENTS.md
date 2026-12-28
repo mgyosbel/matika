@@ -34,6 +34,15 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 
 Independent issues can run in parallel because each has its own worktree. Issues that depend on another wait until it is merged.
 
+## How to add a Unit
+
+A Unit is content plus one Activity (see GLOSSARY.md). The engine (`src/lib/engine`), LessonRunner and the Lesson and Reto pages are generic, so a Unit should not need to change them.
+
+1. **Reuse or add an Activity.** If no Activity in `src/lib/activities/` fits the problem kind, add `src/lib/activities/<kind>/activity.ts` exporting an `Activity<P, D, W>` (`src/lib/engine/types.ts`): problem type P, demo Widget data D, written work W (`null` if none). Put the maths (generators, diagnosis) in `src/lib/math/` and write it test-first. Diagnosed mistake ids must be unique across Activities. `src/lib/engine/next-number.fixture.ts` is a minimal example.
+2. **Add its Widgets.** Add `Practice.svelte` and `Demo.svelte` next to it (see `ActivityView` in `src/lib/engine/view.ts`) and reuse the shared Widgets: `NumberEntry`, `MultipleChoice`, `PaperAnswer`, `Keypad`. Register the Activity in `src/lib/activities/index.ts` and its view in `src/lib/activities/views.ts`. Old Attempts keep their mistake ids, so never rename or drop one without a Backup migration.
+3. **Write the content.** Add `src/lib/content/<unit>.ts` with `unit<X>(seed)` (Lessons that fade support: explore → guided → independent → paper) and, if it has a Reto, a Check-in generator built with `checkInProblems`. Export `defineUnit({ activity, unit, checkIn, tracked })` and add it to `BUILT` in `src/lib/content/built.ts`. Test the content like `s7a.test.ts`.
+4. **Check the catalogue.** The Unit must be listed in `src/lib/curriculum/catalogue.ts` with its Prerequisites from `docs/curriculum.md`.
+
 ## Design discussions
 
 - The user prefers grilling-style rounds: numbered questions, each with a recommended answer. An unanswered question means the recommendation is accepted; say so explicitly.

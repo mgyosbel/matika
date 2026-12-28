@@ -1,5 +1,8 @@
 import { generateRegroupingSubtraction, type SubtractionProblem } from '$lib/math/subtraction';
-import type { Step, Support, Unit } from '$lib/engine/types';
+import { subtraction, type SubtractionDemo, type SubtractionStep } from '$lib/activities/subtraction/activity';
+import { checkInProblems } from '$lib/engine/check-in';
+import type { Support, Unit } from '$lib/engine/types';
+import { defineUnit } from './unit';
 
 const TEXT: Record<Support, string> = {
 	guided: 'Hazlo tú, paso a paso.',
@@ -7,7 +10,7 @@ const TEXT: Record<Support, string> = {
 	paper: 'Copia la resta en tu cuaderno, en columna, y resuélvela allí. Luego escribe el resultado.'
 };
 
-const practice = (seed: number, support: Support): Step => ({
+const practice = (seed: number, support: Support): SubtractionStep => ({
 	kind: 'practice',
 	text: TEXT[support],
 	support,
@@ -15,7 +18,7 @@ const practice = (seed: number, support: Support): Step => ({
 });
 
 /** Unit S6 · Restas llevando. Support fades from demo → guided → independent → paper. */
-export function unitS6(seed = Date.now()): Unit {
+export function unitS6(seed = Date.now()): Unit<SubtractionProblem, SubtractionDemo> {
 	return {
 		id: 's6',
 		title: 'Restas llevando',
@@ -58,22 +61,13 @@ export function unitS6(seed = Date.now()): Unit {
 }
 
 export const CHECK_IN_SIZE = 8;
-const MAX_TRIES = 200;
 
-/**
- * Fresh problems for the S6 Unit Check-in (UI: Reto): answer only, no repeats while
- * enough distinct problems exist. Gives up after a bounded number of tries and fills
- * the rest with repeats, so it always terminates.
- */
+/** Fresh problems for the S6 Unit Check-in (UI: Reto): answer only, no repeats while enough distinct problems exist. */
 export function checkInS6(
 	seed = Date.now(),
 	generate: (seed: number) => SubtractionProblem = generateRegroupingSubtraction
 ): SubtractionProblem[] {
-	const out: SubtractionProblem[] = [];
-	for (let i = 0; out.length < CHECK_IN_SIZE && i < MAX_TRIES; i++) {
-		const p = generate(seed + i);
-		if (!out.some((q) => q.minuend === p.minuend && q.subtrahend === p.subtrahend)) out.push(p);
-	}
-	for (let i = 0; out.length < CHECK_IN_SIZE; i++) out.push(out.length ? out[i % out.length] : generate(seed + i));
-	return out;
+	return checkInProblems(subtraction, generate, seed, CHECK_IN_SIZE);
 }
+
+export const s6 = defineUnit({ activity: subtraction, unit: unitS6, checkIn: checkInS6, tracked: true });
