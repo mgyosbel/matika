@@ -2,7 +2,7 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1; pictograms and bar charts, E2) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4) the scenes of Posición y orientación (G1) and the pictures folded in Simetría (G5) use them. The G5 pictures use only absolute
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4), the scenes of Posición y orientación (G1) and the pictures folded in Simetría (G5) use them. The G5 pictures use only absolute
  * M, L, C and Z commands, so their symmetry can be checked from the drawing itself.
  */
 
