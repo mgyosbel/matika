@@ -4,6 +4,7 @@ import { additionEntry } from './addition';
 import { anglesEntry } from './angles';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
+import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
 import { compareEntry } from './compare';
@@ -41,6 +42,7 @@ export const ACTIVITIES = {
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
 	polygons: polygonsEntry,
+	circle: circleEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,

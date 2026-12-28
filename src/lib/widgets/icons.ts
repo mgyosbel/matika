@@ -2,7 +2,7 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1; pictograms and bar charts, E2) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4), the scenes of Posición y orientación (G1) and the pictures folded in Simetría (G5) and the everyday angles of Ángulos (G7) use them. The G5 pictures use only absolute
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2), the everyday solids of Cuerpos geométricos (G3), the everyday lines of Líneas (G4), the scenes of Posición y orientación (G1) and the pictures folded in Simetría (G5) and the everyday angles of Ángulos (G7) and the everyday circles of Circunferencia y círculo (G9) use them. The G5 pictures use only absolute
  * M, L, C and Z commands, so their symmetry can be checked from the drawing itself.
  */
 
@@ -62,7 +62,10 @@ export const ICON_IDS = [
 	'puerta',
 	'galleta',
 	'huevo',
-	'silla'
+	'silla',
+	'rueda',
+	'plato',
+	'moneda'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -398,5 +401,20 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M28 8 L36 8 L36 54 L28 54 Z', fill: '#b5651d', solid: true },
 		{ d: 'M28 50 L76 50 L76 60 L28 60 Z', fill: '#b5651d' },
 		{ d: 'M30 60 L30 94 M74 60 L74 94 M36 14 L36 48' }
+	],
+	rueda: [
+		{ d: ell(50, 50, 46, 46), fill: '#3a3a3a', solid: true },
+		{ d: ell(50, 50, 30, 30), fill: '#d9d9d9', solid: true },
+		{ d: 'M50 20 L50 80 M20 50 L80 50 M29 29 L71 71 M71 29 L29 71' },
+		{ d: dot(50, 50, 6), fill: INK, solid: true }
+	],
+	plato: [
+		{ d: ell(50, 50, 46, 46), fill: '#f4f4f4', solid: true },
+		{ d: ell(50, 50, 30, 30), fill: '#cfe3f5' }
+	],
+	moneda: [
+		{ d: ell(50, 50, 40, 40), fill: '#e0b23a', solid: true },
+		{ d: ell(50, 50, 32, 32) },
+		{ d: 'M44 42 L52 36 L52 64 M44 64 L60 64' }
 	]
 };
