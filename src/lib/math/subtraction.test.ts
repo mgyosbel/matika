@@ -187,9 +187,15 @@ describe('diagnoseSubtraction with 3–4 digits', () => {
 });
 
 describe('expectedReduced with two Regroupings', () => {
-	it('a column that lends and receives ends with its reduced digit plus ten', () => {
-		// 432 - 178: tens 3 → 2, then receives ten → 12; hundreds 4 → 3
-		expect(expectedReduced(432, 178)).toEqual(new Map([[1, 12], [2, 3]]));
+	it('a column that lends and receives expects only its single reduced digit', () => {
+		// 432 - 178: tens 3 → 2 (the received ten is implied); hundreds 4 → 3
+		expect(expectedReduced(432, 178)).toEqual(new Map([[1, 2], [2, 3]]));
+	});
+
+	it('accepts single reduced digits and rejects writing 12', () => {
+		expect(checkMarks(432, 178, { crossed: [1, 2], reduced: { 1: 2, 2: 3 } })).toBe('ok');
+		expect(checkMarks(432, 178, { crossed: [1, 2], reduced: { 1: 12, 2: 3 } })).toBe('wrong-reduced');
+		expect(checkMarks(432, 178, { crossed: [1, 2], reduced: { 1: 3, 2: 3 } })).toBe('wrong-reduced');
 	});
 });
 

@@ -72,7 +72,7 @@ export function unitS7a(seed = Date.now()): Unit {
 					},
 					{
 						kind: 'explore',
-						text: 'En el cuaderno: el 3 de las decenas se queda en 2. Luego rompemos una centena y ese 2 se convierte en 12.',
+						text: 'En el cuaderno: el 3 de las decenas se queda en 2. Luego rompemos una centena: ese 2 recibe diez y vale 12, pero arriba solo escribimos el 2.',
 						widget: { type: 'column-demo', minuend: 432, subtrahend: 178 }
 					},
 					{

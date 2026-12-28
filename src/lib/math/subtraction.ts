@@ -62,14 +62,18 @@ export type RegroupingMarks = { crossed: number[]; reduced: Record<number, numbe
 
 export type MarksCheck = 'ok' | 'missing-cross' | 'wrong-cross' | 'missing-reduced' | 'wrong-reduced';
 
-/** Places that lend in a Regrouping, mapped to the digit that should be written above them. */
+/**
+ * Places that lend in a Regrouping, mapped to the single digit written above them: the original
+ * digit minus one. A ten received later is implied, never written (432 − 178: tens 3 → 2, not 12).
+ * A 0 must first receive ten, so it becomes 9.
+ */
 export function expectedReduced(minuend: number, subtrahend: number): Map<number, number> {
 	const top = digits(minuend);
 	const receivers = new Set(regroupingColumns(minuend, subtrahend));
 	const out = new Map<number, number>();
 	for (const r of receivers) {
 		const lender = r + 1;
-		out.set(lender, top[lender] - 1 + (receivers.has(lender) ? 10 : 0));
+		out.set(lender, (top[lender] + 9) % 10);
 	}
 	return out;
 }

@@ -30,7 +30,7 @@ const HINTS_MULTI: Record<keyof typeof HINTS, string> = {
 	'wrong-column':
 		'Has rebajado una cifra que no tocaba. Al romper, se rebaja la cifra justo a la izquierda de la columna que lo necesita.',
 	'wrong-reduced':
-		'Mira los números pequeños de arriba. Si rompes una, ¿cuántas quedan? Si esa columna también recibió diez, súmaselos.',
+		'Mira los números pequeños de arriba. Si rompes una, ¿cuántas quedan? Escribe solo esa cifra.',
 	unknown: 'Ve columna a columna, empezando por las unidades. ¿Hay bastantes arriba para quitar las de abajo?'
 };
 
@@ -47,7 +47,7 @@ const MARK_PROMPTS_MULTI: Record<keyof typeof MARK_PROMPTS, string> = {
 	'wrong-cross': 'Esa cifra no hace falta romperla. Tócala otra vez para quitar la raya.',
 	'missing-reduced': 'Ahora escribe arriba, en pequeño, cuánto queda en la cifra tachada.',
 	'wrong-reduced':
-		'Revisa los números pequeños: si quitas una, ¿cuántas quedan? Si esa columna también recibió diez, súmaselos.'
+		'Revisa los números pequeños: si quitas una, ¿cuántas quedan? Escribe solo esa cifra.'
 };
 
 const multi = (p: SubtractionProblem) => p.minuend >= 100;
