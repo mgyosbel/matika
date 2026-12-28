@@ -18,5 +18,6 @@ describe('PIN', () => {
 		expect(stored.salt.length).toBeGreaterThan(8);
 		expect(await checkPin('1234', stored)).toBe(true);
 		expect(await checkPin('4321', stored)).toBe(false);
+		expect(await checkPin('1234', { ...stored, salt: 'wrong-salt' })).toBe(false);
 	});
 });

@@ -3,7 +3,8 @@
 	import { adultChallenge } from '$lib/progress/adult-check';
 	import { parseBackup, toBackup, type BackupError } from '$lib/progress/backup';
 	import { isParentZoneOpen, progressStore, setCurrentLearner, setParentZoneOpen } from '$lib/progress/device';
-	import { checkPin, isValidPin, makePin } from '$lib/progress/pin';
+	import { checkPin, makePin } from '$lib/progress/pin';
+	import { submitPin, type GateState } from '$lib/progress/pin-gate';
 	import type { Learner } from '$lib/progress/progress';
 	import BackButton from '$lib/theme/BackButton.svelte';
 
@@ -15,10 +16,8 @@
 	};
 
 	const store = progressStore();
-	type Gate = 'loading' | 'new' | 'confirm' | 'enter' | 'forgot' | 'open';
-	let gate = $state<Gate>('loading');
+	let gate = $state<GateState | { screen: 'loading' } | { screen: 'forgot' }>({ screen: 'loading' });
 	let pin = $state('');
-	let first = $state('');
 	let message = $state('');
 	let challenge = $state(adultChallenge());
 	let challengeAnswer = $state('');
@@ -26,53 +25,43 @@
 
 	async function start() {
 		if (isParentZoneOpen()) return open();
-		gate = (await store.pin()) ? 'enter' : 'new';
+		gate = { screen: (await store.pin()) ? 'enter' : 'new' };
 	}
 
 	async function open() {
 		setParentZoneOpen(true);
 		learners = await store.learners();
-		gate = 'open';
+		gate = { screen: 'open' };
 	}
 
-	async function submitPin() {
+	async function enterPin() {
+		if (gate.screen === 'loading' || gate.screen === 'forgot') return;
 		const entered = pin;
 		pin = '';
-		message = '';
-		if (!isValidPin(entered)) return void (message = 'El PIN tiene 4 cifras.');
-		if (gate === 'new') {
-			first = entered;
-			gate = 'confirm';
-		} else if (gate === 'confirm') {
-			if (entered !== first) {
-				gate = 'new';
-				return void (message = 'Los PIN no coinciden. Vuelve a empezar.');
-			}
-			await store.savePin(await makePin(entered));
-			await open();
-		} else if (gate === 'enter') {
-			const stored = await store.pin();
-			if (stored && (await checkPin(entered, stored))) await open();
-			else message = 'PIN incorrecto.';
-		}
+		const stored = gate.screen === 'enter' ? await store.pin() : undefined;
+		const result = submitPin(gate, entered, !!stored && (await checkPin(entered, stored)));
+		message = result.message ?? '';
+		if (result.save) await store.savePin(await makePin(result.save));
+		if (result.state.screen === 'open') await open();
+		else gate = result.state;
 	}
 
 	function forgot() {
 		challenge = adultChallenge();
 		challengeAnswer = '';
 		message = '';
-		gate = 'forgot';
+		gate = { screen: 'forgot' };
 	}
 
 	async function submitChallenge() {
 		if (!challenge.accepts(challengeAnswer)) {
-			gate = 'enter';
+			gate = { screen: 'enter' };
 			return void (message = 'Respuesta incorrecta.');
 		}
 		// Only the PIN is wiped; progress stays.
 		await store.savePin(undefined);
 		message = 'Elige un PIN nuevo.';
-		gate = 'new';
+		gate = { screen: 'new' };
 	}
 
 	async function exportBackup() {
@@ -105,24 +94,24 @@
 <BackButton href="/" label="Salir" />
 <main>
 	<h1>Zona de mayores</h1>
-	{#if gate === 'new' || gate === 'confirm' || gate === 'enter'}
-		<form onsubmit={(e) => (e.preventDefault(), submitPin())}>
+	{#if gate.screen === 'new' || gate.screen === 'confirm' || gate.screen === 'enter'}
+		<form onsubmit={(e) => (e.preventDefault(), enterPin())}>
 			<label for="pin">
-				{gate === 'new' ? 'Elige un PIN de 4 cifras' : gate === 'confirm' ? 'Repite el PIN' : 'Escribe el PIN'}
+				{gate.screen === 'new' ? 'Elige un PIN de 4 cifras' : gate.screen === 'confirm' ? 'Repite el PIN' : 'Escribe el PIN'}
 			</label>
 			<!-- svelte-ignore a11y_autofocus -->
 			<input id="pin" class="field pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autofocus bind:value={pin} />
 			<button class="btn primary">Aceptar</button>
 		</form>
-		{#if gate === 'enter'}<button class="small" onclick={forgot}>He olvidado el PIN</button>{/if}
-	{:else if gate === 'forgot'}
+		{#if gate.screen === 'enter'}<button class="small" onclick={forgot}>He olvidado el PIN</button>{/if}
+	{:else if gate.screen === 'forgot'}
 		<form onsubmit={(e) => (e.preventDefault(), submitChallenge())}>
 			<label for="challenge">Para mayores: ¿cuánto es {challenge.question}?</label>
 			<input id="challenge" class="field" inputmode="numeric" bind:value={challengeAnswer} />
 			<button class="btn primary">Aceptar</button>
 		</form>
 		<p class="note">Solo se borra el PIN; el progreso se conserva.</p>
-	{:else if gate === 'open'}
+	{:else if gate.screen === 'open'}
 		<h2>Jugadores</h2>
 		<div class="list">
 			{#each learners as l (l.id)}

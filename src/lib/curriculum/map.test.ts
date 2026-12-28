@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { learnerOf } from '$lib/progress/learner';
 import { memoryStore } from '$lib/progress/memory-store';
 import { lessonPath, skillTree, checkInPath, unitPath } from './map';
 
@@ -10,6 +11,14 @@ describe('skillTree', () => {
 		expect(map.statuses.s6).toBe('in-progress');
 		expect(map.statuses.s7a).toBe('locked');
 		expect(map.next).toEqual({ kind: 'lesson', unitId: 's6', lessonId: 's6-l1' });
+	});
+
+	it("opens S7a when the Parent unlocks it by hand, for that Learner only", async () => {
+		const store = memoryStore();
+		await store.addLearner(learnerOf({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, unlocked: ['s7a'] }));
+		await store.addLearner(learnerOf({ id: 'b', name: 'Pablo', avatar: '🐼', createdAt: 1 }));
+		expect((await skillTree(store, 'a', 0)).statuses.s7a).toBe('available');
+		expect((await skillTree(store, 'b', 0)).statuses.s7a).toBe('locked');
 	});
 
 	it('shows a new Learner S6 as available', async () => {
