@@ -163,7 +163,7 @@ const MIX: ((seed: number) => DataProblem)[] = [
 
 /** Fresh problems for the E1 Unit Check-in (UI: Reto): one of each question kind. */
 export function checkInE1(seed = Date.now()): DataProblem[] {
-	return checkInProblems(data, (s, i) => MIX[i % MIX.length](s), seed, CHECK_IN_SIZE);
+	return checkInProblems<DataProblem>(data, (s, i) => MIX[i % MIX.length](s), seed, CHECK_IN_SIZE);
 }
 
 export const e1 = defineUnit({ activity: data, unit: unitE1, checkIn: checkInE1 });

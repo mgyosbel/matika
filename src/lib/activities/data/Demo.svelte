@@ -5,11 +5,38 @@
 	import Icon from '$lib/widgets/Icon.svelte';
 	import Tally from './Tally.svelte';
 	import TallyTable from './TallyTable.svelte';
+	import BarChart from './BarChart.svelte';
+	import Pictogram from './Pictogram.svelte';
 
 	let { widget, ondone }: { widget: DataDemo; ondone: () => void } = $props();
 
 	let shown = $state(0);
-	const total = $derived(widget.type === 'build' ? widget.items.length : widget.total);
+	const total = $derived(
+		widget.type === 'build' ? widget.items.length : widget.type === 'tally' ? widget.total : widget.table.rows.reduce((a, r) => a + r.count, 0)
+	);
+	/** A chart demo fills its rows in order, one thing at a time. */
+	const partial = $derived.by((): DataTable | null => {
+		if (widget.type !== 'chart') return null;
+		let left = shown;
+		return {
+			...widget.table,
+			rows: widget.table.rows.map((r) => {
+				const count = Math.min(r.count, left);
+				left -= count;
+				return { ...r, count };
+			})
+		};
+	});
+	/** How many the row being filled has now, read aloud. */
+	const current = $derived.by(() => {
+		if (widget.type !== 'chart') return null;
+		let left = shown;
+		for (const r of widget.table.rows) {
+			if (left <= r.count) return left;
+			left -= r.count;
+		}
+		return null;
+	});
 	const done = $derived(shown >= total);
 
 	const table = $derived.by((): DataTable | null => {
@@ -24,6 +51,7 @@
 		if (done) return;
 		shown += 1;
 		if (widget.type === 'build') speak(SURVEYS[widget.survey].categories[widget.items[shown - 1]].one);
+		else if (widget.type === 'chart') speak(String(current ?? shown));
 		else speak(String(shown));
 		if (shown >= total) ondone();
 	}
@@ -38,6 +66,16 @@
 			{#if done}<span class="empty">✓</span>{/if}
 		</div>
 		<TallyTable {table} numbers={done} highlight={lastRow} />
+		<button class="btn primary" disabled={done} onclick={more}>Otro</button>
+	{:else if widget.type === 'chart' && partial}
+		<div class="charts">
+			<TallyTable table={widget.table} numbers />
+			{#if widget.chart.kind === 'pictogram'}
+				<Pictogram table={partial} scale={widget.chart.scale} labels />
+			{:else}
+				<BarChart table={partial} max={Math.max(...widget.table.rows.map((r) => r.count))} labels={widget.chart.labels} guide />
+			{/if}
+		</div>
 		<button class="btn primary" disabled={done} onclick={more}>Otro</button>
 	{:else if widget.type === 'tally'}
 		<div class="card"><Tally count={shown} size={4} labels /></div>
@@ -57,6 +95,14 @@
 	.col .btn {
 		font-size: 1.5rem;
 		padding: 0.6rem 2rem;
+	}
+	.charts {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		max-width: 100%;
 	}
 	.pile {
 		display: flex;
