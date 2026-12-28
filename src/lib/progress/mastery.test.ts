@@ -142,6 +142,16 @@ describe('continueTarget', () => {
 			lessonId: 'b2'
 		});
 	});
+	it('skips Units whose Lessons are not playable, but keeps a ready Check-in first', () => {
+		const playable = (id: string) => id !== 'b';
+		const completions = [{ unitId: 'a', lessonId: 'a1' }];
+		const bookmarked = [{ unitId: 'b', lessonId: 'b2' }];
+		expect(continueTarget(units, { a: m('completed'), b: m('in-progress') }, completions, bookmarked, playable)).toBeNull();
+		expect(continueTarget(units, { a: m('completed', true), b: m('not-started') }, completions, [], playable)).toEqual({
+			kind: 'check-in',
+			unitId: 'a'
+		});
+	});
 	it('is null when nothing is left', () => {
 		expect(continueTarget(units, { a: m('mastered'), b: m('needs-review') }, [])).toBeNull();
 	});

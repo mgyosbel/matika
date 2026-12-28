@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { learnerOf } from '$lib/progress/learner';
 import { memoryStore } from '$lib/progress/memory-store';
-import { lessonPath, skillTree, checkInPath, unitPath } from './map';
+import { BUILT } from '$lib/content/built';
+import { lessonPath, nextRetoLabel, skillTree, checkInPath, unitPath } from './map';
+import { lessonsPlayable } from './status';
+
+const DAY = 24 * 60 * 60 * 1000;
+
+async function completeUnits(store: ReturnType<typeof memoryStore>, ids: string[]) {
+	for (const id of ids)
+		for (const l of BUILT[id].unit(0).lessons) await store.completeLesson({ learnerId: 'a', unitId: id, lessonId: l.id, at: 1000 });
+}
 
 describe('skillTree', () => {
 	it('shows S6 as started from a fresh Bookmark, and S7a locked behind it', async () => {
@@ -25,8 +34,40 @@ describe('skillTree', () => {
 		expect((await skillTree(memoryStore(), 'a', 0)).next).toEqual({ kind: 'lesson', unitId: 'n1', lessonId: 'n1-l1' });
 	});
 
+	it('never sends Seguir to a locked Unit', async () => {
+		const store = memoryStore();
+		await completeUnits(store, ['n1', 's6']);
+		const map = await skillTree(store, 'a', 2000);
+		if (map.next) expect(map.next.kind === 'check-in' || lessonsPlayable(map.statuses[map.next.unitId])).toBe(true);
+	});
+
+	it('returns nothing to play, with the next Reto time, when only locked Lessons are left', async () => {
+		const store = memoryStore();
+		await completeUnits(store, ['n1', 's6']);
+		const map = await skillTree(store, 'a', 2000);
+		expect(map.next).toBeNull();
+		expect(map.nextCheckInAt).toBe(1000 + DAY);
+	});
+
+	it('still sends Seguir to S7a when the Parent unlocked it by hand', async () => {
+		const store = memoryStore();
+		await store.addLearner(learnerOf({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, unlocked: ['s7a'] }));
+		await completeUnits(store, ['n1', 's6']);
+		const map = await skillTree(store, 'a', 2000);
+		expect(map.next).toEqual({ kind: 'lesson', unitId: 's7a', lessonId: 's7a-l1' });
+	});
+
 	it('shows a new Learner S6 as available', async () => {
 		expect((await skillTree(memoryStore(), 'a', 0)).statuses.s6).toBe('available');
+	});
+});
+
+describe('nextRetoLabel', () => {
+	const now = new Date(2026, 11, 28, 18, 0).getTime();
+	it('says today, tomorrow, or in some days', () => {
+		expect(nextRetoLabel(now + 60 * 60 * 1000, now)).toBe('¡Buen trabajo! Tu próximo Reto estará listo hoy, un poco más tarde.');
+		expect(nextRetoLabel(now + DAY, now)).toBe('¡Buen trabajo! Tu próximo Reto estará listo mañana.');
+		expect(nextRetoLabel(now + 3 * DAY, now)).toBe('¡Buen trabajo! Tu próximo Reto estará listo dentro de 3 días.');
 	});
 });
 

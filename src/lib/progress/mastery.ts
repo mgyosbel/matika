@@ -72,17 +72,19 @@ export function continueTarget(
 	units: UnitLike[],
 	mastery: Record<string, UnitMastery>,
 	completions: LessonKey[],
-	bookmarked: LessonKey[] = []
+	bookmarked: LessonKey[] = [],
+	/** Whether a Unit's Lessons can be played now (not locked); a ready Check-in ignores it. */
+	playable: (unitId: string) => boolean = () => true
 ): ContinueTarget {
 	const ready = units.find((u) => mastery[u.id]?.checkInReady);
 	if (ready) return { kind: 'check-in', unitId: ready.id };
-	for (const u of units)
+	for (const u of units.filter((u) => playable(u.id)))
 		for (const l of u.lessons)
 			if (bookmarked.some((b) => b.unitId === u.id && b.lessonId === l.id)) return { kind: 'lesson', unitId: u.id, lessonId: l.id };
 	const nextLesson = (u: UnitLike) => u.lessons.find((l) => !completions.some((c) => c.unitId === u.id && c.lessonId === l.id));
 	const open = units.filter((u) => {
 		const s = mastery[u.id]?.status;
-		return s !== 'mastered' && s !== 'needs-review' && nextLesson(u);
+		return s !== 'mastered' && s !== 'needs-review' && playable(u.id) && nextLesson(u);
 	});
 	const u = open.find((u) => mastery[u.id]?.status === 'in-progress') ?? open[0];
 	return u ? { kind: 'lesson', unitId: u.id, lessonId: nextLesson(u)!.id } : null;
