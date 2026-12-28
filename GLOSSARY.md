@@ -82,6 +82,10 @@ _Avoid_: Double borrow, carry twice
 The fixed colours every Widget uses for place value: units blue, tens red, hundreds green.
 _Avoid_: Column colours, theme colours
 
+**Base-ten blocks** (UI: cubo, barra, placa):
+A unit cube, a tens rod and a hundreds flat. They differ in shape as well as colour, so Step text names the shape, never the colour alone.
+_Avoid_: Square, stick (except in paper drawings)
+
 **Chained regrouping**:
 Regrouping where a column must first receive ten from its left before it can lend to its right, as across a zero (403 − 158: the 0 becomes 9).
 _Avoid_: Double borrow, borrowing across zero

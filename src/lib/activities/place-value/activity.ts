@@ -38,9 +38,14 @@ export function placesText(parts: number[]): string {
 /** Every place of a three-digit number, zeros included: "3 centenas, 0 decenas y 5 unidades". */
 export const placesFull = (n: number) => `${placeCount(digitAt(n, 2), 2)}, ${placeCount(digitAt(n, 1), 1)} y ${placeCount(n % 10, 0)}`;
 
-/** Whether the Step draws blocks for this problem (see Practice.svelte), so hints only mention a picture that is there. */
+/**
+ * Whether the Step draws blocks for this problem (see Practice.svelte), so hints only mention a picture that is there.
+ * Hundreds splits have none: four hundreds flats would push the Keypad off a tablet screen.
+ */
 export const hasPicture = (p: PlaceProblem, support: Support) =>
-	p.type === 'count' || (p.type === 'place' && p.show === 'blocks') || (support === 'guided' && (p.type === 'compose' || p.type === 'split'));
+	p.type === 'count' ||
+	(p.type === 'place' && p.show === 'blocks') ||
+	(support === 'guided' && (p.type === 'compose' || (p.type === 'split' && !isHundreds(p))));
 
 const verb = (count: number) => (count === 1 ? 'es' : 'son');
 

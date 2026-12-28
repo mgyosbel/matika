@@ -115,6 +115,7 @@ describe('placeValue with hundreds', () => {
 
 	it('says which picture each Step shows', () => {
 		expect(hasPicture({ type: 'word', n: 305 }, 'guided')).toBe(false);
+		expect(hasPicture({ type: 'split', n: 472, parts: [2, null], form: 'places' }, 'guided')).toBe(false);
 		expect(hasPicture({ type: 'compose', parts: [5, 0, 3] }, 'guided')).toBe(true);
 		expect(hasPicture({ type: 'compose', parts: [5, 0, 3] }, 'independent')).toBe(false);
 		expect(hasPicture({ type: 'count', n: 352, show: 'blocks' }, 'paper')).toBe(true);

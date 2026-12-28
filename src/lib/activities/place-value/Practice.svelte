@@ -58,7 +58,7 @@
 {/snippet}
 
 {#snippet blocks(n: number)}
-	<PlaceBlocks hundreds={htu(n)[0]} tens={htu(n)[1]} units={htu(n)[2]} labels={reveal} {compact} />
+	<PlaceBlocks hundreds={htu(n)[0]} tens={htu(n)[1]} units={htu(n)[2]} labels={reveal} compact />
 {/snippet}
 
 {#snippet colored(n: number)}
@@ -74,9 +74,9 @@
 				{#if p.show === 'loose'}
 					{#key p}
 						{#if guided && !locked}
-							<PlaceBlocks hundreds={htu(p.n)[0]} tens={htu(p.n)[1]} units={htu(p.n)[2]} mode="bundle" {compact} />
+							<PlaceBlocks hundreds={htu(p.n)[0]} tens={htu(p.n)[1]} units={htu(p.n)[2]} mode="bundle" compact />
 						{:else}
-							<PlaceBlocks tens={Math.floor(p.n / 10)} units={p.n % 10} labels={guided} {compact} />
+							<PlaceBlocks tens={Math.floor(p.n / 10)} units={p.n % 10} labels={guided} compact />
 						{/if}
 					{/key}
 				{:else}
@@ -105,7 +105,6 @@
 				{@render colored3(p.n)}
 				<p class="ask">¿Cómo se lee?</p>
 			{:else}
-				{#if guided}{@render blocks(p.n)}{/if}
 				<p class="ask sentence">
 					{p.n} =
 					{#each shown as { x, i }, k (i)}

@@ -44,10 +44,10 @@
 	let done = $state(false);
 
 	const looseCols = $derived(u > 10 ? 10 : 5);
-	// Flats (and more than 10 rods) go in two rows so the picture stays tall enough to count.
+	// Flats go in two rows so the picture stays tall enough to count; rods stay in one row so they never look like a flat.
 	const flatRows = $derived(h > 1 ? 2 : 1);
 	const flatsW = $derived(Math.ceil(h / flatRows) * (F + GAP) + (h ? GAP : 0));
-	const rodRows = $derived(wide && t > 10 ? 2 : 1);
+	const rodRows = 1;
 	const rodsW = $derived(Math.ceil(t / rodRows) * (U + GAP));
 	const looseRows = $derived(Math.ceil(u / looseCols));
 	const width = $derived(Math.max(flatsW + rodsW + (u ? looseCols * U + (t ? 2 * GAP : 0) : 0), U * 5));
@@ -157,6 +157,12 @@
 	}
 	.wide {
 		width: min(100%, 34rem);
+	}
+	.wide.compact {
+		width: min(100%, 20rem);
+	}
+	.wide.compact svg {
+		max-height: 8rem;
 	}
 	.count {
 		margin: 0;
