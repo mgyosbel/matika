@@ -6,6 +6,7 @@
 	import type { ActivityView } from './view';
 	import { speak } from '$lib/theme/narration';
 	import { chime } from '$lib/theme/sound';
+	import TopBar from '$lib/theme/TopBar.svelte';
 
 	let {
 		activity,
@@ -20,7 +21,7 @@
 		activity: Activity<P, D, W>;
 		view: ActivityView<P, D, W>;
 		lesson: Lesson<P, D>;
-		/** Where the end screen returns to (the Lesson's Unit), without base. */
+		/** Where the back button and end screen return to (the Lesson's Unit), without base. */
 		exit: string;
 		/** Step index (in lesson.steps) to resume at. */
 		start?: number;
@@ -100,7 +101,7 @@
 </script>
 
 <div class="runner">
-	<div class="progress"><span style:width="{((index + (done ? 1 : 0)) / steps.length) * 100}%"></span></div>
+	<TopBar href={exit} label="Lecciones" progress={(index + (done ? 1 : 0)) / steps.length} />
 
 	{#if done}
 		<div class="end">
@@ -161,19 +162,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-	}
-	.progress {
-		height: 14px;
-		border: 2.5px solid var(--ink);
-		border-radius: 10px;
-		background: #fff;
-		overflow: hidden;
-	}
-	.progress span {
-		display: block;
-		height: 100%;
-		background: #ffe27a;
-		transition: width 0.4s;
 	}
 	.prompt {
 		font-size: 1.3rem;

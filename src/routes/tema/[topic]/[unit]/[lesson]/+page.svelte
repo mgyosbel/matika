@@ -8,7 +8,6 @@
 	import LessonRunner from '$lib/engine/LessonRunner.svelte';
 	import { resumeStep, type LessonRef } from '$lib/progress/progress';
 	import { progressStore, requireLearner } from '$lib/progress/device';
-	import BackButton from '$lib/theme/BackButton.svelte';
 
 	let { data } = $props();
 
@@ -40,7 +39,6 @@
 	}
 </script>
 
-<BackButton href={unitPath(data.unitId)} label="Lecciones" />
 {#await ready then r}
 	{#if r}
 		{#key r}
