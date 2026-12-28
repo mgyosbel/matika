@@ -3,6 +3,7 @@
 	import { BUILT } from '$lib/content/built';
 	import { unitInfo } from '$lib/curriculum/catalogue';
 	import { STATUS_ICON, STATUS_LABEL } from '$lib/curriculum/labels';
+	import { lessonsPlayable } from '$lib/curriculum/status';
 	import { skillTree, lessonPath, checkInPath, topicPath } from '$lib/curriculum/map';
 	import { progressStore, requireLearner } from '$lib/progress/device';
 	import type { UnitMastery } from '$lib/progress/mastery';
@@ -41,10 +42,14 @@
 			{/if}
 			<div class="path">
 				{#each lessons as l, i (l.id)}
-					<a class="lesson btn primary" href="{base}{lessonPath(data.info.id, l.id)}">
-						Lección {i + 1}: {l.title}
-						{#if r.done.has(l.id)}<span aria-label="completada">⭐</span>{/if}
-					</a>
+					{#if lessonsPlayable(r.status)}
+						<a class="lesson btn primary" href="{base}{lessonPath(data.info.id, l.id)}">
+							Lección {i + 1}: {l.title}
+							{#if r.done.has(l.id)}<span aria-label="completada">⭐</span>{/if}
+						</a>
+					{:else}
+						<span class="lesson btn" aria-disabled="true">🔒 Lección {i + 1}: {l.title}</span>
+					{/if}
 				{/each}
 				{#if built.checkIn && r.mastery}
 					{#if r.mastery.checkInReady}
@@ -81,6 +86,10 @@
 	}
 	.reto {
 		text-decoration: none;
+	}
+	span.lesson {
+		opacity: 0.5;
+		cursor: not-allowed;
 	}
 	.needs {
 		opacity: 0.7;
