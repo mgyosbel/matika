@@ -25,3 +25,8 @@ export function sketchPolygon(points: [number, number][], opts: Options = {}): S
 export function sketchEllipse(cx: number, cy: number, w: number, h: number, opts: Options = {}): SketchPath[] {
 	return gen.toPaths(gen.ellipse(cx, cy, w, h, { roughness: 1, ...opts }));
 }
+
+/** Any SVG path data, redrawn by hand. */
+export function sketchPath(d: string, opts: Options = {}): SketchPath[] {
+	return gen.toPaths(gen.path(d, { roughness: 0.8, ...opts }));
+}
