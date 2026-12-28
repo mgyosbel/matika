@@ -70,14 +70,17 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **F3 Comparar fracciones** (same denominator, same numerator) ← F2
 - **F4 Fracción de una cantidad** ← F2, X5
 - **F5 Fracciones equivalentes** (and simplifying) ← F3, X13
-- **F6 Sumar y restar fracciones** (same denominator first, then different) ← F2, F5★
-- **F7 Números mixtos** ← F6
+- **F6a Sumar y restar fracciones con igual denominador** ← F2
+- **F6b Sumar y restar fracciones con distinto denominador** ← F6a, F5★
+- **F7 Números mixtos** ← F6a
 - **F8 Décimas y centésimas** (decimal comma) ← F2, N5
 - **F9 Comparar y redondear decimales** ← F8, N6
 - **F10 Sumar y restar decimales** ← F8★, S7b
 - **F11 Multiplicar y dividir decimales** ← F10, X9
 - **F12 Porcentajes** ← F8, F4
 - **F13 Proporcionalidad** (unit rate, simple rule of three) ← F12, X12
+- **F14 Multiplicar fracciones** (by a whole number, then by a fraction) ← F6a, F4, X7
+- **F15 Fracciones, decimales y porcentajes** (the same amount three ways: 1/4 = 0,25 = 25 %) ← F12, F5
 
 ### Tema: Medida
 
@@ -90,8 +93,10 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **M7 Pagar y dar la vuelta** ← M6, S7a
 - **M8 Masa y capacidad** (kg, g, l) ← M2
 - **M9 Cambio de unidades** (km, m, cm, mm; kg, g; l, ml) ← M8, X11
-- **M10 Duración** (hours, minutes, seconds; elapsed time) ← M4, S6
+- **M10 Duración** (hours, minutes, seconds; elapsed time) ← M4★, S6
 - **M11 Medidas con decimales** (the metric system with decimals; money in euros and cents) ← M9, F8
+- **M12 Superficie** (cm², m², km², ha; changing units) ← G11, M11, X11
+- **M13 Sistema sexagesimal** (degrees, minutes and seconds in angles and time; changing units, adding and subtracting) ← M10, G7, X7
 
 ### Tema: Geometría
 
@@ -123,5 +128,6 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
 - **E4 Seguro, posible, imposible**
 - **E5 Más o menos probable** (simple probability as a fraction) ← E4, F2
 - **E6 Gráficos de líneas y de sectores** ← E2, F12
+- **E7 Contar posibilidades** (combinatoria: lists, tables and tree diagrams) ← X1, E1
 
 Every Unit fades support: concrete → demo → guided → independent → Paper Steps.
