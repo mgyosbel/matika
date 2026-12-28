@@ -4,6 +4,7 @@ import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import { answerOf, EQUALITY_MISTAKES, equationText, falseEqualities, isTrue, sides, sideValue, storyText } from '$lib/math/equality';
 import type { UnitMastery } from '$lib/progress/mastery';
+import { expectNoMatch } from '$lib/testing/texts';
 import { BUILT } from './built';
 import { checkInP2, CHECK_IN_SIZE, unitP2 } from './p2';
 
@@ -90,14 +91,16 @@ describe('unitP2', () => {
 	});
 
 	it('never writes a false equality as true, uses no emoji and keeps singulars right', () => {
-		for (let seed = 0; seed < 40; seed++)
-			for (const t of allTexts(seed)) {
-				expect(falseEqualities(t), t).toEqual([]);
-				expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-				expect(t).not.toMatch(/el resultado es (?!»)|después del =|= (dice|da) /);
-				expect(t).not.toMatch(/\b1 (cromos|personas|pájaros|canicas|galletas|globos)\b/);
-				expect(t).not.toMatch(/\bquedan 1\b/);
-			}
+		const texts = new Set<string>();
+		for (let seed = 0; seed < 40; seed++) for (const t of allTexts(seed)) texts.add(t);
+		expect([...texts].filter((t) => falseEqualities(t).length > 0)).toEqual([]);
+		expectNoMatch(
+			texts,
+			/\p{Extended_Pictographic}/u,
+			/el resultado es (?!»)|después del =|= (dice|da) /,
+			/\b1 (cromos|personas|pájaros|canicas|galletas|globos)\b/,
+			/\bquedan 1\b/
+		);
 	});
 
 	it('only shows true equalities in its demos, unless they say they are not equal', () => {

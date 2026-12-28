@@ -6,6 +6,7 @@ import { answerOf, carries, COLUMN_MISTAKES, storyText, type ColumnProblem } fro
 import type { UnitMastery } from '$lib/progress/mastery';
 import { BUILT } from './built';
 import { checkInS5, CHECK_IN_SIZE, unitS5 } from './s5';
+import { expectNoMatch } from '$lib/testing/texts';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const practice = (seed: number) => unitS5(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
@@ -71,13 +72,14 @@ describe('unitS5', () => {
 					if (s.problem.type === 'story') texts.push(storyText(s.problem));
 					for (const m of COLUMN_MISTAKES) for (const sup of SUPPORTS) texts.push(column.hint(s.problem, m, sup));
 				}
-		for (const t of texts) {
-			expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
-			expect(t).not.toMatch(/=\s*(dice|da) cuánto|después del =/);
-			expect(t).not.toMatch(/\b1 (?!es\b)[a-záéíóúñ]+s\b/);
-			expect(t).not.toMatch(/\b(0|[2-9]|\d\d) (decena|unidad|cuento|cromo|niña|gorrión|canica|croqueta)\b(?!s|es)/);
-		}
-	}, 30_000);
+		expectNoMatch(
+			texts,
+			/\p{Extended_Pictographic}/u,
+			/=\s*(dice|da) cuánto|después del =/,
+			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
+			/\b(0|[2-9]|\d\d) (decena|unidad|cuento|cromo|niña|gorrión|canica|croqueta)\b(?!s|es)/,
+		);
+	});
 
 	it('only mentions blocks where the Step shows them', () => {
 		for (let seed = 0; seed < 20; seed++)

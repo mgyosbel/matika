@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { options, question, ruler } from '$lib/activities/ruler/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { answerOfLength, LENGTH_MISTAKES, type LengthProblem } from '$lib/math/length';
+import { expectNoMatch } from '$lib/testing/texts';
 import { BUILT } from './built';
 import { checkInM2, CHECK_IN_SIZE, unitM2 } from './m2';
 
@@ -84,7 +85,7 @@ describe('unitM2', () => {
 			const r = ruler.refuerzo!(p);
 			if (r) texts.push(r.text);
 		}
-		for (const t of texts) expect(t).not.toMatch(emoji);
+		expectNoMatch(texts, emoji);
 	});
 
 	it('demos measure from 0', () => {
@@ -93,20 +94,23 @@ describe('unitM2', () => {
 	});
 
 	it('asks, explains and hints every problem truthfully, for many seeds', () => {
+		const bad: unknown[] = [];
+		const hints: string[] = [];
 		for (let seed = 0; seed < 50; seed++)
 			for (const s of practiceOf(seed)) {
 				const p = s.problem;
 				const c = answerOfLength(p);
-				expect(ruler.isCorrect(p, c)).toBe(true);
-				expect(question(p)).toMatch(/\?$/);
-				expect(ruler.worked(p)).not.toMatch(/undefined|NaN/);
-				expect(ruler.worked(p)).toContain(String(p.type === 'palmos' || p.type === 'unit' ? '' : c));
+				const worked = ruler.worked(p);
+				if (!ruler.isCorrect(p, c) || !/\?$/.test(question(p)) || /undefined|NaN/.test(worked)) bad.push(p);
+				if (!worked.includes(String(p.type === 'palmos' || p.type === 'unit' ? '' : c))) bad.push(p);
 				for (const w of wrongs(p)) {
 					const m = ruler.diagnose(p, { support: s.support, work: null, answer: w });
-					expect(LENGTH_MISTAKES).toContain(m);
-					for (const support of ['guided', 'independent', 'paper'] as const) expect(ruler.hint(p, m, support)).not.toMatch(/undefined|NaN/);
+					if (!(LENGTH_MISTAKES as readonly string[]).includes(m)) bad.push({ p, w, m });
+					for (const support of ['guided', 'independent', 'paper'] as const) hints.push(ruler.hint(p, m, support));
 				}
 			}
+		expect(bad).toEqual([]);
+		expectNoMatch(hints, /undefined|NaN/);
 	});
 
 	it('writes lengths the Spain way: number, space, symbol', () => {
