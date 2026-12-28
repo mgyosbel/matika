@@ -5,7 +5,7 @@
 	import { unitPath } from '$lib/curriculum/map';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
 	import { progressStore, requireLearner } from '$lib/progress/device';
-	import BackButton from '$lib/theme/BackButton.svelte';
+	import TopBar from '$lib/theme/TopBar.svelte';
 	import { speak } from '$lib/theme/narration';
 
 	let { data } = $props();
@@ -47,7 +47,7 @@
 </script>
 
 <main>
-	<BackButton href={unitPath(unitId)} label="Lecciones" />
+	<TopBar href={unitPath(unitId)} label="Lecciones" progress={(index + (result ? 1 : 0)) / problems.length} />
 	{#await ready then r}
 		{#if r}
 			<h1>Reto: {built.unit(0).title}</h1>
@@ -77,7 +77,7 @@
 	main {
 		max-width: 700px;
 		margin: 0 auto;
-		padding: 2rem;
+		padding: 1rem 1.5rem 2rem;
 		text-align: center;
 		display: flex;
 		flex-direction: column;
