@@ -3,19 +3,10 @@
 	import { TOPICS } from '$lib/curriculum/catalogue';
 	import { skillTree, lessonPath, checkInPath, topicPath, type SkillTree } from '$lib/curriculum/map';
 	import { topicSummary } from '$lib/curriculum/status';
-	import { adultChallenge } from '$lib/progress/adult-check';
-	import { parseBackup, toBackup, type BackupError } from '$lib/progress/backup';
+	import { learnerOf } from '$lib/progress/learner';
 	import type { Learner } from '$lib/progress/progress';
-	import { DEFAULT_PASS_MARK } from '$lib/progress/mastery';
-	import { currentLearnerId, progressStore, setCurrentLearner } from '$lib/progress/device';
-
-	const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐢', '🐧', '🐝', '🐳', '🦖', '🐱'];
-	const BACKUP_ERRORS: Record<BackupError, string> = {
-		'not-json': 'Ese archivo no es una copia de Matika.',
-		'not-matika': 'Ese archivo no es una copia de Matika.',
-		'unsupported-version': 'Esa copia es de una versión más nueva de Matika.',
-		invalid: 'La copia está dañada.'
-	};
+	import { AVATARS } from '$lib/theme/avatars';
+	import { currentLearnerId, progressStore, setCurrentLearner, setParentZoneOpen } from '$lib/progress/device';
 
 	const store = progressStore();
 	let learners = $state<Learner[]>([]);
@@ -24,23 +15,6 @@
 	let name = $state('');
 	let avatar = $state(AVATARS[0]);
 	let map = $state<SkillTree | null>(null);
-	let message = $state('');
-	// Adult check before import: TEMPORARY stand-in for the Zona de mayores PIN.
-	let gate = $state<ReturnType<typeof adultChallenge> | null>(null);
-	let gateAnswer = $state('');
-	let importUnlocked = $state(false);
-
-	function openGate() {
-		gate = adultChallenge();
-		gateAnswer = '';
-		message = '';
-	}
-
-	function submitGate() {
-		if (gate?.accepts(gateAnswer)) importUnlocked = true;
-		else message = 'Respuesta incorrecta.';
-		gate = null;
-	}
 	let loaded = $state(false);
 
 	async function load() {
@@ -53,13 +27,13 @@
 
 	async function choose(l: Learner | null) {
 		current = l;
-		setCurrentLearner(l?.id ?? null);
+		setCurrentLearner(l);
 		if (!l) return;
 		map = await skillTree(store, l.id, Date.now());
 	}
 
 	async function create() {
-		const learner = { id: crypto.randomUUID(), name: name.trim(), avatar, createdAt: Date.now(), passMark: DEFAULT_PASS_MARK };
+		const learner = learnerOf({ id: crypto.randomUUID(), name: name.trim(), avatar, createdAt: Date.now() });
 		await store.addLearner(learner);
 		learners = [...learners, learner];
 		name = '';
@@ -67,30 +41,7 @@
 		await choose(learner);
 	}
 
-	async function exportBackup() {
-		const blob = new Blob([toBackup(await store.exportAll(), Date.now())], { type: 'application/json' });
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(blob);
-		a.download = `matika-copia-${new Date().toISOString().slice(0, 10)}.json`;
-		a.click();
-		URL.revokeObjectURL(a.href);
-	}
-
-	async function importBackup(e: Event) {
-		const input = e.currentTarget as HTMLInputElement;
-		const file = input.files?.[0];
-		input.value = '';
-		importUnlocked = false;
-		if (!file) return;
-		const result = parseBackup(await file.text());
-		if (!result.ok) return void (message = BACKUP_ERRORS[result.error]);
-		if (!confirm('Esto sustituye todo el progreso guardado en este dispositivo. ¿Seguir?')) return;
-		await store.importAll(result.data);
-		setCurrentLearner(null);
-		message = 'Copia recuperada.';
-		await load();
-	}
-
+	setParentZoneOpen(false);
 	load();
 </script>
 
@@ -149,24 +100,7 @@
 	{/if}
 
 	{#if loaded}
-		<footer>
-			{#if message}<p>{message}</p>{/if}
-			{#if learners.length > 0}
-				<button class="small" onclick={exportBackup}>Guardar copia</button>
-			{/if}
-			{#if importUnlocked}
-				<label class="small">Elegir archivo de copia<input type="file" accept="application/json,.json" onchange={importBackup} hidden /></label>
-			{:else if gate}
-				<form class="gate" onsubmit={(e) => (e.preventDefault(), submitGate())}>
-					<span>Para mayores: ¿cuánto es {gate.question}?</span>
-					<input bind:value={gateAnswer} inputmode="numeric" aria-label="respuesta" />
-					<button class="small">Aceptar</button>
-					<button type="button" class="small" onclick={() => (gate = null)}>Cancelar</button>
-				</form>
-			{:else}
-				<button class="small" onclick={openGate}>Recuperar copia</button>
-			{/if}
-		</footer>
+		<footer><a class="small" href="{base}/mayores">Zona de mayores</a></footer>
 	{/if}
 </main>
 
@@ -261,22 +195,6 @@
 		justify-content: center;
 		gap: 1rem;
 		opacity: 0.7;
-	}
-	footer p {
-		width: 100%;
-		margin: 0;
-	}
-	.gate {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-	.gate input {
-		font: inherit;
-		width: 5rem;
-		padding: 0.2rem 0.4rem;
-		border: 2px solid var(--ink);
-		border-radius: 8px;
 	}
 	.small {
 		font: inherit;
