@@ -5,7 +5,7 @@
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import NumberLine from '$lib/widgets/NumberLine.svelte';
 	import NumberTiles from '$lib/widgets/NumberTiles.svelte';
-	import PlaceBlocks from '$lib/activities/place-value/PlaceBlocks.svelte';
+	import PlaceBlocks from '$lib/widgets/PlaceBlocks.svelte';
 	import OrderTaps from './OrderTaps.svelte';
 
 	let {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Equation from '../addition/Equation.svelte';
+	import Equation from '$lib/widgets/Equation.svelte';
 	import NumberTrack from '$lib/widgets/NumberTrack.svelte';
 	import TenFrame from '$lib/widgets/TenFrame.svelte';
 	import TenFrames from '$lib/widgets/TenFrames.svelte';

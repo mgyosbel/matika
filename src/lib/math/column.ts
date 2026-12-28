@@ -23,6 +23,7 @@ export type ColumnProblem =
 export const COLUMN_MISTAKES = [
 	'column:misaligned',
 	'column:mixed-places',
+	/** Reserved: unreachable in S4 (no borrowing) and kept for old Attempts. Never rename without a Backup migration. */
 	'column:smaller-from-larger',
 	'column:off-by-ten',
 	'column:wrong-op',

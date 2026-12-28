@@ -1,6 +1,6 @@
 import { answerOf, COLUMN_MISTAKES, diagnoseColumn, tensOf, unitsOf, type ColumnMistake, type ColumnOp, type ColumnProblem } from '$lib/math/column';
-import { placeCount } from '$lib/math/place-value';
-import { placesText } from '../place-value/activity';
+import { opSign as sign } from '$lib/math/format';
+import { placeCount, placesText } from '$lib/math/place-value';
 import type { Activity, Step } from '$lib/engine/types';
 
 /**
@@ -10,9 +10,6 @@ import type { Activity, Step } from '$lib/engine/types';
 export type ColumnDemo = { type: 'blocks'; op: ColumnOp; a: number; b: number } | { type: 'column'; op: ColumnOp; a: number; b: number };
 
 export type ColumnStep = Step<ColumnProblem, ColumnDemo>;
-
-/** The sign as written: a real minus sign. */
-export const sign = (op: ColumnOp) => (op === '+' ? '+' : '−');
 
 const join = (op: ColumnOp) => (op === '+' ? 'Suma' : 'Resta');
 

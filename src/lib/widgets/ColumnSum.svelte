@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { opSign } from '$lib/math/format';
 	import Keypad from './Keypad.svelte';
 
 	/**
@@ -71,7 +72,7 @@
 		<span></span>
 		{#each top as d, i (i)}<span class={['cell', 'digit', PLACE[i]]}>{d.trim()}</span>{/each}
 
-		<span class="cell digit sign under">{op === '+' ? '+' : '−'}</span>
+		<span class="cell digit sign under">{opSign(op)}</span>
 		{#each bottom as d, i (i)}<span class={['cell', 'digit', 'under', PLACE[i]]}>{d.trim()}</span>{/each}
 
 		<span></span>

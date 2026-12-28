@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { speak } from '$lib/theme/narration';
-	import { placeCount } from '$lib/math/place-value';
-	import { placesText } from '../place-value/activity';
-	import PlaceBlocks from '../place-value/PlaceBlocks.svelte';
-	import type { ColumnOp } from '$lib/math/column';
+	import { placeCount, placesText } from '$lib/math/place-value';
+	import PlaceBlocks from '$lib/widgets/PlaceBlocks.svelte';
+	import { tensOf, unitsOf, type ColumnOp } from '$lib/math/column';
 
 	/**
 	 * a and b as tens rods and unit cubes. With `steps`, two buttons join b's units, then its tens, into a
@@ -19,14 +18,14 @@
 	}: { op: ColumnOp; a: number; b: number; steps?: boolean; labels?: boolean; ondone?: () => void } = $props();
 
 	// svelte-ignore state_referenced_locally
-	const [at, au, bt, bu] = [Math.floor(a / 10), a % 10, Math.floor(b / 10), b % 10];
+	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	/** Units first, then tens; a place b doesn't have is skipped. */
 	const stages = [bu > 0 && 'unidades', bt > 0 && 'decenas'].filter((x): x is string => !!x);
 	let phase = $state(0);
 	const moved = (place: string) => stages.indexOf(place) > -1 && stages.indexOf(place) < phase;
 
-	const sign = (k: number) => (op === '+' ? k : -k);
-	const top = $derived({ tens: at + (moved('decenas') ? sign(bt) : 0), units: au + (moved('unidades') ? sign(bu) : 0) });
+	const moveBy = (k: number) => (op === '+' ? k : -k);
+	const top = $derived({ tens: at + (moved('decenas') ? moveBy(bt) : 0), units: au + (moved('unidades') ? moveBy(bu) : 0) });
 	const rest = $derived({ tens: moved('decenas') ? 0 : bt, units: moved('unidades') ? 0 : bu });
 	const verb = $derived(op === '+' ? 'Juntar' : 'Quitar');
 	const taken = $derived(

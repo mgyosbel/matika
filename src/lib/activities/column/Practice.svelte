@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
+	import { opSign } from '$lib/math/format';
 	import { answerOf, storyText, tensOf, unitsOf, type ColumnProblem } from '$lib/math/column';
 	import ColumnSum from '$lib/widgets/ColumnSum.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
-	import Equation from '../addition/Equation.svelte';
-	import { sign } from './activity';
+	import Equation from '$lib/widgets/Equation.svelte';
 	import JoinBlocks from './JoinBlocks.svelte';
 
 	let {
@@ -21,7 +21,7 @@
 		locked?: boolean;
 	} = $props();
 
-	const s = $derived(sign(p.op));
+	const s = $derived(opSign(p.op));
 	const hole = $derived(reveal ? String(answerOf(p)) : '?');
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
 	const guided = $derived(support === 'guided');
