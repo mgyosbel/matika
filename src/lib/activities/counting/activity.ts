@@ -95,7 +95,7 @@ export const counting: Activity<CountProblem, CountDemo, null> = {
 	worked: workedCount,
 	demoNeedsDone: (w) => w.type === 'count',
 	refuerzo(p) {
-		if (p.type === 'parity') return { kind: 'explore', text: `Vamos a hacer parejas con ${p.n} canicas. ¿Sobra alguna?`, widget: { type: 'pairs', n: p.n } };
+		if (p.type === 'parity') return { kind: 'explore', text: `Vamos a hacer parejas con ${p.n} ${p.n === 1 ? 'canica' : 'canicas'}. ¿Sobra alguna?`, widget: { type: 'pairs', n: p.n } };
 		if (p.type === 'skip')
 			return { kind: 'explore', text: `Mira la tabla del 100. Saltamos de ${p.step} en ${p.step}.`, widget: { type: 'chart', step: p.step } };
 		const n = answerOf(p);

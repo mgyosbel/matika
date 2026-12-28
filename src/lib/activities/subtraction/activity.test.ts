@@ -170,3 +170,11 @@ describe('Chained regrouping (S7b)', () => {
 		);
 	});
 });
+
+describe('number agreement with 1', () => {
+	it('says «1 unidad» and «queda 1 decena» in the two-digit worked example', () => {
+		expect(workedExplanation({ minuend: 21, subtrahend: 5 })).toBe(
+			'Mira: 21 son 2 decenas y 1 unidad. Como 1 es menos que 5, rompemos una decena: queda 1 decena y 11 unidades. 11 − 5 = 6, y 1 − 0 = 1. ¡Son 16!'
+		);
+	});
+});

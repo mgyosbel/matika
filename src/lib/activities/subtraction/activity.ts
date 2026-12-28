@@ -104,8 +104,8 @@ export function workedExplanation(problem: SubtractionProblem): string {
 	const { minuend: m, subtrahend: s } = problem;
 	const [mt, mu, st, su] = [Math.floor(m / 10), m % 10, Math.floor(s / 10), s % 10];
 	return (
-		`Mira: ${m} son ${mt} decenas y ${mu} unidades. Como ${mu} es menos que ${su}, rompemos una decena: ` +
-		`quedan ${mt - 1} decenas y ${mu + 10} unidades. ` +
+		`Mira: ${m} son ${placeCount(mt, 1)} y ${placeCount(mu, 0)}. Como ${mu} es menos que ${su}, rompemos una decena: ` +
+		`${mt - 1 === 1 ? 'queda' : 'quedan'} ${placeCount(mt - 1, 1)} y ${mu + 10} unidades. ` +
 		`${mu + 10} − ${su} = ${mu + 10 - su}, y ${mt - 1} − ${st} = ${mt - 1 - st}. ¡Son ${m - s}!`
 	);
 }

@@ -65,3 +65,9 @@ describe('counting Activity', () => {
 		});
 	});
 });
+
+describe('number agreement with 1', () => {
+	it('says «1 canica» in the parity Refuerzo', () => {
+		expect(counting.refuerzo!({ type: 'parity', n: 1 })).toMatchObject({ text: 'Vamos a hacer parejas con 1 canica. ¿Sobra alguna?' });
+	});
+});
