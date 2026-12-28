@@ -43,6 +43,13 @@ describe('unitStatuses', () => {
 		expect(unitStatuses(b, { n3: m('completed'), n4: m('completed') }).n6).toBe('available');
 	});
 
+	it('a manual unlock by the Parent opens a locked Unit', () => {
+		expect(unitStatuses(built, { s6: m('completed') }, new Set(['s7a'])).s7a).toBe('available');
+		expect(unitStatuses(built, { s6: m('completed'), s7a: m('in-progress') }, new Set(['s7a'])).s7a).toBe('in-progress');
+		// Unbuilt Units stay coming soon.
+		expect(unitStatuses(built, {}, new Set(['s7b'])).s7b).toBe('coming-soon');
+	});
+
 	it('reports progress statuses of unlocked Units', () => {
 		const s = unitStatuses(built, { s6: m('mastered'), s7a: m('in-progress') });
 		expect(s.s6).toBe('mastered');

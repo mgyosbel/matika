@@ -1,10 +1,15 @@
 import type { ProgressData } from './backup';
-import { passMarkOf, type CheckIn, type Sticker } from './mastery';
+import { learnerOf } from './learner';
+import type { CheckIn, Sticker } from './mastery';
+import type { StoredPin } from './pin';
 import type { Learner } from './progress';
 import { bookmarkKey, stickerKey, stickersFrom, type ProgressStore } from './store';
 
 const STORES = ['learners', 'attempts', 'completions', 'bookmarks', 'checkIns', 'stickers'] as const;
-type StoreName = (typeof STORES)[number];
+/** Device settings outside progress, such as the Parent PIN; never exported. */
+const SETTINGS = 'settings';
+type StoreName = (typeof STORES)[number] | typeof SETTINGS;
+const BY_LEARNER = ['attempts', 'completions', 'checkIns', 'stickers'] as const;
 
 function req<T>(r: IDBRequest<T>): Promise<T> {
 	return new Promise((resolve, reject) => {
@@ -21,7 +26,7 @@ function done(tx: IDBTransaction): Promise<void> {
 }
 
 function open(name: string, factory: IDBFactory): Promise<IDBDatabase> {
-	const r = factory.open(name, 3);
+	const r = factory.open(name, 4);
 	r.onupgradeneeded = (e) => {
 		const db = r.result;
 		if (e.oldVersion < 1) {
@@ -40,12 +45,12 @@ function open(name: string, factory: IDBFactory): Promise<IDBDatabase> {
 				for (const s of stickersFrom(old.result as CheckIn[])) stickers.put(s, stickerKey(s));
 			};
 		}
+		// v4: Learner settings get their defaults on read; the PIN lives in its own store.
+		if (e.oldVersion < 4) db.createObjectStore(SETTINGS);
 	};
 	return req(r);
 }
 
-// Learners saved before Pass marks existed (database version 1) get the default on read; bad values are clamped.
-const withPassMark = (l: Learner): Learner => ({ ...l, passMark: passMarkOf(l.passMark) });
 
 /** ProgressStore over IndexedDB (ADR 0002: local-only storage). */
 export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): ProgressStore {
@@ -59,8 +64,20 @@ export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): Prog
 	const all = <T>(store: StoreName) => run([store], 'readonly', (tx) => req(tx.objectStore(store).getAll()) as Promise<T[]>);
 
 	return {
-		learners: async () => (await all<Learner>('learners')).map(withPassMark),
-		addLearner: (l) => run(['learners'], 'readwrite', (tx) => void tx.objectStore('learners').put(withPassMark(l))),
+		learners: async () => (await all<Learner>('learners')).map(learnerOf),
+		addLearner: (l) => run(['learners'], 'readwrite', (tx) => void tx.objectStore('learners').put(learnerOf(l))),
+		updateLearner: (l) => run(['learners'], 'readwrite', (tx) => void tx.objectStore('learners').put(learnerOf(l))),
+		deleteLearner: (id) =>
+			run([...STORES], 'readwrite', async (tx) => {
+				tx.objectStore('learners').delete(id);
+				for (const s of BY_LEARNER) {
+					const index = tx.objectStore(s).index('learnerId');
+					for (const key of await req(index.getAllKeys(id))) tx.objectStore(s).delete(key);
+				}
+				const bookmarks = tx.objectStore('bookmarks');
+				for (const key of await req(bookmarks.getAllKeys()))
+					if (String(key).startsWith(`${id}/`)) bookmarks.delete(key);
+			}),
 		recordAttempt: (a) => run(['attempts'], 'readwrite', (tx) => void tx.objectStore('attempts').add(a)),
 		completions: (id) =>
 			run(['completions'], 'readonly', (tx) => req(tx.objectStore('completions').index('learnerId').getAll(id))),
@@ -83,7 +100,7 @@ export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): Prog
 		stickers: (id) => run(['stickers'], 'readonly', (tx) => req(tx.objectStore('stickers').index('learnerId').getAll(id))),
 		exportAll: async () => {
 			const [learners, attempts, completions, bookmarks, checkIns, stickers] = await Promise.all(STORES.map((s) => all(s)));
-			return { learners: (learners as Learner[]).map(withPassMark), attempts, completions, bookmarks, checkIns, stickers } as ProgressData;
+			return { learners: (learners as Learner[]).map(learnerOf), attempts, completions, bookmarks, checkIns, stickers } as ProgressData;
 		},
 		importAll: (data) =>
 			run([...STORES], 'readwrite', (tx) => {
@@ -94,6 +111,9 @@ export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): Prog
 				for (const b of data.bookmarks) tx.objectStore('bookmarks').put(b, bookmarkKey(b));
 				for (const c of data.checkIns) tx.objectStore('checkIns').add(c);
 				for (const s of data.stickers) tx.objectStore('stickers').put(s, stickerKey(s));
-			})
+			}),
+		pin: () => run([SETTINGS], 'readonly', (tx) => req(tx.objectStore(SETTINGS).get('pin')) as Promise<StoredPin | undefined>),
+		savePin: (p) =>
+			run([SETTINGS], 'readwrite', (tx) => void (p ? tx.objectStore(SETTINGS).put(p, 'pin') : tx.objectStore(SETTINGS).delete('pin')))
 	};
 }

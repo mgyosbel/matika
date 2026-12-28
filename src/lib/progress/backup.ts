@@ -3,7 +3,7 @@ import { DEFAULT_PASS_MARK, isValidPassMark, type CheckIn, type Sticker } from '
 import { stickerKey, stickersFrom } from './store';
 import type { Attempt, Bookmark, Learner, LessonCompletion } from './progress';
 
-export const BACKUP_VERSION = 3;
+export const BACKUP_VERSION = 4;
 
 /** Everything stored on the device; the payload of a Backup file. */
 export type ProgressData = {
@@ -21,13 +21,13 @@ export function toBackup(data: ProgressData, now: number): string {
 	return JSON.stringify({ app: 'matika', version: BACKUP_VERSION, exportedAt: now, ...data }, null, 1);
 }
 
-type Kind = 'string' | 'number' | 'boolean' | 'mistake';
+type Kind = 'string' | 'number' | 'boolean' | 'strings' | 'mistake';
 /** One Kind per field; mapped from the record type so a new field can't be forgotten here. */
 type ShapeOf<T> = { [K in keyof T]-?: Kind };
 type Shape = Record<string, Kind>;
 
 const SHAPES: { [K in keyof ProgressData]: ShapeOf<ProgressData[K][number]> } = {
-	learners: { id: 'string', name: 'string', avatar: 'string', createdAt: 'number', passMark: 'number' },
+	learners: { id: 'string', name: 'string', avatar: 'string', createdAt: 'number', passMark: 'number', narration: 'boolean', sounds: 'boolean', unlocked: 'strings' },
 	attempts: {
 		learnerId: 'string',
 		unitId: 'string',
@@ -56,11 +56,23 @@ const MIGRATIONS: Record<number, (r: Record<string, unknown>) => Record<string, 
 		checkIns: []
 	}),
 	// v2 → v3: Stickers are saved; earlier passes earn theirs.
-	2: (r) => ({ ...r, version: 3, stickers: Array.isArray(r.checkIns) ? stickersFrom(r.checkIns.filter((c) => pick(c, SHAPES.checkIns)) as CheckIn[]) : r.stickers })
+	2: (r) => ({ ...r, version: 3, stickers: Array.isArray(r.checkIns) ? stickersFrom(r.checkIns.filter((c) => pick(c, SHAPES.checkIns)) as CheckIn[]) : r.stickers }),
+	// v3 → v4: Learners get narration and sounds on, and no Units unlocked by hand.
+	3: (r) => ({
+		...r,
+		version: 4,
+		learners: Array.isArray(r.learners)
+			? r.learners.map((l) => (typeof l === 'object' && l !== null ? { narration: true, sounds: true, unlocked: [], ...l } : l))
+			: r.learners
+	})
 };
 
 const isKind = (v: unknown, kind: Kind) =>
-	kind === 'mistake' ? v === null || isDiagnosedMistake(v) : typeof v === kind;
+	kind === 'strings'
+		? Array.isArray(v) && v.every((x) => typeof x === 'string')
+		: kind === 'mistake'
+			? v === null || isDiagnosedMistake(v)
+			: typeof v === kind;
 
 function pick(value: unknown, shape: Shape): Record<string, unknown> | null {
 	if (typeof value !== 'object' || value === null) return null;

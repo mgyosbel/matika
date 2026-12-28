@@ -1,7 +1,11 @@
 let ctx: AudioContext | undefined;
+let enabled = true;
+
+/** The current Learner's sounds setting, from the Zona de mayores. */
+export const setSounds = (on: boolean) => void (enabled = on);
 
 export function chime() {
-	if (typeof AudioContext === 'undefined') return;
+	if (!enabled || typeof AudioContext === 'undefined') return;
 	ctx ??= new AudioContext();
 	const now = ctx.currentTime;
 	[660, 880].forEach((f, i) => {
