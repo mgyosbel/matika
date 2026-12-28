@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { answerOf, COLUMN_MISTAKES, generateBlocks, generateColumn, generateSplit, generateStory, generateTens, type ColumnProblem } from '$lib/math/column';
+import {
+	answerOf,
+	carries,
+	COLUMN_MISTAKES,
+	generateBlocks,
+	generateCarryBlocks,
+	generateCarryColumn,
+	generateCarrySplit,
+	generateCarryStory,
+	generateColumn,
+	generateSplit,
+	generateStory,
+	generateTens,
+	type ColumnProblem
+} from '$lib/math/column';
 import { column } from './activity';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
@@ -13,6 +27,22 @@ const problems: ColumnProblem[] = Array.from({ length: 60 }, (_, s) =>
 		generateStory(s, op)
 	])
 ).flat();
+const carried: ColumnProblem[] = Array.from({ length: 60 }, (_, s) => [
+	generateCarryBlocks(s),
+	generateCarryColumn(s, 1),
+	generateCarryColumn(s, 2),
+	generateCarryColumn(s, 2, false),
+	generateCarrySplit(s),
+	generateCarryStory(s)
+]).flat();
+problems.push(...carried);
+
+/** Evaluates «3 + 2 + 1» or «8 − 3». */
+const evaluate = (e: string) =>
+	e
+		.split(' ')
+		.reduce((acc, t, i, xs) => (i === 0 ? Number(t) : t === '+' || t === '−' ? acc : xs[i - 1] === '+' ? acc + Number(t) : acc - Number(t)), 0);
+const EXPR = /\d+(?: [+−] \d+)+/;
 
 describe('column Activity', () => {
 	it('grades and keys', () => {
@@ -37,6 +67,39 @@ describe('column Activity', () => {
 					expect(h).not.toMatch(/\b(mira|toca|dibujo|bloques|barras|cubos|marco)\b/i);
 					expect(h).not.toContain(`= ${answerOf(p)}`);
 				}
+	});
+
+	it('gives hint arithmetic that adds up to the right answer, across seeds', () => {
+		for (const p of problems) {
+			const h = column.hint(p, 'column:unknown', 'independent');
+			const units = h.match(new RegExp(`unidades: (${EXPR.source})`));
+			const tens = h.match(new RegExp(`decenas: (${EXPR.source})`));
+			if (units && tens) expect(10 * evaluate(tens[1]) + evaluate(units[1]) - (carries(p.op, p.a, p.b) ? 10 : 0), h).toBe(answerOf(p));
+			const split = h.match(new RegExp(`unidades: (${EXPR.source}) y (${EXPR.source})`));
+			if (split) expect(evaluate(split[1]) + evaluate(split[2]), h).toBe(answerOf(p));
+			if (carries(p.op, p.a, p.b)) {
+				expect(units || split, h).toBeTruthy();
+				for (const m of ['column:forgot-carry', 'column:off-by-ten'] as const) {
+					const t = column.hint(p, m, 'independent').match(new RegExp(`decenas: (${EXPR.source})`));
+					expect(t && evaluate(t[1]), m).toBe(Math.floor(answerOf(p) / 10));
+				}
+			}
+		}
+	});
+
+	it('writes only true sums in worked examples', () => {
+		for (const p of problems)
+			for (const m of column.worked(p).matchAll(new RegExp(`(${EXPR.source}) = (\\d+)`, 'g'))) expect(evaluate(m[1]), m[0]).toBe(Number(m[2]));
+	});
+
+	it('explains the carry: the small 1 goes to the tens', () => {
+		const p: ColumnProblem = { type: 'column', op: '+', a: 25, b: 38 };
+		expect(column.worked(p)).toBe(
+			'25 + 38. En las unidades, 5 + 8 = 13: son 1 decena y 3 unidades. Escribimos el 3 y nos llevamos 1 a las decenas. En las decenas, 2 + 3 + 1 = 6. ¡Son 63!'
+		);
+		expect(column.hint(p, 'column:forgot-carry', 'guided')).toContain('2 + 3 + 1');
+		expect(column.hint(p, 'column:units-two-digits', 'guided')).toContain('solo cabe una cifra');
+		expect(column.hint({ type: 'column', op: '+', a: 47, b: 8 }, 'column:carry-wrong-column', 'guided')).toContain('4 + 1');
 	});
 
 	it('works every problem out to its answer', () => {
