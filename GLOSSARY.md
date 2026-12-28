@@ -118,6 +118,9 @@ _Avoid_: Histogram, column graph
 The hour hand is short and thick, the minute hand long and thin, so they differ by more than colour. As on a real clock, the hour hand moves on with the minutes: at y media it sits between two numbers. Times are said the Spanish way, 12-hour: «la una», «las dos»; «en punto», «y cuarto», «y media», and «menos cuarto» with the next hour (3:45 is «las cuatro menos cuarto»). In code, an answer is the `Hands`, in degrees from the 12.
 _Avoid_: Needle, arrow, big/little hand
 
+**Money** (UI: monedas, billetes, céntimos, euros):
+Euro coins (1, 2, 5, 10, 20 and 50 céntimos; 1 and 2 euros) and notes (5, 10, 20 and 50 euros), drawn by hand with their value printed on them. Coins differ by size, rim and printed value, never by colour alone. Amounts are written the Spain way (ADR 0001): «2,50 €», «1 €», and «50 céntimos» or «1 céntimo» under a euro. In code, every amount and every money answer is a whole number of céntimos. A *Monedero* is a purse of coins to compare. To make an amount, any combination of coins with the right total is correct.
+
 **Number line** (UI: recta numérica):
 A line with evenly spaced ticks, numbers growing to the right; each tick is a rayita.
 _Avoid_: Ruler, scale
