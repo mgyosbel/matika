@@ -96,7 +96,13 @@ export const DATA_MISTAKES = [
 	'data:one-row',
 	'data:missed-row',
 	'data:difference-not-total',
-	'data:unknown'
+	'data:unknown',
+	// Pictograms and bar charts (E2).
+	'data:counted-icons',
+	'data:half-as-whole',
+	'data:missed-half',
+	'data:one-icon-each',
+	'data:wrong-gridline'
 ] as const;
 export type DataMistake = (typeof DATA_MISTAKES)[number];
 
@@ -178,7 +184,7 @@ export function diagnoseData(p: DataProblem, answer: number): DataMistake {
 	}
 }
 
-function shuffle<T>(r: () => number, xs: T[]): T[] {
+export function shuffle<T>(r: () => number, xs: T[]): T[] {
 	const out = [...xs];
 	for (let i = out.length - 1; i > 0; i--) {
 		const j = Math.floor(r() * (i + 1));
@@ -195,7 +201,7 @@ function distinctCounts(r: () => number, size: number, lo: number, hi: number): 
 	).slice(0, size);
 }
 
-function table(r: () => number, survey: SurveyId, size: number, lo: number, hi: number): DataTable {
+export function makeTable(r: () => number, survey: SurveyId, size: number, lo: number, hi: number): DataTable {
 	const cats = shuffle(r, SURVEYS[survey].categories.map((_, i) => i)).slice(0, size).sort((a, b) => a - b);
 	const cs = distinctCounts(r, size, lo, hi);
 	return { survey, rows: cats.map((category, i) => ({ category, count: cs[i] })) };
@@ -204,7 +210,7 @@ function table(r: () => number, survey: SurveyId, size: number, lo: number, hi: 
 /** A mixed picture of `size` categories, 2–5 of each. */
 export function generateSortCount(seed: number, survey: SurveyId, size: number): Extract<DataProblem, { type: 'sort-count' }> {
 	const r = rng(seed);
-	const t = table(r, survey, size, 2, 5);
+	const t = makeTable(r, survey, size, 2, 5);
 	const items = shuffle(
 		r,
 		t.rows.flatMap((row) => Array(row.count).fill(row.category) as number[])
@@ -218,23 +224,23 @@ export function generateTallyRead(seed: number, max: number, min = 3): Extract<D
 
 export function generateHowMany(seed: number, survey: SurveyId, size: number): Extract<DataProblem, { type: 'how-many' }> {
 	const r = rng(seed);
-	const t = table(r, survey, size, 1, 15);
+	const t = makeTable(r, survey, size, 1, 15);
 	return { type: 'how-many', table: t, row: between(r, 0, size - 1) };
 }
 
 export function generateCompare(seed: number, survey: SurveyId, type: 'most' | 'least', size = 3): Extract<DataProblem, { type: 'most' | 'least' }> {
-	return { type, table: table(rng(seed), survey, size, 1, 12) };
+	return { type, table: makeTable(rng(seed), survey, size, 1, 12) };
 }
 
 /** Two of three rows, the first larger, at most 10 apart. */
 export function generateDifference(seed: number, survey: SurveyId): Extract<DataProblem, { type: 'difference' }> {
 	const r = rng(seed);
-	const t = table(r, survey, 3, 1, 11);
+	const t = makeTable(r, survey, 3, 1, 11);
 	const [b, a] = shuffle(r, [0, 1, 2]).slice(0, 2).sort((x, y) => t.rows[x].count - t.rows[y].count);
 	return { type: 'difference', table: t, a, b };
 }
 
 /** At most 10 in each row, 30 in all. */
 export function generateTotal(seed: number, survey: SurveyId, size: number): Extract<DataProblem, { type: 'total' }> {
-	return { type: 'total', table: table(rng(seed), survey, size, 1, Math.min(10, Math.floor(30 / size) + 1)) };
+	return { type: 'total', table: makeTable(rng(seed), survey, size, 1, Math.min(10, Math.floor(30 / size) + 1)) };
 }

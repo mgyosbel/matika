@@ -12,11 +12,17 @@ import {
 	type DataTable,
 	type SurveyId
 } from '$lib/math/data';
+import { diagnoseChart, isChartProblem, isCorrectChart, type ChartProblem } from '$lib/math/charts';
+import { chartQuestion, hintChart, refuerzoChart, workedChart, type ChartDemo } from './charts';
 
 /** Demo Widgets: objects sorted one at a time into a tally table, or tally marks drawn one at a time. */
-export type DataDemo = { type: 'build'; survey: SurveyId; items: number[] } | { type: 'tally'; total: number };
+export type DataDemo = { type: 'build'; survey: SurveyId; items: number[] } | { type: 'tally'; total: number } | ChartDemo;
+
+/** Any problem of the data Activity: E1's tally problems, or E2's pictograms and bar charts. */
+export type DataOrChartProblem = DataProblem | ChartProblem;
 
 export type DataStep = Step<DataProblem, DataDemo>;
+export type ChartStep = Step<DataOrChartProblem, DataDemo>;
 
 const cat = (survey: SurveyId, i: number): Category => SURVEYS[survey].categories[i];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -28,7 +34,8 @@ const how = (feminine: boolean) => (feminine ? 'Cuántas' : 'Cuántos');
 const article = (c: Category) => (c.feminine ? 'las' : 'los');
 
 /** The question the Learner answers, shown and read aloud. */
-export function question(p: DataProblem): string {
+export function question(p: DataOrChartProblem): string {
+	if (isChartProblem(p)) return p.type === 'chart' ? question(p.question) : chartQuestion(p);
 	switch (p.type) {
 		case 'tally-read':
 			return '¿Cuántos palotes hay?';
@@ -167,18 +174,22 @@ export function workedData(p: DataProblem): string {
 /** The objects behind a table, row by row, for a demo that sorts them again. */
 const itemsOf = (t: DataTable) => t.rows.flatMap((r) => Array(r.count).fill(r.category) as number[]);
 
-/** Collecting data (E1): sorting and counting, tally marks and questions about a tally table. Answers are counts or row indexes. No written work. */
-export const data: Activity<DataProblem, DataDemo, null> = {
+/**
+ * Collecting data (E1): sorting and counting, tally marks and questions about a tally table; and (E2) the same
+ * questions about pictograms and bar charts, and building them. Answers are counts or row indexes. No written work.
+ */
+export const data: Activity<DataOrChartProblem, DataDemo, null> = {
 	id: 'data',
 	mistakes: DATA_MISTAKES,
 	initialWork: () => null,
 	key: (p) => JSON.stringify(p),
-	isCorrect: isCorrectData,
-	diagnose: (p, { answer }) => diagnoseData(p, answer),
-	hint: (p, mistake) => hintFor(p, mistake as DataMistake),
-	worked: workedData,
+	isCorrect: (p, answer) => (isChartProblem(p) ? isCorrectChart(p, answer) : isCorrectData(p, answer)),
+	diagnose: (p, { answer }) => (isChartProblem(p) ? diagnoseChart(p, answer) : diagnoseData(p, answer)),
+	hint: (p, mistake) => (isChartProblem(p) ? hintChart(p, mistake as DataMistake) : hintFor(p, mistake as DataMistake)),
+	worked: (p) => (isChartProblem(p) ? workedChart(p) : workedData(p)),
 	demoNeedsDone: () => true,
 	refuerzo(p) {
+		if (isChartProblem(p)) return refuerzoChart(p);
 		if (p.type === 'tally-read')
 			return { kind: 'explore', text: 'Toca «Otro palote». Cada quinto palote cruza a los otros cuatro: así se ven los grupos de 5.', widget: { type: 'tally', total: p.count } };
 		const survey = p.type === 'sort-count' ? p.survey : p.table.survey;

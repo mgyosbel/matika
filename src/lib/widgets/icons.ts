@@ -1,8 +1,8 @@
 /**
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
- * sit next to their name. Data Widgets (tally tables, E1) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) and the everyday solids of Cuerpos geométricos (G3) use them; pictograms can reuse them.
+ * sit next to their name. Data Widgets (tally tables, E1; pictograms and bar charts, E2) and the
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) and the everyday solids of Cuerpos geométricos (G3) use them.
  */
 
 export const ICON_IDS = [
