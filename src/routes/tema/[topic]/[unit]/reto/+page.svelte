@@ -1,17 +1,15 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
 	import { VIEWS } from '$lib/activities/views';
 	import { BUILT } from '$lib/content/built';
 	import { unitPath } from '$lib/curriculum/map';
 	import { DEFAULT_PASS_MARK, passes } from '$lib/progress/mastery';
-	import { currentLearnerId, progressStore } from '$lib/progress/device';
+	import { progressStore, requireLearner } from '$lib/progress/device';
 	import BackButton from '$lib/theme/BackButton.svelte';
 	import { speak } from '$lib/theme/narration';
 
 	let { data } = $props();
 
-	const learnerId = currentLearnerId();
 	const store = progressStore();
 	// svelte-ignore state_referenced_locally
 	const { unitId } = data;
@@ -26,20 +24,18 @@
 	let result = $state<{ passed: boolean } | null>(null);
 
 	const ready = (async () => {
-		if (!learnerId) {
-			await goto(`${base}/`, { replaceState: true });
-			return null;
-		}
+		const learnerId = await requireLearner();
+		if (!learnerId) return null;
 		const learner = (await store.learners()).find((l) => l.id === learnerId);
-		return { passMark: learner?.passMark ?? DEFAULT_PASS_MARK };
+		return { learnerId, passMark: learner?.passMark ?? DEFAULT_PASS_MARK };
 	})();
 
 	$effect(() => {
 		if (!result) speak(activity.checkInText);
 	});
 
-	async function next(passMark: number) {
-		if (answer === null || !learnerId) return;
+	async function next({ learnerId, passMark }: { learnerId: string; passMark: number }) {
+		if (answer === null) return;
 		if (activity.isCorrect(problems[index], answer)) correct++;
 		answer = null;
 		if (index < problems.length - 1) return void index++;
@@ -71,7 +67,7 @@
 				{#key index}
 					<CheckIn problem={problems[index]} bind:answer />
 				{/key}
-				<button class="btn primary" disabled={answer === null} onclick={() => next(r.passMark)}>Siguiente</button>
+				<button class="btn primary" disabled={answer === null} onclick={() => next(r)}>Siguiente</button>
 			{/if}
 		{/if}
 	{/await}
