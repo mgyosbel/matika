@@ -51,7 +51,7 @@ export const ACTIVITIES = {
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyEntry = ActivityEntry<any, any, any>;
+type AnyEntry = ActivityEntry<any, any, any, any>;
 
 const ENTRIES: Record<string, AnyEntry> = ACTIVITIES;
 

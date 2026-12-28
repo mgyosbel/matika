@@ -312,7 +312,7 @@ _Avoid_: Threshold, score
 ## Records
 
 **Attempt**:
-One graded answer to a Practice Step, logged with its Learner, Unit, Lesson, Step, answer, correctness, Diagnosed mistake and time.
+One graded answer to a Practice Step, logged with its Learner, Unit, Lesson, Step, answer, correctness, Diagnosed mistake and time. The answer is whatever JSON value its Activity uses: a whole number for most, clock hands for La hora (ADR 0004).
 _Avoid_: Try, submission, event
 
 **Bookmark**:
