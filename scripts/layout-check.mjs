@@ -2,7 +2,7 @@
 // the four Layout sizes, opens every Lesson Step of every built Unit (via Bookmarks, for a test
 // Learner with every Unit unlocked) and walks every Reto problem. It fails if the question, its
 // answer controls or the Comprobar/Continuar/Siguiente button end below the fold, or if anything
-// overflows sideways.
+// overflows sideways, or if the stage can scroll or shows its down-arrow cue.
 // Usage: pnpm build && pnpm test:layout (both with the same BASE_PATH, default /matika)
 // UNITS=n1,s1 and SIZES=844x390 narrow the walk down.
 // STATS=1 prints each screen's stage scale and smallest tap target.
@@ -109,6 +109,12 @@ function measure({ kind, phone, tablet }) {
 	}
 	if (worst) problems.push(`"${label(worst.el)}" ends ${Math.round(worst.below)}px below the fold`);
 	if (worstStage) stage.push(`"${label(worstStage.el)}" ends ${Math.round(worstStage.below)}px past the stage`);
+	// Padding, a gap or a pseudo-element can make the stage scroll with no element past its edge.
+	for (const fit of document.querySelectorAll('.fit')) {
+		const scrolls = fit.scrollHeight - fit.clientHeight;
+		if (scrolls > 1) stage.push(`the stage scrolls by ${scrolls}px`);
+		if (fit.querySelector(':scope > .more')) stage.push('the stage shows its scroll cue');
+	}
 	const t = document.querySelector('.fit > .content')?.style.transform.match(/scale\((.*)\)/);
 	const scale = t ? Number(t[1]) : 1;
 	// The full Hundred chart's cells are the one exception to 44 px, on a phone only (AGENTS.md, Layout).
@@ -142,7 +148,7 @@ function measure({ kind, phone, tablet }) {
 }
 
 async function newLearner(page) {
-	await page.goto(`${origin}${BASE}/`);
+	await load(page, `${origin}${BASE}/`);
 	await page.getByLabel('nombre').fill('Prueba');
 	await page.getByRole('button', { name: '¡Listo!' }).click();
 	await page.getByLabel('cambiar de jugador').waitFor();
@@ -195,7 +201,27 @@ async function settle(page) {
 	await page.waitForTimeout(300);
 }
 
+/** A busy machine can be slow to load a page: give it longer, and one retry, before crashing. */
+async function load(page, url) {
+	try {
+		await page.goto(url, { timeout: 60000 });
+	} catch {
+		await page.goto(url, { timeout: 60000 });
+	}
+}
+
+/** Walks one size; a crash names the size and the screen it was on. */
 async function walkSize(browser, [w, h]) {
+	const at = { here: 'creating the test Learner' };
+	try {
+		return await walk(browser, [w, h], at);
+	} catch (e) {
+		e.message = `${w}x${h} ${at.here}: ${e.message}`;
+		throw e;
+	}
+}
+
+async function walk(browser, [w, h], at) {
 	const size = `${w}x${h}`;
 	const context = await browser.newContext({ viewport: { width: w, height: h } });
 	// A fixed clock, so every run draws the same Reto problems.
@@ -208,20 +234,21 @@ async function walkSize(browser, [w, h]) {
 			const lessonId = `${unit.id}-${slug}`;
 			let total = null;
 			for (let step = 0; total === null || step < total; step++) {
+				at.here = `${unit.id} ${slug} Step ${step + 1}`;
 				await bookmark(page, learnerId, unit.id, lessonId, step);
-				await page.goto(`${origin}${BASE}${unit.path}/${slug}`);
+				await load(page, `${origin}${BASE}${unit.path}/${slug}`);
 				await page.locator('.prompt').waitFor();
 				await settle(page);
 				const p = await progress(page);
 				if (step === 0) {
 					// The width is step / steps; find the count from Step 1.
 					await bookmark(page, learnerId, unit.id, lessonId, 1);
-					await page.goto(`${origin}${BASE}${unit.path}/${slug}`);
+					await load(page, `${origin}${BASE}${unit.path}/${slug}`);
 					await page.locator('.prompt').waitFor();
 					const p1 = await progress(page);
 					total = p1 > 0 ? Math.round(1 / p1) : 1;
 					await bookmark(page, learnerId, unit.id, lessonId, 0);
-					await page.goto(`${origin}${BASE}${unit.path}/${slug}`);
+					await load(page, `${origin}${BASE}${unit.path}/${slug}`);
 					await page.locator('.prompt').waitFor();
 					await settle(page);
 				} else if (Math.abs(p - step / total) > 0.001) {
@@ -234,11 +261,13 @@ async function walkSize(browser, [w, h]) {
 			}
 		}
 		if (unit.reto) {
-			await page.goto(`${origin}${BASE}${unit.path}/reto`);
+			at.here = `${unit.id} Reto 1`;
+			await load(page, `${origin}${BASE}${unit.path}/reto`);
 			const next = page.getByRole('button', { name: 'Siguiente' });
 			await next.waitFor();
 			const count = page.locator('main .question > .count');
 			for (let n = 1; await count.isVisible(); n++) {
+				at.here = `${unit.id} Reto ${n}`;
 				await settle(page);
 				const m = await page.evaluate(measure, { kind: 'reto', phone: isPhone(size), tablet: !isPhone(size) });
 				const name = `${unit.id}-reto-${n}`;
@@ -249,7 +278,7 @@ async function walkSize(browser, [w, h]) {
 					break;
 				}
 				const before = await count.textContent();
-				if (!(await next.click({ timeout: 2000 }).then(() => true, () => false))) {
+				if (!(await next.click({ timeout: 10000 }).then(() => true, () => false))) {
 					results.push({ size, unit: unit.id, where: `Reto ${n}`, problems: ['Siguiente covered'] });
 					break;
 				}

@@ -22,7 +22,7 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 ## Layout
 
 - Tablet landscape is the primary target; phones (390 px wide portrait and landscape) must work too, with no sideways overflow.
-- **One screen.** A Lesson Step and a Reto problem are exactly one screen tall. At all four sizes (390×844, 844×390, 1024×700, 1280×800), the question, its answer controls and Comprobar/Continuar/Siguiente are visible together without scrolling. `pnpm test:layout` checks this for every Step and Reto problem of every built Unit.
+- **One screen.** A Lesson Step and a Reto problem are exactly one screen tall. At all four sizes (390×844, 844×390, 1024×700, 1280×800), the question, its answer controls and Comprobar/Continuar/Siguiente are visible together without scrolling. `pnpm test:layout` checks this for every Step and Reto problem of every built Unit, and fails any screen whose stage can scroll at all or shows its down-arrow cue.
 - **The stage.** `src/lib/theme/Fit.svelte` holds the Widget on the Lesson and Reto pages. It fills the height between the question and the button and is a size container, so Widgets can use both `cqi` and `cqb`. If the content is still too big, it scales it down, but never below the point where a tap target is under 44 px, and never at all on tablets. Past that, it scrolls inside, with a down-arrow cue. Treat scaling and scrolling as a last resort: fix the layout first.
 - **Arrangement.** In landscape, the feedback and the button sit in a column beside the stage, and a Practice's picture and answer controls stay side by side (the picture gives up width). On short phones (`max-height: 500px`), the top bar and the question join that column too, and the Reto title is hidden.
 - **Widget sizing.**
