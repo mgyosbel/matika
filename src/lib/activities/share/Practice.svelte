@@ -3,7 +3,7 @@
 	import { AGRUPAMIENTO, REPARTO, SHARE_ITEMS, type ShareProblem } from '$lib/math/share';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
-	import { donePicture, entryText, guideCaption, questionOf, startPicture, verdictOf, type SharePicture } from './activity';
+	import { actOf, donePicture, entryText, guideCaption, isReparto, questionLine, startPicture, unText, verdictOf, type SharePicture } from './activity';
 	import Scene from './Scene.svelte';
 
 	let {
@@ -31,17 +31,20 @@
 		counts = [...(startPicture(p)?.counts ?? [])];
 	});
 
-	const act = $derived((p.type === 'share' || p.type === 'group') && p.ask === 'act' ? p : null);
+	const act = $derived(actOf(p));
+	const dealing = $derived(act !== null && isReparto(act));
 	const pile = $derived(act ? act.total - counts.reduce((a, b) => a + b, 0) : 0);
 	const picture = $derived.by((): SharePicture | null => {
 		if (!act) return null;
 		if (reveal) return donePicture(act);
-		return { mode: act.type, item: act.item, counts, pile };
+		return { mode: dealing ? 'share' : 'group', item: act.item, counts, pile };
 	});
-	const room = $derived(act ? (act.type === 'share' ? act.total / act.divisor : act.divisor) : 0);
+	const room = $derived(act ? (dealing ? Math.floor(act.total / act.divisor) : act.divisor) : 0);
+	/** Every child has the same and the pile can't go round again: what is left can't be shared fairly. */
+	const stuck = $derived(dealing && counts.every((n) => n === counts[0]) && pile < counts.length);
 
 	function give(child: number) {
-		if (locked || pile <= 0) return;
+		if (locked || pile <= 0 || stuck) return;
 		counts[child] += 1;
 	}
 	function bag() {
@@ -51,24 +54,24 @@
 	function restart() {
 		counts = [...(startPicture(p)?.counts ?? [])];
 	}
-	const container = $derived(p.type === 'bare' ? null : SHARE_ITEMS[p.item].container);
+	const container = $derived('item' in p ? SHARE_ITEMS[p.item].container : null);
 </script>
 
 <div class="practice">
 	<div class="picture">
 		{#if picture && act}
-			<Scene {picture} {room} ongive={act.type === 'share' && !reveal ? give : undefined} {locked} />
+			<Scene {picture} {room} ongive={dealing && !reveal ? give : undefined} locked={locked || stuck} />
 			{#if !reveal && !locked}
 				<div class="tools">
-					{#if act.type === 'group' && container}
-						<button class="btn" disabled={pile < act.divisor} onclick={bag}>Llena {container.fem ? 'una' : 'un'} {container.one}</button>
+					{#if !dealing && container}
+						<button class="btn" disabled={pile < act.divisor} onclick={bag}>Llena {unText(container)}</button>
 					{/if}
 					{#if pile < act.total}<button class="btn" onclick={restart}>Otra vez</button>{/if}
 				</div>
 			{/if}
 		{/if}
 		{#if caption}<p class="caption">{caption}</p>{/if}
-		<p class="question">{questionOf(p).replace(/ ([:×=]) /g, '\u00a0$1\u00a0')}</p>
+		<p class="question">{questionLine(p)}</p>
 		{#if reveal}<p class="verdict">{verdictOf(p)}</p>{/if}
 	</div>
 

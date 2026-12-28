@@ -3,7 +3,7 @@
 	import { sketchEllipse, sketchPath, sketchRect, type SketchPath } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 	import { ICONS, type IconId } from '$lib/widgets/icons';
-	import type { SharePicture } from './activity';
+	import { unText, type SharePicture } from './activity';
 
 	/**
 	 * A reparto (children, each with what they got) or an agrupamiento (bags, each holding the same number),
@@ -42,6 +42,8 @@
 	const pileRows = $derived(Math.ceil(picture.pile / PILE_COLS));
 
 	const given = (n: number) => `${CHILD.one}: ${nounText(n, it)}`;
+	const giveLabel = (h: number, n: number) => `${cap(CHILD.one)} ${h + 1}, tiene ${nounText(n, it)}. Darle ${unText(it)}.`;
+	const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 </script>
 
 <div class="scene">
@@ -76,7 +78,7 @@
 					</svg>
 				{/snippet}
 				{#if ongive}
-					<button class="btn holder" disabled={locked || picture.pile === 0} aria-label="Dar al {given(n)}" onclick={() => ongive(h)}>{@render child()}</button>
+					<button class="btn holder" disabled={locked || picture.pile === 0} aria-label={giveLabel(h, n)} onclick={() => ongive(h)}>{@render child()}</button>
 				{:else}
 					<div class="holder" role="img" aria-label={given(n)}>{@render child()}</div>
 				{/if}
