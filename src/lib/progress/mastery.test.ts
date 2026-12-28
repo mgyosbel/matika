@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest';
+import {
+	CHECK_IN_DELAY_MS,
+	DEFAULT_PASS_MARK,
+	RECONFIRM_AFTER_MS,
+	REVIEW_GRACE_MS,
+	continueTarget,
+	passes,
+	unitMastery,
+	type CheckIn
+} from './mastery';
+
+const DAY = 24 * 60 * 60 * 1000;
+const unit = { id: 's6', lessons: [{ id: 'l1' }, { id: 'l2' }] };
+const done = (at: number, lessonId = 'l1') => ({ unitId: 's6', lessonId, at });
+const both = (at: number) => [done(at - 5, 'l1'), done(at, 'l2')];
+const reto = (at: number, passed: boolean, unitId = 's6'): CheckIn => ({
+	learnerId: 'a',
+	unitId,
+	at,
+	correct: passed ? 8 : 2,
+	total: 8,
+	passed
+});
+
+describe('passes', () => {
+	it('defaults to an 80% Pass mark', () => {
+		expect(DEFAULT_PASS_MARK).toBe(0.8);
+		expect(passes(5, 6, DEFAULT_PASS_MARK)).toBe(true);
+		expect(passes(4, 6, DEFAULT_PASS_MARK)).toBe(false);
+		expect(passes(8, 10, DEFAULT_PASS_MARK)).toBe(true);
+	});
+	it('uses the Learner’s Pass mark', () => {
+		expect(passes(4, 6, 0.6)).toBe(true);
+		expect(passes(5, 6, 1)).toBe(false);
+	});
+	it('never passes an empty Check-in', () => {
+		expect(passes(0, 0, 0.8)).toBe(false);
+	});
+});
+
+describe('unitMastery', () => {
+	it('mirrors Lesson progress before the Unit is Completed, with no Reto ready', () => {
+		expect(unitMastery(unit, [], [], 0)).toEqual({ status: 'not-started', retoReady: false, retoAt: null });
+		expect(unitMastery(unit, [done(1)], [], 10 * DAY)).toMatchObject({ status: 'in-progress', retoReady: false });
+	});
+	it('opens the Reto one day after the last Lesson is Completed', () => {
+		const t = 100 * DAY;
+		expect(CHECK_IN_DELAY_MS).toBe(DAY);
+		expect(unitMastery(unit, both(t), [], t + DAY - 1)).toEqual({ status: 'completed', retoReady: false, retoAt: t + DAY });
+		expect(unitMastery(unit, both(t), [], t + DAY)).toMatchObject({ status: 'completed', retoReady: true });
+	});
+	it('counts a repeated Lesson from its first completion', () => {
+		const t = 100 * DAY;
+		const c = [...both(t), done(t + 3 * DAY, 'l1')];
+		expect(unitMastery(unit, c, [], t + DAY).retoReady).toBe(true);
+	});
+	it('is Mastered after passing a Check-in, even as a Test-out with no Lessons', () => {
+		expect(unitMastery(unit, [], [reto(5, true)], 6)).toEqual({
+			status: 'mastered',
+			retoReady: false,
+			retoAt: 5 + RECONFIRM_AFTER_MS
+		});
+	});
+	it('waits a day after a failed Check-in before the next one', () => {
+		const t = 100 * DAY;
+		const m = unitMastery(unit, both(t - 3 * DAY), [reto(t, false)], t + 1);
+		expect(m).toEqual({ status: 'completed', retoReady: false, retoAt: t + DAY });
+	});
+	it('a failed Test-out leaves the Unit as it was', () => {
+		expect(unitMastery(unit, [], [reto(5, false)], 6).status).toBe('not-started');
+	});
+	it('asks for re-confirmation about a week after Mastered', () => {
+		expect(RECONFIRM_AFTER_MS).toBe(7 * DAY);
+		const m = unitMastery(unit, [], [reto(0, true)], 7 * DAY);
+		expect(m).toEqual({ status: 'mastered', retoReady: true, retoAt: 7 * DAY });
+	});
+	it('fades to Needs review when the re-confirmation is not done in time', () => {
+		const late = RECONFIRM_AFTER_MS + REVIEW_GRACE_MS;
+		expect(unitMastery(unit, [], [reto(0, true)], late - 1).status).toBe('mastered');
+		expect(unitMastery(unit, [], [reto(0, true)], late)).toEqual({ status: 'needs-review', retoReady: true, retoAt: 7 * DAY });
+	});
+	it('is Needs review after failing a later Check-in, never re-locked', () => {
+		const m = unitMastery(unit, both(0), [reto(DAY, true), reto(8 * DAY, false)], 8 * DAY + 1);
+		expect(m).toEqual({ status: 'needs-review', retoReady: false, retoAt: 9 * DAY });
+	});
+	it('a pass after Needs review masters again', () => {
+		const m = unitMastery(unit, [], [reto(0, true), reto(8 * DAY, false), reto(9 * DAY, true)], 9 * DAY + 1);
+		expect(m).toMatchObject({ status: 'mastered', retoAt: 16 * DAY });
+	});
+	it('ignores Check-ins of other Units and order of records', () => {
+		const m = unitMastery(unit, [], [reto(8 * DAY, false, 'x'), reto(DAY, true)], 2 * DAY);
+		expect(m.status).toBe('mastered');
+		const unordered = unitMastery(unit, [], [reto(9 * DAY, true), reto(8 * DAY, false)], 9 * DAY + 1);
+		expect(unordered.status).toBe('mastered');
+	});
+});
+
+describe('continueTarget', () => {
+	const units = [
+		{ id: 'a', lessons: [{ id: 'a1' }] },
+		{ id: 'b', lessons: [{ id: 'b1' }, { id: 'b2' }] }
+	];
+	const m = (status: string, retoReady = false) => ({ status, retoReady, retoAt: null }) as ReturnType<typeof unitMastery>;
+	it('prefers a ready Reto', () => {
+		expect(continueTarget(units, { a: m('in-progress'), b: m('mastered', true) }, [])).toEqual({ kind: 'reto', unitId: 'b' });
+	});
+	it('otherwise picks the next unfinished Lesson in path order', () => {
+		const completions = [{ unitId: 'a', lessonId: 'a1' }, { unitId: 'b', lessonId: 'b1' }];
+		expect(continueTarget(units, { a: m('completed'), b: m('in-progress') }, completions)).toEqual({
+			kind: 'lesson',
+			unitId: 'b',
+			lessonId: 'b2'
+		});
+	});
+	it('skips Units that are Mastered without Lessons', () => {
+		expect(continueTarget(units, { a: m('mastered'), b: m('not-started') }, [])).toEqual({
+			kind: 'lesson',
+			unitId: 'b',
+			lessonId: 'b1'
+		});
+	});
+	it('is null when nothing is left', () => {
+		expect(continueTarget(units, { a: m('mastered'), b: m('needs-review') }, [])).toBeNull();
+	});
+});

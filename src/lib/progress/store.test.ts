@@ -4,7 +4,7 @@ import { idbStore } from './idb-store';
 import { memoryStore } from './memory-store';
 import type { ProgressStore } from './store';
 
-const lucia = { id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1 };
+const lucia = { id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, passMark: 0.8 };
 const bm = { learnerId: 'a', unitId: 's6', lessonId: 'l1', step: 2, seed: 7, savedAt: 4 };
 
 function contract(make: () => ProgressStore) {
@@ -28,11 +28,20 @@ function contract(make: () => ProgressStore) {
 		expect(await s.completions('a')).toEqual([{ learnerId: 'a', unitId: 's6', lessonId: 'l1', at: 9 }]);
 		expect(await s.completions('b')).toEqual([]);
 	});
+	it('stores Check-ins per Learner', async () => {
+		const s = make();
+		const c = { learnerId: 'a', unitId: 's6', at: 3, correct: 6, total: 8, passed: false };
+		await s.recordCheckIn(c);
+		expect(await s.checkIns('a')).toEqual([c]);
+		expect(await s.checkIns('b')).toEqual([]);
+	});
 	it('exports everything and import replaces it', async () => {
 		const s = make();
 		await s.addLearner(lucia);
 		await s.recordAttempt({ learnerId: 'a', unitId: 's6', lessonId: 'l1', step: 1, answer: 3, correct: false, mistake: 'forgot-to-reduce', at: 2 });
+		await s.recordCheckIn({ learnerId: 'a', unitId: 's6', at: 3, correct: 8, total: 8, passed: true });
 		const snapshot = await s.exportAll();
+		expect(snapshot.checkIns).toHaveLength(1);
 		expect(snapshot.attempts).toHaveLength(1);
 		const other = make();
 		await other.addLearner({ ...lucia, id: 'z' });
@@ -45,3 +54,23 @@ describe('memoryStore', () => contract(memoryStore));
 
 let n = 0;
 describe('idbStore', () => contract(() => idbStore(`test-${n++}`, new IDBFactory())));
+
+describe('idbStore upgrade from version 1', () => {
+	it('keeps old Learners, gives them the default Pass mark and adds Check-ins', async () => {
+		const factory = new IDBFactory();
+		await new Promise<void>((resolve) => {
+			const r = factory.open('old', 1);
+			r.onupgradeneeded = () => {
+				const db = r.result;
+				db.createObjectStore('learners', { keyPath: 'id' }).put({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1 });
+				db.createObjectStore('attempts', { autoIncrement: true }).createIndex('learnerId', 'learnerId');
+				db.createObjectStore('completions', { autoIncrement: true }).createIndex('learnerId', 'learnerId');
+				db.createObjectStore('bookmarks');
+			};
+			r.onsuccess = () => (r.result.close(), resolve());
+		});
+		const s = idbStore('old', factory);
+		expect(await s.learners()).toEqual([lucia]);
+		expect(await s.checkIns('a')).toEqual([]);
+	});
+});

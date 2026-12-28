@@ -1,4 +1,4 @@
-import { generateRegroupingSubtraction } from '$lib/math/subtraction';
+import { generateRegroupingSubtraction, type SubtractionProblem } from '$lib/math/subtraction';
 import type { Step, Support, Unit } from '$lib/engine/types';
 
 const TEXT: Record<Support, string> = {
@@ -55,4 +55,16 @@ export function unitS6(seed = Date.now()): Unit {
 			}
 		]
 	};
+}
+
+export const RETO_SIZE = 8;
+
+/** Fresh problems for the S6 Unit Check-in (Reto): answer only, no repeats. */
+export function retoS6(seed = Date.now()): SubtractionProblem[] {
+	const out: SubtractionProblem[] = [];
+	for (let i = 0; out.length < RETO_SIZE; i++) {
+		const p = generateRegroupingSubtraction(seed + i);
+		if (!out.some((q) => q.minuend === p.minuend && q.subtrahend === p.subtrahend)) out.push(p);
+	}
+	return out;
 }

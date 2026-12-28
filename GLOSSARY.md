@@ -97,8 +97,20 @@ A Unit the Learner has shown they can recall after a delay, by passing its Check
 _Avoid_: Learned, passed, completed
 
 **Needs review**:
-A previously Mastered Unit that the Learner failed in a later Check-in. Nothing is re-locked.
+A previously Mastered Unit that the Learner failed in a later Check-in, or did not re-confirm in time. Nothing is re-locked.
 _Avoid_: Lost, failed, decayed
+
+**Re-confirmation**:
+The Unit Check-in a Mastered Unit asks for about a week after it was passed. Left undone for another week, the Unit fades to Needs review.
+_Avoid_: Retest, refresh
+
+**Sticker** (UI: pegatina):
+The reward shown when a Learner passes a Unit Check-in and the Unit becomes Mastered.
+_Avoid_: Badge, trophy, medal
+
+**Continue** (UI: Seguir):
+The Home button that opens the most useful next thing: a ready Check-in first, then the next Lesson.
+_Avoid_: Resume, play
 
 **Check-in** (UI: Reto):
 A retrieval session without teaching or hints. Scoped as a Unit Check-in, Topic Check-in, or Mixed Check-in.
