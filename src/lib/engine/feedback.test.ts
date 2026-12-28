@@ -57,3 +57,27 @@ describe('workedExplanation', () => {
 		expect(workedExplanation(p)).toContain('¡Son 25!');
 	});
 });
+
+describe('workedExplanation with more digits', () => {
+	it('walks through two Regroupings in 3 digits', () => {
+		const t = workedExplanation({ minuend: 432, subtrahend: 178 });
+		expect(t).toContain('4 centenas, 3 decenas y 2 unidades');
+		expect(t).toContain('12 − 8 = 4');
+		expect(t).toContain('12 − 7 = 5');
+		expect(t).toContain('3 − 1 = 2');
+		expect(t).toContain('¡Son 254!');
+	});
+
+	it('handles 4 digits and formats with a thin space', () => {
+		const t = workedExplanation({ minuend: 5324, subtrahend: 1186 });
+		expect(t).toContain('5 millares');
+		expect(t).toContain('¡Son 4\u202f138!');
+	});
+});
+
+describe('hints for 3–4 digits', () => {
+	it('names the wrong-column mistake', () => {
+		const f = feedbackFor({ minuend: 463, subtrahend: 127 }, { answer: 246, attempt: 1, support: 'independent', marks: none });
+		expect(f).toMatchObject({ kind: 'hint', mistake: 'wrong-column' });
+	});
+});
