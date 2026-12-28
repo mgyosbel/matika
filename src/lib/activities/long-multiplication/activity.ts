@@ -210,7 +210,7 @@ function hintX8(p: LongMulX8Problem, mistake: LongMulMistake): string {
 			if (p.type !== 'long-estimate') break;
 			const rb = roundTens(b);
 			const ra = estimateOf(a);
-			return `Cuidado con los ceros: ${rb} son ${placeCount(rb / 10, 1)} y ${ra} ${ra === 100 ? 'es' : 'son'} ${placeCount(ra / 100, 2)}. Calcula ${rb / 10} × ${ra / 100} y añade los tres ceros.`;
+			return `Cuidado con los ceros: ${rb} ${rb === 10 ? 'es' : 'son'} ${placeCount(rb / 10, 1)} y ${ra} ${ra === 100 ? 'es' : 'son'} ${placeCount(ra / 100, 2)}. Calcula ${rb / 10} × ${ra / 100} y añade los tres ceros.`;
 		}
 		case 'long-multiplication:wrong-op':
 			return `El signo × significa «veces»: ${b} × ${n(a)} son ${b} veces ${n(a)}, no ${n(a)} + ${b}.`;
