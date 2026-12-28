@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { unitS6 } from '$lib/content/s6';
 	import { unitS7a } from '$lib/content/s7a';
+	import { adultChallenge } from '$lib/progress/adult-check';
 	import { parseBackup, toBackup, type BackupError } from '$lib/progress/backup';
 	import { unitStatus, type Learner, type UnitStatus } from '$lib/progress/progress';
 	import { currentLearnerId, progressStore, setCurrentLearner } from '$lib/progress/session';
@@ -31,6 +32,22 @@
 	let avatar = $state(AVATARS[0]);
 	let s6Status = $state<UnitStatus>('not-started');
 	let message = $state('');
+	// Adult check before import: TEMPORARY stand-in for the Zona de mayores PIN.
+	let gate = $state<ReturnType<typeof adultChallenge> | null>(null);
+	let gateAnswer = $state('');
+	let importUnlocked = $state(false);
+
+	function openGate() {
+		gate = adultChallenge();
+		gateAnswer = '';
+		message = '';
+	}
+
+	function submitGate() {
+		if (gate?.accepts(gateAnswer)) importUnlocked = true;
+		else message = 'Respuesta incorrecta.';
+		gate = null;
+	}
 	let loaded = $state(false);
 
 	async function load() {
@@ -72,6 +89,7 @@
 		const input = e.currentTarget as HTMLInputElement;
 		const file = input.files?.[0];
 		input.value = '';
+		importUnlocked = false;
 		if (!file) return;
 		const result = parseBackup(await file.text());
 		if (!result.ok) return void (message = BACKUP_ERRORS[result.error]);
@@ -138,7 +156,18 @@
 			{#if learners.length > 0}
 				<button class="small" onclick={exportBackup}>Guardar copia</button>
 			{/if}
-			<label class="small">Recuperar copia<input type="file" accept="application/json,.json" onchange={importBackup} hidden /></label>
+			{#if importUnlocked}
+				<label class="small">Elegir archivo de copia<input type="file" accept="application/json,.json" onchange={importBackup} hidden /></label>
+			{:else if gate}
+				<form class="gate" onsubmit={(e) => (e.preventDefault(), submitGate())}>
+					<span>Para mayores: ¿cuánto es {gate.question}?</span>
+					<input bind:value={gateAnswer} inputmode="numeric" aria-label="respuesta" />
+					<button class="small">Aceptar</button>
+					<button type="button" class="small" onclick={() => (gate = null)}>Cancelar</button>
+				</form>
+			{:else}
+				<button class="small" onclick={openGate}>Recuperar copia</button>
+			{/if}
 		</footer>
 	{/if}
 </main>
@@ -228,6 +257,18 @@
 	footer p {
 		width: 100%;
 		margin: 0;
+	}
+	.gate {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.gate input {
+		font: inherit;
+		width: 5rem;
+		padding: 0.2rem 0.4rem;
+		border: 2px solid var(--ink);
+		border-radius: 8px;
 	}
 	.small {
 		font: inherit;
