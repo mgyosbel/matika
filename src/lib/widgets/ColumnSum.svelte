@@ -1,12 +1,13 @@
 <script lang="ts">
+	import { CARRY_CELL, pressKey, sheetAnswer, sheetOf, typingOrder, type Sheet } from '$lib/math/column-sheet';
 	import { opSign } from '$lib/math/format';
 	import Keypad from './Keypad.svelte';
 
 	/**
 	 * Two-digit addition or subtraction written in columns, units under units, with a D / U header so the
 	 * places are named as well as coloured. The answer is typed units first, then tens. With `carry` (S5) a
-	 * small cell above the tens holds the 1 carried from the units: it is typed between the units and the tens,
-	 * left empty when nothing is carried, and never graded.
+	 * small cell above the tens holds the 1 carried from the units: the cursor visits it between the units and the
+	 * tens only when the sum carries, and it is never graded (see column-sheet.ts).
 	 */
 	let {
 		op,
@@ -38,40 +39,27 @@
 	const LETTER = ['D', 'U'];
 	const NAME = ['decenas', 'unidades'];
 
-	/** Cells 0 and 1 are the answer's tens and units; cell 2 is the carry above the tens. */
-	const CARRY = 2;
 	// svelte-ignore state_referenced_locally
-	const order = carry ? [1, CARRY, 0] : [1, 0];
-	// svelte-ignore state_referenced_locally
-	const carried = op === '+' && (a % 10) + (b % 10) > 9 ? '1' : '';
+	const order = typingOrder(op, a, b, carry);
 
-	let typed: string[] = $state(Array(WIDTH + 1).fill(''));
-	let cursor = $state(WIDTH - 1);
+	let sheet: Sheet = $state(sheetOf(order));
+	const typed = $derived(sheet.typed);
+	const cursor = $derived(sheet.cursor);
 
 	$effect(() => {
 		if (!reveal) return;
-		const timeline = order.map((i) => () => (typed[i] = i === CARRY ? carried : correct[i].trim()));
+		const timeline = order.map((i) => () => (sheet.typed[i] = i === CARRY_CELL ? '1' : correct[i].trim()));
 		let k = 0;
 		const timer = setInterval(() => (k < timeline.length ? timeline[k++]() : clearInterval(timer)), 700);
 		return () => clearInterval(timer);
 	});
 
 	$effect(() => {
-		const s = typed.join('').trim();
-		const gap = typed[0] !== '' && typed[1] === '';
-		answer = s === '' || gap ? null : Number(s);
+		answer = sheetAnswer(sheet.typed);
 	});
 
 	function key(k: string) {
-		if (locked) return;
-		const at = order.indexOf(cursor);
-		if (k === '⌫') {
-			if (typed[cursor] === '' && at > 0) cursor = order[at - 1];
-			typed[cursor] = '';
-			return;
-		}
-		typed[cursor] = k;
-		if (at < order.length - 1) cursor = order[at + 1];
+		if (!locked) sheet = pressKey(sheet, k, order);
 	}
 </script>
 
@@ -83,11 +71,11 @@
 		{#if carry}
 			<span></span>
 			<button
-				class={['cell', 'carried', 'tens', { cursor: !locked && cursor === CARRY }]}
+				class={['cell', 'carried', 'tens', { cursor: !locked && cursor === CARRY_CELL }]}
 				aria-label="decena que te llevas"
-				onclick={() => !locked && (cursor = CARRY)}
+				onclick={() => !locked && (sheet.cursor = CARRY_CELL)}
 			>
-				{typed[CARRY]}
+				{typed[CARRY_CELL]}
 			</button>
 			<span></span>
 		{/if}
@@ -103,7 +91,7 @@
 			<button
 				class={['cell', 'digit', 'answer', { cursor: !locked && cursor === i }]}
 				aria-label="{NAME[i]} del resultado"
-				onclick={() => !locked && (cursor = i)}
+				onclick={() => !locked && (sheet.cursor = i)}
 			>
 				{d}
 			</button>
