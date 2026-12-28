@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { CHECK_IN_SIZE, checkInS7b, unitS7b } from './s7b';
 import { BUILT } from './built';
-import { expectedReduced } from '$lib/math/subtraction';
+import { lendingZeros } from '$lib/math/subtraction';
 
-/** Some 0 of the minuend must lend: Chained regrouping. */
-const crossesZero = (m: number, s: number) =>
-	[...expectedReduced(m, s).keys()].some((place) => Math.floor(m / 10 ** place) % 10 === 0);
+const crossesZero = (m: number, s: number) => lendingZeros(m, s).size > 0;
 
 describe('unitS7b', () => {
 	const unit = unitS7b(42);

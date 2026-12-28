@@ -1,6 +1,6 @@
 import {
 	checkMarks,
-	expectedReduced,
+	lendingZeros,
 	diagnoseSubtraction,
 	formatNumber,
 	type MarksCheck,
@@ -17,7 +17,7 @@ export type SubtractionStep = Step<SubtractionProblem, SubtractionDemo>;
 /** Hints for Chained regrouping across zeros (S7b). */
 const ZERO_HINTS = {
 	'subtraction:skipped-hundred':
-		'Los ceros no tienen nada que prestar, así que hay que romper la cifra de su izquierda. ¿La has tachado? Arriba queda una menos.',
+		'Los ceros no tienen nada que prestar, así que hay que romper la primera cifra que no sea 0. ¿La has tachado? Arriba queda una menos.',
 	'subtraction:ten-not-nine':
 		'Un 0 que recibe diez y presta uno se queda en 9, no en 10. Revisa esa columna.'
 } as const;
@@ -73,8 +73,7 @@ const MARK_PROMPTS_ZERO: Record<keyof typeof MARK_PROMPTS, string> = {
 const multi = (p: SubtractionProblem) => p.minuend >= 100;
 
 /** A 0 must lend: Chained regrouping. */
-const crossesZero = ({ minuend, subtrahend }: SubtractionProblem) =>
-	[...expectedReduced(minuend, subtrahend).keys()].some((place) => Math.floor(minuend / 10 ** place) % 10 === 0);
+const crossesZero = ({ minuend, subtrahend }: SubtractionProblem) => lendingZeros(minuend, subtrahend).size > 0;
 
 const markPrompts = (p: SubtractionProblem) =>
 	crossesZero(p) ? MARK_PROMPTS_ZERO : multi(p) ? MARK_PROMPTS_MULTI : MARK_PROMPTS;
@@ -94,6 +93,9 @@ export function guideFor(problem: SubtractionProblem, check: MarksCheck): string
 }
 
 const PLACES = ['unidades', 'decenas', 'centenas', 'millares'];
+const PLACE = ['unidad', 'decena', 'centena', 'millar'];
+/** "1 millar", "3 millares". */
+const count = (n: number, place: number) => `${n} ${(n === 1 ? PLACE : PLACES)[place]}`;
 const THE = ['las unidades', 'las decenas', 'las centenas', 'los millares'];
 const ONE = ['una unidad', 'una decena', 'una centena', 'un millar'];
 
@@ -111,7 +113,7 @@ export function workedExplanation(problem: SubtractionProblem): string {
 function workedExplanationMulti({ minuend: m, subtrahend: s }: SubtractionProblem): string {
 	const top = String(m).split('').reverse().map(Number);
 	const bottom = String(s).split('').reverse().map(Number);
-	const parts = top.map((d, i) => `${d} ${PLACES[i]}`).reverse();
+	const parts = top.map((d, i) => count(d, i)).reverse();
 	let text = `Mira: ${formatNumber(m)} son ${parts.slice(0, -1).join(', ')} y ${parts.at(-1)}. `;
 	const cur = [...top];
 	for (let i = 0; i < top.length; i++) {

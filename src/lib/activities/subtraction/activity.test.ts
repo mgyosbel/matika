@@ -138,6 +138,20 @@ describe('Chained regrouping (S7b)', () => {
 		expect(workedExplanation({ minuend: 1000, subtrahend: 267 })).toContain('¡Son 733!');
 	});
 
+	it('uses the singular for one of a place value', () => {
+		expect(workedExplanation({ minuend: 1000, subtrahend: 267 })).toContain('1 millar, 0 centenas, 0 decenas y 0 unidades');
+		expect(workedExplanation({ minuend: 1111, subtrahend: 222 })).toContain('1 millar, 1 centena, 1 decena y 1 unidad.');
+		expect(workedExplanation({ minuend: 5324, subtrahend: 1186 })).toContain('5 millares, 3 centenas');
+	});
+
+	it('the skipped-hundred hint fits 4 digits too: break the first digit that is not 0', () => {
+		for (const [m, s, answer] of [[403, 158, 345], [5004, 1386, 4618]]) {
+			const f = feedbackFor(subtraction, { minuend: m, subtrahend: s }, { answer, attempt: 1, support: 'independent', work: none });
+			expect(f).toMatchObject({ kind: 'hint', mistake: 'subtraction:skipped-hundred' });
+			expect(f.kind === 'hint' && f.text).toContain('la primera cifra que no sea 0');
+		}
+	});
+
 	it('hints the two zero mistakes', () => {
 		const at = (answer: number) => feedbackFor(subtraction, z, { answer, attempt: 1, support: 'independent', work: none });
 		expect(at(345)).toMatchObject({ kind: 'hint', mistake: 'subtraction:skipped-hundred' });

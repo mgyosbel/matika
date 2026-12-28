@@ -7,6 +7,7 @@ import {
 	formatNumber,
 	generateRegroupingSubtraction,
 	generateZeroSubtraction,
+	lendingZeros,
 	skippedHundred,
 	tenInsteadOfNine,
 	generateSubtraction,
@@ -240,6 +241,14 @@ describe('Chained regrouping across zeros', () => {
 		expect(diagnoseSubtraction(5004, 1386, 4618)).toBe('subtraction:skipped-hundred');
 		expect(diagnoseSubtraction(5004, 1386, 3728)).toBe('subtraction:ten-not-nine');
 		expect(diagnoseSubtraction(1000, 267, 843)).toBe('subtraction:ten-not-nine');
+	});
+
+	it('finds the lending zeros', () => {
+		expect(lendingZeros(403, 158)).toEqual(new Set([1]));
+		expect(lendingZeros(5004, 1386)).toEqual(new Set([1, 2]));
+		expect(lendingZeros(1000, 267)).toEqual(new Set([1, 2]));
+		expect(lendingZeros(432, 178)).toEqual(new Set());
+		expect(lendingZeros(302, 150)).toEqual(new Set());
 	});
 
 	it('leaves problems without a lending zero alone', () => {

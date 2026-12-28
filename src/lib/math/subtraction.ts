@@ -80,6 +80,12 @@ export function expectedReduced(minuend: number, subtrahend: number): Map<number
 	return out;
 }
 
+/** Places holding a 0 that must lend in a Chained regrouping (403 − 158: the tens). */
+export function lendingZeros(minuend: number, subtrahend: number): Set<number> {
+	const top = digits(minuend);
+	return new Set([...expectedReduced(minuend, subtrahend).keys()].filter((p) => top[p] === 0));
+}
+
 export function checkMarks(minuend: number, subtrahend: number, marks: RegroupingMarks): MarksCheck {
 	const expected = expectedReduced(minuend, subtrahend);
 	const crossed = new Set(marks.crossed);

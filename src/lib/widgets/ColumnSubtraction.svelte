@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { expectedReduced, type RegroupingMarks } from '$lib/math/subtraction';
+	import { expectedReduced, lendingZeros, type RegroupingMarks } from '$lib/math/subtraction';
 	import Keypad from './Keypad.svelte';
 
 	let {
@@ -40,10 +40,10 @@
 
 	$effect(() => {
 		if (!reveal) return;
-		const all = expectedReduced(minuend, subtrahend);
 		// In a Chained regrouping a 0 can only lend after the digit past it has lent (403: the 4, then the 0).
-		const source = (p: number): number => (Math.floor(minuend / 10 ** p) % 10 === 0 && all.has(p + 1) ? source(p + 1) : p);
-		const lenders = [...all].sort((a, b) => source(a[0]) - source(b[0]) || b[0] - a[0]);
+		const zeros = lendingZeros(minuend, subtrahend);
+		const source = (p: number): number => (zeros.has(p) ? source(p + 1) : p);
+		const lenders = [...expectedReduced(minuend, subtrahend)].sort((a, b) => source(a[0]) - source(b[0]) || b[0] - a[0]);
 		const timeline: (() => void)[] = [];
 		for (const [p, d] of lenders) {
 			timeline.push(() => (crossed[col(p)] = true));
