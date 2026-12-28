@@ -157,7 +157,7 @@
 
 <style>
 	.place-blocks {
-		--u: min(1.1px, 0.3cqi);
+		--u: min(1.1px, 0.3cqi, 0.2cqb);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -165,13 +165,31 @@
 		max-width: 100%;
 	}
 	.compact {
-		--u: min(0.75px, 0.2cqi);
+		--u: min(0.75px, 0.2cqi, 0.14cqb);
 	}
 	.wide {
-		--u: min(0.6px, 0.16cqi);
+		--u: min(0.6px, 0.16cqi, 0.065cqb);
 	}
 	.wide.compact {
-		--u: min(0.4px, 0.12cqi);
+		--u: min(0.4px, 0.12cqi, 0.05cqb);
+	}
+	/* Short landscape phones: a little smaller, for the name and the reading below. */
+	@media (max-height: 500px) {
+		.place-blocks:not(.compact, .wide) {
+			--u: min(1.1px, 0.3cqi, 0.17cqb);
+		}
+	}
+	/* Phones held upright: the picture sits above the Keypad, so it gets less of the stage's height. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.place-blocks {
+			--u: min(1.1px, 0.3cqi, 0.1cqb);
+		}
+		.wide {
+			--u: min(0.6px, 0.16cqi, 0.03cqb);
+		}
+		.wide.compact {
+			--u: min(0.4px, 0.12cqi, 0.035cqb);
+		}
 	}
 	.pieces,
 	.group {

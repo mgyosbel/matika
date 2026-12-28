@@ -110,6 +110,22 @@
 		gap: 0.75rem;
 		max-width: 100%;
 	}
+	/* Landscape: the table and the chart side by side, as height is what runs out. */
+	@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
+		.charts {
+			flex-wrap: nowrap;
+		}
+		.charts > :global(*) {
+			min-width: 0;
+			flex-shrink: 1;
+		}
+		.charts .built {
+			flex-direction: column;
+		}
+		.built .build {
+			flex-direction: row;
+		}
+	}
 	.ask {
 		margin: 0;
 		font-size: 1.3rem;

@@ -55,6 +55,12 @@
 		width: calc(var(--size) * 10 + 4px);
 		height: calc(var(--size) * var(--rows) + 4px);
 	}
+	/* Short landscape phones: ten rows must fit the height too. */
+	@media (max-height: 500px) {
+		.chart {
+			--size: min(var(--max), (100cqi - 4px) / 10, 8vh);
+		}
+	}
 	svg {
 		position: absolute;
 		inset: 0;

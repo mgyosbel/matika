@@ -96,7 +96,7 @@
 			<div class="hundreds">
 				{#each pieces[2] as h (h.id)}
 					<button class="piece" class:gone={h.removed} onclick={() => tap(2, h)} aria-label="centena">
-						<svg width={H * 10 + 4} height={H * 10 + 4}>
+						<svg class="flat" viewBox="0 0 {H * 10 + 4} {H * 10 + 4}" width={H * 10 + 4} height={H * 10 + 4}>
 							<Sketch paths={hundredShape(h.id)} />
 							{#if h.removed}<Sketch paths={cross(h.id, H * 10 + 4, H * 10 + 4)} />{/if}
 						</svg>
@@ -107,7 +107,7 @@
 		<div class="tens">
 			{#each pieces[1] as t (t.id)}
 				<button class="piece" class:gone={t.removed} class:fresh={t.fresh} onclick={() => tap(1, t)} aria-label="decena">
-					<svg width={U} height={U * 10}>
+					<svg class="rod" viewBox="0 0 {U} {U * 10}" width={U} height={U * 10}>
 						<Sketch paths={tenShape(t.id, t.fresh)} />
 						{#if t.removed}<Sketch paths={cross(t.id, U, U * 10)} />{/if}
 					</svg>
@@ -187,6 +187,20 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+	}
+	/* Phones: smaller flats and rods (their buttons stay 44 px wide), less space between. */
+	@media (orientation: portrait) and (max-width: 600px), (max-height: 500px) {
+		.area {
+			column-gap: 1rem;
+		}
+		.flat {
+			width: 76px;
+			height: 76px;
+		}
+		.rod {
+			width: 17px;
+			height: 170px;
+		}
 	}
 	.gone {
 		opacity: 0.45;

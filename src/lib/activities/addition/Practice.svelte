@@ -101,4 +101,14 @@
 		max-width: 32rem;
 		text-align: center;
 	}
+	/* Phones: tighter, so the story, the frames and the sum fit the height. */
+	@media (max-height: 500px), (orientation: portrait) and (max-width: 600px) {
+		.picture {
+			gap: 0.4rem;
+		}
+		.story {
+			font-size: 1.1rem;
+			line-height: 1.3;
+		}
+	}
 </style>

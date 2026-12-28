@@ -24,7 +24,7 @@
 	} = $props();
 
 	const FILLS = ['#9fd4a8', '#7fb3f0', '#f5c542', '#f08a8a'];
-	const size = $derived(compact ? 'clamp(8rem, 38cqi, 12rem)' : undefined);
+	const size = $derived(compact ? 'min(clamp(8rem, 38cqi, 12rem), 45cqb)' : undefined);
 	const choices = (kinds: ShapeKind[]) => kinds.map((k) => ({ label: SHAPE_NAME[k], value: shapeCode(k) }));
 	const note = $derived(support === 'paper' ? '✏️ En tu cuaderno' : undefined);
 	const seed = $derived(JSON.stringify(p).length);
@@ -52,7 +52,7 @@
 				<p class="big">Dibuja un {SHAPE_NAME[p.shape.kind]}</p>
 			{:else if support === 'guided'}
 				{#key p}
-					<Shape shape={p.shape} {seed} mark={p.what} size="clamp(15rem, 40cqi, 19rem)" />
+					<Shape shape={p.shape} {seed} mark={p.what} size="min(clamp(15rem, 40cqi, 19rem), 80cqb)" />
 				{/key}
 			{:else}
 				<Shape shape={p.shape} {seed} {size} />

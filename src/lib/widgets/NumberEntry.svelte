@@ -35,6 +35,10 @@
 
 <style>
 	.paper {
+		/* Counts as only as wide as the Keypad when a parent wraps, so it can sit beside a picture,
+		   then grows to put the sum beside the Keypad when there is room. */
+		flex: 1 1 0;
+		min-width: min-content;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
@@ -64,6 +68,18 @@
 		}
 		.sum {
 			font-size: 1.6rem;
+		}
+	}
+	/* Phones held upright: the box fits beside the four-column Keypad. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.paper {
+			column-gap: 1rem;
+		}
+		.card {
+			gap: 0.2rem;
+		}
+		.note {
+			font-size: 1rem;
 		}
 	}
 	.box {

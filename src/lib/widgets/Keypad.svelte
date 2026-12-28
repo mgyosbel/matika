@@ -5,7 +5,7 @@
 
 <div class="pad">
 	{#each keys as k (k)}
-		<button class="btn key" onclick={() => onkey(k)} aria-label={k === '⌫' ? 'borrar' : k}>{k}</button>
+		<button class={['btn', 'key', { erase: k === '⌫' }]} onclick={() => onkey(k)} aria-label={k === '⌫' ? 'borrar' : k}>{k}</button>
 	{/each}
 </div>
 
@@ -19,17 +19,29 @@
 		font-family: var(--digits);
 		font-size: 1.6rem;
 		padding: 0;
-		/* Shorter keys on narrow phones (never below 48px), so the Keypad and Comprobar fit. */
+		/* Shorter keys on narrow phones (48 px at least; short landscape phones use 44 px, below). */
 		height: clamp(48px, 13cqi, 64px);
 	}
-	/* Short landscape phones: two rows of six keys. */
+	/* Phones held upright: three rows of four keys (⌫ last), one row shorter. */
+	@media (orientation: portrait) and (max-width: 600px) {
+		.pad {
+			grid-template-columns: repeat(4, clamp(48px, 15cqi, 64px));
+			gap: 8px;
+		}
+		.erase {
+			order: 1;
+		}
+	}
+	/* Short landscape phones: four rows of three 44 px keys beside the picture (the Lesson's
+	   button sits in a side column, so the Widget gets the full height). */
 	@media (max-height: 500px) {
 		.pad {
-			grid-template-columns: repeat(6, 48px);
-			gap: 6px;
+			grid-template-columns: repeat(3, 44px);
+			gap: 5px;
 		}
 		.key {
-			height: 48px;
+			height: 44px;
+			font-size: 1.4rem;
 		}
 	}
 </style>

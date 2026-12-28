@@ -19,6 +19,15 @@
 		color: var(--pencil);
 		font-size: clamp(1.6rem, 7cqi, 2.2rem);
 	}
+	/* Short landscape phones: smaller, so the picture and the sum fit the height. */
+	@media (max-height: 500px) {
+		.sum {
+			font-size: clamp(1.6rem, 10cqi, 2.2rem);
+		}
+		.known {
+			font-size: 1.4rem;
+		}
+	}
 	.sum :global(.q) {
 		color: var(--warn);
 	}

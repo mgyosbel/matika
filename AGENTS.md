@@ -10,7 +10,7 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 
 ## Commands
 
-- `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`: all three must pass before pushing.
+- `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`: all three must pass before pushing. CI also runs `pnpm test:offline`, and `pnpm test:layout` as one job per size.
 - Local Node is 20; CI uses 22. Use `/tmp` for scratch files.
 
 ## Deploy
@@ -21,10 +21,20 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 ## Layout
 
 - Tablet landscape is the primary target; phones (390 px wide portrait and landscape) must work too, with no sideways overflow.
-- The Lesson stage and the Reto page are inline-size containers. Widgets size themselves with CSS: `cqi` units, `clamp()`, `flex-wrap` (the picture and the Keypad wrap to stack on a phone) and SVG `viewBox` scaling. Don't measure the screen in JS.
-- Tap targets stay 44 px or larger. Pad small pictures (cubes, rods) out to 44 px buttons. The only exception is the full Hundred chart on a phone, where the ten cells must fit.
-- At all four sizes below, a Step's question and its answer controls (including Comprobar) must be visible together without scrolling.
-- Before merging layout changes, check screenshots at 390×844, 844×390, 1024×700 and 1280×800.
+- **One screen.** A Lesson Step and a Reto problem are exactly one screen tall. At all four sizes (390×844, 844×390, 1024×700, 1280×800), the question, its answer controls and Comprobar/Continuar/Siguiente are visible together without scrolling. `pnpm test:layout` checks this for every Step and Reto problem of every built Unit.
+- **The stage.** `src/lib/theme/Fit.svelte` holds the Widget on the Lesson and Reto pages. It fills the height between the question and the button and is a size container, so Widgets can use both `cqi` and `cqb`. If the content is still too big, it scales it down, but never below the point where a tap target is under 44 px, and never at all on tablets. Past that, it scrolls inside, with a down-arrow cue. Treat scaling and scrolling as a last resort: fix the layout first.
+- **Arrangement.** In landscape, the feedback and the button sit in a column beside the stage, and a Practice's picture and answer controls stay side by side (the picture gives up width). On short phones (`max-height: 500px`), the top bar and the question join that column too, and the Reto title is hidden.
+- **Widget sizing.**
+  - Widgets size themselves with CSS: `cqi` and `cqb` units, `clamp()`, `flex-wrap` and SVG `viewBox` scaling. Cap a picture by the stage's height with `cqb`.
+  - Use `vh` only inside phone media queries (`max-height: 500px`, or `orientation: portrait` with `max-width: 600px`), so tablets keep their size. N3's compare Widgets predate this rule.
+  - Never measure the viewport in JS. Only Fit measures, and only its own box and content.
+  - Give a Practice root the `practice` class: the stage makes it full width and sets its column gap.
+- **Keypad.** On tablets it has 3 columns of 64 px keys, and `pnpm test:layout` fails if a key there is smaller or the stage shrinks at all. Phones held upright use 4 columns of 48 px or more, and short phones in landscape use 44 px keys.
+- **Tap targets** stay 44 px or larger, and `pnpm test:layout` fails on any smaller one. Pad small pictures (cubes, rods) out to 44 px buttons. N1's counters without a running count stay tap-to-tick buttons on tablets. On phones, and always in the N1 Reto, they are one SVG picture instead, so the stage's height can shrink them. A CSS phone media query picks which one shows, never JS. There are two exceptions:
+  - The full Hundred chart on a phone, where the ten cells must fit.
+  - N1 L1's Steps with 30 to 50 objects to count by tapping, on a phone. That can't fit at 44 px, so only the stage scrolls, with its cue. `pnpm test:layout` allows only this case, and everything else on those screens must still pass.
+- **Pictures** are hand-drawn Rough.js icons from `src/lib/widgets/icons.ts`. Never use device emoji in Step pictures, hints or TTS text. The existing pencil in the «En tu cuaderno» note is fine.
+- **Before merging layout changes,** run `pnpm test:layout` and look at screenshots at the four sizes (`SHOTS=<dir>` saves them with a contact sheet per size).
 
 ## Workflow: issue → worktree → PR → review → merge
 
@@ -36,9 +46,9 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 4. **Open a PR.** Use small, coherent commits. The PR body says `Closes #<N>` and covers the summary, design notes and how it was verified. Wait until `gh pr checks <PR> --watch` passes. The implementer never merges.
 5. **Review with another sub-agent.** Use the `code-review` skill against `origin/main`, with the issue as the spec. For anything bigger than a trivial diff, run its Standards and Spec reviews as two parallel sub-agents. Post the review as a PR comment.
 6. **Merge or loop.**
-   - Ready: the reviewer squash-merges (`gh pr merge <PR> --squash --delete-branch`), then checks the deploy run on `main` and that the site responds.
+   - Ready: the reviewer squash-merges with `gh pr merge <PR> --squash`, run on its own and never chained with cleanup. Then confirm that `gh pr view <PR> --json state` says `MERGED`; only after that, clean up (step 7). Don't use `--delete-branch`: it fails locally because `main` is checked out in the main checkout. Then check the deploy run on `main` and that the site responds.
    - Not ready: the reviewer returns the required changes to the orchestrator. The orchestrator sends them to the implementer (same worktree and branch), then asks for a re-review of the new commits. Repeat until it merges.
-7. **Clean up.** After merging, remove the worktree: `git worktree remove ../matika-worktrees/issue-<N>`.
+7. **Clean up.** Only after confirming the merge, remove the worktree (`git worktree remove ../matika-worktrees/issue-<N>`), then delete the branches: `git branch -D <branch>` and `git push origin --delete <branch>`.
 
 Independent issues can run in parallel because each has its own worktree. Issues that depend on another wait until it is merged.
 

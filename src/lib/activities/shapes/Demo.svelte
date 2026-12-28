@@ -57,7 +57,7 @@
 <style>
 	.meet {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(8rem, 40%), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 40%), 1fr));
 		gap: 1rem;
 		width: min(100%, 48rem);
 	}

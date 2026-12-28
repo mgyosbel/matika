@@ -93,7 +93,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1.25rem;
+		gap: clamp(0.5rem, 3cqb, 1.25rem);
 		width: 100%;
 	}
 	.col .btn {
@@ -107,6 +107,16 @@
 		justify-content: center;
 		gap: 0.75rem;
 		max-width: 100%;
+	}
+	/* Landscape: the table and the chart side by side, as height is what runs out. */
+	@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
+		.charts {
+			flex-wrap: nowrap;
+		}
+		.charts > :global(*) {
+			min-width: 0;
+			flex-shrink: 1;
+		}
 	}
 	.pile {
 		display: flex;
