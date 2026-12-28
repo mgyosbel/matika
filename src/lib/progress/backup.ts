@@ -1,7 +1,8 @@
 import { DIAGNOSED_MISTAKES } from '$lib/engine/types';
+import { DEFAULT_PASS_MARK, type CheckIn } from './mastery';
 import type { Attempt, Bookmark, Learner, LessonCompletion } from './progress';
 
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 
 /** Everything stored on the device; the payload of a Backup file. */
 export type ProgressData = {
@@ -9,6 +10,7 @@ export type ProgressData = {
 	attempts: Attempt[];
 	completions: LessonCompletion[];
 	bookmarks: Bookmark[];
+	checkIns: CheckIn[];
 };
 
 export type BackupError = 'not-json' | 'not-matika' | 'unsupported-version' | 'invalid';
@@ -23,7 +25,7 @@ type ShapeOf<T> = { [K in keyof T]-?: Kind };
 type Shape = Record<string, Kind>;
 
 const SHAPES: { [K in keyof ProgressData]: ShapeOf<ProgressData[K][number]> } = {
-	learners: { id: 'string', name: 'string', avatar: 'string', createdAt: 'number' },
+	learners: { id: 'string', name: 'string', avatar: 'string', createdAt: 'number', passMark: 'number' },
 	attempts: {
 		learnerId: 'string',
 		unitId: 'string',
@@ -35,7 +37,21 @@ const SHAPES: { [K in keyof ProgressData]: ShapeOf<ProgressData[K][number]> } = 
 		at: 'number'
 	},
 	completions: { learnerId: 'string', unitId: 'string', lessonId: 'string', at: 'number' },
-	bookmarks: { learnerId: 'string', unitId: 'string', lessonId: 'string', step: 'number', seed: 'number', savedAt: 'number' }
+	bookmarks: { learnerId: 'string', unitId: 'string', lessonId: 'string', step: 'number', seed: 'number', savedAt: 'number' },
+	checkIns: { learnerId: 'string', unitId: 'string', at: 'number', correct: 'number', total: 'number', passed: 'boolean' }
+};
+
+/** Brings an older Backup up to the current format; each step upgrades one version. */
+const MIGRATIONS: Record<number, (r: Record<string, unknown>) => Record<string, unknown>> = {
+	// v1 → v2: Learners get the default Pass mark; Check-ins start empty.
+	1: (r) => ({
+		...r,
+		version: 2,
+		learners: Array.isArray(r.learners)
+			? r.learners.map((l) => (typeof l === 'object' && l !== null ? { passMark: DEFAULT_PASS_MARK, ...l } : l))
+			: r.learners,
+		checkIns: []
+	})
 };
 
 const isKind = (v: unknown, kind: Kind) =>
@@ -59,8 +75,9 @@ export function parseBackup(text: string): { ok: true; data: ProgressData } | { 
 	} catch {
 		return { ok: false, error: 'not-json' };
 	}
-	const r = raw as Record<string, unknown> | null;
+	let r = raw as Record<string, unknown> | null;
 	if (typeof r !== 'object' || r === null || r.app !== 'matika') return { ok: false, error: 'not-matika' };
+	while (typeof r.version === 'number' && MIGRATIONS[r.version]) r = MIGRATIONS[r.version](r);
 	if (r.version !== BACKUP_VERSION) return { ok: false, error: 'unsupported-version' };
 
 	const data = {} as Record<keyof ProgressData, unknown[]>;
@@ -73,7 +90,7 @@ export function parseBackup(text: string): { ok: true; data: ProgressData } | { 
 	}
 	const result = data as unknown as ProgressData;
 	const ids = new Set(result.learners.map((l) => l.id));
-	const orphan = [...result.attempts, ...result.completions, ...result.bookmarks].some((x) => !ids.has(x.learnerId));
+	const orphan = [...result.attempts, ...result.completions, ...result.bookmarks, ...result.checkIns].some((x) => !ids.has(x.learnerId));
 	if (orphan || ids.size !== result.learners.length) return { ok: false, error: 'invalid' };
 	return { ok: true, data: result };
 }

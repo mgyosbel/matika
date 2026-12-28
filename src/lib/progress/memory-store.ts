@@ -2,7 +2,7 @@ import type { ProgressData } from './backup';
 import { bookmarkKey, type ProgressStore } from './store';
 
 export function memoryStore(): ProgressStore {
-	let d: ProgressData = { learners: [], attempts: [], completions: [], bookmarks: [] };
+	let d: ProgressData = { learners: [], attempts: [], completions: [], bookmarks: [], checkIns: [] };
 	const clone = <T>(x: T): T => structuredClone(x);
 	return {
 		learners: async () => clone(d.learners),
@@ -17,6 +17,8 @@ export function memoryStore(): ProgressStore {
 		saveBookmark: async (b) => {
 			d.bookmarks = [...d.bookmarks.filter((x) => bookmarkKey(x) !== bookmarkKey(b)), clone(b)];
 		},
+		recordCheckIn: async (c) => void d.checkIns.push(clone(c)),
+		checkIns: async (id) => clone(d.checkIns.filter((c) => c.learnerId === id)),
 		exportAll: async () => clone(d),
 		importAll: async (data) => void (d = clone(data))
 	};
