@@ -91,14 +91,25 @@ const both = (d: string, fill?: string, solid?: boolean): IconPart[] => [
 	{ d: mirror(d), fill, solid }
 ];
 
-/** A clock face with the long hand at twelve (M50 50 L50 18) and the given short hand. */
-const clock = (hour: string): IconPart[] => [
-	{ d: ell(50, 50, 44, 44), fill: '#fff', solid: true },
-	{ d: 'M50 10 L50 14 M90 50 L86 50 M50 90 L50 86 M10 50 L14 50' },
-	{ d: 'M50 50 L50 18' },
-	{ d: hour },
-	{ d: dot(50, 50, 3), fill: INK, solid: true }
-];
+/** A clock face like Hora y reloj's (M3): 12 ticks, the long thin hand at twelve (M50 50 L50 18) and a short, thick hour hand from the centre to (x, y). */
+const clock = (x: number, y: number): IconPart[] => {
+	const ticks = Array.from({ length: 12 }, (_, i) => {
+		const a = (i * Math.PI) / 6;
+		const [r1, r2] = [42, i % 3 ? 37 : 34];
+		const p = (r: number) => `${Math.round((50 + r * Math.sin(a)) * 10) / 10} ${Math.round((50 - r * Math.cos(a)) * 10) / 10}`;
+		return `M${p(r1)} L${p(r2)}`;
+	}).join(' ');
+	const l = Math.hypot(x - 50, y - 50);
+	const [nx, ny] = [(-(y - 50) / l) * 3, ((x - 50) / l) * 3];
+	return [
+		{ d: ell(50, 50, 46, 46), fill: '#fffdf4', solid: true },
+		{ d: ticks },
+		{ d: 'M50 50 L50 18' },
+		{ d: `M50 50 L${x} ${y}` },
+		{ d: `M${50 + nx} ${50 + ny} L${x + nx} ${y + ny} L${x - nx} ${y - ny} L${50 - nx} ${50 - ny} Z`, fill: INK, solid: true },
+		{ d: dot(50, 50, 3.5), fill: INK, solid: true }
+	];
+};
 
 export const ICONS: Record<IconId, IconPart[]> = {
 	manzana: [
@@ -366,9 +377,9 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M34 42 L16 64 M66 42 L84 64' },
 		{ d: 'M36 70 L34 74 L42 96 M64 70 L66 74 L58 96' }
 	],
-	reloj: clock('M50 50 L74 50'),
-	'reloj-cinco': clock('M50 50 L62 70.785'),
-	'reloj-seis': clock('M50 50 L50 74'),
+	reloj: clock(74, 50),
+	'reloj-cinco': clock(62, 70.785),
+	'reloj-seis': clock(50, 74),
 	puerta: [
 		{ d: 'M4 70 L30 70 M78 70 L98 70' },
 		{ d: 'M30 70 L30 20' },
