@@ -18,7 +18,7 @@
 			aria-checked={answer === o.value}
 			disabled={locked}
 			onclick={() => (answer = o.value)}
-			>{o.label}{#if tick && answer === o.value}<span class="tick" aria-hidden="true">✓</span>{/if}</button
+			>{o.label}{#if tick && answer === o.value}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
 		>
 	{/each}
 </div>
@@ -39,10 +39,8 @@
 		background: #ffe27a;
 	}
 	/* With `tick`, the picked option is not shown by colour alone: a thicker border and a ✓ badge. */
-	.choice {
-		position: relative;
-	}
 	.ticked {
+		position: relative;
 		outline: 3px solid var(--ink);
 		outline-offset: 2px;
 	}
