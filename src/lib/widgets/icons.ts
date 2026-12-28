@@ -2,7 +2,7 @@
  * Simple pictures of everyday things, drawn by hand with Rough.js through `Icon.svelte`. Each is a few
  * outlined parts in a 100×100 box. They differ by outline, not only by fill colour, and are meant to
  * sit next to their name. Data Widgets (tally tables, E1) and the
- * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) use them; pictograms can reuse them.
+ * balanza and containers of Medida (M1) and the cm-or-m Steps of Longitud (M2) and the everyday solids of Cuerpos geométricos (G3) use them; pictograms can reuse them.
  */
 
 export const ICON_IDS = [
@@ -34,7 +34,14 @@ export const ICON_IDS = [
 	'clase',
 	'autobus',
 	'piscina',
-	'tren'
+	'tren',
+	'dado',
+	'caja',
+	'tienda',
+	'tejado',
+	'lata',
+	'cucurucho',
+	'balon'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -214,5 +221,47 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M40 66 L46 66' },
 		{ d: `${oval(14, 80, 6, 6)} ${oval(30, 80, 6, 6)} ${oval(58, 80, 6, 6)} ${oval(84, 80, 6, 6)}`, fill: INK, solid: true },
 		{ d: 'M0 88 L100 88' }
+	],
+	dado: [
+		{ d: 'M14 36 L64 36 L64 88 L14 88 Z', fill: '#fff', solid: true },
+		{ d: 'M14 36 L36 14 L86 14 L64 36 Z', fill: '#e8e8e8', solid: true },
+		{ d: 'M64 36 L86 14 L86 66 L64 88 Z', fill: '#d0d0d0', solid: true },
+		{ d: `${dot(26, 48, 4)} ${dot(39, 62, 4)} ${dot(52, 76, 4)} ${dot(50, 25, 3.5)} ${dot(75, 40, 3)} ${dot(75, 62, 3)}`, fill: INK, solid: true }
+	],
+	caja: [
+		{ d: 'M6 44 L70 44 L70 88 L6 88 Z', fill: '#c98a4b', solid: true },
+		{ d: 'M6 44 L30 24 L94 24 L70 44 Z', fill: '#e0a868', solid: true },
+		{ d: 'M70 44 L94 24 L94 68 L70 88 Z', fill: '#a86d35', solid: true },
+		{ d: 'M18 34 L82 34' },
+		{ d: 'M22 58 L54 58 L54 72 L22 72 Z', fill: '#fff', solid: true }
+	],
+	tienda: [
+		{ d: 'M4 86 L30 30 L56 86 Z', fill: '#2e9e48', solid: true },
+		{ d: 'M30 30 L76 12 L96 66 L56 86 Z', fill: '#57b86a', solid: true },
+		{ d: 'M30 50 L22 86 L38 86 Z', fill: INK, solid: true }
+	],
+	tejado: [
+		{ d: 'M22 52 L54 52 L54 96 L22 96 Z', fill: '#f2e2c4', solid: true },
+		{ d: 'M54 52 L72 40 L72 84 L54 96 Z', fill: '#dcc49c', solid: true },
+		{ d: 'M18 54 L50 4 L58 54 Z', fill: '#d0502e', solid: true },
+		{ d: 'M50 4 L58 54 L78 40 Z', fill: '#a83a20', solid: true },
+		{ d: 'M32 66 L44 66 L44 80 L32 80 Z', fill: '#7fb3f0', solid: true }
+	],
+	lata: [
+		{ d: 'M24 18 L24 86 C24 98 76 98 76 86 L76 18 Z', fill: '#d62828', solid: true },
+		{ d: oval(50, 18, 26, 8), fill: '#c8ccd4', solid: true },
+		{ d: 'M46 16 L58 16' },
+		{ d: 'M24 44 C24 54 76 54 76 44 M24 66 C24 76 76 76 76 66' }
+	],
+	cucurucho: [
+		{ d: 'M22 42 L50 96 L78 42 Z', fill: '#e0a868', solid: true },
+		{ d: 'M32 56 L66 56 M40 72 L60 72 M36 46 L58 86 M64 46 L44 86' },
+		{ d: 'M20 42 C14 16 40 4 50 14 C60 4 86 16 80 42 Z', fill: '#f4a6b8', solid: true },
+		{ d: oval(50, 42, 30, 6), fill: '#f4a6b8', solid: true }
+	],
+	balon: [
+		{ d: oval(50, 50, 42, 42), fill: '#fff', solid: true },
+		{ d: 'M50 34 L64 44 L58 60 L42 60 L36 44 Z', fill: INK, solid: true },
+		{ d: 'M50 34 L50 10 M64 44 L88 38 M58 60 L72 82 M42 60 L28 82 M36 44 L12 38' }
 	]
 };
