@@ -7,7 +7,9 @@ import type { Activity, Step } from '$lib/engine/types';
  * Demo Widgets: a and b as blocks, joined (or b taken away) units first, then tens; and the sum worked in
  * columns, units first.
  */
-export type ColumnDemo = { type: 'blocks'; op: ColumnOp; a: number; b: number } | { type: 'column'; op: ColumnOp; a: number; b: number };
+export type ColumnDemo =
+	| { type: 'blocks'; op: ColumnOp; a: number; b: number }
+	| { type: 'column'; op: ColumnOp; a: number; b: number; carryRow?: true };
 
 export type ColumnStep = Step<ColumnProblem, ColumnDemo>;
 

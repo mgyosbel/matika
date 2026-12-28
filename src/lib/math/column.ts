@@ -11,8 +11,8 @@ export type ColumnOp = '+' | '-';
 export type ColumnProblem =
 	/** a and b as base-10 blocks, tens rods and unit cubes: join them, or take b away. */
 	| { type: 'blocks'; op: ColumnOp; a: number; b: number }
-	/** a ± b written in columns, units under units. */
-	| { type: 'column'; op: ColumnOp; a: number; b: number }
+	/** a ± b written in columns, units under units. S5 sets `carryRow`: the sheet has a row for the carried 1. */
+	| { type: 'column'; op: ColumnOp; a: number; b: number; carryRow?: true }
 	/** a ± a whole number of tens (34 + 20): only the tens change. */
 	| { type: 'tens'; op: ColumnOp; a: number; b: number }
 	/** Mental: split both numbers into tens and units (34 + 25 = 30 + 20 + 4 + 5). */
@@ -143,7 +143,7 @@ const twoDigits = (r: () => number) => 10 * between(r, 1, 8) + between(r, 1, 9);
 
 /** S5: a two-digit number + a one-digit number (`digits` 1) or a two-digit number with units (`digits` 2). */
 export function generateCarryColumn(seed: number, digits: 1 | 2, carry = true): Extract<ColumnProblem, { type: 'column' }> {
-	return { type: 'column', ...drawCarry(seed, (r) => between(r, 11, 98), digits === 1 ? (r) => between(r, 2, 9) : twoDigits, carry) };
+	return { type: 'column', ...drawCarry(seed, (r) => between(r, 11, 98), digits === 1 ? (r) => between(r, 2, 9) : twoDigits, carry), carryRow: true };
 }
 
 /** S5: blocks that fit on screen, up to 5 rods in a and 3 in b, whose cubes make a new ten. */
@@ -160,7 +160,8 @@ export function generateCarryBlocks(seed: number): Extract<ColumnProblem, { type
 
 /** S5: two two-digit numbers to split in your head, the units making a new ten. */
 export function generateCarrySplit(seed: number): Extract<ColumnProblem, { type: 'split' }> {
-	return { ...generateCarryColumn(seed, 2), type: 'split' };
+	const { op, a, b } = generateCarryColumn(seed, 2);
+	return { type: 'split', op, a, b };
 }
 
 /** S5: a word problem that adds with a carry. */

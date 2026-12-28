@@ -7,6 +7,7 @@
 	/**
 	 * a and b as tens rods and unit cubes. With `steps`, two buttons join b's units, then its tens, into a
 	 * (or take them away from a) and ondone fires at the end; without, it just shows the two numbers.
+	 * When the joined units pass 9 (S5), a middle button changes 10 of them for 1 ten.
 	 */
 	let {
 		op,
@@ -20,12 +21,16 @@
 	// svelte-ignore state_referenced_locally
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	/** Units first, then tens; a place b doesn't have is skipped. */
-	const stages = [bu > 0 && 'unidades', bt > 0 && 'decenas'].filter((x): x is string => !!x);
+	const stages = [bu > 0 && 'unidades', op === '+' && au + bu > 9 && 'cambio', bt > 0 && 'decenas'].filter((x): x is string => !!x);
 	let phase = $state(0);
 	const moved = (place: string) => stages.indexOf(place) > -1 && stages.indexOf(place) < phase;
 
 	const moveBy = (k: number) => (op === '+' ? k : -k);
-	const top = $derived({ tens: at + (moved('decenas') ? moveBy(bt) : 0), units: au + (moved('unidades') ? moveBy(bu) : 0) });
+	const swapped = $derived(moved('cambio') ? 1 : 0);
+	const top = $derived({
+		tens: at + swapped + (moved('decenas') ? moveBy(bt) : 0),
+		units: au + (moved('unidades') ? moveBy(bu) : 0) - 10 * swapped
+	});
 	const rest = $derived({ tens: moved('decenas') ? 0 : bt, units: moved('unidades') ? 0 : bu });
 	const verb = $derived(op === '+' ? 'Juntar' : 'Quitar');
 	const taken = $derived(
@@ -67,7 +72,9 @@
 		<p class="take">Quitamos {taken}</p>
 	{/if}
 	{#if steps && phase < stages.length}
-		<button class="btn primary" onclick={next}>{verb} las {stages[phase]}</button>
+		<button class="btn primary" onclick={next}>
+			{stages[phase] === 'cambio' ? 'Cambiar 10 unidades por 1 decena' : `${verb} las ${stages[phase]}`}
+		</button>
 	{:else if steps}
 		<p class="take">¡Son {top.tens * 10 + top.units}!</p>
 	{/if}

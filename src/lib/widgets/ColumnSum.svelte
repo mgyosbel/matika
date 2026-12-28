@@ -4,8 +4,9 @@
 
 	/**
 	 * Two-digit addition or subtraction written in columns, units under units, with a D / U header so the
-	 * places are named as well as coloured. The answer is typed units first, then tens. No Regrouping marks:
-	 * S5 can add a carry row above the tens.
+	 * places are named as well as coloured. The answer is typed units first, then tens. With `carry` (S5) a
+	 * small cell above the tens holds the 1 carried from the units: it is typed between the units and the tens,
+	 * left empty when nothing is carried, and never graded.
 	 */
 	let {
 		op,
@@ -13,7 +14,8 @@
 		b,
 		answer = $bindable(null),
 		reveal = false,
-		locked = false
+		locked = false,
+		carry = false
 	}: {
 		op: '+' | '-';
 		a: number;
@@ -22,6 +24,7 @@
 		/** Write the answer digit by digit, units first. */
 		reveal?: boolean;
 		locked?: boolean;
+		carry?: boolean;
 	} = $props();
 
 	const WIDTH = 2;
@@ -35,12 +38,19 @@
 	const LETTER = ['D', 'U'];
 	const NAME = ['decenas', 'unidades'];
 
-	let typed: string[] = $state(Array(WIDTH).fill(''));
+	/** Cells 0 and 1 are the answer's tens and units; cell 2 is the carry above the tens. */
+	const CARRY = 2;
+	// svelte-ignore state_referenced_locally
+	const order = carry ? [1, CARRY, 0] : [1, 0];
+	// svelte-ignore state_referenced_locally
+	const carried = op === '+' && (a % 10) + (b % 10) > 9 ? '1' : '';
+
+	let typed: string[] = $state(Array(WIDTH + 1).fill(''));
 	let cursor = $state(WIDTH - 1);
 
 	$effect(() => {
 		if (!reveal) return;
-		const timeline = [1, 0].map((i) => () => (typed[i] = correct[i].trim()));
+		const timeline = order.map((i) => () => (typed[i] = i === CARRY ? carried : correct[i].trim()));
 		let k = 0;
 		const timer = setInterval(() => (k < timeline.length ? timeline[k++]() : clearInterval(timer)), 700);
 		return () => clearInterval(timer);
@@ -54,20 +64,33 @@
 
 	function key(k: string) {
 		if (locked) return;
+		const at = order.indexOf(cursor);
 		if (k === '⌫') {
-			if (typed[cursor] === '' && cursor < WIDTH - 1) cursor += 1;
+			if (typed[cursor] === '' && at > 0) cursor = order[at - 1];
 			typed[cursor] = '';
 			return;
 		}
 		typed[cursor] = k;
-		if (cursor > 0) cursor -= 1;
+		if (at < order.length - 1) cursor = order[at + 1];
 	}
 </script>
 
 <div class="wrap">
-	<div class="sheet">
+	<div class={['sheet', { carry }]}>
 		<span></span>
 		{#each LETTER as l, i (i)}<span class={['cell', 'head', PLACE[i]]} aria-label={NAME[i]}>{l}</span>{/each}
+
+		{#if carry}
+			<span></span>
+			<button
+				class={['cell', 'carried', 'tens', { cursor: !locked && cursor === CARRY }]}
+				aria-label="decena que te llevas"
+				onclick={() => !locked && (cursor = CARRY)}
+			>
+				{typed[CARRY]}
+			</button>
+			<span></span>
+		{/if}
 
 		<span></span>
 		{#each top as d, i (i)}<span class={['cell', 'digit', PLACE[i]]}>{d.trim()}</span>{/each}
@@ -76,7 +99,7 @@
 		{#each bottom as d, i (i)}<span class={['cell', 'digit', 'under', PLACE[i]]}>{d.trim()}</span>{/each}
 
 		<span></span>
-		{#each typed as d, i (i)}
+		{#each typed.slice(0, WIDTH) as d, i (i)}
 			<button
 				class={['cell', 'digit', 'answer', { cursor: !locked && cursor === i }]}
 				aria-label="{NAME[i]} del resultado"
@@ -107,6 +130,18 @@
 		grid-template-columns: repeat(3, var(--c));
 		grid-template-rows: calc(var(--c) * 0.6) repeat(3, var(--c));
 		font-family: var(--digits);
+	}
+	.sheet.carry {
+		grid-template-rows: calc(var(--c) * 0.6) max(44px, calc(var(--c) * 0.6)) repeat(3, var(--c));
+	}
+	.cell.carried {
+		font-size: calc(var(--c) * 0.45);
+		font-weight: 700;
+		border: 2px dashed var(--pencil);
+		border-radius: 6px;
+		margin: 0 auto;
+		width: max(44px, calc(var(--c) * 0.6));
+		min-height: 44px;
 	}
 	.cell {
 		display: flex;
