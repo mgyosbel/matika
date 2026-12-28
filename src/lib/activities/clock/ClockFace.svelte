@@ -6,12 +6,14 @@
 	/**
 	 * A hand-drawn analogue clock, scaled by its viewBox. The hour hand is short and thick, the minute
 	 * hand long and thin, so they differ by length and thickness, not colour. `guided` shades the part of
-	 * the hour the minute hand has gone round. With `ontap`, the 12 numbers are tap targets.
+	 * the hour the minute hand has gone round, and `fives` writes the minutes (5, 10, …) around the outside.
+	 * With `ontap`, the 12 numbers are tap targets.
 	 */
 	let {
 		hands,
 		size = 'min(16rem, 70cqb)',
 		guided = false,
+		fives = false,
 		highlight,
 		ontap,
 		locked = false,
@@ -21,6 +23,7 @@
 		/** The CSS width of the clock. */
 		size?: string;
 		guided?: boolean;
+		fives?: boolean;
 		/** Points out one hand (the Demo). */
 		highlight?: 'hour' | 'minute';
 		ontap?: (n: number) => void;
@@ -44,6 +47,11 @@
 		return { n, x, y };
 	});
 
+	const minuteLabels = Array.from({ length: 12 }, (_, i) => {
+		const [x, y] = at(i * 30, 121);
+		return { m: i * 5, x, y };
+	});
+
 	const hand = (deg: number, length: number, width: number, seed: number, stroke: string) => {
 		const [x, y] = at(deg, length);
 		const [bx, by] = at(deg + 180, length * 0.12);
@@ -63,7 +71,7 @@
 	});
 </script>
 
-<svg class="clock" viewBox="-118 -118 236 236" style:width={size} role="img" aria-label={label}>
+<svg class="clock" viewBox={fives ? '-136 -136 272 272' : '-118 -118 236 236'} style:width={size} role="img" aria-label={label}>
 	<Sketch paths={face} />
 	{#if sector}<path d={sector} fill="#cfe0f7" opacity="0.7" />{/if}
 	<Sketch paths={ticks} />
@@ -85,6 +93,9 @@
 			<text {x} y={y + 1}>{n}</text>
 		{/if}
 	{/each}
+	{#if fives}
+		{#each minuteLabels as { m, x, y } (m)}<text class="min" {x} y={y + 1}>{String(m).padStart(2, '0')}</text>{/each}
+	{/if}
 	<Sketch paths={minuteHand} />
 	<Sketch paths={hourHand} />
 	<circle r="6" fill="var(--ink)" />
@@ -104,6 +115,11 @@
 		dominant-baseline: middle;
 		fill: var(--ink, #222);
 		pointer-events: none;
+	}
+	.min {
+		font-size: 15px;
+		font-weight: 700;
+		fill: var(--units, #2b6cd4);
 	}
 	.num {
 		cursor: pointer;
