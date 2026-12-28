@@ -374,3 +374,7 @@ _Avoid_: Partition (in the UI)
 **Grouping** (UI: agrupamiento, hacer grupos):
 The size of each group is known and we find how many groups (12 huevos en cajas de 3 → 4 cajas), 4 × 3. Gives the same number as Sharing with the same numbers.
 _Avoid_: Quotition, measurement division (in the UI)
+
+**Long multiplication** (Activity `long-multiplication`, UI: multiplicar por una cifra, «la multiplicación en columna»):
+The Activity for X7: b × a, with a of two or three digits and b from 2 to 9 (b groups of a, as Equal groups), the product at most 9999. In columns, a goes on top and b under its units, after a «×»; each column writes one digit and the carry (always a single digit, 1 to 8) goes small above the next column, the S5 carry row. It is added after multiplying that column. The last column is written whole. Its Diagnosed mistakes are simulated over the child's digits, in a fixed precedence: forgot-carry, carry-before-multiply, carry-written, units-only, lost-zeros, a wrong table fact by column, wrong-op.
+_Avoid_: «x» or «*» for times, «multiplicado por» as the main reading

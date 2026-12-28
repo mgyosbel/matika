@@ -14,6 +14,7 @@ import { groupsEntry } from './groups';
 import { moneyEntry } from './money';
 import { measureEntry } from './measure';
 import { linesEntry } from './lines';
+import { longMultiplicationEntry } from './long-multiplication';
 import { mentalEntry } from './mental';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
@@ -62,7 +63,8 @@ export const ACTIVITIES = {
 	groups: groupsEntry,
 	money: moneyEntry,
 	tables: tablesEntry,
-	share: shareEntry
+	share: shareEntry,
+	'long-multiplication': longMultiplicationEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
