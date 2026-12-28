@@ -15,14 +15,14 @@ import {
 	type MeasureMistake,
 	type MeasureProblem,
 	type Thing,
-	type UnitKind,
+	type MeasuringUnit,
 	type WeighThing
 } from '$lib/math/measure';
 
 /** Demo Widgets: sliding two things to a common start, laying units one by one, a balanza settling, vasos poured one by one. */
 export type MeasureDemo =
 	| { type: 'align'; things: [Thing, Thing]; sizes: [number, number]; starts: [number, number] }
-	| { type: 'lay'; thing: LongThing; unit: UnitKind; size: number }
+	| { type: 'lay'; thing: LongThing; unit: MeasuringUnit; size: number }
 	| { type: 'balance'; things: [WeighThing, WeighThing] }
 	| { type: 'pour'; thing: Container; glasses: number };
 
@@ -42,7 +42,7 @@ const WORDS = {
 	height: { more: 'alt', less: 'baj', far: 'llega más arriba', near: 'se queda más abajo', start: 'están en el mismo suelo' }
 } as const;
 
-const units = (u: UnitKind, n: number) => `${n} ${n === 1 ? UNITS[u].one : UNITS[u].many}`;
+const units = (u: MeasuringUnit, n: number) => `${n} ${n === 1 ? UNITS[u].one : UNITS[u].many}`;
 const vasos = (n: number) => (n === 1 ? '1 vaso' : `${n} vasos`);
 const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1).join(', ');
 
@@ -59,7 +59,7 @@ export function question(p: MeasureProblem): string {
 		case 'which-right':
 			return '¿Quién ha medido bien?';
 		case 'unit-size':
-			return `¿Con qué hacen falta ${p.ask === 'more' ? 'más' : 'menos'} para medir ${the(nameOf(p.thing))}?`;
+			return `¿Con qué hacen falta ${p.ask === 'more' ? 'más' : 'menos'}?`;
 		case 'weigh':
 			return `¿Qué pesa ${p.ask === 'more' ? 'más' : 'menos'}?`;
 		case 'capacity':
@@ -97,7 +97,11 @@ function hintFor(p: MeasureProblem, mistake: MeasureMistake): string {
 				const w = WORDS[p.dim];
 				const picked = nameOf(p.things[1 - answerOf(p)]);
 				const other = p.ask === 'more' ? 'less' : 'more';
-				return `${cap(the(picked))} es más ${adj(w[other], picked)}. Te preguntan qué es más ${w[p.ask]}o. Como ${w.start}, es más ${w[p.ask]}o el que ${p.ask === 'more' ? w.far : w.near}.`;
+				const how =
+					p.starts[0] === p.starts[1]
+						? `Como ${w.start}, es más ${w[p.ask]}o el que ${p.ask === 'more' ? w.far : w.near}.`
+						: 'No empiezan en el mismo sitio: cuenta los cuadritos de cada uno.';
+				return `${cap(the(picked))} es más ${adj(w[other], picked)}. Te preguntan qué es más ${w[p.ask]}o. ${how}`;
 			}
 			if (p.type === 'order' && p.ask !== 'middle')
 				return `Eso es lo más ${p.ask === 'more' ? 'corto' : 'largo'}. Te preguntan qué es lo más ${p.ask === 'more' ? 'largo' : 'corto'}: empiezan en la misma raya, así que mira cuál ${p.ask === 'more' ? 'llega más lejos' : 'se queda más cerca'}.`;
@@ -122,8 +126,6 @@ function hintFor(p: MeasureProblem, mistake: MeasureMistake): string {
 			return 'Cada clip ocupa lo mismo que 2 cubitos. Cuanto más pequeña es la unidad, más veces cabe: hacen falta más cubitos que clips.';
 		case 'measure:bigger-heavier':
 			return 'Ser más grande no es pesar más. Mira la balanza: el lado que baja es el que pesa más.';
-		case 'measure:taller-more':
-			return 'Ser más alto no quiere decir que quepa más. Cuenta los vasos que llena cada uno: cabe más en el que llena más vasos.';
 	}
 	switch (p.type) {
 		case 'compare':
