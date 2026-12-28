@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { unitS6 } from '$lib/content/s6';
+	import { unitS7a } from '$lib/content/s7a';
 
 	const units = [
 		{ id: 'n2', title: 'Decenas y unidades', available: false },
 		{ id: 's5', title: 'Sumas llevando', available: false },
 		{ id: 's6', title: unitS6().title, available: true },
-		{ id: 's7a', title: 'Varias llevadas', available: false },
+		{ id: 's7a', title: unitS7a().title, available: true },
 		{ id: 's7b', title: 'Llevar con ceros', available: false }
 	];
 </script>

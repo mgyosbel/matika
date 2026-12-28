@@ -62,6 +62,14 @@ _Avoid_: Solution, answer reveal
 Exchanging one unit of a place value for ten of the next lower one, written by crossing out the digit and writing the reduced digit above. The small lent 1 is optional.
 _Avoid_: Borrowing by compensation, pedir prestado
 
+**Multiple regrouping** (UI: varias llevadas):
+Regrouping in more than one column of the same subtraction. A column may lend and then receive ten, so its reduced digit gains ten (432 − 178: the 3 becomes 2, then 12).
+_Avoid_: Double borrow, carry twice
+
+**Place-value colours**:
+The fixed colours every Widget uses for place value: units blue, tens red, hundreds green.
+_Avoid_: Column colours, theme colours
+
 **Chained regrouping**:
 Regrouping where a column must first receive ten from its left before it can lend to its right, as across a zero (403 − 158: the 0 becomes 9).
 _Avoid_: Double borrow, borrowing across zero
