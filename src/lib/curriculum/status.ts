@@ -16,12 +16,17 @@ const MET_MASTERED: MasteryStatus[] = ['mastered', 'needs-review'];
  * Statuses for every Unit in the catalogue. Unbuilt Units cannot be Completed, so as
  * Prerequisites they count as met; otherwise nothing built would unlock yet.
  */
-export function unitStatuses(built: Set<string>, mastery: Record<string, UnitMastery>): Record<string, UnitStatus> {
+export function unitStatuses(
+	built: Set<string>,
+	mastery: Record<string, UnitMastery>,
+	/** Units the Parent unlocked by hand, whatever their Prerequisites. */
+	unlockedByParent: Set<string> = new Set()
+): Record<string, UnitStatus> {
 	const status = (id: string) => mastery[id]?.status ?? 'not-started';
 	return Object.fromEntries(
 		UNITS.map((u) => {
 			if (!built.has(u.id)) return [u.id, 'coming-soon'];
-			const unlocked = u.prerequisites.every(
+			const unlocked = unlockedByParent.has(u.id) || u.prerequisites.every(
 				(p) => !built.has(p.unit) || (p.mastered ? MET_MASTERED : MET_COMPLETED).includes(status(p.unit))
 			);
 			const s = status(u.id);

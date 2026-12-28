@@ -4,7 +4,7 @@ import { idbStore } from './idb-store';
 import { memoryStore } from './memory-store';
 import type { ProgressStore } from './store';
 
-const lucia = { id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, passMark: 0.8 };
+const lucia = { id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, passMark: 0.8, narration: true, sounds: true, unlocked: [] as string[] };
 const bm = { learnerId: 'a', unitId: 's6', lessonId: 'l1', step: 2, seed: 7, savedAt: 4 };
 
 function contract(make: () => ProgressStore) {
@@ -49,6 +49,39 @@ function contract(make: () => ProgressStore) {
 		const s = make();
 		await s.addLearner({ ...lucia, passMark: 0.1 });
 		expect((await s.learners())[0].passMark).toBe(0.5);
+	});
+	it('updates a Learner in place', async () => {
+		const s = make();
+		await s.addLearner(lucia);
+		await s.updateLearner({ ...lucia, name: 'Lu', passMark: 0.9, sounds: false, unlocked: ['s7a'] });
+		expect(await s.learners()).toEqual([{ ...lucia, name: 'Lu', passMark: 0.9, sounds: false, unlocked: ['s7a'] }]);
+	});
+	it("deleting a Learner removes them and all their progress, keeping others'", async () => {
+		const s = make();
+		await s.addLearner(lucia);
+		await s.addLearner({ ...lucia, id: 'b' });
+		for (const learnerId of ['a', 'b']) {
+			await s.recordAttempt({ learnerId, unitId: 's6', lessonId: 'l1', step: 1, answer: 3, correct: true, mistake: null, at: 2 });
+			await s.completeLesson({ learnerId, unitId: 's6', lessonId: 'l1', at: 3 });
+			await s.saveBookmark({ ...bm, learnerId, lessonId: 'l2' });
+			await s.recordCheckIn({ learnerId, unitId: 's6', at: 4, correct: 8, total: 8, passed: true });
+		}
+		await s.deleteLearner('a');
+		const all = await s.exportAll();
+		expect(all.learners.map((l) => l.id)).toEqual(['b']);
+		for (const list of [all.attempts, all.completions, all.bookmarks, all.checkIns, all.stickers])
+			expect(list.map((x) => x.learnerId)).toEqual(['b']);
+	});
+	it('keeps the PIN apart from progress: not exported, kept on import', async () => {
+		const s = make();
+		expect(await s.pin()).toBeUndefined();
+		await s.savePin({ salt: 's', hash: 'h' });
+		expect(await s.pin()).toEqual({ salt: 's', hash: 'h' });
+		await s.importAll(await s.exportAll());
+		expect(await s.pin()).toEqual({ salt: 's', hash: 'h' });
+		expect(JSON.stringify(await s.exportAll())).not.toContain('"hash"');
+		await s.savePin(undefined);
+		expect(await s.pin()).toBeUndefined();
 	});
 	it('exports everything and import replaces it', async () => {
 		const s = make();
@@ -113,5 +146,29 @@ describe('idbStore upgrade from version 2', () => {
 		const s = idbStore('v2', factory);
 		expect(await s.stickers('a')).toEqual([{ learnerId: 'a', unitId: 's6', at: 5 }]);
 		expect(await s.checkIns('a')).toHaveLength(2);
+	});
+});
+
+describe('idbStore upgrade from version 3', () => {
+	it('gives Learners default settings and adds the PIN store', async () => {
+		const factory = new IDBFactory();
+		await new Promise<void>((resolve) => {
+			const r = factory.open('v3', 3);
+			r.onupgradeneeded = () => {
+				const db = r.result;
+				db.createObjectStore('learners', { keyPath: 'id' }).put({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, passMark: 0.8 });
+				db.createObjectStore('attempts', { autoIncrement: true }).createIndex('learnerId', 'learnerId');
+				db.createObjectStore('completions', { autoIncrement: true }).createIndex('learnerId', 'learnerId');
+				db.createObjectStore('bookmarks');
+				db.createObjectStore('checkIns', { autoIncrement: true }).createIndex('learnerId', 'learnerId');
+				db.createObjectStore('stickers').createIndex('learnerId', 'learnerId');
+			};
+			r.onsuccess = () => (r.result.close(), resolve());
+		});
+		const s = idbStore('v3', factory);
+		expect(await s.learners()).toEqual([lucia]);
+		expect(await s.pin()).toBeUndefined();
+		await s.savePin({ salt: 's', hash: 'h' });
+		expect(await s.pin()).toEqual({ salt: 's', hash: 'h' });
 	});
 });

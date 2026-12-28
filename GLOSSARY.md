@@ -136,6 +136,14 @@ _Avoid_: Skip
 A concrete-stage remedial Step or Prerequisite suggestion offered when a Learner keeps struggling.
 _Avoid_: Remediation, help mode
 
+**Manual unlock** (UI: desbloquear a mano):
+A Unit the Parent opens for one Learner in the Zona de mayores, whatever its Prerequisites.
+_Avoid_: Override, skip
+
+**Parent PIN**:
+The 4-digit code that opens the Zona de mayores, kept on the device as a salted hash and never in a Backup. A forgotten PIN is wiped (only the PIN) after the adult check.
+_Avoid_: Password
+
 **Pass mark**:
 The fraction of correct answers needed to pass a Check-in, set per Learner by the Parent.
 _Avoid_: Threshold, score

@@ -3,8 +3,20 @@ import type { AttemptResult } from '$lib/engine/types';
 /** A Lesson as seen by one Learner: the key shared by Attempts, completions and Bookmarks. */
 export type LessonRef = { learnerId: string; unitId: string; lessonId: string };
 
-/** A Learner profile: a name and an avatar, no password (ADR 0002: local only), and their Pass mark (0–1). */
-export type Learner = { id: string; name: string; avatar: string; createdAt: number; passMark: number };
+/**
+ * A Learner profile: a name and an avatar, no password (ADR 0002: local only), and the settings the
+ * Parent chooses: Pass mark (0–1), narration and sounds, and Units unlocked by hand.
+ */
+export type Learner = {
+	id: string;
+	name: string;
+	avatar: string;
+	createdAt: number;
+	passMark: number;
+	narration: boolean;
+	sounds: boolean;
+	unlocked: string[];
+};
 
 /** One graded answer on a Practice Step. */
 export type Attempt = LessonRef & AttemptResult & { at: number };
