@@ -11,16 +11,14 @@ export type SkillTree = { mastery: Record<string, UnitMastery>; statuses: Record
 export async function skillTree(store: ProgressStore, learnerId: string, now: number): Promise<SkillTree> {
 	const [completions, checkIns, learners] = await Promise.all([store.completions(learnerId), store.checkIns(learnerId), store.learners()]);
 	const unlocked = new Set(learners.find((l) => l.id === learnerId)?.unlocked);
-	const tracked = Object.entries(BUILT)
-		.filter(([, b]) => b.tracked)
-		.map(([, b]) => b.unit(0));
+	const units = Object.values(BUILT).map((b) => b.unit(0));
 	const mastery: Record<string, UnitMastery> = {};
-	for (const unit of tracked) {
+	for (const unit of units) {
 		const bookmarks = await Promise.all(unit.lessons.map((l) => store.bookmark({ learnerId, unitId: unit.id, lessonId: l.id })));
 		const resumable = bookmarks.some((b) => resumeStep(b, now) !== null);
 		mastery[unit.id] = startedMastery(unitMastery(unit, completions, checkIns, now), resumable);
 	}
-	return { mastery, statuses: unitStatuses(BUILT_IDS, mastery, unlocked), next: continueTarget(tracked, mastery, completions) };
+	return { mastery, statuses: unitStatuses(BUILT_IDS, mastery, unlocked), next: continueTarget(units, mastery, completions) };
 }
 
 export const topicPath = (slug: string) => `/tema/${slug}`;

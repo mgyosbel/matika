@@ -70,4 +70,4 @@ export function checkInS6(
 	return checkInProblems(subtraction, generate, seed, CHECK_IN_SIZE);
 }
 
-export const s6 = defineUnit({ activity: subtraction, unit: unitS6, checkIn: checkInS6, tracked: true });
+export const s6 = defineUnit({ activity: subtraction, unit: unitS6, checkIn: checkInS6 });
