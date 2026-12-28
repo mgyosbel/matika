@@ -21,6 +21,7 @@ import { problemsEntry } from './problems';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
+import { perimeterEntry } from './perimeter';
 import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
@@ -43,6 +44,7 @@ export const ACTIVITIES = {
 	angles: anglesEntry,
 	polygons: polygonsEntry,
 	circle: circleEntry,
+	perimeter: perimeterEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
