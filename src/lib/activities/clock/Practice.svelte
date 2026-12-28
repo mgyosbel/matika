@@ -24,7 +24,7 @@
 <div class="practice clock-step" class:faces={p.type === 'pick'} class:setting={p.type === 'set'}>
 	{#if p.type === 'read' || p.type === 'digital'}
 		<div class="side">
-			<ClockFace hands={right} {guided} size="var(--read-clock, min(17rem, 44cqi, 84cqb))" />
+			<ClockFace hands={right} {guided} fives={guided && !!p.fives} size="var(--read-clock, min(17rem, 44cqi, 84cqb))" />
 		</div>
 	{:else if p.type === 'set'}
 		<div class="side">
