@@ -11,14 +11,22 @@ const FONT_CACHE = 'matika-fonts';
 const PRECACHE = [...build, ...files, ...prerendered];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
+// Each cache records its own build's files so the next worker carries over only those,
+// instead of every chunk ever carried over.
+const BUILD_LIST = new URL('__matika-build.json', sw.location.href).pathname;
+
 const stale = async () => (await caches.keys()).filter((k) => k !== APP_CACHE && k !== FONT_CACHE);
 
 // Tabs opened before a deploy still lazy-load the previous build's hashed chunks,
 // which the server no longer has, so carry them over into the new cache.
 async function keepImmutable(from: string, to: Cache) {
 	const old = await caches.open(from);
+	const list = await old.match(BUILD_LIST);
+	const own: Set<string> | null = list ? new Set(await list.json()) : null;
 	for (const request of await old.keys()) {
-		if (!new URL(request.url).pathname.includes('/immutable/')) continue;
+		const path = new URL(request.url).pathname;
+		if (!path.includes('/immutable/')) continue;
+		if (own && !own.has(path)) continue;
 		if (await to.match(request)) continue;
 		const response = await old.match(request);
 		if (response) await to.put(request, response);
@@ -32,6 +40,7 @@ sw.addEventListener('install', (event) => {
 		(async () => {
 			const cache = await caches.open(APP_CACHE);
 			await cache.addAll(PRECACHE);
+			await cache.put(BUILD_LIST, new Response(JSON.stringify(build)));
 			for (const key of await stale()) await keepImmutable(key, cache);
 			await sw.skipWaiting();
 		})()
