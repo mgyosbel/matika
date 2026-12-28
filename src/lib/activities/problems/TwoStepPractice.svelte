@@ -113,14 +113,14 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: clamp(0.3rem, 1cqi, 0.5rem);
+		gap: 0.3rem;
 		flex: 1 1 18rem;
 		min-width: 0;
 		max-width: 40rem;
 	}
 	.story {
 		margin: 0;
-		font-size: clamp(1.05rem, 4.3cqi, 1.25rem);
+		font-size: clamp(1.05rem, 4.3cqi, 1.15rem);
 		line-height: 1.3;
 		text-align: center;
 	}

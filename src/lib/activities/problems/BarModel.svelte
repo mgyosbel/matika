@@ -16,7 +16,8 @@
 		filled = null,
 		seed = 1,
 		mid = '?',
-		width = 440
+		width = 440,
+		row = 50
 	}: {
 		model: BarModel;
 		reveal?: boolean;
@@ -26,16 +27,18 @@
 		mid?: string;
 		/** The drawing's width: narrower for two bar models side by side, so their numbers stay big. */
 		width?: number;
+		/** The height of each bar: lower for two bar models, so a whole two-step Step fits. */
+		row?: number;
 	} = $props();
 
 	const W = $derived(width);
-	const ROW = 50;
-	const GAP = 16;
+	const ROW = $derived(row);
+	const GAP = $derived(Math.round((row * 16) / 50));
 	const MIN = 70;
 	const NAMES = 92;
 	const L = $derived(model.kind === 'compare' ? NAMES : 4);
 	const T = $derived(W - L - 4);
-	const H = 2 * ROW + GAP + 8;
+	const H = $derived(2 * ROW + GAP + 8);
 
 	/** The width of a part of `total`, kept wide enough for its label, and short of the whole. */
 	const part = (v: number, total: number) => Math.min(T - MIN, Math.max(MIN, Math.round((T * v) / total)));
