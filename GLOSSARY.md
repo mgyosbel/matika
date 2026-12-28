@@ -106,6 +106,14 @@ _Avoid_: Counting up
 Two numbers that make 10 together (3 and 7). Found as the empty boxes of a Ten-frame.
 _Avoid_: Friends of ten, complements
 
+**Side / vertex** (UI: lado / vértice):
+A side is a straight edge of a flat shape; a vertex is a corner where two sides meet (children call it a pico). A polygon has as many vertices as sides; a circle and an oval have none.
+_Avoid_: Edge, corner, esquina (for the vertex)
+
+**Odd one out** (UI: ¿Cuál es distinta?):
+Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
+_Avoid_: Intruder
+
 ## Progression
 
 **Prerequisite**:
