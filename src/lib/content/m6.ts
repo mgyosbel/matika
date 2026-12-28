@@ -1,7 +1,7 @@
 import { money, type MoneyDemo, type MoneyStep } from '$lib/activities/money/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import { COINS, generateMoney, makeExample, NOTES, PIECES, type MoneyProblem, type MoneySpec, type MoneyType } from '$lib/math/money';
+import { CENTS, COINS, generateMoney, makeExample, NOTES, PIECES, type MoneyProblem, type MoneySpec, type MoneyType } from '$lib/math/money';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: MoneyProblem): MoneyStep => ({ kind: 'practice', text, support, problem });
@@ -9,7 +9,9 @@ const explore = (text: string, widget?: MoneyDemo): MoneyStep => ({ kind: 'explo
 
 type Texts = Record<Support, string>;
 
-const TEXTS: Record<MoneyType, Texts> = {
+type M6Type = Extract<MoneyType, 'name' | 'count' | 'compare' | 'make'>;
+
+const TEXTS: Record<M6Type, Texts> = {
 	name: {
 		guided: 'Lee el número que lleva escrito y fíjate si dice «cts» (céntimos) o «€» (euros).',
 		independent: 'Lee lo que lleva escrito.',
@@ -32,11 +34,11 @@ const TEXTS: Record<MoneyType, Texts> = {
 	}
 };
 
-const make = (spec: MoneySpec) => (seed: number, support: Support) => step(TEXTS[spec.type][support], support, generateMoney(seed, spec));
+const practiceOf = (spec: Extract<MoneySpec, { type: M6Type }>) => (seed: number, support: Support) => step(TEXTS[spec.type][support], support, generateMoney(seed, spec));
 
-const CENTS = [1, 2, 5, 10, 20, 50];
+const BIG_PIECES = [100, 200, ...NOTES];
 const SMALL = { type: 'name', values: CENTS } as const;
-const BIG = { type: 'name', values: [100, 200, ...NOTES] } as const;
+const BIG = { type: 'name', values: BIG_PIECES } as const;
 const ALL_NAMES = { type: 'name', values: PIECES } as const;
 const EURO = { type: 'count', pieces: [10, 20, 50], count: [2, 6], max: 100, exact: 100 } as const;
 const UNDER_EURO = { type: 'count', pieces: CENTS, count: [3, 5], max: 99 } as const;
@@ -58,16 +60,13 @@ export function unitM6(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				title: 'Monedas y billetes',
 				steps: [
 					explore('Estas son las monedas de céntimos. Cada una lleva escrito cuánto vale. Toca «Siguiente».', { type: 'pieces', values: CENTS }),
-					explore('Y estas son las de euros, y los billetes. Fíjate: en el centro y el borde son distintas. Toca «Siguiente».', {
-						type: 'pieces',
-						values: [100, 200, ...NOTES]
-					}),
-					make(SMALL)(s(1), 'guided'),
-					make(BIG)(s(2), 'guided'),
-					make(SMALL)(s(3), 'independent'),
-					make(BIG)(s(4), 'independent'),
-					make(ALL_NAMES)(s(5), 'independent'),
-					make(ALL_NAMES)(s(6), 'paper')
+					explore('Y estas son las de euros, y los billetes. Fíjate: en el centro y el borde son distintas. Toca «Siguiente».', { type: 'pieces', values: BIG_PIECES }),
+					practiceOf(SMALL)(s(1), 'guided'),
+					practiceOf(BIG)(s(2), 'guided'),
+					practiceOf(SMALL)(s(3), 'independent'),
+					practiceOf(BIG)(s(4), 'independent'),
+					practiceOf(ALL_NAMES)(s(5), 'independent'),
+					practiceOf(ALL_NAMES)(s(6), 'paper')
 				]
 			},
 			{
@@ -75,12 +74,12 @@ export function unitM6(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				title: '100 céntimos son 1 euro',
 				steps: [
 					explore('Vamos a contar estas monedas de céntimos. Toca «Siguiente».', { type: 'count', values: [50, 20, 20, 10] }),
-					make(EURO)(s(11), 'guided'),
-					make(UNDER_EURO)(s(12), 'guided'),
-					make(UNDER_EURO)(s(13), 'independent'),
-					make(EURO)(s(14), 'independent'),
-					make(TWO_EUROS)(s(15), 'independent'),
-					make(TWO_EUROS)(s(16), 'paper')
+					practiceOf(EURO)(s(11), 'guided'),
+					practiceOf(UNDER_EURO)(s(12), 'guided'),
+					practiceOf(UNDER_EURO)(s(13), 'independent'),
+					practiceOf(EURO)(s(14), 'independent'),
+					practiceOf(TWO_EUROS)(s(15), 'independent'),
+					practiceOf(TWO_EUROS)(s(16), 'paper')
 				]
 			},
 			{
@@ -88,13 +87,13 @@ export function unitM6(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				title: 'Contar dinero',
 				steps: [
 					explore('Para contar dinero, empieza por lo que más vale. Toca «Siguiente».', { type: 'count', values: [1000, 500, 200, 50, 20] }),
-					make(TWENTY)(s(21), 'guided'),
-					make(COMPARE)(s(22), 'guided'),
-					make(TWENTY)(s(23), 'independent'),
-					make(COMPARE)(s(24), 'independent'),
-					make(TWENTY)(s(25), 'independent'),
-					make(COMPARE)(s(26), 'independent'),
-					make(TWENTY)(s(27), 'paper')
+					practiceOf(TWENTY)(s(21), 'guided'),
+					practiceOf(COMPARE)(s(22), 'guided'),
+					practiceOf(TWENTY)(s(23), 'independent'),
+					practiceOf(COMPARE)(s(24), 'independent'),
+					practiceOf(TWENTY)(s(25), 'independent'),
+					practiceOf(COMPARE)(s(26), 'independent'),
+					practiceOf(TWENTY)(s(27), 'paper')
 				]
 			},
 			{
@@ -103,12 +102,12 @@ export function unitM6(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				steps: [
 					explore('Una forma de juntar 1,50 €. Toca «Siguiente».', { type: 'count', values: makeExample(150, COINS) }),
 					explore('Otra forma de juntar lo mismo, con otras monedas. Las dos valen. Toca «Siguiente».', { type: 'count', values: [50, 50, 50] }),
-					make(MAKE_SMALL)(s(31), 'guided'),
-					make(MAKE_BIG)(s(32), 'guided'),
-					make(MAKE_SMALL)(s(33), 'independent'),
-					make(MAKE_BIG)(s(34), 'independent'),
-					make(MAKE_BIG)(s(35), 'independent'),
-					make(MAKE_BIG)(s(36), 'paper')
+					practiceOf(MAKE_SMALL)(s(31), 'guided'),
+					practiceOf(MAKE_BIG)(s(32), 'guided'),
+					practiceOf(MAKE_SMALL)(s(33), 'independent'),
+					practiceOf(MAKE_BIG)(s(34), 'independent'),
+					practiceOf(MAKE_BIG)(s(35), 'independent'),
+					practiceOf(MAKE_BIG)(s(36), 'paper')
 				]
 			}
 		]
@@ -117,7 +116,7 @@ export function unitM6(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 
 export const CHECK_IN_SIZE = 8;
 
-const CHECK_IN_SPECS: MoneySpec[] = [ALL_NAMES, EURO, TWENTY, COMPARE, MAKE_SMALL, TWO_EUROS, MAKE_BIG, TWENTY];
+const CHECK_IN_SPECS: Extract<MoneySpec, { type: M6Type }>[] = [ALL_NAMES, EURO, TWENTY, COMPARE, MAKE_SMALL, TWO_EUROS, MAKE_BIG, TWENTY];
 
 /** The Reto: naming, counting, comparing and making amounts. */
 export const checkInM6 = (seed = Date.now()) =>
