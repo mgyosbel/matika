@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
+import { parseBackup, toBackup } from './backup';
 import { idbStore } from './idb-store';
 import { memoryStore } from './memory-store';
 import type { ProgressStore } from './store';
@@ -170,5 +171,37 @@ describe('idbStore upgrade from version 3', () => {
 		expect(await s.pin()).toBeUndefined();
 		await s.savePin({ salt: 's', hash: 'h' });
 		expect(await s.pin()).toEqual({ salt: 's', hash: 'h' });
+	});
+});
+
+describe('idbStore upgrade from version 4', () => {
+	it('keeps numeric answers and stores richer ones alongside', async () => {
+		const factory = new IDBFactory();
+		const old = { learnerId: 'a', unitId: 's6', lessonId: 'l1', step: 1, answer: 25, correct: true, mistake: null, at: 2 };
+		await new Promise<void>((resolve) => {
+			const r = factory.open('v4', 4);
+			r.onupgradeneeded = () => {
+				const db = r.result;
+				db.createObjectStore('learners', { keyPath: 'id' }).put(lucia);
+				const a = db.createObjectStore('attempts', { autoIncrement: true });
+				a.createIndex('learnerId', 'learnerId');
+				a.add(old);
+				// Not JSON-safe: the upgrade keeps the Attempt with a null answer, so it can still be exported.
+				a.add({ ...old, step: 9, answer: undefined, correct: false, mistake: 'forgot-to-reduce' });
+				db.createObjectStore('completions', { autoIncrement: true }).createIndex('learnerId', 'learnerId');
+				db.createObjectStore('bookmarks');
+				db.createObjectStore('checkIns', { autoIncrement: true }).createIndex('learnerId', 'learnerId');
+				db.createObjectStore('stickers').createIndex('learnerId', 'learnerId');
+				db.createObjectStore('settings');
+			};
+			r.onsuccess = () => (r.result.close(), resolve());
+		});
+		const s = idbStore('v4', factory);
+		const rich = { ...old, step: 2, answer: { hour: 75, minute: 180 }, at: 3 };
+		await s.recordAttempt(rich);
+		const kept = { ...old, step: 9, answer: null, correct: false, mistake: 'forgot-to-reduce' };
+		const all = await s.exportAll();
+		expect(all.attempts).toEqual([old, kept, rich]);
+		expect(parseBackup(toBackup(all, 1))).toEqual({ ok: true, data: all });
 	});
 });

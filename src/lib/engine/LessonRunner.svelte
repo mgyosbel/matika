@@ -1,8 +1,8 @@
-<script lang="ts" generics="P, D, W">
+<script lang="ts" generics="P, D, W, A extends Answer">
 	import { base } from '$app/paths';
 	import { feedbackFor, REFUERZO_AFTER_WORKED } from './feedback';
 	import { lessonStepAt } from './refuerzo';
-	import type { Activity, AttemptResult, Feedback, Lesson, Step } from './types';
+	import type { Activity, Answer, AttemptResult, Feedback, Lesson, Step } from './types';
 	import type { ActivityView } from './view';
 	import { speak } from '$lib/theme/narration';
 	import { chime } from '$lib/theme/sound';
@@ -19,8 +19,8 @@
 		onstep = () => {},
 		onattempt = () => {}
 	}: {
-		activity: Activity<P, D, W>;
-		view: ActivityView<P, D, W>;
+		activity: Activity<P, D, W, A>;
+		view: ActivityView<P, D, W, A>;
 		lesson: Lesson<P, D>;
 		/** Where the back button and end screen return to (the Lesson's Unit), without base. */
 		exit: string;
@@ -41,7 +41,7 @@
 	let lessonStep = $derived(lessonStepAt(index, inserted));
 	let attempt = $state(0);
 	let feedback = $state<Feedback | null>(null);
-	let answer = $state<number | null>(null);
+	let answer = $state<A | null>(null);
 	// svelte-ignore state_referenced_locally
 	let work = $state<W>(activity.initialWork());
 	let exploreDone = $state(false);

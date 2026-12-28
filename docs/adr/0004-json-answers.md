@@ -1,0 +1,3 @@
+# Attempt answers are JSON values chosen by each Activity
+
+An Attempt stored a whole number as its answer. Clocks (M3, M4), fractions, decimals and money need more, so the answer is now any JSON value (`Answer` in `src/lib/engine/types.ts`), and each Activity declares its own answer type (`Activity<P, D, W, A>`, a whole number by default). IndexedDB (v5) and Backups (v5) keep older whole-number answers as they are; the v5 upgrade replaces a stored answer that is not JSON-safe with `null`, keeping the rest of its Attempt (correctness and Diagnosed mistake), and Backup import rejects one. Hard to reverse because stored Attempts and Backups now hold these values: narrowing again would need a migration that loses data.

@@ -1,4 +1,5 @@
 import type { ProgressData } from './backup';
+import { isAnswer } from '$lib/engine/types';
 import { learnerOf } from './learner';
 import type { CheckIn, Sticker } from './mastery';
 import type { StoredPin } from './pin';
@@ -26,7 +27,7 @@ function done(tx: IDBTransaction): Promise<void> {
 }
 
 function open(name: string, factory: IDBFactory): Promise<IDBDatabase> {
-	const r = factory.open(name, 4);
+	const r = factory.open(name, 5);
 	r.onupgradeneeded = (e) => {
 		const db = r.result;
 		if (e.oldVersion < 1) {
@@ -47,6 +48,18 @@ function open(name: string, factory: IDBFactory): Promise<IDBDatabase> {
 		}
 		// v4: Learner settings get their defaults on read; the PIN lives in its own store.
 		if (e.oldVersion < 4) db.createObjectStore(SETTINGS);
+		// v5: answers may be any JSON value (ADR 0004). Whole numbers stay as they are; an answer that
+		// isn't JSON-safe can't be in a Backup, so it becomes null and the rest of its Attempt is kept.
+		if (e.oldVersion >= 1 && e.oldVersion < 5) {
+			const cursor = r.transaction!.objectStore('attempts').openCursor();
+			cursor.onsuccess = () => {
+				const c = cursor.result;
+				if (!c) return;
+				const a = c.value as { answer?: unknown };
+				if (!isAnswer(a.answer)) c.update({ ...a, answer: null });
+				c.continue();
+			};
+		}
 	};
 	return req(r);
 }
