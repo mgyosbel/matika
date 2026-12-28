@@ -75,6 +75,12 @@
 		.paper {
 			column-gap: 1rem;
 		}
+		.card {
+			gap: 0.2rem;
+		}
+		.note {
+			font-size: 1rem;
+		}
 	}
 	.box {
 		display: inline-block;
