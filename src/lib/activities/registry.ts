@@ -11,6 +11,7 @@ import { compareEntry } from './compare';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { equalityEntry } from './equality';
+import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
 import { moneyEntry } from './money';
 import { measureEntry } from './measure';
@@ -44,6 +45,7 @@ export const ACTIVITIES = {
 	angles: anglesEntry,
 	polygons: polygonsEntry,
 	circle: circleEntry,
+	grid: gridEntry,
 	perimeter: perimeterEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
