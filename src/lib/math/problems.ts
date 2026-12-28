@@ -5,7 +5,8 @@ import { between, rng } from './random';
  * One-step word problems with a bar model (S9 Problemas). Every story gives two numbers x > y and asks for
  * a third, x + y or x − y, within S4's range (no Regrouping). The bar model is either part–part–whole
  * (a whole bar over its two parts) or comparison (a longer bar over a shorter one plus the difference).
- * S10 (two steps) and X12 (multiplication and division) can add story types without changing these.
+ * Two-step stories (S10) live in two-step.ts and reuse the bar models and mistakes here; a story with
+ * other operations (X12) will need its own story and bar-model types.
  */
 
 /**
@@ -21,8 +22,11 @@ export type Story = { type: StoryType; ctx: number; x: number; y: number };
 export const opOf = (t: StoryType): ColumnOp => (t === 'join' || t === 'more' ? '+' : '-');
 export const answerOfStory = (s: Story) => apply(opOf(s.type), s.x, s.y);
 
-/** A label of the bar model: a story number (x or y) or the unknown (q), with the value it stands for. */
-export type Cell = { role: 'x' | 'y' | 'q'; value: number };
+/**
+ * A label of the bar model, with the value it stands for: a story number (x, y, or z, the third number of a
+ * two-step story), the unknown (q), or the result of step 1 of a two-step story (m).
+ */
+export type Cell = { role: 'x' | 'y' | 'z' | 'q' | 'm'; value: number };
 
 export type BarModel =
 	/** Part–part–whole: the whole bar on top, its two parts below, lined up. */
@@ -239,7 +243,17 @@ export const PROBLEMS_MISTAKES = [
 	'problems:wrong-label',
 	/** Chose a question the story already answers. */
 	'problems:known-question',
-	'problems:unknown'
+	'problems:unknown',
+	/** Two steps: answered the result of step 1, not the question. */
+	'problems:step-one-only',
+	/** Two steps: used a story number in step 2 instead of the result of step 1. */
+	'problems:wrong-number',
+	/** Two steps: added where the step takes away, or the other way round, in one step. */
+	'problems:wrong-op-step',
+	/** Two steps: chose the question at the end of the story, not the one to answer first. */
+	'problems:final-first',
+	/** Two steps, answered one at a time: the result of step 1 is wrong. */
+	'problems:step-one-wrong'
 ] as const;
 
 export type ProblemsMistake = (typeof PROBLEMS_MISTAKES)[number];

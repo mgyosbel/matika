@@ -7,23 +7,38 @@
 	 * A hand-drawn bar model, roughly to scale. Part–part–whole: the whole bar on top and its two parts below, lined
 	 * up. Comparison: each bar named on its left, the shorter one followed by the difference, dashed, so both rows
 	 * end together. Every bar carries its number, a ?, or (for `blank`) an empty box with `filled` typed in it.
+	 * The result of step 1 of a two-step story (role m) shows `mid`.
 	 */
 	let {
 		model,
 		reveal = false,
 		blank = null,
 		filled = null,
-		seed = 1
-	}: { model: BarModel; reveal?: boolean; blank?: 'x' | 'y' | null; filled?: number | null; seed?: number } = $props();
+		seed = 1,
+		mid = '?',
+		width = 440,
+		row = 50
+	}: {
+		model: BarModel;
+		reveal?: boolean;
+		blank?: 'x' | 'y' | null;
+		filled?: number | null;
+		seed?: number;
+		mid?: string;
+		/** The drawing's width: narrower for two bar models side by side, so their numbers stay big. */
+		width?: number;
+		/** The height of each bar: lower for two bar models, so a whole two-step Step fits. */
+		row?: number;
+	} = $props();
 
-	const W = 440;
-	const ROW = 50;
-	const GAP = 16;
+	const W = $derived(width);
+	const ROW = $derived(row);
+	const GAP = $derived(Math.round((row * 16) / 50));
 	const MIN = 70;
 	const NAMES = 92;
 	const L = $derived(model.kind === 'compare' ? NAMES : 4);
 	const T = $derived(W - L - 4);
-	const H = 2 * ROW + GAP + 8;
+	const H = $derived(2 * ROW + GAP + 8);
 
 	/** The width of a part of `total`, kept wide enough for its label, and short of the whole. */
 	const part = (v: number, total: number) => Math.min(T - MIN, Math.max(MIN, Math.round((T * v) / total)));
@@ -51,7 +66,13 @@
 		boxes.flatMap((b, i) => (b.dashed ? [] : sketchRect(b.x, b.y, b.w, ROW, { seed: seed + i, stroke: 'var(--ink)', strokeWidth: 2.5 })))
 	);
 
-	const label = (c: Cell) => (c.role === 'q' ? (reveal ? String(c.value) : '?') : c.role === blank ? null : String(c.value));
+	/** A bar's text, or null for the blank box. */
+	function label(c: Cell): string | null {
+		if (reveal && (c.role === 'q' || c.role === 'm')) return String(c.value);
+		if (c.role === 'q') return '?';
+		if (c.role === 'm') return mid;
+		return c.role === blank ? null : String(c.value);
+	}
 	const describe = $derived(
 		boxes.map((b) => label(b.cell) ?? 'hueco').join(', ')
 	);
@@ -73,7 +94,7 @@
 			<rect class="blank" x={b.x + b.w / 2 - 30} y={b.y + 7} width="60" height={ROW - 14} rx="6" />
 			<text class="num" x={b.x + b.w / 2} y={b.y + ROW / 2}>{reveal ? b.cell.value : (filled ?? '')}</text>
 		{:else}
-			<text class={['num', { q: t === '?' }]} x={b.x + b.w / 2} y={b.y + ROW / 2}>{t}</text>
+			<text class={['num', { q: t === '?', tag: b.cell.role === 'm' && Number.isNaN(Number(t)) && t !== '?' }]} x={b.x + b.w / 2} y={b.y + ROW / 2}>{t}</text>
 		{/if}
 	{/each}
 </svg>
@@ -97,6 +118,11 @@
 	}
 	.q {
 		font-size: 32px;
+	}
+	.tag {
+		font-family: inherit;
+		font-size: 22px;
+		font-weight: 400;
 	}
 	.name {
 		font-size: 20px;

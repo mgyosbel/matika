@@ -314,3 +314,11 @@ _Avoid_: Dump, sync, save file
 **Bar model** (UI: barras, modelo de barras):
 A hand-drawn picture of a word problem (S9), roughly to scale. Part–part–whole: the whole bar on top and its two parts below, ending together. Comparison: one named bar per side, the shorter one followed by the dashed difference, so both rows end together. Every bar carries a number or the unknown, «?». Story kinds: juntar, quitar, parte que falta, comparar.
 _Avoid_: Tape diagram, strip diagram
+
+**Two-step problem** (UI: problema de dos pasos):
+A word problem (S10) with three numbers, solved in two steps: step 1 works out an intermediate result from the first two, step 2 uses it with the third. Drawn as two linked Bar models, «Paso 1» and «Paso 2»; the intermediate result is the «?» of the first and a known bar of the second.
+_Avoid_: Multi-step, compound problem
+
+**Hidden question** (UI: pregunta escondida):
+In a Two-step problem, what step 1 finds: the question the story does not ask but that must be answered first.
+_Avoid_: Sub-question, intermediate question

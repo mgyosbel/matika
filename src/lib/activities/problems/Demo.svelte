@@ -1,17 +1,23 @@
 <script lang="ts">
 	import { barModel, storyParts } from '$lib/math/problems';
-	import type { ProblemsDemo } from './activity';
+	import { twoStepParts } from '$lib/math/two-step';
+	import type { AnyProblemsDemo } from './activity';
 	import BarModel from './BarModel.svelte';
+	import TwoBars from './TwoBars.svelte';
 
-	let { widget: w }: { widget: ProblemsDemo; ondone: () => void } = $props();
+	let { widget: w }: { widget: AnyProblemsDemo; ondone: () => void } = $props();
 
-	const t = $derived(storyParts(w.story));
+	const t = $derived('two' in w ? twoStepParts(w.two) : storyParts(w.story));
 </script>
 
-<div class="demo">
+<div class={['demo', { wide: 'two' in w }]}>
 	<p class="story">{t.statement} <strong>{t.question}</strong></p>
 	{#if w.bars}
-		<BarModel model={barModel(w.story, 'right')} reveal={!!w.reveal} />
+		{#if 'two' in w}
+			<TwoBars story={w.two} reveal={!!w.reveal} />
+		{:else}
+			<BarModel model={barModel(w.story, 'right')} reveal={!!w.reveal} />
+		{/if}
 	{/if}
 </div>
 
@@ -24,6 +30,15 @@
 		width: 100%;
 		max-width: 34rem;
 		margin: 0 auto;
+	}
+	.wide {
+		max-width: 40rem;
+	}
+	@media (max-height: 500px) {
+		.wide .story {
+			font-size: 1rem;
+			line-height: 1.25;
+		}
 	}
 	.story {
 		margin: 0;
