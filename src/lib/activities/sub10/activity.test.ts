@@ -113,6 +113,11 @@ describe('subtraction10 to 20 (S3)', () => {
 		}
 	});
 
+	it('agrees in number when 1 is used to go down to 10', () => {
+		expect(subtraction10.hint({ type: 'cross', a: 11, b: 4 }, 'sub10:wrong-split', 'guided')).toContain('se usa 1 del 4');
+		expect(subtraction10.hint(cross, 'sub10:wrong-split', 'guided')).toContain('se usan 3 del 5');
+	});
+
 	it('works the example through the ten: 13 − 5 = 13 − 3 − 2', () => {
 		expect(subtraction10.worked(cross)).toBe('Bajamos al 10: 13 − 3 = 10. Del 5 quedan 2 por quitar: 10 − 2 = 8. Así que 13 − 5 = 8.');
 	});

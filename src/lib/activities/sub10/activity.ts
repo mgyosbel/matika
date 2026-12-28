@@ -43,7 +43,7 @@ function crossHint(p: Extract<SubProblem, { type: 'cross' }>, mistake: SubMistak
 		case 'sub10:ignored-ten':
 			return `No te olvides de la decena: ${a} es 10 y ${down}. ${first} Luego quita lo que queda del ${b}.`;
 		case 'sub10:wrong-split':
-			return `Cuidado: para bajar al 10 se usan ${down} del ${b}. Desde el 10 quita solo lo que queda del ${b}.`;
+			return `Cuidado: para bajar al 10 ${down === 1 ? 'se usa' : 'se usan'} ${down} del ${b}. Desde el 10 quita solo lo que queda del ${b}.`;
 		case 'sub10:added':
 			return `Parece que has sumado. ${smaller(p)}`;
 		case 'sub10:off-by-one':
