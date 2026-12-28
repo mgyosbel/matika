@@ -101,4 +101,4 @@ export function checkInS7b(seed = Date.now()): SubtractionProblem[] {
 	);
 }
 
-export const s7b = defineUnit({ activity: subtraction, unit: unitS7b, checkIn: checkInS7b, tracked: true });
+export const s7b = defineUnit({ activity: subtraction, unit: unitS7b, checkIn: checkInS7b });

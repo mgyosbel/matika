@@ -58,8 +58,8 @@ describe('checkInS7b', () => {
 		expect(checkInS7b(1)).not.toEqual(checkInS7b(2));
 	});
 
-	it('is tracked with a Reto, like S6', () => {
-		expect(BUILT.s7b).toMatchObject({ tracked: true });
+	it('is built with a Reto, like S6', () => {
+		expect(BUILT.s7b).toBeDefined();
 		expect(BUILT.s7b.checkIn).toBeTypeOf('function');
 	});
 });
