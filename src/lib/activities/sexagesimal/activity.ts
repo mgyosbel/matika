@@ -25,7 +25,9 @@ export function question(p: SexagesimalProblem): string {
 		case 'convert': {
 			const fromW = unitWord(p.domain, p.fromUnit, p.value);
 			const toW = unitWord(p.domain, p.toUnit, 2);
-			return `¿Cuántos ${toW} son ${p.value} ${fromW}?`;
+			const quant = p.domain === 'time' && p.toUnit === 'big' ? 'Cuántas' : 'Cuántos';
+			const verb = p.value === 1 ? 'es' : 'son';
+			return `¿${quant} ${toW} ${verb} ${p.value} ${fromW}?`;
 		}
 		case 'measure':
 			return '¿Cuántos grados mide este ángulo en el transportador?';
