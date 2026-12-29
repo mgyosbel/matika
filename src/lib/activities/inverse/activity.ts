@@ -117,9 +117,26 @@ function hintFor(p: InverseProblem, mistake: InverseMistake, support: Support): 
 				? `No sumes el número mayor con el sustraendo. Prueba de la resta: resultado + sustraendo = minuendo.${tip}`
 				: `No multipliques el dividendo por el divisor. Prueba de la división: cociente × divisor = dividendo.${tip}`;
 		}
+		if (p.type === 'family-fact' && (p.op === '+' || p.op === '×')) {
+			return `Fíjate en el signo de la cuenta. ${inverseRule(p)}${tip}`;
+		}
+		if (p.type === 'missing' && p.form === 'sub-right') {
+			return `Cuidado: sumar aquí no da el número que falta. ${inverseRule(p)}${tip}`;
+		}
+		if (p.type === 'missing' && p.form === 'div-right') {
+			return `Cuidado: multiplicar aquí no da el número que falta. ${inverseRule(p)}${tip}`;
+		}
+		if (p.type === 'family-pick' && p.given === 'inverse') {
+			return `Cuidado con la operación y los números que usas. ${inverseRule(p)}${tip}`;
+		}
 		return `Esa no es la operación inversa. ${inverseRule(p)}${tip}`;
 	}
 	if (mistake === 'inverse:swapped-operands') {
+		if (p.type === 'check-choose') {
+			return p.family === 'addsub'
+				? `En una resta va primero el número mayor (el total), no el pequeño; y para comprobar una resta usamos una suma: resultado + sustraendo = minuendo.${tip}`
+				: `En una división va primero el número mayor (el dividendo), no el pequeño; y para comprobar una división usamos una multiplicación: cociente × divisor = dividendo.${tip}`;
+		}
 		return p.family === 'addsub'
 			? `En una resta va primero el número mayor (el total), no el pequeño.${tip}`
 			: `En una división va primero el número mayor (el dividendo), no el pequeño.${tip}`;

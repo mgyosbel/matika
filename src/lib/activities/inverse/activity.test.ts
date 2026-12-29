@@ -88,4 +88,25 @@ describe('inverse Activity', () => {
 			expect(inverse.hint(fv, 'inverse:unknown', s)).toContain(`si da ${fv.a + fv.b}`);
 		}
 	});
+
+	it('tailors wrong-operation and swapped-operands hints accurately', () => {
+		const directAdd = generateFamilyFact(1, 'addsub', '+');
+		const directMul = generateFamilyFact(2, 'muldiv', '×');
+		const subRight = generateMissing(3, 'sub-right', true);
+		const divRight = generateMissing(4, 'div-right');
+		const pickInvAdd = generateFamilyPick(5, 'addsub', 'inverse');
+		const pickInvMul = generateFamilyPick(6, 'muldiv', 'inverse');
+		for (const p of [directAdd, directMul, subRight, divRight, pickInvAdd, pickInvMul]) {
+			for (const s of SUPPORTS) {
+				expect(inverse.hint(p, 'inverse:wrong-operation', s)).not.toContain('Esa no es la operación inversa');
+			}
+		}
+
+		const chkAdd = generateCheckChoose(7, 'addsub', true);
+		const chkMul = generateCheckChoose(8, 'muldiv');
+		for (const s of SUPPORTS) {
+			expect(inverse.hint(chkAdd, 'inverse:swapped-operands', s)).toContain('resultado + sustraendo = minuendo');
+			expect(inverse.hint(chkMul, 'inverse:swapped-operands', s)).toContain('cociente × divisor = dividendo');
+		}
+	});
 });

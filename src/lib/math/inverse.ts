@@ -182,7 +182,8 @@ export function diagnoseInverse(p: InverseProblem, answer: number): InverseMista
 		if (p.op === '-' && answer === total + p.a) return 'inverse:wrong-operation';
 		if (p.op === '+' && answer === Math.abs(p.a - p.b)) return 'inverse:wrong-operation';
 		if (p.op === ':' && answer === total * p.a) return 'inverse:wrong-operation';
-		if (p.op === '×' && p.a > 1 && p.b % p.a === 0 && answer === p.b / p.a) return 'inverse:wrong-operation';
+		if (p.op === '×' && ((p.a > 1 && p.b % p.a === 0 && answer === p.b / p.a) || (p.b > 1 && p.a % p.b === 0 && answer === p.a / p.b)))
+			return 'inverse:wrong-operation';
 	}
 	if (p.type === 'missing') {
 		const total = familyTotal(p.family, p.a, p.b);
@@ -208,7 +209,7 @@ export function diagnoseInverse(p: InverseProblem, answer: number): InverseMista
 				if (answer === total * p.a) return 'inverse:wrong-operation';
 				break;
 			case 'div-left':
-				if (p.b > 1 && p.a % p.b === 0 && answer === p.a / p.b) return 'inverse:wrong-operation';
+				if ((p.b > 1 && p.a % p.b === 0 && answer === p.a / p.b) || (p.a > 1 && p.b % p.a === 0 && answer === p.b / p.a)) return 'inverse:wrong-operation';
 				break;
 			case 'div-right':
 				if (answer === total * p.a || answer === total * p.b) return 'inverse:wrong-operation';
@@ -290,7 +291,7 @@ export function generateFamilyPick(
 			options.push({ label: `${b} × ${a} = ${total}`, mistake: null });
 			options.push({ label: `${total} : ${b} = ${a + 1}`, mistake: 'inverse:wrong-operation' });
 			options.push({ label: `${total} × ${a} = ${total * a}`, mistake: 'inverse:wrong-operation' });
-			options.push({ label: `${b} × ${a} = ${total + a}`, mistake: 'inverse:off-by-one' });
+			options.push({ label: `${b} × ${a} = ${total + 1}`, mistake: 'inverse:off-by-one' });
 		}
 	}
 

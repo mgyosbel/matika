@@ -237,4 +237,25 @@ describe('no false leak in exact diagnosis type', () => {
 		const p: InverseProblem = generateMissing(1, 'add-left', false);
 		expect(diagnoseInverse(p, 99)).toBe('inverse:unknown');
 	});
+
+	it('diagnoses symmetric division mistakes on family-fact × and missing div-left', () => {
+		const factAB: InverseProblem = { type: 'family-fact', family: 'muldiv', a: 3, b: 6, op: '×' };
+		const factBA: InverseProblem = { type: 'family-fact', family: 'muldiv', a: 6, b: 3, op: '×' };
+		expect(diagnoseInverse(factAB, 2)).toBe('inverse:wrong-operation');
+		expect(diagnoseInverse(factBA, 2)).toBe('inverse:wrong-operation');
+
+		const divAB: InverseProblem = { type: 'missing', family: 'muldiv', form: 'div-left', a: 3, b: 6 };
+		const divBA: InverseProblem = { type: 'missing', family: 'muldiv', form: 'div-left', a: 6, b: 3 };
+		expect(diagnoseInverse(divAB, 2)).toBe('inverse:wrong-operation');
+		expect(diagnoseInverse(divBA, 2)).toBe('inverse:wrong-operation');
+	});
+
+	it('generates true off-by-one distractor for muldiv family-pick given inverse', () => {
+		for (let seed = 1; seed <= 20; seed++) {
+			const p = generateFamilyPick(seed, 'muldiv', 'inverse');
+			const off = p.options.find((o) => o.mistake === 'inverse:off-by-one');
+			expect(off).toBeTruthy();
+			expect(off?.label).toBe(`${p.b} × ${p.a} = ${p.a * p.b + 1}`);
+		}
+	});
 });
