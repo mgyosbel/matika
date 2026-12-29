@@ -98,17 +98,17 @@ export function unitF1(seed = Date.now()): Unit<EqualPartsProblem, EqualPartsDem
 						items: [
 							{
 								spec: { shape: 'circle', parts: 2, equal: true, variant: 0, shaded: 0 },
-								caption: 'Una mitad (1 de 2)',
+								caption: 'Una mitad (1\u00a0de\u00a02)',
 								numberPieces: true
 							},
 							{
 								spec: { shape: 'square', parts: 3, equal: true, variant: 0, shaded: 0 },
-								caption: 'Un tercio (1 de 3)',
+								caption: 'Un tercio (1\u00a0de\u00a03)',
 								numberPieces: true
 							},
 							{
 								spec: { shape: 'bar', parts: 4, equal: true, variant: 0, shaded: 0 },
-								caption: 'Un cuarto (1 de 4)',
+								caption: 'Un cuarto (1\u00a0de\u00a04)',
 								numberPieces: true
 							}
 						]

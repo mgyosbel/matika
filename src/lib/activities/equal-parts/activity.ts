@@ -135,10 +135,11 @@ function hintFor(p: EqualPartsProblem, mistake: EqualPartsMistake): string {
 			if (mistake === 'equal-parts:unequal-parts') {
 				return `${cap(aPart(p.part))} necesita ${p.part} partes del mismo tamaño. Si los trozos son desiguales, no es ${aPart(p.part)}.`;
 			}
-			return `Fíjate en cuántas partes iguales tiene la figura: 2 es mitad, 3 es tercio y 4 es cuarto. Buscamos ${aPart(p.part)}.`;
+			return `Fíjate en cuántas partes iguales tiene cada figura: 2 es mitad, 3 es tercio y 4 es cuarto. Buscamos ${aPart(p.part)}.`;
 		case 'quantity':
 			if (mistake === 'equal-parts:off-by-one') {
-				return `Casi. Vuelve a contar con cuidado: para hallar ${thePart(p.part)} de ${p.total}, haz ${p.part} grupos iguales (${divText(p.total, p.part)}).`;
+				const retry = p.showObjects ? 'Vuelve a contar con cuidado' : 'Revisa la división con cuidado';
+				return `Casi. ${retry}: para hallar ${thePart(p.part)} de ${p.total}, haz ${p.part} grupos iguales (${divText(p.total, p.part)}).`;
 			}
 			return `Para hallar ${thePart(p.part)} de ${p.total}, reparte ${p.total} en ${p.part} partes iguales: ${divText(p.total, p.part)}. Piensa: ? × ${p.part} = ${p.total}.`;
 	}
@@ -221,7 +222,7 @@ export const equalParts: Activity<EqualPartsProblem, EqualPartsDemo, null> = {
 	worked: workedEqualParts,
 	demoNeedsDone: () => false,
 	refuerzo: refuerzoFor,
-	checkInText: 'Observa las partes y responde.'
+	checkInText: 'Lee la pregunta y responde.'
 };
 
 export { answerOf, YES, NO, NOT_EQUAL };

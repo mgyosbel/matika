@@ -61,8 +61,9 @@
 				{#each p.choices as spec, i (i)}
 					{@const picked = answer === i}
 					{@const right = reveal && isCorrectEqualParts(p, i)}
+					{@const wrong = reveal && picked && !right}
 					<button
-						class={['btn pick-btn', { picked, right }]}
+						class={['btn pick-btn', { picked, right, wrong }]}
 						role="radio"
 						aria-checked={picked}
 						disabled={locked}
@@ -71,8 +72,10 @@
 					>
 						<ShapePicture {spec} seed={seed + i * 17} size="min(clamp(4.8rem, 24cqi, 10.5rem), 42cqb)" label="Figura {choiceLetter(i)}" />
 						<span class="letter">{choiceLetter(i)}</span>
-						{#if picked || right}
+						{#if right || (!reveal && picked)}
 							<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>
+						{:else if wrong}
+							<span class="tick wrong-mark" aria-hidden="true">&#x2717;&#xFE0E;</span>
 						{/if}
 					</button>
 				{/each}
@@ -184,6 +187,10 @@
 		outline: 4px solid var(--good);
 		outline-offset: 2px;
 	}
+	.pick-btn.wrong {
+		outline: 3px dashed var(--ink);
+		outline-offset: 2px;
+	}
 	.letter {
 		font-family: var(--digits);
 		font-size: clamp(0.95rem, 3cqi, 1.25rem);
@@ -204,6 +211,9 @@
 		font-size: 0.95rem;
 		font-weight: 700;
 		line-height: 1;
+	}
+	.wrong-mark {
+		border-style: dashed;
 	}
 	.question {
 		margin: 0;

@@ -74,7 +74,7 @@
 </script>
 
 {#if grouped}
-	<div class="groups" role="img" aria-label="{nounText(total, noun)} en {part} grupos iguales de {perGroup}">
+	<div class="groups" role="img" aria-label="{nounText(total, noun)} en {part} grupos iguales">
 		{#each Array.from({ length: part }) as _, g (g)}
 			<div class={['group', { marked: g === 0 }]}>
 				<svg viewBox="0 0 {gW} {gH}" aria-hidden="true">
