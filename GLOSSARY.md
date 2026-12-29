@@ -132,6 +132,10 @@ _Avoid_: Ruler, scale
 Replacing a number by the nearest ten or hundred, shown on a Number line between the two. Only the next digit down decides (the units for a ten, the tens for a hundred); a 5 rounds up, as taught in Spain, and the text says so.
 _Avoid_: Truncating, approximating
 
+**Roman numeral** (Activity `roman`, UI: números romanos):
+Numbers from I (1) to M (1000) written with the seven uppercase symbols (I, V, X, L, C, D, M), using additive order, repetition rules (I, X, C, M up to 3 times; never V, L, D) and the six subtractive pairs (IV, IX, XL, XC, CD, CM). In Spain they appear in centuries (*siglo XXI*, read «siglo veintiuno») and book chapters (*capítulo IX*, read «capítulo nueve»). Answers are stored as JSON strings (digits, uppercase Roman numerals, or the Spanish reading).
+_Avoid_: Latin numbers
+
 **Estimate** (UI: estimar, más o menos, ≈):
 A sum or difference worked with each number rounded first (38 + 51 ≈ 40 + 50 = 90). Used to check a result.
 _Avoid_: Guess
