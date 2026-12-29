@@ -37,7 +37,7 @@ function hintFor(p: MixedProblem, mistake: MixedMistake): string {
 		case 'mixed-numbers:kept-improper':
 			return `Agrupa las partes en enteros completos de ${p.den} en ${p.den}. El numerador que sobra debe ser menor que ${p.den}.`;
 		case 'mixed-numbers:wrong-whole':
-			return `Divide el numerador entre el denominador: ${imp.num} : ${p.den}. ¿Cuántas veces cabe entero?`;
+			return `Divide el numerador entre el denominador: ${imp.num}\u00a0:\u00a0${p.den}. ¿Cuántas veces cabe entero?`;
 		case 'mixed-numbers:wrong-remainder':
 			return `La parte entera está bien. Ahora cuenta cuántas partes sueltas quedan de ${p.den}.`;
 		case 'mixed-numbers:added-instead':

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { isCorrectMixed, toImproper, type MixedAnswer, type MixedProblem } from '$lib/math/mixed-numbers';
+	import { fractionWords } from '$lib/math/fractions';
+	import { isCorrectMixed, mixedWords, toImproper, type MixedAnswer, type MixedProblem } from '$lib/math/mixed-numbers';
 	import FractionText from '../fractions/FractionText.svelte';
 	import Keypad from '$lib/widgets/Keypad.svelte';
 	import MixedVisual from './MixedVisual.svelte';
@@ -76,11 +77,16 @@
 	const isRight = $derived(reveal && answer !== null && isCorrectMixed(problem, answer));
 	const showVisual = $derived(support !== 'independent' || problem.story === undefined);
 	const askText = $derived(questionOf(problem));
+	const visualLabel = $derived(
+		problem.kind === 'to-mixed'
+			? `Representación visual de ${fractionWords(imp.num, imp.den)}`
+			: `Representación visual de ${mixedWords(problem.whole, problem.num, problem.den)}`
+	);
 </script>
 
 <div class="practice">
 	<div class="visual-col">
-		{#if showAsk && problem.story}
+		{#if showAsk}
 			<p class="ask">{askText}</p>
 		{/if}
 		<div class="equation" aria-live="off">
@@ -153,7 +159,7 @@
 		</div>
 
 		{#if showVisual}
-			<MixedVisual whole={problem.whole} num={problem.num} den={problem.den} visual={problem.visual} maxWidth="min(22rem, 92cqi)" />
+			<MixedVisual whole={problem.whole} num={problem.num} den={problem.den} visual={problem.visual} maxWidth="min(22rem, 92cqi)" label={visualLabel} />
 		{/if}
 
 		{#if reveal && !isRight}

@@ -35,7 +35,7 @@
 
 	const imp = $derived(toImproper({ whole, num, den }));
 	const totalUnits = $derived(whole + 1);
-	const spoken = $derived(label ?? `Representación visual de ${mixedWords(whole, num, den)}, equivalente a ${fractionWords(imp.num, imp.den)}`);
+	const spoken = $derived(label ?? 'Representación visual de una fracción mayor que la unidad');
 
 	function buildBars() {
 		const count = totalUnits;
