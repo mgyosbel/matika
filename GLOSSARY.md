@@ -421,3 +421,7 @@ _Avoid_: «elevado a» as the main reading, «4^2», «4**2»
 **Equal parts** (Activity `equal-parts`, UI: partes iguales; mitad, tercio, cuarto):
 The Activity for F1: splitting a shape (circle, square, rectangle, bar) into 2 (mitad), 3 (tercio) or 4 (cuarto) parts of the same size. Pieces of different sizes are never mitades, tercios or cuartos (3 unequal pieces are not tercios). Finding la mitad, un tercio or un cuarto of a small collection of objects links directly to X5's exact division with Spain's colon («8 : 2 = 4», «12 : 3 = 4», «20 : 4 = 5»).
 _Avoid_: «÷», calling unequal pieces tercios/cuartos/mitades
+
+**Fraction** (Activity `fractions`, UI: fracción; numerador, denominador):
+The Activity for F2: proper fractions with denominators 2 to 10 (numerator 1 to denominator) on circles, rectangles, fraction bars and countable sets. Always drawn vertically (numerator above a horizontal bar above denominator) and read aloud in Spain Spanish («un medio», «tres cuartos», «dos quintos», «un octavo», «cinco décimos»), never as a raw slash. The **numerador** counts the shaded or marked parts; the **denominador** counts all equal parts in the whole or set. When numerator equals denominator, it is *la unidad completa*. In code, a written fraction answer is `{ num, den }`.
+_Avoid_: «3/4» in UI/TTS/aria-labels, «÷», calling unequal pieces a fraction
