@@ -19,6 +19,8 @@
 		font-family: var(--digits);
 		font-size: 1.6rem;
 		padding: 0;
+		/* Kalam's text box is taller than a 48 px key; its empty overflow made the stage scroll. */
+		overflow: clip;
 		/* Shorter keys on narrow phones (48 px at least; short landscape phones use 44 px, below). */
 		height: clamp(48px, 13cqi, 64px);
 	}
