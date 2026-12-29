@@ -12,6 +12,7 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 
 - `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`: all three must pass before pushing. CI also runs `pnpm test:offline`, and `pnpm test:layout` as one job per size.
 - Local Node is 20; CI uses 22. Use `/tmp` for scratch files.
+- `pnpm format` and `pnpm format:check` exist, but the repo is not yet formatted: run Prettier only on NEW files (`pnpm exec prettier --write <new files>`). In existing files, match the surrounding style by hand and never run Prettier on them until the one-off reformat (#127).
 
 ## Deploy
 
