@@ -19,6 +19,7 @@ import { massEntry } from './mass';
 import { measureEntry } from './measure';
 import { linesEntry } from './lines';
 import { mentalEntry } from './mental';
+import { negativeEntry } from './negative';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
 import { romanEntry } from './roman';
@@ -61,6 +62,7 @@ export const ACTIVITIES = {
 	column: columnEntry,
 	round: roundEntry,
 	roman: romanEntry,
+	negative: negativeEntry,
 	mental: mentalEntry,
 	problems: problemsEntry,
 	equality: equalityEntry,
