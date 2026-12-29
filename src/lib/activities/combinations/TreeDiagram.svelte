@@ -95,8 +95,8 @@
 				strokeWidth: 2,
 				fill: br.item.color,
 				fillStyle: 'hachure',
-				hachureGap: 5,
-				fillWeight: 1.5
+				hachureGap: 6,
+				fillWeight: 1.1
 			})
 		}))
 	);
@@ -114,7 +114,7 @@
 
 	{#each midBoxes as br (br.item.id)}
 		<Sketch paths={br.paths} />
-		<rect x={midX - 33} y={br.midY - 9} width="66" height="18" rx="4" fill="rgba(255,253,246,0.92)" />
+		<rect x={midX - 36} y={br.midY - 9} width="72" height="18" rx="4" fill="#fffdf6" />
 		<text x={midX} y={br.midY} text-anchor="middle" dominant-baseline="central" class="mid-label">
 			{br.item.letter} · {br.item.short}
 		</text>

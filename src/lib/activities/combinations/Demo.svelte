@@ -36,13 +36,13 @@
 				{@const isDup = dupKey === pairKey(pair)}
 				<div class="card" class:dup={isDup}>
 					<PairBadge scenario={widget.scenario} {pair} size="1.7rem" />
-					{#if isDup}<span class="badge">Repetido</span>{/if}
+					{#if isDup}<span class="badge">{s.resultFem ? 'Repetida' : 'Repetido'}</span>{/if}
 				</div>
 			{/each}
 		</div>
 		<p class="caption">
 			{#if dupKey}
-				El marcado sale 2 veces, pero se cuenta solo 1: <strong>{plural(total, s.resultOne, s.resultMany)}</strong> distintos.
+				{s.resultFem ? 'La marcada' : 'El marcado'} sale 2 veces, pero se cuenta solo 1: <strong>{plural(total, s.resultOne, s.resultMany)}</strong> {s.resultFem ? 'distintas' : 'distintos'}.
 			{:else}
 				En total: <strong>{plural(total, s.resultOne, s.resultMany)}</strong> ({repeatedSum} = {total}).
 			{/if}

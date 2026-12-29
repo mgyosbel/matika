@@ -9,6 +9,7 @@
 		type Pair,
 		type ScenarioId
 	} from '$lib/math/combinations';
+	import { describePair } from './activity';
 	import ItemArt from './ItemArt.svelte';
 	import PairBadge from './PairBadge.svelte';
 
@@ -62,7 +63,7 @@
 		const k = pairKey(pair);
 		if (builtKeys.has(k)) {
 			dupKey = k;
-			dupNotice = `¡Ese ${s.resultOne} ya está hecho!`;
+			dupNotice = `¡${s.resultFem ? 'Esa' : 'Ese'} ${s.resultOne} ya está ${s.resultFem ? 'hecha' : 'hecho'}!`;
 			return;
 		}
 		dupKey = null;
@@ -124,7 +125,7 @@
 
 	<div class="made-area">
 		<div class="made-head">
-			<strong>Hechos: {work.built.length}</strong>
+			<strong>{s.resultFem ? 'Hechas' : 'Hechos'}: {work.built.length}</strong>
 			{#if dupNotice}<span class="dup-note">{dupNotice}</span>{:else if reveal && status.missing.length > 0}<span class="miss-note">Faltaban {status.missing.length}</span>{/if}
 		</div>
 		<div class="made-grid">
@@ -141,7 +142,7 @@
 						type="button"
 						class="chip removable"
 						class:is-dup={isDup}
-						aria-label="Quitar {pair[0]} y {pair[1]}"
+						aria-label="Quitar {describePair(scenario, pair[0], pair[1])}"
 						onclick={() => removePair(i)}
 					>
 						<PairBadge {scenario} {pair} size="1.35rem" compact={false} />
@@ -149,7 +150,7 @@
 				{/if}
 			{/each}
 			{#if shownPairs.length === 0}
-				<p class="empty">Elige {s.firstFem ? 'una' : 'un'} {s.firstOne} y {s.secondFem ? 'una' : 'un'} {s.secondOne} para añadir el primero.</p>
+				<p class="empty">Elige {s.firstFem ? 'una' : 'un'} {s.firstOne} y {s.secondFem ? 'una' : 'un'} {s.secondOne} para añadir {s.resultFem ? 'la primera' : 'el primero'}.</p>
 			{/if}
 		</div>
 	</div>

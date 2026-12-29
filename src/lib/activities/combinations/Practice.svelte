@@ -62,7 +62,7 @@
 						{@const isDup = reveal && dupKey === pairKey(pair)}
 						<div class="list-card" class:dup={isDup}>
 							<PairBadge scenario={p.scenario} {pair} size="1.45rem" />
-							{#if isDup}<span class="dup-tag">Repetido</span>{/if}
+							{#if isDup}<span class="dup-tag">{s.resultFem ? 'Repetida' : 'Repetido'}</span>{/if}
 						</div>
 					{/each}
 				</div>
