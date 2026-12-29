@@ -44,6 +44,7 @@ describe('unitN9', () => {
 			for (const s of l.steps) {
 				expect(s.text).not.toMatch(EMOJI);
 				expect(s.text).not.toMatch(/\b(rojo|roja|azul)\b/i);
+				expect(s.text).not.toMatch(/\d (?:°C|m(?!\p{L}))/u);
 			}
 		}
 		for (const s of practice) {

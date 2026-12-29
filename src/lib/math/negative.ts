@@ -79,7 +79,7 @@ function diagnoseOrder(p: Extract<NegativeProblem, { type: 'order' }>, answer: n
 	const negCount = p.items.filter((x) => x < 0).length;
 	const reversed = encodeOrder(sorted(p.items, p.dir === 'up' ? 'down' : 'up'));
 
-	// Exact magnitude sort (e.g. |x| ascending/descending) is the classic negative-number misconception.
+	// Exact magnitude sort (e.g. |x| ascending/descending) is the classic negative-number Diagnosed mistake.
 	if (negCount >= 1 && answer === encodeOrder(byAbs)) return 'negative:bigger-magnitude';
 	if (answer === reversed) return 'negative:order-reversed';
 

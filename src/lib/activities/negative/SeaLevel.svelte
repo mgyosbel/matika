@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { signedInt } from '$lib/math/negative';
+	import { formatValue, signedInt } from '$lib/math/negative';
 	import { sketchCircle, sketchEllipse, sketchLine, sketchPath, sketchPolygon } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 
@@ -155,7 +155,7 @@
 		<line class="guide" x1={AXIS_X} y1={y} x2={x - 16} y2={y} />
 		<Sketch paths={markerPaths(v, x, i)} />
 		{#if showLabels || reveal}
-			<text class="tag" x={x + 24} y={tagY}>{signedInt(v)} m</text>
+			<text class="tag" x={x + 24} y={tagY}>{formatValue(v, 'sea')}</text>
 		{:else if !jump}
 			<text class="tag q" x={x + 24} y={tagY}>?</text>
 		{/if}
@@ -167,7 +167,7 @@
 		<text class="jump-lbl" x={260} y={(yOf(jump.from) + yTo) / 2 + 6}>{signedInt(jump.delta)}</text>
 		{#if reveal}
 			<line class="guide" x1={AXIS_X} y1={yTo} x2={240} y2={yTo} />
-			<text class="tag" x={200} y={yTo + 6} text-anchor="end">{signedInt(jump.from + jump.delta)} m</text>
+			<text class="tag" x={200} y={yTo + 6} text-anchor="end">{formatValue(jump.from + jump.delta, 'sea')}</text>
 		{/if}
 	{/if}
 

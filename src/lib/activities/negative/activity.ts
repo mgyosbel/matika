@@ -67,8 +67,8 @@ export function askOf(p: NegativeProblem): string {
 }
 
 function directionHint(context: NegativeContext): string {
-	if (context === 'temp') return 'Por debajo de 0 °C hace más frío y los números llevan signo −.';
-	if (context === 'sea') return 'Por debajo del nivel del mar (0 m) los números llevan signo −; por encima, signo +.';
+	if (context === 'temp') return 'Por debajo de 0\u00a0°C hace más frío y los números llevan signo −.';
+	if (context === 'sea') return 'Por debajo del nivel del mar (0\u00a0m) los números llevan signo −; por encima, signo +.';
 	if (context === 'floor') return 'Los sótanos están debajo de la planta 0 y llevan signo −.';
 	return 'A la izquierda del 0 van los números negativos (−); a la derecha, los positivos (+).';
 }
@@ -112,7 +112,7 @@ function hintFor(p: NegativeProblem, mistake: NegativeMistake, support: Support)
 				const toZero = Math.abs(p.from);
 				const rest = Math.abs(p.delta) - toZero;
 				const way = p.delta > 0 ? 'por encima del 0' : 'por debajo del 0';
-				return `Al llegar al 0 ya has usado ${unitWord(toZero, p.context)}, pero aún te faltan ${unitWord(rest, p.context)} ${way}.`;
+				return `Al llegar al 0 ya has usado ${unitWord(toZero, p.context)}, pero aún te ${rest === 1 ? 'falta' : 'faltan'} ${unitWord(rest, p.context)} ${way}.`;
 			}
 			break;
 
@@ -221,7 +221,7 @@ export const negative: Activity<NegativeProblem, NegativeDemo, null> = {
 			if (p.context === 'sea') {
 				return {
 					kind: 'explore',
-					text: `El nivel del mar es 0 m. Mira dónde queda ${formatValue(p.n, 'sea')}.`,
+					text: `El nivel del mar es 0\u00a0m. Mira dónde queda ${formatValue(p.n, 'sea')}.`,
 					widget: { type: 'sea', values: [p.n], min: p.min, max: p.max, step: p.step }
 				};
 			}
@@ -237,7 +237,7 @@ export const negative: Activity<NegativeProblem, NegativeDemo, null> = {
 				text:
 					p.n === 0
 						? 'En la recta numérica, el 0 separa los números negativos (−) de los positivos (+).'
-						: `En la recta numérica, ${signedInt(p.n)} está a ${unitWord(p.n, 'line')} ${p.n < 0 ? 'a la izquierda' : 'a la derecha'} del 0.`,
+						: `En la recta numérica, ${signedInt(p.n)} está ${unitWord(p.n, 'line')} ${p.n < 0 ? 'a la izquierda' : 'a la derecha'} del 0.`,
 				widget: { type: 'line', min: p.min, max: p.max, step: p.step, marks: [p.n] }
 			};
 		}

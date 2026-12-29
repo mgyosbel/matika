@@ -45,7 +45,7 @@ describe('negative activity', () => {
 		}
 	});
 
-	it('diagnoses and hints the key misconceptions accurately', () => {
+	it('diagnoses and hints the key Diagnosed mistakes accurately', () => {
 		const cmp: NegativeProblem = { type: 'compare', context: 'temp', a: -8, b: -3, ask: 'sign' };
 		expect(negative.isCorrect(cmp, LT)).toBe(true);
 		expect(negative.diagnose(cmp, { support: 'independent', work: null, answer: GT })).toBe('negative:bigger-magnitude');
@@ -53,8 +53,24 @@ describe('negative activity', () => {
 
 		const chg: NegativeProblem = { type: 'change', context: 'temp', from: -3, delta: 5 };
 		expect(negative.diagnose(chg, { support: 'independent', work: null, answer: 0 })).toBe('negative:stopped-at-zero');
-		expect(negative.hint(chg, 'negative:stopped-at-zero', 'independent')).toContain('3 grados');
-		expect(negative.hint(chg, 'negative:stopped-at-zero', 'independent')).toContain('2 grados');
+		expect(negative.hint(chg, 'negative:stopped-at-zero', 'independent')).toContain('aún te faltan 2 grados');
+
+		const chgOne: NegativeProblem = { type: 'change', context: 'temp', from: -3, delta: 4 };
+		expect(negative.diagnose(chgOne, { support: 'independent', work: null, answer: 0 })).toBe('negative:stopped-at-zero');
+		expect(negative.hint(chgOne, 'negative:stopped-at-zero', 'independent')).toContain('aún te falta 1 grado');
+	});
+
+	it('uses no-break spaces before °C and m across hints, worked text, and Refuerzo', () => {
+		const plainSpaceUnit = /\d (?:°C|m(?!\p{L}))/u;
+		for (const p of samples) {
+			expect(askOf(p)).not.toMatch(plainSpaceUnit);
+			expect(workedNegative(p)).not.toMatch(plainSpaceUnit);
+			expect(negative.refuerzo?.(p)?.text ?? '').not.toMatch(plainSpaceUnit);
+			for (const m of negative.mistakes) {
+				expect(negative.hint(p, m, 'guided')).not.toMatch(plainSpaceUnit);
+				expect(negative.hint(p, m, 'independent')).not.toMatch(plainSpaceUnit);
+			}
+		}
 	});
 
 	it('uses clean Spanish phrasing for equal comparisons and zero sea level', () => {

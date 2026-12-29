@@ -23,14 +23,14 @@ export function unitN9(seed = Date.now()): Unit<NegativeProblem, NegativeDemo> {
 				id: 'n9-l1',
 				title: 'Bajo cero y bajo el mar',
 				steps: [
-					explore('Por debajo de 0 °C hace frío y escribimos un signo − delante del número. Mira −3 °C en el termómetro.', {
+					explore('Por debajo de 0\u00a0°C hace frío y escribimos un signo − delante del número. Mira −3\u00a0°C en el termómetro.', {
 						type: 'thermometer',
 						value: -3,
 						min: -10,
 						max: 10,
 						step: 1
 					}),
-					explore('El nivel del mar es 0 m. Lo que está por encima lleva + y lo que está por debajo lleva −.', {
+					explore('El nivel del mar es 0\u00a0m. Lo que está por encima lleva + y lo que está por debajo lleva −.', {
 						type: 'sea',
 						values: [15, 0, -20],
 						min: -25,
@@ -86,7 +86,7 @@ export function unitN9(seed = Date.now()): Unit<NegativeProblem, NegativeDemo> {
 				id: 'n9-l3',
 				title: 'Comparar y ordenar',
 				steps: [
-					explore('Cuanto más abajo está la temperatura en el termómetro, más frío hace y menor es el número: −8 °C < −3 °C.', {
+					explore('Cuanto más abajo está la temperatura en el termómetro, más frío hace y menor es el número: −8\u00a0°C < −3\u00a0°C.', {
 						type: 'thermometer',
 						value: -8,
 						compare: -3,
@@ -119,14 +119,14 @@ export function unitN9(seed = Date.now()): Unit<NegativeProblem, NegativeDemo> {
 				id: 'n9-l4',
 				title: 'Subir y bajar pasando el 0',
 				steps: [
-					explore('Para subir desde −3 °C en 5 grados, primero subimos 3 hasta 0 °C y luego 2 más hasta +2 °C.', {
+					explore('Para subir desde −3\u00a0°C en 5 grados, primero subimos 3 hasta 0\u00a0°C y luego 2 más hasta +2\u00a0°C.', {
 						type: 'line',
 						min: -5,
 						max: 5,
 						step: 1,
 						jump: { from: -3, delta: 5 }
 					}),
-					explore('Para bajar desde +2 °C en 5 grados, primero bajamos 2 hasta 0 °C y luego 3 más hasta −3 °C.', {
+					explore('Para bajar desde +2\u00a0°C en 5 grados, primero bajamos 2 hasta 0\u00a0°C y luego 3 más hasta −3\u00a0°C.', {
 						type: 'line',
 						min: -5,
 						max: 5,

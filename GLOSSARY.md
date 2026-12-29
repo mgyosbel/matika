@@ -137,7 +137,7 @@ Numbers from I (1) to M (1000) written with the seven uppercase symbols (I, V, X
 _Avoid_: Latin numbers
 
 **Negative numbers** (Activity `negative`, UI: números negativos, bajo cero, nivel del mar, sótano):
-Signed integers below 0 written with a true minus sign `−` (U+2212), compared with 0 and positive integers (`+`). Contexts are the thermometer (`−3 °C`, no-break space before `°C`), sea level (`−20 m` *bajo el nivel del mar*, `0 m` *nivel del mar*), building basements (*sótano −1*, *−2*), and the horizontal Number line extending left of 0. Zero carries no sign.
+Signed integers below 0 written with a true minus sign `−` (U+2212), compared with 0 and positive integers (`+`). Contexts are the thermometer (`−3 °C`, no-break space before `°C`), sea level (`−20 m` *bajo el nivel del mar*, `0 m` *nivel del mar*), building basements (*sótano −1*, *−2*), and the horizontal Number line extending left of 0. Zero carries no sign.
 _Avoid_: Hyphen-minus `-` in the UI, «menos grande» for smaller negative numbers
 
 **Estimate** (UI: estimar, más o menos, ≈):
