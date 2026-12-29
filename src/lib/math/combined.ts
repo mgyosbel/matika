@@ -39,7 +39,9 @@ export function parse(src: string): Node {
 		if (t === '(') {
 			const n = sum();
 			if (toks[i++] !== ')') throw new Error(`Missing ) in «${src}»`);
-			return 'op' in n ? { ...n, paren: true } : n;
+			if ('num' in n) throw new Error(`Brackets around a single number in «${src}»`);
+			if (n.paren) throw new Error(`Doubled brackets in «${src}»`);
+			return { ...n, paren: true };
 		}
 		if (t && typeof t === 'object' && 'num' in t) return t;
 		throw new Error(`Expected a number in «${src}»`);
@@ -273,12 +275,23 @@ export function generateExpr(seed: number, kind: ExprKind, template?: number): s
 	throw new Error(`No ${kind} expression for seed ${seed}`);
 }
 
-/** A story to write as an expression; the options are always [without brackets, with brackets] in that order. */
+/**
+ * A story to write as an expression. Its two options are without and with brackets; `flip` (seeded) shows the
+ * one with brackets first, so the right button's position never follows from the story type.
+ */
 export type CombStoryType = 'groups-plus' | 'two-groups' | 'share-after' | 'eat-packs';
 export const COMB_STORY_TYPES: readonly CombStoryType[] = ['groups-plus', 'two-groups', 'share-after', 'eat-packs'];
-export type CombStory = { type: CombStoryType; a: number; b: number; c: number };
+export type CombStory = { type: CombStoryType; a: number; b: number; c: number; flip?: boolean };
 
-export function storyParts(s: CombStory): { statement: string; question: string; options: [string, string]; right: 0 | 1 } {
+type StoryText = { statement: string; question: string; options: [string, string]; right: 0 | 1 };
+
+export function storyParts(s: CombStory): StoryText {
+	const t = storyText(s);
+	return s.flip ? { ...t, options: [t.options[1], t.options[0]], right: t.right === 0 ? 1 : 0 } : t;
+}
+
+/** The story with its options [without brackets, with brackets]. */
+function storyText(s: CombStory): StoryText {
 	const { a, b, c } = s;
 	switch (s.type) {
 		case 'groups-plus':
@@ -337,7 +350,7 @@ export function generateStory(seed: number, type: CombStoryType): CombStory {
 					: { type, a: between(r, 2, 6), b: between(r, 2, 6), c: between(r, 2, 9) };
 		const p = storyParts(s);
 		const [x, y] = p.options.map((o) => evaluate(o));
-		if (goodStory(s) && x !== y && !(s.a === s.b && type === 'two-groups')) return s;
+		if (goodStory(s) && x !== y && !(s.a === s.b && type === 'two-groups')) return { ...s, flip: r() < 0.5 };
 	}
 	throw new Error(`No ${type} story for seed ${seed}`);
 }

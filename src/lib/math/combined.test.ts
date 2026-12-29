@@ -36,6 +36,9 @@ describe('parse and evaluate', () => {
 		expect(() => parse('3 +')).toThrow();
 		expect(() => parse('(3 + 2')).toThrow();
 		expect(() => parse('3 ÷ 2')).toThrow();
+		expect(() => parse('((2 + 3))')).toThrow(/Doubled brackets/);
+		expect(() => parse('4 × ((2 + 3))')).toThrow(/Doubled brackets/);
+		expect(() => parse('(5) + 2')).toThrow(/Brackets around a single number/);
 	});
 
 	it('numbers the operations from left to right and names each one', () => {
@@ -130,6 +133,7 @@ describe('generateExpr', () => {
 describe('stories', () => {
 	it('write the story as an expression whose two options give different values, the right one whole', () => {
 		expect(storyParts({ type: 'groups-plus', a: 2, b: 6, c: 3 }).options).toEqual(['2 × 6 + 3', '2 × (6 + 3)']);
+		expect(storyParts({ type: 'groups-plus', a: 2, b: 6, c: 3, flip: true })).toMatchObject({ options: ['2 × (6 + 3)', '2 × 6 + 3'], right: 1 });
 		expect(storyExpr({ type: 'groups-plus', a: 2, b: 6, c: 3 })).toBe('2 × 6 + 3');
 		for (const type of COMB_STORY_TYPES)
 			for (let seed = 0; seed < 200; seed++) {
@@ -140,5 +144,12 @@ describe('stories', () => {
 				for (const st of stepsOf(storyExpr(s))) expect(st.value).toBeGreaterThanOrEqual(0);
 				expect(evaluate(p.options[1 - p.right])).not.toBe(right);
 			}
+	});
+
+	it('puts the right expression first for some seeds and second for others, for every story type', () => {
+		for (const type of COMB_STORY_TYPES) {
+			const at = new Set(Array.from({ length: 50 }, (_, seed) => storyParts(generateStory(seed, type)).right));
+			expect(at).toEqual(new Set([0, 1]));
+		}
 	});
 });

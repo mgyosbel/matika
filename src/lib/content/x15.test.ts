@@ -78,7 +78,7 @@ describe('unitX15', () => {
 				}
 	});
 
-	it('offers every operation as an option, one of them right, and the same two stories options whatever the answer', () => {
+	it('offers every operation as an option, one of them right, and the same two story expressions (without and with brackets) whatever the answer', () => {
 		for (let seed = 0; seed < 20; seed++)
 			for (const p of problems(seed)) {
 				if (p.task === 'pick') {
@@ -86,9 +86,9 @@ describe('unitX15', () => {
 					expect(ids.filter((i) => combined.isCorrect(p, i))).toHaveLength(1);
 				}
 				if (p.task === 'story') {
-					const [plain, brackets] = storyParts(p.story).options;
-					expect(plain).not.toMatch(/\(/);
-					expect(brackets).toMatch(/\(/);
+					const opts = storyParts(p.story).options;
+					expect(opts.filter((o) => o.includes('('))).toHaveLength(1);
+					expect(new Set(opts.map((o) => o.replace(/[()]/g, ''))).size).toBe(1);
 					expect([0, 1].filter((i) => combined.isCorrect(p, i))).toHaveLength(1);
 				}
 			}
@@ -121,6 +121,19 @@ describe('unitX15', () => {
 			for (const p of problems(seed)) for (const w of wrongAnswers(p)) seen.add(combined.diagnose(p, { support: 'independent', ...w }));
 		for (const m of COMBINED_MISTAKES) expect(seen).toContain(m);
 	}, 30_000);
+
+	it('puts the right story expression in either position for every story type, and never refers to a position', () => {
+		const at = new Map<string, Set<number>>();
+		for (let seed = 0; seed < 100; seed++)
+			for (const p of problems(seed))
+				if (p.task === 'story') {
+					at.set(p.story.type, (at.get(p.story.type) ?? new Set()).add(answerOf(p)));
+					const texts = [combined.worked(p), combined.refuerzo!(p)!.text, ...SUPPORTS.map((s) => combined.hint(p, 'combined:story-brackets', s))];
+					for (const t of texts) expect(t).not.toMatch(/primera|segunda|de arriba|de abajo/i);
+				}
+		expect(at.size).toBe(4);
+		for (const s of at.values()) expect(s).toEqual(new Set([0, 1]));
+	});
 
 	it('asks for the operation before the value on a step Step', () => {
 		const p = practice(3).find((s) => s.problem.task === 'step')!.problem;

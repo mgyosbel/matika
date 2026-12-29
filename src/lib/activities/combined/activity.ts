@@ -43,13 +43,15 @@ export function answerOf(p: CombinedProblem): number {
 }
 
 const RULE = 'Primero los paréntesis, luego las multiplicaciones y divisiones, y por último las sumas y restas.';
+/** The same rule with the signs, for the guided instructions. */
+const RULE_SIGNS = 'Primero los paréntesis, luego × y :, por último + y −.';
 
 const ORDER_HINT: Record<CombinedMistake, string> = {
 	'combined:brackets-ignored': 'Lo que está entre paréntesis se hace primero.',
 	'combined:left-to-right': 'Las multiplicaciones y divisiones se hacen antes que las sumas y restas, aunque estén más a la derecha.',
 	'combined:right-to-left': 'Si las operaciones son del mismo nivel, se hacen en orden, de izquierda a derecha.',
 	'combined:wrong-first': RULE,
-	'combined:slip': `El orden es: ${RULE.charAt(0).toLowerCase()}${RULE.slice(1, -1)}. Hazlo paso a paso y revisa cada cuenta.`,
+	'combined:slip': `Hazlo paso a paso, en este orden. ${RULE} Revisa cada cuenta.`,
 	'combined:story-brackets': RULE
 };
 
@@ -115,7 +117,7 @@ export const combined: Activity<CombinedProblem, CombinedDemo, number | null> = 
 	id: 'combined',
 	mistakes: COMBINED_MISTAKES,
 	initialWork: () => null,
-	key: (p) => (p.task === 'story' ? `story:${p.story.type}:${p.story.a}:${p.story.b}:${p.story.c}` : `${p.task}:${p.expr}`),
+	key: (p) => (p.task === 'story' ? `story:${p.story.type}:${p.story.a}:${p.story.b}:${p.story.c}:${p.story.flip ? 1 : 0}` : `${p.task}:${p.expr}`),
 	isCorrect: (p, answer) => answer === answerOf(p),
 	diagnose: (p, { answer, work }) => {
 		switch (p.task) {
@@ -144,12 +146,12 @@ export const combined: Activity<CombinedProblem, CombinedDemo, number | null> = 
 };
 
 export const PICK_TEXT: Record<Support, string> = {
-	guided: 'Primero los paréntesis, luego × y :, por último + y −. Toca la operación que va primero.',
+	guided: `${RULE_SIGNS} Toca la operación que va primero.`,
 	independent: 'Toca la operación que va primero.',
 	paper: 'Copia la expresión en tu cuaderno y subraya la operación que va primero. Tócala aquí.'
 };
 export const STEP_TEXT: Record<Support, string> = {
-	guided: 'Primero los paréntesis, luego × y :, por último + y −. Toca la operación que va primero y escribe cuánto da.',
+	guided: `${RULE_SIGNS} Toca la operación que va primero y escribe cuánto da.`,
 	independent: 'Toca la operación que va primero y escribe cuánto da.',
 	paper: 'En tu cuaderno, subraya la operación que va primero y hazla. Tócala aquí y escribe cuánto da.'
 };
