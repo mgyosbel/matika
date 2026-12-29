@@ -35,6 +35,7 @@ import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
 import { shareEntry } from './share';
+import { solidPartsEntry } from './solid-parts';
 import { solidsEntry } from './solids';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
@@ -49,6 +50,7 @@ export const ACTIVITIES = {
 	add: additionEntry,
 	shapes: shapesEntry,
 	solids: solidsEntry,
+	'solid-parts': solidPartsEntry,
 	lines: linesEntry,
 	symmetry: symmetryEntry,
 	angles: anglesEntry,

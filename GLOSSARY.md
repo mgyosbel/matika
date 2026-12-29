@@ -205,6 +205,14 @@ _Avoid_: Paralelogramo (in the UI)
 A face is a flat surface of a Solid; a curved surface is not a face. A cylinder has 2 faces (circles) and 1 curved surface; a sphere has no faces. A Solid rolls when it has a curved surface. Counting faces, edges and vertices is G12.
 _Avoid_: Cara curva
 
+**Edge / vertex** (of a Solid, Activity `solid-parts`, UI: arista / vértice):
+An edge is the straight segment where two flat faces of a polyhedron meet; a vertex is the corner (pico) where edges meet. Every polyhedron in G12 satisfies Euler's rule: caras + vértices − aristas = 2. Hidden edges are drawn dashed in oblique views.
+_Avoid_: Lado (for a Solid's edge), esquina (for a vertex)
+
+**Volume** (Activity `solid-parts`, UI: volumen, cubos):
+How many equal unit cubes fill a Solid (G12). Stacks are always full rectangular layers (`largo × ancho × alto`), with no hidden gaps, so Learners can count one layer and multiply by the number of equal layers.
+_Avoid_: Capacidad (that is liquid measure, M1/M8)
+
 **Line** (Activity `lines`, UI: línea recta / curva / poligonal; abierta / cerrada):
 The Activity for G4. A straight line never bends; a curved line bends smoothly, without corners; a poligonal line is made of straight pieces joined at corners. A closed line returns to where it started and encloses a region; an open one has two loose ends. A closed poligonal line is a polygon.
 _Avoid_: Quebrada (in code), zigzag
