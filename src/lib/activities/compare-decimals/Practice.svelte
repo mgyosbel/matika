@@ -4,6 +4,7 @@
 	import { COMPARE_SIGNS, compareSignIndex, type CompareDecimalAnswer, type CompareDecimalProblem } from '$lib/math/compare-decimals';
 	import { formatDecimal } from '$lib/math/decimals';
 	import { questionOf, verdictOf } from './activity';
+	import RoundLine from './RoundLine.svelte';
 
 	let {
 		problem,
@@ -107,7 +108,11 @@
 				{/each}
 			</div>
 		{:else if problem.type === 'round'}
-			<div class="round-num">{formatDecimal(problem.value100)}</div>
+			{#if problem.showLine}
+				<RoundLine value100={problem.value100} target={problem.target} />
+			{:else}
+				<div class="round-num">{formatDecimal(problem.value100)}</div>
+			{/if}
 			<div class="choices num-choices">
 				{#each problem.choices as val, i}
 					{@const isRight = reveal && i === problem.correct}

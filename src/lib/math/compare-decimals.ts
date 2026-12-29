@@ -5,7 +5,7 @@
  * Formatted strictly with Spain's decimal comma `,` (ADR 0001).
  */
 
-import { decomposeDecimal, formatDecimal } from './decimals';
+import { decomposeDecimal } from './decimals';
 
 export const COMPARE_DECIMAL_MISTAKES = [
 	'compare-decimals:longer-is-bigger',
@@ -74,10 +74,6 @@ export function roundToTenth100(value100: number): number {
 	const tenths = Math.floor(abs / 10);
 	const rem = abs % 10;
 	return sign * (rem >= 5 ? tenths + 1 : tenths) * 10;
-}
-
-export function formatDecimalList(values100: number[]): string {
-	return values100.map((v) => formatDecimal(v)).join(' , ');
 }
 
 export function answerOfCompareDecimal(p: CompareDecimalProblem): CompareDecimalAnswer {

@@ -3,12 +3,10 @@
 	import { formatDecimal } from '$lib/math/decimals';
 	import { roundToTenth100, roundToUnit100 } from '$lib/math/compare-decimals';
 	import type { CompareDecimalDemo } from './activity';
+	import RoundLine from './RoundLine.svelte';
 
 	let { widget }: { widget: CompareDecimalDemo; ondone?: () => void } = $props();
 
-	const roundStart = $derived(
-		widget.kind === 'round-line' ? (widget.target === 'unit' ? Math.floor(widget.value100 / 100) : Math.floor(widget.value100 / 10) / 10) : 0
-	);
 	const rounded = $derived(widget.kind === 'round-line' ? (widget.target === 'unit' ? roundToUnit100(widget.value100) : roundToTenth100(widget.value100)) : 0);
 </script>
 
@@ -35,11 +33,7 @@
 		</div>
 	{:else if widget.kind === 'round-line'}
 		<div class="round-wrap">
-			<div class="round-labels">
-				<span>{formatDecimal(Math.round(roundStart * 100))}</span>
-				<span class="mid">{formatDecimal(widget.value100)}</span>
-				<span>{formatDecimal(Math.round((roundStart + (widget.target === 'unit' ? 1 : 0.1)) * 100))}</span>
-			</div>
+			<RoundLine value100={widget.value100} target={widget.target} />
 			<p class="round-eq">{formatDecimal(widget.value100)} ≈ <strong>{formatDecimal(rounded)}</strong></p>
 		</div>
 	{/if}
