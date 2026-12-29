@@ -64,6 +64,18 @@ function equivalence(from: MetricUnit, to: MetricUnit): { big: MetricUnit; small
 	return { big: op === 'mul' ? from : to, small: op === 'mul' ? to : from, factor, op };
 }
 
+function missingZeroHint(p: UnitConvertProblem): string {
+	if (p.type !== 'mixed') return 'Revisa los lugares y cuenta bien todas las cifras del resultado.';
+	const factor = factorBetween(p.from, p.to);
+	const gaps = String(factor).length - 1 - String(p.remainder).length;
+	const endsInZero = answerOfConvert(p) % 10 === 0;
+	if (gaps === 0) return 'Revisa los ceros del final: el resultado termina en 0. Cuenta bien todas sus cifras.';
+	if (endsInZero) return 'Revisa todos los lugares: no olvides ningún 0, ni en los huecos de en medio ni al final.';
+	return gaps === 1
+		? 'Revisa los lugares: la parte pequeña no llena todas las posiciones, y el hueco se escribe con un 0.'
+		: 'Revisa los lugares: la parte pequeña no llena todas las posiciones, y los huecos se escriben con ceros.';
+}
+
 /** Hints never reference the ladder, so they stay true at every Support level (including Independent and Paper). */
 function hintFor(p: UnitConvertProblem, mistake: UnitConvertMistake): string {
 	const { big, small, factor, op } = equivalence(p.from, p.to);
@@ -82,9 +94,11 @@ function hintFor(p: UnitConvertProblem, mistake: UnitConvertMistake): string {
 				? `Al pasar a una unidad más pequeña caben más: hay que multiplicar. ${eq}`
 				: `Al pasar a una unidad más grande caben menos: hay que dividir. ${eq}`;
 		case 'unit-convert:forgot-remainder':
-			return `No olvides sumar también la parte más pequeña (${p.type === 'mixed' ? qtyWords(p.remainder, p.to) : ''}).`;
+			return p.type === 'mixed'
+				? `No olvides sumar también la parte más pequeña (${qtyWords(p.remainder, p.to)}).`
+				: 'No olvides sumar también la parte más pequeña.';
 		case 'unit-convert:missing-zero':
-			return 'Revisa los lugares: la parte pequeña no llena todas las posiciones, y el hueco se escribe con un 0.';
+			return missingZeroHint(p);
 		case 'unit-convert:wrong-factor':
 			return `Revisa la equivalencia: ${eq}`;
 		case 'unit-convert:unknown':
@@ -98,8 +112,8 @@ function hintFor(p: UnitConvertProblem, mistake: UnitConvertMistake): string {
 export function workedConvert(p: UnitConvertProblem): string {
 	const { big, small, factor, op } = equivalence(p.from, p.to);
 	if (p.type === 'factor') {
-		const action = op === 'mul' ? 'bajamos a una unidad más pequeña, así que multiplicamos' : 'subimos a una unidad más grande, así que dividimos';
-		return `De ${unitPlural(p.from)} a ${unitPlural(p.to)} ${action} por ${formatNumber(factor)} (${formatFactor({ op, factor })}).`;
+		const action = op === 'mul' ? 'bajamos a una unidad más pequeña, así que multiplicamos por' : 'subimos a una unidad más grande, así que dividimos entre';
+		return `De ${unitPlural(p.from)} a ${unitPlural(p.to)} ${action} ${formatNumber(factor)} (${formatFactor({ op, factor })}).`;
 	}
 	const ans = answerOfConvert(p);
 	const eq = `1 ${UNIT_META[big].singular} son ${formatNumber(factor)} ${UNIT_META[small].plural}.`;

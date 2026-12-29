@@ -159,6 +159,7 @@ describe('diagnoseConvert', () => {
 		expect(diagnoseConvert({ type: 'mixed', major: 2, from: 'l', remainder: 5, to: 'ml' }, 205)).toBe('unit-convert:missing-zero');
 		expect(diagnoseConvert({ type: 'mixed', major: 2, from: 'l', remainder: 5, to: 'ml' }, 25)).toBe('unit-convert:missing-zero');
 		expect(diagnoseConvert({ type: 'mixed', major: 2, from: 'm', remainder: 30, to: 'cm' }, 23)).toBe('unit-convert:missing-zero');
+		expect(diagnoseConvert({ type: 'mixed', major: 1, from: 'kg', remainder: 500, to: 'g' }, 150)).toBe('unit-convert:missing-zero');
 
 		expect(diagnoseConvert({ type: 'mixed', major: 2, from: 'm', remainder: 35, to: 'cm' }, 2035)).toBe('unit-convert:wrong-factor');
 		expect(diagnoseConvert({ type: 'mixed', major: 2, from: 'm', remainder: 35, to: 'cm' }, 55)).toBe('unit-convert:wrong-factor');

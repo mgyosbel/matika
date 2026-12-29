@@ -27,6 +27,19 @@
 		return `${formatNumber(part)} + ${formatNumber(widget.remainder)} = ${qty(part + widget.remainder, widget.to)}`;
 	});
 
+	const readoutSpoken = $derived.by(() => {
+		if (widget.type === 'ladder') {
+			const res = op === 'mul' ? widget.value * factor : widget.value / factor;
+			if (step === 0) return `${qtySpoken(widget.value, widget.from)} a cuántos ${unitPlural(widget.to)}`;
+			const opWord = op === 'mul' ? 'por' : 'entre';
+			return `${widget.value} ${opWord} ${factor} igual a ${qtySpoken(res, widget.to)}`;
+		}
+		const part = widget.major * factor;
+		if (step === 0) return `${qtySpoken(widget.major, widget.from)} y ${qtySpoken(widget.remainder, widget.to)}`;
+		if (step === 1) return `${qtySpoken(widget.major, widget.from)} igual a ${qtySpoken(part, widget.to)}`;
+		return `${part} más ${widget.remainder} igual a ${qtySpoken(part + widget.remainder, widget.to)}`;
+	});
+
 	const buttonLabel = $derived.by(() => {
 		if (widget.type === 'mixed') return step === 0 ? `Pasar a ${unitPlural(widget.to)}` : `Sumar ${qty(widget.remainder, widget.to)}`;
 		return op === 'mul' ? `Bajar (${'×'}${factor})` : `Subir (:${factor})`;
@@ -56,7 +69,7 @@
 	<div class="card">
 		<UnitLadder from={widget.from} to={widget.to} />
 	</div>
-	<p class="readout">{readout}</p>
+	<p class="readout" aria-label={readoutSpoken}>{readout}</p>
 	<button class="btn primary" disabled={done} aria-label={buttonSpoken} onclick={advance}>{buttonLabel}</button>
 </div>
 

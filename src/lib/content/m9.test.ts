@@ -87,7 +87,7 @@ describe('unitM9', () => {
 			const r = unitConvert.refuerzo!(p);
 			if (r) texts.push(r.text);
 		}
-		expectNoMatch(texts, emoji, /undefined|NaN/, /añade (un |dos |tres )?cero|añadir ceros|pon un cero/i, /mira la escalera/i);
+		expectNoMatch(texts, emoji, /undefined|NaN/, /añade (un |dos |tres )?cero|añadir ceros|pon un cero/i, /mira la escalera/i, /dividimos por/i);
 	});
 
 	it('never leaks the numeric answer in equationSpoken before reveal', () => {
@@ -150,6 +150,40 @@ describe('unitM9', () => {
 			/\b([2-9]|\d\d+) (kilómetro|metro|centímetro|milímetro|kilogramo|gramo|litro|mililitro)\b(?!s)/,
 			/\b\d\s+L\b/
 		);
+	});
+
+	it('uses "dividimos entre" for division factor worked explanations', () => {
+		const p: UnitConvertProblem = {
+			type: 'factor',
+			from: 'cm',
+			to: 'm',
+			options: [
+				{ op: 'div', factor: 100 },
+				{ op: 'mul', factor: 100 },
+				{ op: 'div', factor: 10 },
+				{ op: 'div', factor: 1000 }
+			]
+		};
+		expect(unitConvert.worked(p)).toBe('De centímetros a metros subimos a una unidad más grande, así que dividimos entre 100 (:100).');
+		expect(unitConvert.worked(p)).not.toMatch(/dividimos por/);
+	});
+
+	it('gives accurate missing-zero hints for trailing, single-placeholder, double-placeholder and mixed cases', () => {
+		const trail1: UnitConvertProblem = { type: 'mixed', major: 2, from: 'm', remainder: 30, to: 'cm' };
+		const trail2: UnitConvertProblem = { type: 'mixed', major: 1, from: 'kg', remainder: 500, to: 'g' };
+		const oneGap: UnitConvertProblem = { type: 'mixed', major: 2, from: 'm', remainder: 5, to: 'cm' };
+		const twoGaps: UnitConvertProblem = { type: 'mixed', major: 2, from: 'l', remainder: 5, to: 'ml' };
+		const both: UnitConvertProblem = { type: 'mixed', major: 2, from: 'kg', remainder: 50, to: 'g' };
+
+		expect(unitConvert.diagnose(trail1, { support: 'independent', work: null, answer: 23 })).toBe('unit-convert:missing-zero');
+		expect(unitConvert.diagnose(trail2, { support: 'independent', work: null, answer: 150 })).toBe('unit-convert:missing-zero');
+		expect(unitConvert.diagnose(twoGaps, { support: 'independent', work: null, answer: 25 })).toBe('unit-convert:missing-zero');
+
+		expect(unitConvert.hint(trail1, 'unit-convert:missing-zero', 'independent')).not.toMatch(/no llena todas las posiciones/);
+		expect(unitConvert.hint(trail2, 'unit-convert:missing-zero', 'independent')).toMatch(/final/);
+		expect(unitConvert.hint(oneGap, 'unit-convert:missing-zero', 'independent')).toMatch(/un 0/);
+		expect(unitConvert.hint(twoGaps, 'unit-convert:missing-zero', 'independent')).toMatch(/huecos se escriben con ceros/);
+		expect(unitConvert.hint(both, 'unit-convert:missing-zero', 'independent')).toMatch(/ni al final/);
 	});
 
 	it('needs M8 and X11 Completed', () => {
