@@ -425,3 +425,7 @@ _Avoid_: «÷», calling unequal pieces tercios/cuartos/mitades
 **Fraction** (Activity `fractions`, UI: fracción; numerador, denominador):
 The Activity for F2: proper fractions with denominators 2 to 10 (numerator 1 to denominator) on circles, rectangles, fraction bars and countable sets. Always drawn vertically (numerator above a horizontal bar above denominator) and read aloud in Spain Spanish («un medio», «tres cuartos», «dos quintos», «un octavo», «cinco décimos»), never as a raw slash. The **numerador** counts the shaded or marked parts; the **denominador** counts all equal parts in the whole or set. When numerator equals denominator, it is *la unidad completa*. In code, a written fraction answer is `{ num, den }`.
 _Avoid_: «3/4» in UI/TTS/aria-labels, «÷», calling unequal pieces a fraction
+
+**Decimal** (Activity `decimals`, UI: décimas y centésimas; coma decimal):
+The Activity for F8: tenths (décimas, 1/10 = 0,1) on a 10-bar, hundredths (centésimas, 1/100 = 0,01) on a 10×10 grid, the place-value table `U, d c`, reading aloud in Spanish words («tres décimas», «una unidad y veinticinco centésimas» / «uno coma veinticinco»), and locating tenths on a number line between integers. Always written with Spain's decimal comma (ADR 0001), never a decimal point. In code, every decimal value is stored as an integer `value100` (hundredths) to avoid floating-point errors.
+_Avoid_: Decimal point «0.3», floats in code
