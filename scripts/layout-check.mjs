@@ -216,8 +216,7 @@ async function walkSize(browser, [w, h]) {
 	try {
 		return await walk(browser, [w, h], at);
 	} catch (e) {
-		e.message = `${w}x${h} ${at.here}: ${e.message}`;
-		throw e;
+		throw new Error(`${w}x${h} ${at.here}: ${e.message}`, { cause: e });
 	}
 }
 
