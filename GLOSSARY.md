@@ -136,6 +136,10 @@ _Avoid_: Truncating, approximating
 Numbers from I (1) to M (1000) written with the seven uppercase symbols (I, V, X, L, C, D, M), using additive order, repetition rules (I, X, C, M up to 3 times; never V, L, D) and the six subtractive pairs (IV, IX, XL, XC, CD, CM). In Spain they appear in centuries (*siglo XXI*, read «siglo veintiuno») and book chapters (*capítulo IX*, read «capítulo nueve»). Answers are stored as JSON strings (digits, uppercase Roman numerals, or the Spanish reading).
 _Avoid_: Latin numbers
 
+**Negative numbers** (Activity `negative`, UI: números negativos, bajo cero, nivel del mar, sótano):
+Signed integers below 0 written with a true minus sign `−` (U+2212), compared with 0 and positive integers (`+`). Contexts are the thermometer (`−3 °C`, no-break space before `°C`), sea level (`−20 m` *bajo el nivel del mar*, `0 m` *nivel del mar*), building basements (*sótano −1*, *−2*), and the horizontal Number line extending left of 0. Zero carries no sign.
+_Avoid_: Hyphen-minus `-` in the UI, «menos grande» for smaller negative numbers
+
 **Estimate** (UI: estimar, más o menos, ≈):
 A sum or difference worked with each number rounded first (38 + 51 ≈ 40 + 50 = 90). Used to check a result.
 _Avoid_: Guess
