@@ -47,10 +47,18 @@
 		if (p.task === 'pick') answer = pickedOp;
 		if (p.task === 'step') work = pickedOp;
 	});
-	const shownPick = $derived(reveal && p.task !== 'story' && p.task !== 'eval' ? firstOp(p.expr) : pickedOp);
-	const under = $derived(
-		p.task === 'eval' ? (support === 'guided' || reveal ? firstOp(p.expr) : null) : p.task === 'story' ? null : shownPick
-	);
+	/** The operation underlined: the one picked (the right one once revealed), or on eval the next one when guided. */
+	function underOf(): number | null {
+		switch (p.task) {
+			case 'story':
+				return null;
+			case 'eval':
+				return support === 'guided' || reveal ? firstOp(p.expr) : null;
+			default:
+				return reveal ? firstOp(p.expr) : pickedOp;
+		}
+	}
+	const under = $derived(underOf());
 </script>
 
 <div class="practice">

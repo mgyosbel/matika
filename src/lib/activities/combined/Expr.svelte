@@ -4,7 +4,7 @@
 	/**
 	 * An expression as written. With `pick`, every operation sign is a 44 px button named for screen readers
 	 * («la multiplicación 2 × 6»). The `under` operation is underlined end to end with a solid line (and, if it was
-	 * picked, its button gets a ✓): never a colour alone.
+	 * picked, its button gets a ✓): never a colour alone. Screen readers hear «subrayada» on it too.
 	 */
 	let {
 		expr,
@@ -21,7 +21,7 @@
 	{#if 'num' in n}<span class="num">{n.num}</span>{:else}<span class={['op', { under: under === n.id }]}
 			>{#if n.paren}<span class="par">(</span>{/if}{@render node(n.left)}{#if pick}<button
 					class={['btn', 'sign', { ticked: picked === n.id }]}
-					aria-label={opName(expr, n.id)}
+					aria-label={`${opName(expr, n.id)}${under === n.id ? ', subrayada' : ''}`}
 					aria-pressed={picked === n.id}
 					disabled={locked}
 					onclick={() => (picked = n.id)}
@@ -30,9 +30,22 @@
 		>{/if}
 {/snippet}
 
-<p class="expr" aria-label={pick ? undefined : expr}>{@render node(tree)}</p>
+{#if pick}
+	<p class="expr">{@render node(tree)}</p>
+{:else}
+	<p class="expr" aria-hidden="true">{@render node(tree)}</p>
+	<p class="sr">{expr}{under === null ? '' : `. Subrayada: ${opName(expr, under)}.`}</p>
+{/if}
 
 <style>
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 	.expr {
 		margin: 0;
 		display: flex;

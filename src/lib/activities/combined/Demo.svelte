@@ -3,7 +3,7 @@
 	import type { CombinedDemo } from './activity';
 	import Expr from './Expr.svelte';
 
-	let { widget: w }: { widget: CombinedDemo; ondone: () => void } = $props();
+	let { widget: w }: { widget: CombinedDemo } = $props();
 
 	const story = $derived(w.story ? storyParts(w.story) : null);
 	/** The expression and, step by step, what is left after each operation; the next one is underlined. */
