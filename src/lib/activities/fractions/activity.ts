@@ -54,8 +54,13 @@ export function questionOf(p: FractionProblem): string {
 			return `¿Cuál es el ${p.ask}?`;
 		case 'read':
 			return p.direction === 'to-words' ? '¿Cómo se lee esta fracción?' : `¿Qué fracción es «${fractionWords(p.num, p.den)}»?`;
-		case 'write':
-			return p.repr === 'set' ? `¿Qué fracción de las ${SET_ITEMS[p.item ?? 'manzana'].many} está marcada?` : '¿Qué fracción está pintada?';
+		case 'write': {
+			if (p.repr === 'set') {
+				const w = SET_ITEMS[p.item ?? 'manzana'];
+				return `¿Qué fracción de ${w.fem ? 'las' : 'los'} ${w.many} está marcada?`;
+			}
+			return '¿Qué fracción está pintada?';
+		}
 		case 'build':
 			if (p.repr === 'set') {
 				return p.showWords ? `Marca ${fractionWords(p.num, p.den)} del grupo.` : 'Marca esta fracción del grupo.';
@@ -64,17 +69,6 @@ export function questionOf(p: FractionProblem): string {
 		case 'pick':
 			return p.showWords ? `¿Qué figura muestra ${fractionWords(p.num, p.den)}?` : '¿Qué figura muestra esta fracción?';
 	}
-}
-
-/** Fix feminine agreement when asking about masculine `set` items («de los huevos», «de las manzanas»). */
-export function writeQuestionOf(p: FractionProblem): string {
-	if (p.type === 'write' && p.repr === 'set') {
-		const w = SET_ITEMS[p.item ?? 'manzana'];
-		const art = w.fem ? 'de las' : 'de los';
-		const part = w.fem ? 'está marcada' : 'está marcado';
-		return `¿Qué fracción ${art} ${w.many} ${part}?`;
-	}
-	return questionOf(p);
 }
 
 /** Short guided tip explaining how to look without leaking the answer. */
@@ -87,7 +81,7 @@ export function guideCaption(p: FractionProblem): string {
 		case 'read':
 			return 'Lee primero el número de arriba y luego el nombre de las partes de abajo.';
 		case 'write':
-			return 'Arriba: partes pintadas. Abajo: todas las partes iguales.';
+			return p.repr === 'set' ? 'Arriba: partes marcadas. Abajo: todas las partes iguales.' : 'Arriba: partes pintadas. Abajo: todas las partes iguales.';
 		case 'build':
 			return `Hay ${equalPartsText(p.den)}. Toca las que dice el numerador.`;
 		case 'pick':
@@ -109,7 +103,7 @@ export function verdictOf(p: FractionProblem): string {
 				? `Es «${fractionWords(p.num, p.den)}»: ${markedNoun(p.num, p.item ?? 'manzana')} de ${p.den}.`
 				: `Es «${fractionWords(p.num, p.den)}»: ${shadedPartsText(p.num)} de ${equalPartsText(p.den)}.`;
 		case 'build':
-			return `Bien: ${shadedPartsText(p.num)} de ${equalPartsText(p.den)} («${fractionWords(p.num, p.den)}»).`;
+			return `Se representa así: ${shadedPartsText(p.num)} de ${equalPartsText(p.den)} («${fractionWords(p.num, p.den)}»).`;
 		case 'pick':
 			return `Es la figura ${choiceLetter(p.correct)}: ${shadedPartsText(p.num)} de ${equalPartsText(p.den)}.`;
 	}
@@ -119,12 +113,22 @@ export function verdictOf(p: FractionProblem): string {
 function hintFor(p: FractionProblem, mistake: FractionMistake): string {
 	switch (mistake) {
 		case 'fractions:swapped-terms':
+			if (p.type === 'term') {
+				return 'Has elegido el otro término. El numerador es el número de arriba (partes que tomamos); el denominador es el número de abajo (partes iguales en total).';
+			}
 			return 'Has cambiado el orden. El numerador (arriba) dice cuántas partes tomamos o pintamos; el denominador (abajo) dice cuántas partes iguales hay en total.';
 		case 'fractions:counted-unshaded':
-			return p.type === 'write' || p.type === 'build'
-				? '¡Ojo! Cuenta las partes pintadas o marcadas, no las que quedan sin pintar. El denominador es el total de partes iguales.'
-				: 'Fíjate en las partes pintadas o marcadas, no en las que quedan en blanco. El número de arriba es el de las partes que tomamos.';
+			if (p.type === 'read') {
+				return 'El número de arriba es el numerador: indica las partes que tomamos, no las que faltan para completar la unidad.';
+			}
+			if (p.type === 'build') {
+				return '¡Ojo! Marca el número de partes que indica el numerador (arriba), no las que quedan sin pintar.';
+			}
+			return '¡Ojo! Cuenta las partes pintadas o marcadas, no las que quedan sin pintar. El denominador es el total de partes iguales.';
 		case 'fractions:wrong-denominator':
+			if (p.type === 'read') {
+				return 'Revisa el denominador (el número de abajo): es el que da nombre a las partes iguales (medios, tercios, cuartos, quintos…).';
+			}
 			return 'Revisa el denominador (el número de abajo): cuenta TODAS las partes iguales en que está dividida la figura o el grupo, tanto las pintadas como las que no.';
 		case 'fractions:unequal-parts':
 			return 'Una fracción solo vale si todas las partes tienen el mismo tamaño. Si algún trozo es más grande o más pequeño, no representa esa fracción.';

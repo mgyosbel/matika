@@ -393,7 +393,8 @@ export function diagnoseFraction(p: FractionProblem, answer: FractionAnswer): Fr
 		}
 		case 'pick': {
 			const picked = typeof answer === 'number' ? p.choices[answer] : undefined;
-			if (!picked || !picked.equal) return 'fractions:unequal-parts';
+			if (!picked) return 'fractions:unknown';
+			if (!picked.equal) return 'fractions:unequal-parts';
 			const unshaded = p.den - p.num;
 			if (picked.den === p.den && unshaded > 0 && picked.num === unshaded) return 'fractions:counted-unshaded';
 			if (picked.den !== p.den) return 'fractions:wrong-denominator';

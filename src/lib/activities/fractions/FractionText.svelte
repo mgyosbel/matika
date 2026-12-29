@@ -10,16 +10,18 @@
 		den,
 		size = '1.8rem',
 		highlight,
-		showLabels = false
+		showLabels = false,
+		label
 	}: {
 		num: number;
 		den: number;
 		size?: string;
 		highlight?: 'num' | 'den';
 		showLabels?: boolean;
+		label?: string;
 	} = $props();
 
-	const spoken = $derived(fractionWords(num, den));
+	const spoken = $derived(label ?? fractionWords(num, den));
 </script>
 
 <span class="frac-wrap">

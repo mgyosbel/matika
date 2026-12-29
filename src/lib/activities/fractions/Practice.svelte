@@ -2,7 +2,7 @@
 	import type { Support } from '$lib/engine/types';
 	import { fractionWords, isCorrectFraction, SET_ITEMS, type FractionAnswer, type FractionProblem } from '$lib/math/fractions';
 	import Keypad from '$lib/widgets/Keypad.svelte';
-	import { choiceLetter, guideCaption, verdictOf, writeQuestionOf } from './activity';
+	import { choiceLetter, guideCaption, questionOf, verdictOf } from './activity';
 	import FractionFigure from './FractionFigure.svelte';
 	import FractionSet from './FractionSet.svelte';
 	import FractionText from './FractionText.svelte';
@@ -23,7 +23,8 @@
 	} = $props();
 
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
-	const question = $derived(writeQuestionOf(p));
+	const question = $derived(questionOf(p));
+	const termsLabel = (num: number, den: number) => `fracción con ${num} arriba y ${den} abajo`;
 	const caption = $derived(support === 'guided' ? guideCaption(p) : '');
 	const seed = $derived(
 		JSON.stringify(p)
@@ -95,7 +96,7 @@
 	{:else if p.type === 'read'}
 		<div class="picture read-pic">
 			{#if p.direction === 'to-words'}
-				<FractionText num={p.num} den={p.den} size="clamp(2.2rem, 10cqi, 3.8rem)" />
+				<FractionText num={p.num} den={p.den} size="clamp(2.2rem, 10cqi, 3.8rem)" label={termsLabel(p.num, p.den)} />
 			{:else}
 				<p class="word-prompt">«{fractionWords(p.num, p.den)}»</p>
 			{/if}
@@ -119,13 +120,13 @@
 						role="radio"
 						aria-checked={picked}
 						disabled={locked}
-						aria-label={fractionWords(opt.num, opt.den)}
+						aria-label={p.direction === 'to-words' ? fractionWords(opt.num, opt.den) : termsLabel(opt.num, opt.den)}
 						onclick={() => (answer = i)}
 					>
 						{#if p.direction === 'to-words'}
 							{fractionWords(opt.num, opt.den)}
 						{:else}
-							<FractionText num={opt.num} den={opt.den} size="clamp(1.25rem, 5cqi, 1.9rem)" />
+							<FractionText num={opt.num} den={opt.den} size="clamp(1.25rem, 5cqi, 1.9rem)" label={termsLabel(opt.num, opt.den)} />
 						{/if}
 						{#if right || (!reveal && picked)}
 							<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>
@@ -188,9 +189,6 @@
 						<span class="slot-val">{denTyped || '?'}</span>
 					</button>
 				</div>
-				{#if support === 'guided'}
-					<p class="slot-hint">Toca arriba o abajo</p>
-				{/if}
 			</div>
 			{#if !locked}<Keypad onkey={onKey} />{/if}
 		</div>
@@ -416,12 +414,6 @@
 		height: 4px;
 		background: var(--ink);
 		border-radius: 2px;
-	}
-	.slot-hint {
-		margin: 0;
-		font-size: 0.8rem;
-		color: var(--pencil);
-		text-align: center;
 	}
 	.build-wrap,
 	.pick-wrap {

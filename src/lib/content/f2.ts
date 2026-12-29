@@ -155,7 +155,7 @@ export function unitF2(seed = Date.now()): Unit<FractionProblem, FractionDemo> {
 				id: 'f2-l4',
 				title: 'Repaso de fracciones',
 				steps: [
-					explore('Mira las tres formas de representar una fracción: círculo, barra o grupo de objetos. Siempre partes iguales.', {
+					explore('Mira las tres formas de representar una fracción: círculo, barra o rectángulo. Siempre partes iguales.', {
 						kind: 'shapes',
 						items: [
 							{ shape: 'circle', num: 2, den: 3, equal: true, caption: 'Dos tercios', showFraction: true },

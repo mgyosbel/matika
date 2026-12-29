@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerOfFraction, fractions, guideCaption, verdictOf, writeQuestionOf } from '$lib/activities/fractions/activity';
+import { answerOfFraction, fractions, guideCaption, questionOf, verdictOf } from '$lib/activities/fractions/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import { FRACTION_MISTAKES, type FractionAnswer, type FractionProblem } from '$lib/math/fractions';
@@ -13,7 +13,7 @@ const practice = (seed: number) => unitF2(seed).lessons.flatMap((l) => l.steps.f
 const problems = (seed: number) => [...practice(seed).map((s) => s.problem), ...checkInF2(seed)];
 
 function textsOf(p: FractionProblem): string[] {
-	const texts = [writeQuestionOf(p), guideCaption(p), fractions.worked(p), verdictOf(p)];
+	const texts = [questionOf(p), guideCaption(p), fractions.worked(p), verdictOf(p)];
 	for (const m of FRACTION_MISTAKES) for (const sup of SUPPORTS) texts.push(fractions.hint(p, m, sup));
 	const r = fractions.refuerzo!(p);
 	if (r) {
@@ -107,6 +107,13 @@ describe('unitF2', () => {
 				const r = fractions.refuerzo!(p);
 				expect(r?.kind).toBe('explore');
 				expect(r?.kind === 'explore' && r.widget).toBeTruthy();
+				if (p.type === 'build') {
+					expect(verdictOf(p)).not.toMatch(/^Bien:/);
+				}
+				if (p.type === 'read') {
+					expect(fractions.hint(p, 'fractions:counted-unshaded', 'independent')).not.toMatch(/pintadas/i);
+					expect(fractions.hint(p, 'fractions:wrong-denominator', 'independent')).not.toMatch(/la figura o el grupo/i);
+				}
 			}
 		}
 	});
@@ -121,6 +128,7 @@ describe('unitF2', () => {
 			/\b([02-9]|\d\d) (parte|trozo|manzana|galleta|naranja|pera|pelota|huevo|lápiz|libro|globo|plato)\b/,
 			/\b(manzana|galleta|naranja|pera|pelota)s? marcado(s)?\b/i,
 			/\b(huevo|lápiz|lápices|libro|globo|plato)s? marcada(s)?\b/i,
+			/de los\b[^?]*\bmarcado\b/i,
 			/undefined|NaN/
 		);
 	});

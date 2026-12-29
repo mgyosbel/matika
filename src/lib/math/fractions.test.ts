@@ -133,6 +133,8 @@ describe('grading and Diagnosed mistakes', () => {
 		expect(isCorrectFraction(p, 0)).toBe(true);
 		expect(diagnoseFraction(p, 1)).toBe('fractions:unequal-parts');
 		expect(diagnoseFraction(p, 2)).toBe('fractions:counted-unshaded');
+		expect(diagnoseFraction(p, 99)).toBe('fractions:unknown');
+		expect(diagnoseFraction(p, -1)).toBe('fractions:unknown');
 
 		const p2 = {
 			...p,
