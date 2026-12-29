@@ -272,6 +272,10 @@ _Avoid_: Scale (in the UI), weighing machine
 The Activity for E4. Everyday events come from a small reviewed list, never generated text. Drawing one ball from a bag without looking: seguro only when every ball has the colour, imposible only when none does, otherwise posible. «Más/menos probable» compares two colours in one bag whose counts differ by 2 or more. Balls carry a letter and a fill pattern as well as a colour. No numeric probabilities (E5).
 _Avoid_: Probability, likely (as a number), random
 
+**Combinations** (Activity `combinations`, UI: contar posibilidades, diagrama de árbol, tabla):
+The Activity for E7. Every problem counts ordered pairs with clearly distinct roles (camiseta + pantalón, primer plato + postre, bebida + pieza, or bola de abajo + bola de arriba en un cucurucho). For ice-cream cones, order matters (fresa abajo and chocolate arriba differs from chocolate abajo and fresa arriba) and flavours may repeat, so every count is computed by enumerating the Cartesian product `A × B`, never hand-typed. Totals stay ≤ 24. Items differ by silhouette/pattern and text label, never colour alone.
+_Avoid_: Permutations, unordered combinations (for E7)
+
 ## Progression
 
 **Prerequisite**:
