@@ -11,12 +11,14 @@
 		support = 'independent',
 		reveal = false,
 		locked = false,
+		showAsk = false,
 		answer = $bindable(null)
 	}: {
 		problem: AddSameProblem;
 		support?: Support;
 		reveal?: boolean;
 		locked?: boolean;
+		showAsk?: boolean;
 		answer?: AddSameAnswer | null;
 	} = $props();
 
@@ -66,7 +68,7 @@
 
 <div class="practice">
 	<div class="visual-col">
-		{#if problem.story}
+		{#if showAsk && problem.story}
 			<p class="ask">{askText}</p>
 		{/if}
 		<div class="equation" aria-live="off">
@@ -95,6 +97,11 @@
 					{denText || '?'}
 				</button>
 			</div>
+			{#if reveal && answer !== null}
+				<span class={['verdict-badge', { right: isRight, wrong: !isRight }]} aria-label={isRight ? 'Correcto' : 'Incorrecto'}>
+					{isRight ? '\u2713\uFE0E' : '\u2717\uFE0E'}
+				</span>
+			{/if}
 		</div>
 		{#if showVisual}
 			<AddSameVisual op={problem.op} a={problem.a} b={problem.b} den={problem.den} visual={problem.visual} maxWidth="min(20rem, 90cqi)" />
@@ -202,6 +209,29 @@
 		gap: 0.5rem;
 		font-weight: 700;
 		color: var(--ink);
+	}
+	.verdict-badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		font-size: 1.25rem;
+		font-weight: 700;
+		line-height: 1;
+		border: 2.5px solid var(--ink);
+	}
+	.verdict-badge.right {
+		color: #1e6b3d;
+		border-color: #2e8b57;
+		background: #eaf7ef;
+	}
+	.verdict-badge.wrong {
+		color: #a61c1c;
+		border-color: #a61c1c;
+		border-style: dashed;
+		background: #fdf0f0;
 	}
 
 	@media (orientation: landscape) {
