@@ -16,6 +16,7 @@ import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
 import { equalPartsEntry } from './equal-parts';
 import { fractionsEntry } from './fractions';
+import { fractionAddSameEntry } from './fraction-add-same';
 import { fractionOfEntry } from './fraction-of';
 import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
@@ -91,6 +92,7 @@ export const ACTIVITIES = {
 	combined: combinedEntry,
 	'equal-parts': equalPartsEntry,
 	fractions: fractionsEntry,
+	'fraction-add-same': fractionAddSameEntry,
 	'compare-fractions': compareFractionsEntry,
 	'fraction-of': fractionOfEntry
 };
