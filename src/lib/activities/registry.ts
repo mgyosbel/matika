@@ -16,6 +16,7 @@ import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
 import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
+import { inverseEntry } from './inverse';
 import { moneyEntry } from './money';
 import { massEntry } from './mass';
 import { measureEntry } from './measure';
@@ -75,6 +76,7 @@ export const ACTIVITIES = {
 	mental: mentalEntry,
 	problems: problemsEntry,
 	equality: equalityEntry,
+	inverse: inverseEntry,
 	chance: chanceEntry,
 	calendar: calendarEntry,
 	position: positionEntry,
