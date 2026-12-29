@@ -225,6 +225,10 @@ _Avoid_: Vertical (for perpendicular), cruzadas
 The Activity for G10. A square of a 5 × 5 grid is named letter then number, «B3»: the letter names the column, counted from the left (A–E), and the number names the row, counted from the bottom (1–5), like x then y (ADR 0001). A move (pista) says how many squares and which way, «2 casillas a la derecha»; the starting square never counts. G10 uses square names only, not number pairs.
 _Avoid_: Coordinate pair, (x, y) (until a Unit adds pairs)
 
+**Area** (Activity `area`, UI: área, superficie interior; `cm²`, `m²`):
+The Activity for G11: the interior surface of a shape, contrasted with perimeter (the border). Measured by counting unit squares on a grid (including exact 45° diagonal half squares where two halves make one whole square), `base × altura` for a rectangle, `lado × lado` for a square, and `(base × altura) : 2` for a triangle inside its enclosing rectangle (using Spain's colon `:`, ADR 0001). Written in the UI with superscript `cm²` / `m²` and read aloud in words («centímetros cuadrados», «metros cuadrados»), never raw superscript in TTS text.
+_Avoid_: Superficie alone (used in M12 for unit conversions), `÷`
+
 **Odd one out** (UI: ¿Cuál es distinta? / ¿Cuál es distinto? for Solids):
 Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
 _Avoid_: Intruder

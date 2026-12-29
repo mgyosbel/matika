@@ -2,6 +2,7 @@ import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
 import { anglesEntry } from './angles';
+import { areaEntry } from './area';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
 import { circleEntry } from './circle';
@@ -58,6 +59,7 @@ export const ACTIVITIES = {
 	circle: circleEntry,
 	grid: gridEntry,
 	perimeter: perimeterEntry,
+	area: areaEntry,
 	place: placeValueEntry,
 	pattern: patternEntry,
 	data: dataEntry,
