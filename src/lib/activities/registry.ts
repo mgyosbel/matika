@@ -2,6 +2,7 @@ import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
 import { anglesEntry } from './angles';
+import { bigNumbersEntry } from './big-numbers';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
 import { circleEntry } from './circle';
@@ -23,10 +24,12 @@ import { longMultiplicationEntry } from './long-multiplication';
 import { powersOfTenEntry } from './powers-of-ten';
 import { powersEntry } from './powers';
 import { mentalEntry } from './mental';
+import { negativeEntry } from './negative';
 import { muldivEntry } from './muldiv';
 import { combinedEntry } from './combined';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
+import { romanEntry } from './roman';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
@@ -57,6 +60,7 @@ export const ACTIVITIES = {
 	grid: gridEntry,
 	perimeter: perimeterEntry,
 	place: placeValueEntry,
+	'big-numbers': bigNumbersEntry,
 	pattern: patternEntry,
 	data: dataEntry,
 	measure: measureEntry,
@@ -66,6 +70,8 @@ export const ACTIVITIES = {
 	to20: to20Entry,
 	column: columnEntry,
 	round: roundEntry,
+	roman: romanEntry,
+	negative: negativeEntry,
 	mental: mentalEntry,
 	problems: problemsEntry,
 	equality: equalityEntry,
