@@ -7,6 +7,7 @@ import { chanceEntry } from './chance';
 import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
+import { combinationsEntry } from './combinations';
 import { compareEntry } from './compare';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
@@ -63,6 +64,7 @@ export const ACTIVITIES = {
 	problems: problemsEntry,
 	equality: equalityEntry,
 	chance: chanceEntry,
+	combinations: combinationsEntry,
 	calendar: calendarEntry,
 	position: positionEntry,
 	clock: clockEntry,
