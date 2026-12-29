@@ -3,7 +3,6 @@ import {
 	answerOf,
 	BIG_MISTAKES,
 	BIG_PLACE_CODES,
-	BIG_PLACE_NAME,
 	BIG_PLACE_NAMES,
 	bigDigitAt,
 	bigDigitsOf,
@@ -118,13 +117,13 @@ function hintFor(p: BigNumberProblem, mistake: BigMistake, support: Support): st
 			if (p.type === 'place' || p.type === 'split') {
 				return `Te falta algún cero. Cuenta cuántas posiciones hay a la derecha de las ${BIG_PLACE_NAMES[p.type === 'place' ? p.place : p.missingPlace]} (${BIG_PLACE_CODES[p.type === 'place' ? p.place : p.missingPlace]}).`;
 			}
-			return `Te falta un cero para completar un grupo de 3 cifras. Cada grupo (millares y unidades) tiene exactamente 3 cifras.${guide}`;
+			return `Te falta algún cero para completar un grupo de 3 cifras. Cada grupo (millares y unidades) tiene exactamente 3 cifras.${guide}`;
 		}
 		case 'big-numbers:extra-zero': {
 			if (p.type === 'place' || p.type === 'split') {
 				return `Te sobra algún cero. Cuenta cuántas posiciones hay a la derecha de las ${BIG_PLACE_NAMES[p.type === 'place' ? p.place : p.missingPlace]} (${BIG_PLACE_CODES[p.type === 'place' ? p.place : p.missingPlace]}).`;
 			}
-			return `Te sobra un cero. Revisa cuántos grupos de 3 cifras hay desde la derecha: Millones | Millares | Unidades.${guide}`;
+			return `Te sobra algún cero. Revisa cuántos grupos de 3 cifras hay desde la derecha: Millones | Millares | Unidades.${guide}`;
 		}
 		case 'big-numbers:value-not-count':
 			if (p.type === 'place') {
@@ -133,7 +132,9 @@ function hintFor(p: BigNumberProblem, mistake: BigMistake, support: Support): st
 			return 'Te pido solo la cifra, no su valor con ceros.';
 		case 'big-numbers:wrong-place':
 			if (p.type === 'place' && p.ask === 'value') {
-				return `Te pido cuánto vale esa cifra, no solo el dígito. Añade los ceros de los lugares a su derecha (${BIG_PLACE_CODES[p.place]}).`;
+				return p.place > 0
+					? `Te pido cuánto vale esa cifra, no solo el dígito. Añade los ceros de los lugares a su derecha (${BIG_PLACE_CODES[p.place]}).`
+					: `La cifra de las unidades (${BIG_PLACE_CODES[0]}) vale lo mismo que el propio dígito.`;
 			}
 			if (p.type === 'place') {
 				return `Esa cifra está en otro lugar. Separa de 3 en 3 desde la derecha para encontrar las ${BIG_PLACE_NAMES[p.place]} (${BIG_PLACE_CODES[p.place]}).`;

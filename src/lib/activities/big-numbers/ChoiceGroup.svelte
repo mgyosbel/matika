@@ -21,14 +21,22 @@
 
 <div class={['choices', layout]} role="radiogroup" aria-label={ariaLabel}>
 	{#each options as o (o.value)}
+		{@const isPicked = answer === o.value}
+		{@const isRight = correctValue !== undefined && correctValue === o.value}
+		{@const isWrong = correctValue !== undefined && isPicked && !isRight}
 		<button
-			class={['btn choice', { picked: answer === o.value, right: correctValue === o.value, op: layout === 'row' }]}
+			class={['btn choice', { picked: isPicked, right: isRight, wrong: isWrong, op: layout === 'row' }]}
 			role="radio"
-			aria-checked={answer === o.value}
+			aria-checked={isPicked}
 			disabled={locked}
 			onclick={() => (answer = o.value)}
 		>
-			{o.label}{#if answer === o.value || correctValue === o.value}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+			{o.label}{#if isRight || (correctValue === undefined && isPicked)}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{:else if isWrong}<span
+					class="tick wrong-badge"
+					aria-hidden="true"
+				>
+					&#x2717;&#xFE0E;
+				</span>{/if}
 		</button>
 	{/each}
 </div>
@@ -72,6 +80,13 @@
 	.right {
 		outline: 4px solid var(--good);
 		outline-offset: 2px;
+	}
+	.wrong {
+		border-style: dashed;
+		opacity: 0.85;
+	}
+	.wrong-badge {
+		border-style: dashed;
 	}
 	.tick {
 		position: absolute;

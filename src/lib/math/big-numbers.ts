@@ -38,8 +38,6 @@ export const BIG_PLACE_NAMES = [
 	'centenas de millón'
 ] as const;
 
-export const PERIOD_LABELS = ['Unidades', 'Millares', 'Millones'] as const;
-
 /** "1 unidad de millón", "3 unidades de millón". */
 export const bigPlaceCount = (x: number, place: number): string => `${x} ${(x === 1 ? BIG_PLACE_NAME : BIG_PLACE_NAMES)[place]}`;
 
@@ -97,7 +95,8 @@ export function periodsText(millions: number, thousands: number, units: number):
 	const parts: string[] = [];
 	if (millions === 1) parts.push('1 millón');
 	else if (millions > 1) parts.push(`${millions} millones`);
-	if (thousands > 0) parts.push(`${thousands} mil`);
+	if (thousands === 1) parts.push('mil');
+	else if (thousands > 1) parts.push(`${thousands} mil`);
 	if (units > 0) parts.push(String(units));
 	if (parts.length <= 1) return parts[0] ?? '0';
 	return `${parts.slice(0, -1).join(', ')} y ${parts.at(-1)}`;
@@ -194,26 +193,29 @@ export function firstDiffPlace(a: number, b: number): number {
 export function agreementSlip(n: number): string | null {
 	const w = bigNumberWord(n);
 	const { millions, thousands } = bigTriads(n);
-	if (millions >= 2 && w.includes(' millones')) {
-		return w.replace(' millones', ' millón');
-	}
-	if (millions === 1 && w.startsWith('un millón')) {
-		return w.replace('un millón', 'un millones');
-	}
 	if (w.includes('veintiún ')) {
 		return w.replace('veintiún ', 'veintiuno ');
 	}
 	if (w.includes('y un ')) {
 		return w.replace('y un ', 'y uno ');
 	}
-	if (w.includes('cien mil')) {
-		return w.replace('cien mil', 'ciento mil');
-	}
 	if (w.includes('cien millones')) {
 		return w.replace('cien millones', 'ciento millones');
 	}
+	if (w.includes('cien mil')) {
+		return w.replace('cien mil', 'ciento mil');
+	}
+	if (w.includes('doscientos mil')) {
+		return w.replace('doscientos mil', 'doscientas mil');
+	}
 	if (thousands === 1) {
 		return w.replace(/\bmil\b/, 'un mil');
+	}
+	if (millions >= 2 && w.includes(' millones')) {
+		return w.replace(' millones', ' millón');
+	}
+	if (millions === 1 && w.startsWith('un millón')) {
+		return w.replace('un millón', 'un millones');
 	}
 	return null;
 }
@@ -318,7 +320,7 @@ export function diagnoseBig(p: BigNumberProblem, answer: string): BigMistake {
 			}
 		} else {
 			if (numeric === d) return 'big-numbers:wrong-place';
-			if (numeric === d * 10 ** (p.place - 1) || numeric === d * 10 ** Math.max(0, p.place - 1)) return 'big-numbers:missing-zero';
+			if (p.place > 0 && numeric === d * 10 ** (p.place - 1)) return 'big-numbers:missing-zero';
 			if (numeric === d * 10 ** (p.place + 1)) return 'big-numbers:extra-zero';
 		}
 	}

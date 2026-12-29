@@ -37,15 +37,9 @@
 	const guided = $derived(support === 'guided');
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
 	const expected = $derived(answerOf(p));
-	const maxLen = $derived(
-		p.type === 'place'
-			? p.ask === 'digit'
-				? 1
-				: p.place + 1
-			: p.type === 'word' || p.type === 'compose' || p.type === 'split'
-				? Math.max(expected.length, 7)
-				: 9
-	);
+	// Allow up to 9 digits on typed numeric answers so value-not-count and extra-zero diagnoses are reachable.
+	const maxLen = 9;
+	const compactBox = $derived(p.type === 'place' && p.ask === 'digit');
 	const COMPARE_OPTS = [
 		{ label: '<', value: '<' },
 		{ label: '=', value: '=' },
@@ -133,6 +127,7 @@
 				{note}
 				text={p.type === 'split' ? '? =' : p.type === 'place' && p.ask === 'digit' ? `${BIG_PLACE_CODES[p.place]} =` : ''}
 				maxLength={maxLen}
+				compact={compactBox}
 				bind:answer
 				{locked}
 			/>

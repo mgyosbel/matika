@@ -7,12 +7,14 @@
 		text = '',
 		note,
 		maxLength = 9,
+		compact = false,
 		answer = $bindable(null),
 		locked = false
 	}: {
 		text?: string;
 		note?: string;
 		maxLength?: number;
+		compact?: boolean;
 		answer?: string | null;
 		locked?: boolean;
 	} = $props();
@@ -37,7 +39,7 @@
 		{#if note}<div class="note">{note}</div>{/if}
 		<div class="sum">
 			{#if text}<span class="prefix">{text}</span>{/if}
-			<span class={['box', { single: maxLength === 1 }]} aria-live="polite" aria-label={display || 'vacío'}>{display}</span>
+			<span class={['box', { single: compact || maxLength === 1 }]} aria-live="polite" aria-label={display || 'vacío'}>{display}</span>
 		</div>
 	</div>
 	{#if !locked}<Keypad onkey={key} />{/if}
@@ -92,7 +94,7 @@
 		.sum {
 			font-size: 1.35rem;
 		}
-		.box {
+		.box:not(.single) {
 			min-width: 6.2rem;
 		}
 	}

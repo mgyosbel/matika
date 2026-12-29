@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BIG_PLACE_CODES, bigDigitAt, bigDigitsOf, formatBig } from '$lib/math/big-numbers';
+	import { BIG_PLACE_CODES, bigDigitAt, bigDigitsOf } from '$lib/math/big-numbers';
 
 	/**
 	 * Place-value table grouped into triads (Millones | Millares | Unidades)
@@ -8,12 +8,10 @@
 	 */
 	let {
 		nums,
-		highlight,
-		showWords = false
+		highlight
 	}: {
 		nums: number[];
 		highlight?: number;
-		showWords?: boolean;
 	} = $props();
 
 	const maxDigits = $derived(Math.max(...nums.map((n) => bigDigitsOf(n)), highlight !== undefined ? highlight + 1 : 0));
@@ -77,11 +75,6 @@
 						</td>
 					{/each}
 				</tr>
-				{#if showWords}
-					<tr class="formatted-row">
-						<td colspan={totalCols}>{formatBig(n)}</td>
-					</tr>
-				{/if}
 			{/each}
 		</tbody>
 	</table>
@@ -163,15 +156,6 @@
 		display: block;
 		font-size: 0.55rem;
 		line-height: 0.9;
-	}
-	.formatted-row td {
-		padding: 0.15rem 0.4rem;
-		text-align: center;
-		font-family: var(--digits);
-		font-size: clamp(0.95rem, 3.6cqi, 1.25rem);
-		font-weight: 700;
-		border-top: 1px solid var(--grid);
-		color: var(--pencil);
 	}
 	@media (max-height: 500px) {
 		.period {

@@ -68,6 +68,13 @@ describe('bigNumbers activity', () => {
 		const fCmpEq = feedbackFor(bigNumbers, { type: 'compare', a: 2304000, b: 2034000 }, { answer: '=', attempt: 1, support: 'independent', work: null });
 		expect(fCmpEq.kind).toBe('hint');
 		if (fCmpEq.kind === 'hint') expect(fCmpEq.text).toContain('izquierda');
+
+		const fMultiZero = feedbackFor(bigNumbers, { type: 'word', n: 2000005 }, { answer: '25', attempt: 1, support: 'independent', work: null });
+		expect(fMultiZero.kind).toBe('hint');
+		if (fMultiZero.kind === 'hint') expect(fMultiZero.text).toContain('algún cero');
+
+		const fUnitsVal = bigNumbers.hint({ type: 'place', n: 3456789, place: 0, ask: 'value' }, 'big-numbers:wrong-place', 'independent');
+		expect(fUnitsVal).not.toContain('Añade los ceros');
 	});
 
 	it('explains every problem cleanly and provides a Refuerzo Step with a Widget', () => {

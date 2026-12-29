@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	answerOf,
+	agreementSlip,
 	BIG_MISTAKES,
 	BIG_PLACE_CODES,
 	BIG_PLACE_NAME,
@@ -22,6 +23,7 @@ import {
 	generateWord,
 	isCorrectBig,
 	nameOptions,
+	periodsText,
 	sortedOrder,
 	type BigNumberProblem
 } from './big-numbers';
@@ -182,6 +184,25 @@ describe('nameOptions', () => {
 		expect(nameOptions(2000000).map((o) => o.value)).toContain('slip:agreement');
 		expect(nameOptions(21000000).map((o) => o.value)).toContain('slip:agreement');
 		expect(nameOptions(100000000).map((o) => o.value)).toContain('slip:agreement');
+	});
+
+	it('prioritizes specific apocopation and gender slips before generic plural/singular', () => {
+		expect(agreementSlip(100000000)).toBe('ciento millones');
+		expect(agreementSlip(100000)).toBe('ciento mil');
+		expect(agreementSlip(21000000)).toBe('veintiuno millones');
+		expect(agreementSlip(31000000)).toBe('treinta y uno millones');
+		expect(agreementSlip(200000)).toBe('doscientas mil');
+		expect(agreementSlip(2000000)).toBe('dos millón');
+		expect(agreementSlip(1000000)).toBe('un millones');
+		expect(agreementSlip(2001000)).toBe('dos millones un mil');
+	});
+
+	it('formats periodsText without «1 mil»', () => {
+		expect(periodsText(4, 1, 8)).toBe('4 millones, mil y 8');
+		expect(periodsText(1, 1, 0)).toBe('1 millón y mil');
+		expect(periodsText(0, 1, 5)).toBe('mil y 5');
+		expect(periodsText(1, 0, 5)).toBe('1 millón y 5');
+		expect(periodsText(4, 35, 8)).toBe('4 millones, 35 mil y 8');
 	});
 });
 
