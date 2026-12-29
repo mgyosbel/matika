@@ -8,6 +8,7 @@ import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
 import { compareEntry } from './compare';
+import { compareFractionsEntry } from './compare-fractions';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { decimalsEntry } from './decimals';
@@ -91,6 +92,7 @@ export const ACTIVITIES = {
 	combined: combinedEntry,
 	'equal-parts': equalPartsEntry,
 	fractions: fractionsEntry,
+	'compare-fractions': compareFractionsEntry,
 	'fraction-of': fractionOfEntry,
 	decimals: decimalsEntry
 };
