@@ -432,3 +432,7 @@ _Avoid_: «elevado a» as the main reading, «4^2», «4**2»
 **Inverse operations / Fact family** (Activity `inverse`, UI: operaciones inversas, familia de operaciones):
 Two operations that undo each other: addition ↔ subtraction (`8 + 5 = 13`, `13 − 5 = 8`, `13 − 8 = 5`, including two-digit sums/differences matching S6) and multiplication ↔ exact division (`4 × 6 = 24`, `24 : 4 = 6`, `24 : 6 = 4`, always using Spain's colon `:` notation per ADR 0001). Used in P3 to draw fact-family triangles and linked part–part–whole bars, to check answers (*prueba de la resta*: resultado + sustraendo = minuendo; *prueba de la división*: cociente × divisor = dividendo), and to find a missing number (`? + 7 = 15`, `? × 4 = 24`).
 _Avoid_: ÷, «operación opuesta» (for inverse)
+
+**Instructions / Loop** (Activity `instructions`, UI: instrucciones paso a paso, bucle, «Repetir N veces»):
+Ordered directional moves (*arriba*, *abajo*, *izquierda*, *derecha* drawn as inline SVG arrows, never device emoji) executed on a 5 × 5 grid with start `S`, goal `M` and hatched obstacles `×`. Independent of G10 coordinates (P4 requires only G1), so Learners tap cells directly. A **loop** (*bucle*) repeats a short block of arrows (*Repetir 3 veces: → ↑*). Includes tracing sequences, choosing obstacle-free paths, compressing repeated arrows into loops, predicting loop outputs, and finding a single wrong step (debugging).
+_Avoid_: Algorithm jargon in UI, emoji arrows, coordinate pairs/names before G10
