@@ -1,40 +1,14 @@
-import { tables, type TablesDemo, type TablesStep } from '$lib/activities/tables/activity';
+import { tables, type TablesDemo } from '$lib/activities/tables/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import { generateMissing, generatePattern, generateProduct, generateTurn, type ProductAsk, type Table, type TablesProblem } from '$lib/math/tables';
+import { generateMissing, generatePattern, generateProduct, generateTurn, type PatternTable, type ProductAsk, type Table, type TablesProblem } from '$lib/math/tables';
+import { explore, MISSING_TEXT, PATTERN_TEXT, PRODUCT_TEXT, rows, step, TURN_TEXT } from './tables-steps';
 import { defineUnit } from './unit';
-
-const step = (text: string, support: Support, problem: TablesProblem): TablesStep => ({ kind: 'practice', text, support, problem });
-const explore = (text: string, widget?: TablesDemo): TablesStep => ({ kind: 'explore', text, widget });
-const rows = (r: number, c: number, caption?: string): TablesDemo => ({ picture: { rows: r, cols: c, counts: true }, caption });
-
-const PRODUCT_TEXT: Record<ProductAsk, Record<Support, string>> = {
-	skip: { guided: 'Cuenta de tantos en tantos como hay en cada grupo.', independent: 'Cuenta los grupos de tantos en tantos.', paper: 'Cuéntalo en tu cuaderno.' },
-	times: { guided: 'Cuenta de tantos en tantos.', independent: 'Multiplica.', paper: 'Escribe la multiplicación en tu cuaderno.' },
-	turned: { guided: 'El orden no cambia el resultado.', independent: 'Multiplica.', paper: 'Escribe la multiplicación en tu cuaderno.' },
-	word: { guided: 'Lee el problema. ¿Cuántos grupos hay y cuántos en cada uno?', independent: 'Lee el problema.', paper: 'Resuélvelo en tu cuaderno.' },
-	table: { guided: 'Escribe la tabla.', independent: 'Escribe la tabla.', paper: 'Escribe la tabla en tu cuaderno.' }
-};
-const PATTERN_TEXT: Record<Support, string> = {
-	guided: 'Mira en qué acaba cada número.',
-	independent: 'Elige el número.',
-	paper: 'Escribe la tabla en tu cuaderno.'
-};
-const TURN_TEXT: Record<Support, string> = {
-	guided: 'Busca los mismos números en otro orden.',
-	independent: 'Elige la operación.',
-	paper: 'Escríbelo en tu cuaderno.'
-};
-const MISSING_TEXT: Record<Support, string> = {
-	guided: 'Cuenta de tantos en tantos hasta llegar al resultado.',
-	independent: 'Busca el número que falta.',
-	paper: 'Resuélvelo en tu cuaderno.'
-};
 
 /** Unit X2 · Tablas del 2, 5 y 10: each table built from equal groups, its patterns, the order, the missing factor and word problems. */
 export function unitX2(seed = Date.now()): Unit<TablesProblem, TablesDemo> {
-	const product = (s: number, support: Support, ask: ProductAsk, t?: Table) => step(PRODUCT_TEXT[ask][support], support, generateProduct(seed + s, ask, t));
-	const pattern = (s: number, support: Support, t?: Table) => step(PATTERN_TEXT[support], support, generatePattern(seed + s, t));
+	const product = (s: number, support: Support, ask: ProductAsk, t?: Table) => step(ask === 'turned' && support === 'independent' ? 'Multiplica.' : PRODUCT_TEXT[ask][support], support, generateProduct(seed + s, ask, t));
+	const pattern = (s: number, support: Support, t?: PatternTable) => step(PATTERN_TEXT[support], support, generatePattern(seed + s, t));
 	const turn = (s: number, support: Support) => step(TURN_TEXT[support], support, generateTurn(seed + s));
 	const missing = (s: number, support: Support) => step(MISSING_TEXT[support], support, generateMissing(seed + s));
 

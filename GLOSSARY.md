@@ -98,6 +98,10 @@ _Avoid_: Double borrow, borrowing across zero
 The numbers 1 to 100 in ten rows of ten, so each row is a ten. Used to find, complete and count numbers.
 _Avoid_: Number grid, 100 square
 
+**Place-value chart** (UI: tabla de valores):
+One column per place, headed CM, DM, UM, C, D, U, one digit per cell. × 10, 100 or 1000 moves every digit 1, 2 or 3 places left and : moves them right; the zeros at the end only fill the places left empty.
+_Avoid_: Adding zeros (as the rule), place-value table
+
 **Tally table** (UI: tabla de palotes):
 One row per category (a picture and its name), with a tally mark (palote) for each object counted. Marks go in groups of 5: four upright and the fifth crossing them. In code, what a table records (fruit, farm animals, weather) is a Survey, never a Topic.
 _Avoid_: Frequency table, chart
@@ -375,3 +379,45 @@ _Avoid_: Sets, lots of, «multiplicado por» as the main reading
 **Table** (UI: tabla, «la tabla del 5»):
 The products of one number from ×1 to ×10, written as equal groups of it: the table of 5 is 1 × 5, 2 × 5 … 10 × 5 (X2). ×0 is explained, not practised, in X2.
 _Avoid_: Times table drills, speed rounds
+
+**Table strategy** (code: `Plan`, such as `9-ten`):
+A harder table worked out from known ones, drawn by splitting each group in its picture (X3, X4): ×4 doubles ×2, ×6 doubles ×3 or is ×5 and 1 more, ×7 is ×5 and ×2, ×8 doubles three times, and ×9 is ×10 less one group (one from each group of 10, so 7 × 9 = 70 − 7, never 70 − 1).
+
+**Division** (UI: dividir, «12 : 3», read «12 entre 3»):
+Exact division, written with «:» (ADR 0001), never «÷». It has two meanings, Sharing and Grouping, always named and kept apart (X5). The link to the tables follows Equal groups: 12 : 3 = 4 because 4 × 3 = 12 (4 grupos de 3). No remainders until X6.
+_Avoid_: ÷, «dividido por» as the main reading
+
+**Remainder** (UI: resto, «sobran»):
+What is left over when a division is not exact (X6): too few to go round again, so always less than the divisor. Written in words, «17 : 5 = 3 y sobran 2» («sobra 1»), never «R». Its parts are the dividendo (17), divisor (5), cociente (3) and resto (2), checked as cociente × divisor + resto = dividendo (3 × 5 + 2 = 17, 3 grupos de 5 y 2 más), the one order used everywhere. When everything must be kept, one more container holds the remainder (17 huevos en cajas de 5 → hacen falta 4 cajas).
+
+**Sharing** (UI: reparto, repartir):
+The number of shares is known and we find how many each gets (12 galletas entre 3 niños → 4 para cada niño). Dealt one at a time, by turns; 3 niños con 4 cada uno is 3 × 4.
+_Avoid_: Partition (in the UI)
+
+**Grouping** (UI: agrupamiento, hacer grupos):
+The size of each group is known and we find how many groups (12 huevos en cajas de 3 → 4 cajas), 4 × 3. Gives the same number as Sharing with the same numbers.
+_Avoid_: Quotition, measurement division (in the UI)
+
+**Long multiplication** (Activity `long-multiplication`, UI: multiplicar por una cifra, «la multiplicación en columna»):
+The Activity for X7: b × a, with a of two or three digits and b from 2 to 9 (b groups of a, as Equal groups), the product at most 9999. In columns, a goes on top and b under its units, after a «×»; each column writes one digit and the carry (always a single digit, 1 to 8) goes small above the next column, the S5 carry row. It is added after multiplying that column. The last column is written whole. Its Diagnosed mistakes are simulated over the child's digits, in a fixed precedence: forgot-carry, carry-before-multiply, carry-written, units-only, lost-zeros, a wrong table fact by column, wrong-op. X8 (UI: multiplicar por varias cifras) extends it to a two-digit b: two Partial products, the second shifted one place left with its units blank (ADR 0001), then their sum with S5's carries; the carry row shows only the carries of the row being written. Its ids are appended and checked first: not-shifted, units-twice, carries-reused, partials-added-wrong; X7's per-row mistakes are simulated over each row.
+_Avoid_: «x» or «*» for times, «multiplicado por» as the main reading
+
+**Partial product** (UI: producto parcial, fila):
+In X8, a × one digit of b: the first row is a × b's units, the second a × b's tens, written one place left because it counts tens.
+
+**Multiple** (UI: múltiplo, «28 es múltiplo de 4»):
+A number in the table of another, from × 1 on: the multiples of 4 are 4, 8, 12… In X13 the «pick all» lists stay within the table (up to 10 × n). The same fact is said three ways, always with the multiple first or last as here: «28 es múltiplo de 4», «4 es divisor de 28», «28 es divisible entre 4».
+_Avoid_: «28 es divisible por 4» as the main reading
+
+**Divisor** (UI: divisor, «4 es divisor de 28»):
+A number that divides another exactly (resto 0, X6). Found as the pairs that multiply to it, drawn as rectangles of squares (12: 1 × 12, 2 × 6, 3 × 4). Not to be confused with the divisor of a single division (Remainder), which need not divide exactly.
+
+**Divisibility rule** (UI: regla del 2, del 3…):
+By 2, 5 and 10 the last digit decides; by 3, the sum of all the digits. The rule of 9 is not taught in X13.
+
+**Prime** (UI: número primo) and **Composite** (UI: número compuesto):
+A prime has exactly 2 divisors, 1 and itself, so its squares make only one rectangle; a composite has more. 1 is neither (it has only 1 divisor) and is never asked as either; it may appear in a «pick the primes» list, where picking it is a Diagnosed mistake. 2 is the only even prime.
+
+**Power** (Activity `powers`, UI: potencia; base, exponente):
+The Activity for X14: a base multiplied by itself as many times as the exponent says, 4² = 4 × 4 = 16. Written with a real superscript exponent (ADR 0001) and read «cuatro al cuadrado», «dos al cubo», «tres a la cuarta», «dos a la quinta»; that reading is its accessible label, and every spoken text says «4 al cuadrado», never a superscript character. Squares are drawn as square arrays of dots, cubes as layers of cubes. Scope: squares up to 10², cubes up to 5³, 2⁴, 2⁵, 3⁴ and 10² to 10⁴ (X11's place value); exponents from 2 to 5. The child types the value or the missing exponent on the Keypad, or picks how a power is read from the same four readings. Its Diagnosed mistakes, in this precedence: base-times-exponent (4² = 8, which is also 4 + 4: repeated addition of the base is base × exponent), swapped (2³ = 9), factor-off (one factor too many or too few), added (4² = 6), misread.
+_Avoid_: «elevado a» as the main reading, «4^2», «4**2»
