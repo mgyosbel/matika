@@ -26,9 +26,12 @@ _Avoid_: Subject, course
 A coherent skill within a Topic; the unit of mastery.
 _Avoid_: Module, chapter, skill
 
-**Place** (UI: unidades, decenas, centenas, unidades de millar):
-A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit. The thousands place is «unidades de millar» (UM), as in Spanish textbooks: feminine like the others («¿Cuántas unidades de millar…?»). «Millar» names the block (a thousand cube, «hacer un millar»), not the place. Column subtraction still says «millares».
+**Place** (UI: unidades, decenas, centenas, unidades de millar, unidades de millón):
+A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit. The thousands and millions places are feminine like the others: «unidades de millar» (UM), «decenas de millar» (DM), «centenas de millar» (CM), «unidades de millón» (UMM), «decenas de millón» (DMM), «centenas de millón» (CMM) («¿Cuántas unidades de millón…?»). «Millar» names the block (a thousand cube, «hacer un millar»), not the place; cardinal *mil* and *millón/millones* stay masculine («un millón», «dos millones», «doscientos mil», «veintiún mil»). Column subtraction still says «millares».
 _Avoid_: Column (except in written column work)
+
+**Big numbers** (Activity `big-numbers`, UI: Grandes números):
+The Activity for N8: numbers up to 999 999 999 grouped in threes from the right with a narrow no-break space (U+202F, ADR 0001) across three periods (*Millones*, *Millares*, *Unidades*). Uses a nine-column place-value table (`CMM DMM UMM | CM DM UM | C D U`), live grouped digit entry, Spanish readings with apocopation (*un millón*, *veintiún millones*, *cien mil*), expanded decomposition, comparison (`<`, `=`, `>`) and ordering. Answers are JSON strings (ADR 0004).
 
 **Lesson** (UI: Lección):
 A 5–10 minute sequence of Steps within a Unit.
