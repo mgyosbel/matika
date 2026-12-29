@@ -20,6 +20,7 @@ import { equivalentFractionsEntry } from './equivalent-fractions';
 import { fractionsEntry } from './fractions';
 import { fractionAddSameEntry } from './fraction-add-same';
 import { fractionOfEntry } from './fraction-of';
+import { mixedNumbersEntry } from './mixed-numbers';
 import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
 import { moneyEntry } from './money';
@@ -98,6 +99,7 @@ export const ACTIVITIES = {
 	'fraction-add-same': fractionAddSameEntry,
 	'compare-fractions': compareFractionsEntry,
 	'fraction-of': fractionOfEntry,
+	'mixed-numbers': mixedNumbersEntry,
 	decimals: decimalsEntry
 };
 
