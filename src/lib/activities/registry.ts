@@ -15,6 +15,7 @@ import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
 import { equalPartsEntry } from './equal-parts';
+import { equivalentFractionsEntry } from './equivalent-fractions';
 import { fractionsEntry } from './fractions';
 import { fractionOfEntry } from './fraction-of';
 import { gridEntry } from './grid';
@@ -90,6 +91,7 @@ export const ACTIVITIES = {
 	powers: powersEntry,
 	combined: combinedEntry,
 	'equal-parts': equalPartsEntry,
+	'equivalent-fractions': equivalentFractionsEntry,
 	fractions: fractionsEntry,
 	'compare-fractions': compareFractionsEntry,
 	'fraction-of': fractionOfEntry
