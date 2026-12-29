@@ -29,7 +29,7 @@
 </script>
 
 <div class="practice dec-practice">
-	<p class="prompt">{prompt}</p>
+	<p class="ask">{prompt}</p>
 
 	<div class="body">
 		{#if problem.type === 'write'}
@@ -165,7 +165,7 @@
 		width: 100%;
 		padding: 0.15rem;
 	}
-	.prompt {
+	.ask {
 		margin: 0;
 		font-weight: 800;
 		font-size: clamp(1rem, 3.2cqi, 1.35rem);

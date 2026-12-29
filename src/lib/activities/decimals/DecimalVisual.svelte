@@ -1,4 +1,5 @@
 <script lang="ts">
+	import rough from 'roughjs';
 	import { decomposeDecimal, formatDecimal } from '$lib/math/decimals';
 
 	let {
@@ -25,53 +26,70 @@
 	const shadedTenths = $derived(parts.tenths);
 	const shadedHundredths = $derived(value100 % 100 === 0 && value100 > 0 ? 100 : value100 % 100);
 	const ticks = $derived(Array.from({ length: 11 }, (_, i) => start * 100 + i * 10));
-	const patternId = $derived(`dec-hatch-${kind}`);
+
+	let svgEl = $state<SVGSVGElement | null>(null);
+
+	$effect(() => {
+		const el = svgEl;
+		if (!el) return;
+		if (kind !== 'bar' && kind !== 'grid') return;
+
+		while (el.firstChild) el.removeChild(el.firstChild);
+		const rc = rough.svg(el);
+		const seed = Math.abs(value100 * 31 + (kind === 'bar' ? 7 : 13)) + 1;
+
+		if (kind === 'bar') {
+			for (let i = 0; i < 10; i++) {
+				const isShaded = i < shadedTenths;
+				el.appendChild(
+					rc.rectangle(10 + i * 30, 10, 30, 56, {
+						fill: isShaded ? '#5da9e9' : '#fffdf7',
+						fillStyle: isShaded ? 'hachure' : 'solid',
+						fillWeight: isShaded ? 2.2 : 1,
+						hachureAngle: 45,
+						hachureGap: 6,
+						stroke: '#1b4965',
+						strokeWidth: 2.2,
+						roughness: 1.0,
+						seed: seed + i
+					})
+				);
+			}
+		} else {
+			for (let i = 0; i < 100; i++) {
+				const col = Math.floor(i / 10);
+				const row = i % 10;
+				const isShaded = i < shadedHundredths;
+				el.appendChild(
+					rc.rectangle(10 + col * 20, 10 + row * 20, 20, 20, {
+						fill: isShaded ? '#5da9e9' : '#fffdf7',
+						fillStyle: isShaded ? 'hachure' : 'solid',
+						fillWeight: isShaded ? 1.8 : 1,
+						hachureAngle: 45,
+						hachureGap: 5,
+						stroke: '#1b4965',
+						strokeWidth: 1.0,
+						roughness: 0.7,
+						seed: seed + i
+					})
+				);
+			}
+			el.appendChild(
+				rc.rectangle(10, 10, 200, 200, {
+					stroke: '#1b4965',
+					strokeWidth: 2.6,
+					roughness: 0.9,
+					seed: seed + 999
+				})
+			);
+		}
+	});
 </script>
 
 {#if kind === 'bar'}
-	<svg class="dec-svg bar-svg" viewBox="0 0 320 76" role="img" aria-label="Barra dividida en 10 partes iguales">
-		<defs>
-			<pattern id={patternId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-				<rect width="8" height="8" fill="#5da9e9" />
-				<line x1="0" y1="0" x2="0" y2="8" stroke="#1b4965" stroke-width="2.2" />
-			</pattern>
-		</defs>
-		{#each Array.from({ length: 10 }, (_, i) => i) as i}
-			<rect
-				x={10 + i * 30}
-				y="10"
-				width="30"
-				height="56"
-				fill={i < shadedTenths ? `url(#${patternId})` : '#fffdf7'}
-				stroke="var(--ink)"
-				stroke-width="2.5"
-				rx="2"
-			/>
-		{/each}
-	</svg>
+	<svg bind:this={svgEl} class="dec-svg bar-svg" viewBox="0 0 320 76" role="img" aria-label="Barra dividida en 10 partes iguales"></svg>
 {:else if kind === 'grid'}
-	<svg class="dec-svg grid-svg" viewBox="0 0 220 220" role="img" aria-label="Cuadrícula de 10 por 10, cien partes iguales">
-		<defs>
-			<pattern id={patternId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-				<rect width="6" height="6" fill="#5da9e9" />
-				<line x1="0" y1="0" x2="0" y2="6" stroke="#1b4965" stroke-width="1.8" />
-			</pattern>
-		</defs>
-		{#each Array.from({ length: 100 }, (_, i) => i) as i}
-			{@const col = Math.floor(i / 10)}
-			{@const row = i % 10}
-			<rect
-				x={10 + col * 20}
-				y={10 + row * 20}
-				width="20"
-				height="20"
-				fill={i < shadedHundredths ? `url(#${patternId})` : '#fffdf7'}
-				stroke="var(--ink)"
-				stroke-width="1.1"
-			/>
-		{/each}
-		<rect x="10" y="10" width="200" height="200" fill="none" stroke="var(--ink)" stroke-width="3" />
-	</svg>
+	<svg bind:this={svgEl} class="dec-svg grid-svg" viewBox="0 0 220 220" role="img" aria-label="Cuadrícula de 10 por 10, cien partes iguales"></svg>
 {:else if kind === 'table'}
 	<div class="pv-table" role="table" aria-label="Tabla de valor posicional: unidades, coma, décimas y centésimas">
 		<div class="pv-row pv-head" role="row">
@@ -96,23 +114,25 @@
 				{@const isRight = reveal && val === value100}
 				{@const isWrong = reveal && selected === val && val !== value100}
 				{@const isPicked = !reveal && selected === val}
-				{#if interactive}
+				{#if interactive || reveal}
 					<button
 						type="button"
 						class={['tick-btn', { end: isEnd, picked: isPicked, right: isRight, wrong: isWrong }]}
-						onclick={() => onpick?.(val)}
+						onclick={() => interactive && !reveal && onpick?.(val)}
+						disabled={!interactive || reveal}
 						aria-pressed={selected === val}
 						aria-label={`Rayita ${idx}`}
 					>
 						<span class="tick-mark"></span>
 						{#if isEnd}
 							<span class="tick-label">{val / 100}</span>
-						{:else if reveal && val === value100}
-							<span class="tick-badge">✓︎</span>
+						{/if}
+						{#if isRight}
+							<span class="tick-badge" aria-hidden="true">✓︎</span>
 						{:else if isWrong}
-							<span class="tick-badge">✗︎</span>
+							<span class="tick-badge" aria-hidden="true">✗︎</span>
 						{:else if isPicked}
-							<span class="tick-dot"></span>
+							<span class="tick-dot" aria-hidden="true"></span>
 						{/if}
 					</button>
 				{:else}
@@ -220,6 +240,9 @@
 		justify-content: center;
 		cursor: pointer;
 		color: var(--ink);
+	}
+	.tick-btn:disabled {
+		cursor: default;
 	}
 	.tick-btn.static {
 		cursor: default;
