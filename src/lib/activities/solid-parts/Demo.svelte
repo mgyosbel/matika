@@ -67,7 +67,7 @@
 				<SolidPartsFigure solid={id} highlight={seen ? 'caras' : null} showAll={seen} seed={i + 19} size="min(clamp(5.2rem, 22cqi, 9rem), 42cqb)" />
 				<span class="card-name">{cap(SOLID_INFO_12[id].name)}</span>
 				<span class={['card-detail', { hidden: !seen }]}>
-					{pluralCount(c.caras, 'cara plana', 'caras planas')} · {pluralCount(c.superficies_curvas, 'curva', 'curvas')}
+					{pluralCount(c.caras, 'cara plana', 'caras planas')} · {pluralCount(c.superficies_curvas, 'superficie curva', 'superficies curvas')}
 				</span>
 			</button>
 		{/each}

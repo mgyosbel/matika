@@ -18,6 +18,7 @@ export type SolidDiagram = {
 		edge: { a: Pt; b: Pt; mid: Pt };
 		vertex: Pt;
 		curved?: Pt;
+		curvedHalfW?: number;
 	};
 };
 
@@ -108,6 +109,7 @@ export function buildSolidDiagram(id: SolidPartId): SolidDiagram {
 	let bounds: Pt[] = [];
 	let sampleFace: Pt = [0, 0];
 	let sampleCurved: Pt = [0, 0];
+	let sampleCurvedHalfW = 0.25;
 
 	if (id === 'cilindro') {
 		const r = 0.5;
@@ -135,6 +137,7 @@ export function buildSolidDiagram(id: SolidPartId): SolidDiagram {
 		];
 		sampleFace = [0, top];
 		sampleCurved = [0, 0.08];
+		sampleCurvedHalfW = r * 0.72;
 	} else if (id === 'cono') {
 		const r = 0.52;
 		const ry = 0.16;
@@ -160,6 +163,8 @@ export function buildSolidDiagram(id: SolidPartId): SolidDiagram {
 		];
 		sampleFace = [0, base];
 		sampleCurved = [0, 0.02];
+		const halfAtY = ((sampleCurved[1] - tip) / (base - tip)) * r;
+		sampleCurvedHalfW = halfAtY * 0.65;
 	} else {
 		// esfera
 		const r = 0.58;
@@ -175,6 +180,7 @@ export function buildSolidDiagram(id: SolidPartId): SolidDiagram {
 		];
 		sampleFace = [0, 0];
 		sampleCurved = [0, -0.2];
+		sampleCurvedHalfW = Math.sqrt(r * r - sampleCurved[1] * sampleCurved[1]) * 0.65;
 	}
 
 	const xs = bounds.map((p) => p[0]);
@@ -205,7 +211,8 @@ export function buildSolidDiagram(id: SolidPartId): SolidDiagram {
 			face: f(sampleFace),
 			edge: { a: f([0, 0]), b: f([0, 0]), mid: f([0, 0]) },
 			vertex: f([0, 0]),
-			curved: f(sampleCurved)
+			curved: f(sampleCurved),
+			curvedHalfW: r2(sampleCurvedHalfW * k)
 		}
 	};
 }
@@ -229,7 +236,7 @@ const projStack = ([x, y, z]: V3): Pt => [x + STACK_C * z, -(y + STACK_C * z)];
  * or depth rows (if h === 1) pull apart to reveal hidden cubes.
  */
 export function buildCubeStack(l: number, w: number, h: number, exploded = false): StackGeometry {
-	const gapY = exploded && h > 1 ? 0.52 : 0;
+	const gapY = exploded && h > 1 ? Math.max(0.55, STACK_C * w + 0.18) : 0;
 	const gapZ = exploded && h === 1 && w > 1 ? 0.55 : 0;
 
 	const rawQuads: CubeQuad[] = [];
@@ -272,14 +279,17 @@ export function buildCubeStack(l: number, w: number, h: number, exploded = false
 	const layerLabels: { x: number; y: number; text: string }[] = [];
 	if (exploded) {
 		if (h > 1) {
+			const labelX = l + STACK_C * maxOZ + 0.25;
 			for (let y = 0; y < h; y++) {
-				const pt = projStack([l + 0.35, y * (1 + gapY) + 0.45, maxOZ * 0.5]);
-				layerLabels.push({ x: pt[0], y: pt[1], text: `Piso ${y + 1}: ${l * w}` });
+				const [, py] = projStack([0, y * (1 + gapY) + 0.45, maxOZ * 0.5]);
+				layerLabels.push({ x: labelX, y: py, text: `Piso ${y + 1}: ${l * w}` });
 			}
 		} else if (w > 1) {
 			for (let z = 0; z < w; z++) {
-				const pt = projStack([l + 0.35, 0.45, z * (1 + gapZ) + 0.5]);
-				layerLabels.push({ x: pt[0], y: pt[1], text: `Fila ${z + 1}: ${l}` });
+				const oz = z * (1 + gapZ);
+				const labelX = l + STACK_C * (oz + 1) + 0.25;
+				const [, py] = projStack([0, 0.45, oz + 0.5]);
+				layerLabels.push({ x: labelX, y: py, text: `Fila ${z + 1}: ${l}` });
 			}
 		}
 	}

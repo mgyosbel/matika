@@ -9,6 +9,7 @@ import {
 	SOLID_INFO_12,
 	SOLID_PARTS_MISTAKES,
 	SURFACE_OPTIONS,
+	surfaceAnswerOf,
 	totalOf,
 	volumeOf,
 	type PolyhedronId,
@@ -41,9 +42,6 @@ export const theSolid = (id: SolidPartId): string => `${SOLID_INFO_12[id].femini
 
 /** "del cubo", "de la pirámide cuadrada". */
 export const ofSolid = (id: SolidPartId): string => `${SOLID_INFO_12[id].feminine ? 'de la' : 'del'} ${SOLID_INFO_12[id].name}`;
-
-/** "un cubo", "una pirámide cuadrada". */
-export const aSolid12 = (id: SolidPartId): string => `${SOLID_INFO_12[id].feminine ? 'una' : 'un'} ${SOLID_INFO_12[id].name}`;
 
 export const PART_LABEL: Record<SolidPart, { singular: string; plural: string; question: string }> = {
 	caras: { singular: 'cara plana', plural: 'caras planas', question: '¿Cuántas caras planas' },
@@ -97,6 +95,9 @@ function hintFor(p: SolidPartsProblem, mistake: SolidPartsMistake): string {
 			}
 			return 'No olvides las partes que quedan detrás y no se ven. Las líneas discontinuas te ayudan a contar el cuerpo entero.';
 		case 'solid-parts:curved-as-face':
+			if (p.type === 'count' && p.part === 'superficies_curvas') {
+				return 'Te preguntan solo por la superficie curva (la parte redonda). Las caras planas no se cuentan aquí.';
+			}
 			return 'Una cara siempre es plana, como una mesa. La superficie curva es redonda y no es una cara.';
 		case 'solid-parts:confused-part':
 			return 'Fíjate bien en qué te preguntan: una cara es una superficie plana, una arista es el segmento donde se juntan dos caras, y un vértice es el pico donde se juntan las aristas.';
@@ -124,8 +125,7 @@ export function workedSolidParts(p: SolidPartsProblem): string {
 			return `${lead} ${describeSurfaces(p.solid)} Recuerda: una superficie curva no es una cara.`;
 		}
 		case 'surfaces': {
-			const idx = p.solid === 'cilindro' ? 1 : p.solid === 'cono' ? 2 : p.solid === 'esfera' ? 3 : 0;
-			return `${SURFACE_OPTIONS[idx]}. ${describeSurfaces(p.solid)}`;
+			return `${SURFACE_OPTIONS[surfaceAnswerOf(p.solid)]}. ${describeSurfaces(p.solid)}`;
 		}
 		case 'volume': {
 			const total = volumeOf(p.l, p.w, p.h);

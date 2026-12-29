@@ -220,8 +220,9 @@
 	{/if}
 
 	{#if highlight === 'superficies_curvas' && !diagram.polyhedron && diagram.sample.curved}
+		{@const halfW = diagram.sample.curvedHalfW ?? 22}
 		<path
-			d={`M${diagram.sample.curved[0] - 34} ${diagram.sample.curved[1]} Q${diagram.sample.curved[0]} ${diagram.sample.curved[1] + 18} ${diagram.sample.curved[0] + 34} ${diagram.sample.curved[1]}`}
+			d={`M${diagram.sample.curved[0] - halfW} ${diagram.sample.curved[1]} Q${diagram.sample.curved[0]} ${diagram.sample.curved[1] + 14} ${diagram.sample.curved[0] + halfW} ${diagram.sample.curved[1]}`}
 			fill="none"
 			stroke={HIGHLIGHT_STROKE}
 			stroke-width="5"

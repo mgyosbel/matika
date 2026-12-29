@@ -76,7 +76,7 @@
 
 	{#if showDims}
 		<text x={stack.dimL.x} y={stack.dimL.y + 8} text-anchor="middle" class="dim">{stack.dimL.value}</text>
-		{#if w > 1}
+		{#if w > 1 && !exploded}
 			<text x={stack.dimW.x + 2} y={stack.dimW.y + 6} text-anchor="start" class="dim">{stack.dimW.value}</text>
 		{/if}
 		{#if h > 1}

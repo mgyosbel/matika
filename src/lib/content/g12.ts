@@ -65,10 +65,10 @@ export function unitG12(seed = Date.now()): Unit<SolidPartsProblem, SolidPartsDe
 				id: 'g12-l1',
 				title: 'Caras, aristas y vértices',
 				steps: [
-					explore(
-						'En un cubo, una cara es una superficie plana, una arista es el segmento donde se juntan dos caras y un vértice es el pico donde se juntan las aristas. Toca cada botón.',
-						{ type: 'parts', solid: 'cubo' }
-					),
+					explore('Una cara es plana, una arista une dos caras y un vértice es un pico. Toca cada botón.', {
+						type: 'parts',
+						solid: 'cubo'
+					}),
 					explore('Ahora mira un prisma triangular. Las líneas discontinuas muestran las aristas que quedan detrás.', {
 						type: 'parts',
 						solid: 'prisma-triangular'
