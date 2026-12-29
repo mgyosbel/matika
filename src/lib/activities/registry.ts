@@ -21,6 +21,7 @@ import { linesEntry } from './lines';
 import { mentalEntry } from './mental';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
+import { romanEntry } from './roman';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
@@ -59,6 +60,7 @@ export const ACTIVITIES = {
 	to20: to20Entry,
 	column: columnEntry,
 	round: roundEntry,
+	roman: romanEntry,
 	mental: mentalEntry,
 	problems: problemsEntry,
 	equality: equalityEntry,
