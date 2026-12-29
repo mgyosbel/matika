@@ -34,6 +34,7 @@ import { perimeterEntry } from './perimeter';
 import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
+import { sexagesimalEntry } from './sexagesimal';
 import { shareEntry } from './share';
 import { solidsEntry } from './solids';
 import { symmetryEntry } from './symmetry';
@@ -83,6 +84,7 @@ export const ACTIVITIES = {
 	mass: massEntry,
 	'unit-convert': unitConvertEntry,
 	duration: durationEntry,
+	sexagesimal: sexagesimalEntry,
 	divisibility: divisibilityEntry,
 	muldiv: muldivEntry,
 	powers: powersEntry,
