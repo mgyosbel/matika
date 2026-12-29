@@ -38,6 +38,7 @@ import { shareEntry } from './share';
 import { solidsEntry } from './solids';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
+import { unitConvertEntry } from './unit-convert';
 import { subtractionEntry } from './subtraction';
 import { subtraction10Entry } from './sub10';
 import { to20Entry } from './to20';
@@ -80,6 +81,7 @@ export const ACTIVITIES = {
 	'long-multiplication': longMultiplicationEntry,
 	'powers-of-ten': powersOfTenEntry,
 	mass: massEntry,
+	'unit-convert': unitConvertEntry,
 	duration: durationEntry,
 	divisibility: divisibilityEntry,
 	muldiv: muldivEntry,
