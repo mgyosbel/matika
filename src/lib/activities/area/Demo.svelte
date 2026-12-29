@@ -19,7 +19,7 @@
 	{#each widget.panels as p, i (i)}
 		<figure>
 			<Picture {...propsFor(p)} seed={i + 5} {size} tall="100cqb - 4.5rem" ariaLabel={panelAria(p)} />
-			<figcaption aria-label={panelAria(p)}>{panelCaption(p)}</figcaption>
+			<figcaption>{panelCaption(p)}</figcaption>
 		</figure>
 	{/each}
 </div>

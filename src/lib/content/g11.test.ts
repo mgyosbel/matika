@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { areaActivity as act, askOf, optionLabels, panelAria, panelCaption, visualAskOf, workedArea, type AreaDemo } from '$lib/activities/area/activity';
+import {
+	areaActivity as act,
+	askOf,
+	optionLabels,
+	panelAria,
+	panelCaption,
+	visualAskAria,
+	visualAskOf,
+	workedArea,
+	type AreaDemo
+} from '$lib/activities/area/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import { AREA_MISTAKES, answerOf, areaOf, numericArea, offered, rect, rightTri, sayArea, wordOf, type AreaProblem } from '$lib/math/area';
@@ -76,6 +86,7 @@ describe('unitG11', () => {
 	const spokenTexts = [
 		...steps.map((s) => s.text),
 		...problems.map(askOf),
+		...problems.map(visualAskAria),
 		...problems.map(workedArea),
 		...refuerzos.map((r) => r.text),
 		...panels([...demos, ...refuerzos.map((r) => r.widget)]).map(panelAria),
@@ -167,6 +178,23 @@ describe('unitG11', () => {
 			}
 		}
 		for (const m of AREA_MISTAKES) expect(seen).toContain(m);
+	});
+
+	it('gives triangle-specific hints mentioning triángulo and dividing by 2', () => {
+		const tri: AreaProblem = { type: 'triangle', base: 6, height: 4, unit: 'cm', style: 'iso' };
+		const added = act.hint(tri, act.diagnose(tri, { answer: 10, support: 'independent', work: null }), 'independent');
+		expect(added).toMatch(/triángulo/i);
+		expect(added).not.toMatch(/rectángulo/i);
+		expect(added).toMatch(/divide entre 2/i);
+
+		const perim = act.hint(tri, act.diagnose(tri, { answer: 20, support: 'independent', work: null }), 'independent');
+		expect(perim).toMatch(/triángulo/i);
+		expect(perim).toMatch(/rectángulo que envuelve/i);
+		expect(perim).toMatch(/divide entre 2/i);
+
+		const forgotHalf = act.hint(tri, act.diagnose(tri, { answer: 24, support: 'independent', work: null }), 'independent');
+		expect(forgotHalf).toMatch(/triángulo/i);
+		expect(forgotHalf).toMatch(/divide entre 2/i);
 	});
 
 	it('offers 4 distinct options on word problems with the right answer once', () => {

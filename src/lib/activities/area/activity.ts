@@ -32,7 +32,7 @@ import {
  * - `triangle`: triangle inside its dashed enclosing rectangle with perpendicular height
  */
 export type AreaPanel =
-	| { kind: 'area'; pts: Pt[]; unit: AreaUnit; showCount?: boolean }
+	| { kind: 'area'; pts: Pt[]; unit: AreaUnit }
 	| { kind: 'perimeter'; pts: Pt[]; unit: AreaUnit }
 	| { kind: 'rect'; base: number; height: number; unit: AreaUnit; showGrid?: boolean }
 	| { kind: 'square'; side: number; unit: AreaUnit; showGrid?: boolean }
@@ -41,29 +41,32 @@ export type AreaPanel =
 export type AreaDemo = { panels: AreaPanel[] };
 export type AreaStep = Step<AreaProblem, AreaDemo>;
 
-export const AREA_DEF = 'El área es lo que mide la superficie de dentro de una figura, en cuadritos o en centímetros o metros cuadrados.';
 export const PERIM_CONTRAST = 'El perímetro mide solo el borde de fuera; el área mide toda la superficie de dentro.';
 export const HALF_RULE = 'Dos medios cuadritos juntos forman 1 cuadrito entero.';
 
-export const STORY_COPY: Record<AreaStory, { what: string; ask: string; done: string }> = {
+export const STORY_COPY: Record<AreaStory, { noun: string; what: string; ask: string; done: string }> = {
 	cesped: {
-		what: 'Queremos cubrir de césped todo un jardín rectangular.',
+		noun: 'jardín rectangular',
+		what: 'Cubrimos de césped un jardín.',
 		ask: '¿Cuánto césped hace falta?',
 		done: 'El césped cubre toda la superficie del jardín'
 	},
 	alfombra: {
-		what: 'Vamos a cubrir todo el suelo de una habitación rectangular con una alfombra.',
-		ask: '¿Cuánto mide la superficie de la alfombra?',
+		noun: 'habitación rectangular',
+		what: 'Cubrimos una habitación con una alfombra.',
+		ask: '¿Cuánto mide la alfombra?',
 		done: 'La alfombra cubre toda la superficie de la habitación'
 	},
 	cartulina: {
-		what: 'Queremos pintar toda una cartulina rectangular.',
-		ask: '¿Cuánto mide la superficie que pintamos?',
+		noun: 'cartulina rectangular',
+		what: 'Pintamos una cartulina entera.',
+		ask: '¿Cuánto mide la superficie?',
 		done: 'La pintura cubre toda la superficie de la cartulina'
 	},
 	pegatina: {
-		what: 'Vamos a llenar una tarjeta rectangular con pegatinas cuadradas de 1 centímetro de lado.',
-		ask: '¿Cuánta superficie cubre la tarjeta?',
+		noun: 'tarjeta rectangular',
+		what: 'Llenamos una tarjeta con pegatinas.',
+		ask: '¿Cuánta superficie cubre?',
 		done: 'Las pegatinas cubren toda la superficie de la tarjeta'
 	}
 };
@@ -78,8 +81,8 @@ export function askOf(p: AreaProblem): string {
 	switch (p.type) {
 		case 'grid': {
 			const { half } = classifyCells(p.pts);
-			const extra = half.length > 0 ? ' Dos medios cuadritos forman 1 entero.' : '';
-			return `Cada cuadrito mide 1 ${sayUnit(p.unit, true)}.${extra} ¿Cuánto mide el área?`;
+			const extra = half.length > 0 ? '; 2 medios forman 1' : '';
+			return `Cada cuadrito es 1 ${sayUnit(p.unit, true)}${extra}. ¿Cuánto mide el área?`;
 		}
 		case 'rectangle':
 			return `Un rectángulo tiene ${lengthText(p.base, p.unit)} de base y ${lengthText(p.height, p.unit)} de altura. ¿Cuánto mide el área en ${sayUnit(p.unit)}?`;
@@ -88,7 +91,7 @@ export function askOf(p: AreaProblem): string {
 		case 'triangle':
 			return `Un triángulo tiene ${lengthText(p.base, p.unit)} de base y ${lengthText(p.height, p.unit)} de altura. ¿Cuánto mide el área en ${sayUnit(p.unit)}?`;
 		case 'word':
-			return `${STORY_COPY[p.story].what} Sus lados miden ${lengthText(p.base, p.unit)} y ${lengthText(p.height, p.unit)}. ${STORY_COPY[p.story].ask}`;
+			return `${STORY_COPY[p.story].what} Lados: ${lengthText(p.base, p.unit)} y ${lengthText(p.height, p.unit)}. ${STORY_COPY[p.story].ask}`;
 	}
 }
 
@@ -106,6 +109,25 @@ export function visualAskOf(p: AreaProblem): string {
 			return `Cuadrado: ¿área en ${p.unit}²?`;
 		case 'triangle':
 			return `Triángulo: ¿área en ${p.unit}²?`;
+		case 'word':
+			return `${STORY_COPY[p.story].what} ${STORY_COPY[p.story].ask}`;
+	}
+}
+
+/** Accessible spoken version of visualAskOf (never contains raw superscript ²). */
+export function visualAskAria(p: AreaProblem): string {
+	switch (p.type) {
+		case 'grid': {
+			const { half } = classifyCells(p.pts);
+			const extra = half.length > 0 ? ' (dos medios forman 1)' : '';
+			return `¿Cuál es el área? Cada cuadrito es 1 ${sayUnit(p.unit, true)}${extra}.`;
+		}
+		case 'rectangle':
+			return `Rectángulo: ¿área en ${sayUnit(p.unit)}?`;
+		case 'square':
+			return `Cuadrado: ¿área en ${sayUnit(p.unit)}?`;
+		case 'triangle':
+			return `Triángulo: ¿área en ${sayUnit(p.unit)}?`;
 		case 'word':
 			return `${STORY_COPY[p.story].what} ${STORY_COPY[p.story].ask}`;
 	}
@@ -132,7 +154,7 @@ export function panelCaption(panel: AreaPanel): string {
 			if (half.length > 0) {
 				return `Área: ${full.length} + ${half.length / 2} = ${areaText(total, panel.unit)} (${half.length} medios)`;
 			}
-			return panel.showCount === false ? 'Área: la superficie de dentro' : `Área: ${cuadritos(total)} = ${areaText(total, panel.unit)}`;
+			return `Área: ${cuadritos(total)} = ${areaText(total, panel.unit)}`;
 		}
 		case 'perimeter':
 			return `Perímetro: solo el borde (${lengthText(perimeterOf(panel.pts), panel.unit)})`;
@@ -155,7 +177,7 @@ export function panelAria(panel: AreaPanel): string {
 				const enteros = full.length === 1 ? '1 entero' : `${full.length} enteros`;
 				return `Área: ${enteros} y ${half.length} medios, en total ${sayArea(total, panel.unit)}.`;
 			}
-			return panel.showCount === false ? 'Área: la superficie de dentro.' : `Área: ${sayArea(total, panel.unit)}.`;
+			return `Área: ${sayArea(total, panel.unit)}.`;
 		}
 		case 'perimeter':
 			return `Perímetro: solo el borde, ${lengthText(perimeterOf(panel.pts), panel.unit)}.`;
@@ -176,11 +198,14 @@ export function hintFor(p: AreaProblem, mistake: AreaMistake): string {
 				? `El número es correcto, pero revisa la unidad: un jardín o una habitación se miden en metros cuadrados; una tarjeta o cartulina, en centímetros cuadrados.`
 				: `El número es correcto, pero revisa en qué unidad se mide el área.`;
 		case 'area:used-perimeter':
-			return `Has calculado el perímetro, que es solo el borde de fuera. ${PERIM_CONTRAST}`;
+			if (p.type === 'triangle') {
+				return `Has calculado el perímetro del rectángulo que envuelve al triángulo. Para el área del triángulo, multiplica la base por la altura y divide entre 2.`;
+			}
+			return `Has calculado el perímetro, que es solo el borde de fuera. El área mide toda la superficie de dentro.`;
 		case 'area:added-sides':
-			return p.type === 'square'
-				? `Has sumado dos lados. Para el área de un cuadrado se multiplica lado por lado.`
-				: `Has sumado la base y la altura. Para el área de un rectángulo se multiplica base por altura, no se suma.`;
+			if (p.type === 'square') return `Has sumado dos lados. Para el área de un cuadrado se multiplica lado por lado.`;
+			if (p.type === 'triangle') return `Has sumado la base y la altura. Para el área de un triángulo, multiplica la base por la altura y divide entre 2.`;
+			return `Has sumado la base y la altura. Para el área de un rectángulo se multiplica base por altura, no se suma.`;
 		case 'area:forgot-half':
 			return `Casi: esa es el área del rectángulo entero que envuelve al triángulo. Un triángulo ocupa justo la mitad: después de multiplicar base por altura, divide entre 2.`;
 		case 'area:counted-half-as-full':

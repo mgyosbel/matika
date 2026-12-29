@@ -89,8 +89,7 @@
 			seed,
 			stroke: mode === 'perimeter' ? PERIM_COLOR : INK,
 			strokeWidth: mode === 'perimeter' ? 5 : 3,
-			roughness: 0.65,
-			fill: mode === 'perimeter' ? undefined : undefined
+			roughness: 0.65
 		})
 	);
 
@@ -135,6 +134,12 @@
 		const sp = ps.map(scalePt);
 		return [(sp[0][0] + sp[1][0] + sp[2][0]) / 3, (sp[0][1] + sp[1][1] + sp[2][1]) / 3];
 	};
+	const halfCells = $derived(
+		cells.half.map((hc) => {
+			const tps = halfTrianglePts(hc);
+			return { key: `${hc.x},${hc.y},${hc.corner}`, points: triPtsStr(tps), mid: halfCentroid(tps) };
+		})
+	);
 </script>
 
 <svg viewBox="{-PAD_L} {-PAD_T} {vw} {vh}" style:width="min({size}, ({tall}) * {vw / vh})" role="img" aria-label={ariaLabel}>
@@ -171,12 +176,10 @@
 				stroke-width="1"
 			/>
 		{/each}
-		{#each cells.half as hc (`${hc.x},${hc.y},${hc.corner}`)}
-			{@const tps = halfTrianglePts(hc)}
-			{@const mid = halfCentroid(tps)}
-			<polygon points={triPtsStr(tps)} fill="url(#half-{uid})" stroke="#b87214" stroke-width="1.2" />
+		{#each halfCells as hc (hc.key)}
+			<polygon points={hc.points} fill="url(#half-{uid})" stroke="#b87214" stroke-width="1.2" />
 			{#if C >= 24}
-				<text x={mid[0]} y={mid[1] + 1} class="half-label" text-anchor="middle" dominant-baseline="middle">½</text>
+				<text x={hc.mid[0]} y={hc.mid[1] + 1} class="half-label" text-anchor="middle" dominant-baseline="middle">½</text>
 			{/if}
 		{/each}
 	{:else if mode === 'perimeter'}

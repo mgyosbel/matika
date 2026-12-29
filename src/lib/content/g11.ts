@@ -2,6 +2,7 @@ import { areaActivity, askOf, type AreaDemo, type AreaStep } from '$lib/activiti
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import {
+	classifyCells,
 	generateGrid,
 	generateHalfGrid,
 	generateRectangle,
@@ -22,19 +23,28 @@ const explore = (text: string, widget?: AreaDemo): AreaStep => ({ kind: 'explore
 
 const help = (support: Support, guided: string, p: AreaProblem) => (support === 'guided' ? `${guided} ${askOf(p)}` : askOf(p));
 
-const PAPER_GRID =
-	'En tu cuaderno, dibuja la figura en papel de cuadritos, cuenta los cuadritos enteros y junta cada pareja de medios cuadritos. ¿Cuánto mide el área?';
-
 function grid(seed: number, support: Support, l?: boolean): AreaStep {
 	const p = generateGrid(seed, l);
-	if (support === 'paper') return step(PAPER_GRID, support, p);
+	if (support === 'paper') {
+		const { half } = classifyCells(p.pts);
+		const msg =
+			half.length > 0
+				? 'En tu cuaderno, dibuja la figura en cuadrícula y cuenta el área (2 medios = 1 entero).'
+				: 'En tu cuaderno, dibuja la figura en cuadrícula y cuenta sus cuadritos. ¿Cuál es el área?';
+		return step(msg, support, p);
+	}
 	return step(help(support, 'Cuenta todos los cuadritos de dentro, fila por fila.', p), support, p);
 }
 
 function halfGrid(seed: number, support: Support): AreaStep {
 	const p = generateHalfGrid(seed);
-	if (support === 'paper') return step(PAPER_GRID, support, p);
-	return step(help(support, 'Primero cuenta los cuadritos enteros y luego junta cada dos medios.', p), support, p);
+	if (support === 'paper') {
+		return step('En tu cuaderno, dibuja la figura en cuadrícula y cuenta el área (2 medios = 1 entero).', support, p);
+	}
+	if (support === 'guided') {
+		return step(`Cuenta los enteros y junta los medios. Cada cuadrito es 1 ${sayUnit(p.unit, true)}. ¿Cuál es el área?`, support, p);
+	}
+	return step(askOf(p), support, p);
 }
 
 function rectangle(seed: number, support: Support, large = false): AreaStep {
@@ -68,7 +78,7 @@ function triangle(seed: number, support: Support, style?: 'right' | 'iso'): Area
 
 function word(seed: number, support: Support, story?: AreaStory): AreaStep {
 	const p = generateWord(seed, story);
-	return step(help(support, 'El problema habla de la superficie interior: multiplica los lados y elige la unidad correcta.', p), support, p);
+	return step(help(support, 'Calcula el área y elige la unidad.', p), support, p);
 }
 
 /** Unit G11 · Área. Square grids (full and half squares), rectangle, square, triangle, and perimeter-vs-area stories. */
@@ -104,10 +114,9 @@ export function unitG11(seed = Date.now()): Unit<AreaProblem, AreaDemo> {
 				id: 'g11-l2',
 				title: 'Rectángulos y cuadrados',
 				steps: [
-					explore(
-						'En un rectángulo hay tantas filas como indica la altura y tantos cuadritos por fila como indica la base. Para calcular el área se multiplica base por altura.',
-						{ panels: [{ kind: 'rect', base: 5, height: 3, unit: 'cm', showGrid: true }] }
-					),
+					explore('En un rectángulo, la altura indica las filas y la base los cuadritos por fila. Su área es base por altura.', {
+						panels: [{ kind: 'rect', base: 5, height: 3, unit: 'cm', showGrid: true }]
+					}),
 					explore('Un cuadrado tiene los 4 lados iguales: su área es lado por lado.', {
 						panels: [{ kind: 'square', side: 3, unit: 'cm', showGrid: true }]
 					}),
@@ -145,18 +154,13 @@ export function unitG11(seed = Date.now()): Unit<AreaProblem, AreaDemo> {
 				id: 'g11-l4',
 				title: 'Problemas: área y perímetro',
 				steps: [
-					explore(
-						'Para poner una valla alrededor se mide el perímetro, en metros o centímetros. Para cubrir de césped o de alfombra todo el interior se mide el área, en metros cuadrados o centímetros cuadrados.',
-						{
-							panels: [
-								{ kind: 'perimeter', pts: rect(5, 3), unit: 'm' },
-								{ kind: 'area', pts: rect(5, 3), unit: 'm' }
-							]
-						}
-					),
-					explore(
-						'Las superficies pequeñas, como una cartulina o una pegatina, se miden en centímetros cuadrados. Las grandes, como un jardín o una habitación, en metros cuadrados.'
-					),
+					explore('Una valla mide el borde (perímetro, en m). El césped cubre el interior (área, en metros cuadrados).', {
+						panels: [
+							{ kind: 'perimeter', pts: rect(5, 3), unit: 'm' },
+							{ kind: 'area', pts: rect(5, 3), unit: 'm' }
+						]
+					}),
+					explore('Cartulina o pegatina: centímetros cuadrados. Jardín o habitación: metros cuadrados.'),
 					word(seed + 30, 'guided', 'cesped'),
 					word(seed + 31, 'guided', 'cartulina'),
 					word(seed + 32, 'independent', 'alfombra'),

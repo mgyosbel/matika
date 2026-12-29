@@ -2,7 +2,7 @@
 	import type { Support } from '$lib/engine/types';
 	import { isCorrectArea, sayUnit, unitLabel, type AreaProblem } from '$lib/math/area';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
-	import { optionLabels, visualAskOf } from './activity';
+	import { optionLabels, STORY_COPY, visualAskAria, visualAskOf } from './activity';
 	import Picture from './Picture.svelte';
 
 	let {
@@ -25,8 +25,10 @@
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
 	const options = $derived(optionLabels(p));
 	const ask = $derived(visualAskOf(p));
+	const askAria = $derived(visualAskAria(p));
 	const unitSym = $derived(unitLabel(p.unit));
 	const unitSpoken = $derived(sayUnit(p.unit));
+	const lengthUnitSpoken = $derived((n: number) => (p.unit === 'cm' ? (n === 1 ? 'centímetro' : 'centímetros') : n === 1 ? 'metro' : 'metros'));
 	const seed = $derived(JSON.stringify(p).length + 3);
 	const formulaHint = $derived.by(() => {
 		if (support !== 'guided') return '';
@@ -41,17 +43,19 @@
 	<div class="side">
 		{#if p.type === 'grid'}
 			<Picture mode="area" pts={p.pts} unit={p.unit} {seed} size="var(--wide)" tall="var(--tall)" ariaLabel="figura sobre cuadrícula" />
-		{:else if p.type === 'rectangle'}
+		{:else if p.type === 'rectangle' || p.type === 'word'}
 			<Picture
 				mode="rect"
 				base={p.base}
 				height={p.height}
 				unit={p.unit}
-				showGrid={support === 'guided' && p.base <= 8 && p.height <= 6}
+				showGrid={p.type === 'rectangle' && support === 'guided' && p.base <= 8 && p.height <= 6}
 				{seed}
 				size="var(--wide)"
 				tall="var(--tall)"
-				ariaLabel="rectángulo de {p.base} por {p.height} {p.unit}"
+				ariaLabel="{p.type === 'word' ? STORY_COPY[p.story].noun : 'rectángulo'} de {p.base} {lengthUnitSpoken(p.base)} por {p.height} {lengthUnitSpoken(
+					p.height
+				)}"
 			/>
 		{:else if p.type === 'square'}
 			<Picture
@@ -62,9 +66,9 @@
 				{seed}
 				size="var(--wide)"
 				tall="var(--tall)"
-				ariaLabel="cuadrado de lado {p.side} {p.unit}"
+				ariaLabel="cuadrado de lado {p.side} {lengthUnitSpoken(p.side)}"
 			/>
-		{:else if p.type === 'triangle'}
+		{:else}
 			<Picture
 				mode="triangle"
 				base={p.base}
@@ -74,18 +78,7 @@
 				{seed}
 				size="var(--wide)"
 				tall="var(--tall)"
-				ariaLabel="triángulo de base {p.base} y altura {p.height} {p.unit}"
-			/>
-		{:else}
-			<Picture
-				mode="rect"
-				base={p.base}
-				height={p.height}
-				unit={p.unit}
-				{seed}
-				size="var(--wide)"
-				tall="var(--tall)"
-				ariaLabel="rectángulo de {p.base} por {p.height} {p.unit}"
+				ariaLabel="triángulo de base {p.base} {lengthUnitSpoken(p.base)} y altura {p.height} {lengthUnitSpoken(p.height)}"
 			/>
 		{/if}
 		{#if formulaHint}
@@ -95,12 +88,12 @@
 			<p class="unit-tag" aria-label="Respuesta en {unitSpoken}">En {unitSym}</p>
 		{/if}
 		{#if compact}
-			<p class={['ask', { 'ask-word': p.type === 'word' }]}>{ask}</p>
+			<p class={['ask', { 'ask-word': p.type === 'word' }]} aria-label={askAria}>{ask}</p>
 		{/if}
 	</div>
 
 	{#if options.length}
-		<div class="options" role="radiogroup" aria-label={ask}>
+		<div class="options" role="radiogroup" aria-label={askAria}>
 			{#if note}<p class="note">{note}</p>{/if}
 			{#each options as o (o.value)}
 				<button
