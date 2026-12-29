@@ -11,6 +11,7 @@ import { columnEntry } from './column';
 import { compareEntry } from './compare';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
+import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
 import { gridEntry } from './grid';
@@ -19,8 +20,13 @@ import { moneyEntry } from './money';
 import { massEntry } from './mass';
 import { measureEntry } from './measure';
 import { linesEntry } from './lines';
+import { longMultiplicationEntry } from './long-multiplication';
+import { powersOfTenEntry } from './powers-of-ten';
+import { powersEntry } from './powers';
 import { mentalEntry } from './mental';
 import { negativeEntry } from './negative';
+import { muldivEntry } from './muldiv';
+import { combinedEntry } from './combined';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
 import { romanEntry } from './roman';
@@ -31,6 +37,7 @@ import { perimeterEntry } from './perimeter';
 import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
+import { shareEntry } from './share';
 import { solidsEntry } from './solids';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
@@ -75,8 +82,15 @@ export const ACTIVITIES = {
 	groups: groupsEntry,
 	money: moneyEntry,
 	tables: tablesEntry,
+	share: shareEntry,
+	'long-multiplication': longMultiplicationEntry,
+	'powers-of-ten': powersOfTenEntry,
 	mass: massEntry,
-	duration: durationEntry
+	duration: durationEntry,
+	divisibility: divisibilityEntry,
+	muldiv: muldivEntry,
+	powers: powersEntry,
+	combined: combinedEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
