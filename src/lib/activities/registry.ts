@@ -16,6 +16,7 @@ import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
 import { equalPartsEntry } from './equal-parts';
 import { fractionsEntry } from './fractions';
+import { fractionOfEntry } from './fraction-of';
 import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
 import { moneyEntry } from './money';
@@ -90,7 +91,8 @@ export const ACTIVITIES = {
 	combined: combinedEntry,
 	'equal-parts': equalPartsEntry,
 	fractions: fractionsEntry,
-	'compare-fractions': compareFractionsEntry
+	'compare-fractions': compareFractionsEntry,
+	'fraction-of': fractionOfEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
