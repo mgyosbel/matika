@@ -216,6 +216,14 @@ _Avoid_: Paralelogramo (in the UI)
 A face is a flat surface of a Solid; a curved surface is not a face. A cylinder has 2 faces (circles) and 1 curved surface; a sphere has no faces. A Solid rolls when it has a curved surface. Counting faces, edges and vertices is G12.
 _Avoid_: Cara curva
 
+**Edge / vertex** (of a Solid, Activity `solid-parts`, UI: arista / vértice):
+An edge is the straight segment where two flat faces of a polyhedron meet; a vertex is the corner (pico) where edges meet. Every polyhedron in G12 satisfies Euler's rule: caras + vértices − aristas = 2. Hidden edges are drawn dashed in oblique views.
+_Avoid_: Lado (for a Solid's edge), esquina (for a vertex)
+
+**Volume** (Activity `solid-parts`, UI: volumen, cubos):
+How many equal unit cubes fill a Solid (G12). Stacks are always full rectangular layers (`largo × ancho × alto`), with no hidden gaps, so Learners can count one layer and multiply by the number of equal layers.
+_Avoid_: Capacidad (that is liquid measure, M1/M8)
+
 **Line** (Activity `lines`, UI: línea recta / curva / poligonal; abierta / cerrada):
 The Activity for G4. A straight line never bends; a curved line bends smoothly, without corners; a poligonal line is made of straight pieces joined at corners. A closed line returns to where it started and encloses a region; an open one has two loose ends. A closed poligonal line is a polygon.
 _Avoid_: Quebrada (in code), zigzag
@@ -227,6 +235,10 @@ _Avoid_: Vertical (for perpendicular), cruzadas
 **Square name** (Activity `grid`, UI: casilla B3; columna, fila; pista):
 The Activity for G10. A square of a 5 × 5 grid is named letter then number, «B3»: the letter names the column, counted from the left (A–E), and the number names the row, counted from the bottom (1–5), like x then y (ADR 0001). A move (pista) says how many squares and which way, «2 casillas a la derecha»; the starting square never counts. G10 uses square names only, not number pairs.
 _Avoid_: Coordinate pair, (x, y) (until a Unit adds pairs)
+
+**Area** (Activity `area`, UI: área, superficie interior; `cm²`, `m²`):
+The Activity for G11: the interior surface of a shape, contrasted with perimeter (the border). Measured by counting unit squares on a grid (including exact 45° diagonal half squares where two halves make one whole square), `base × altura` for a rectangle, `lado × lado` for a square, and `(base × altura) : 2` for a triangle inside its enclosing rectangle (using Spain's colon `:`, ADR 0001). Written in the UI with superscript `cm²` / `m²` and read aloud in words («centímetros cuadrados», «metros cuadrados»), never raw superscript in TTS text.
+_Avoid_: Superficie alone (used in M12 for unit conversions), `÷`
 
 **Odd one out** (UI: ¿Cuál es distinta? / ¿Cuál es distinto? for Solids):
 Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
