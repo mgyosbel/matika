@@ -350,7 +350,7 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.45rem;
-		min-width: clamp(2.7rem, 9.5cqi, 3.8rem);
+		min-width: clamp(44px, 9.5cqi, 3.8rem);
 		min-height: 48px;
 		padding: 0.25rem 0.6rem;
 	}
@@ -538,7 +538,7 @@
 			min-height: 2.9rem;
 		}
 		.order-btn {
-			min-width: 2.7rem;
+			min-width: 44px;
 			min-height: 3.1rem;
 		}
 		.frac-choice {
