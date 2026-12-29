@@ -295,4 +295,20 @@
 		border-radius: 50%;
 		background: var(--ink);
 	}
+	@media (orientation: portrait) and (max-width: 600px) {
+		.line-wrap {
+			padding: 0.9rem 0.15rem 1.8rem;
+		}
+		.line-track {
+			display: none;
+		}
+		.line-ticks {
+			grid-template-columns: repeat(6, minmax(44px, 1fr));
+			row-gap: 1.6rem;
+		}
+		.tick-btn {
+			border-color: #d6d3cb;
+			background: #fffdf7;
+		}
+	}
 </style>
