@@ -2,6 +2,7 @@ import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
 import { anglesEntry } from './angles';
+import { areaEntry } from './area';
 import { bigNumbersEntry } from './big-numbers';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
@@ -40,6 +41,7 @@ import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
 import { shareEntry } from './share';
+import { solidPartsEntry } from './solid-parts';
 import { solidsEntry } from './solids';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
@@ -54,6 +56,7 @@ export const ACTIVITIES = {
 	add: additionEntry,
 	shapes: shapesEntry,
 	solids: solidsEntry,
+	'solid-parts': solidPartsEntry,
 	lines: linesEntry,
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
@@ -61,6 +64,7 @@ export const ACTIVITIES = {
 	circle: circleEntry,
 	grid: gridEntry,
 	perimeter: perimeterEntry,
+	area: areaEntry,
 	place: placeValueEntry,
 	'big-numbers': bigNumbersEntry,
 	pattern: patternEntry,
