@@ -139,7 +139,7 @@ export function diagnoseEquivalent(p: EquivalentFractionProblem, answer: Equival
 const VISUAL_POOL: Array<{ target: FractionValue; equiv: FractionValue; added: FractionValue; oneTerm: FractionValue }> = [
 	{ target: { num: 1, den: 2 }, equiv: { num: 2, den: 4 }, added: { num: 2, den: 3 }, oneTerm: { num: 2, den: 2 } },
 	{ target: { num: 1, den: 2 }, equiv: { num: 3, den: 6 }, added: { num: 3, den: 4 }, oneTerm: { num: 3, den: 2 } },
-	{ target: { num: 1, den: 2 }, equiv: { num: 4, den: 8 }, added: { num: 3, den: 5 }, oneTerm: { num: 1, den: 8 } },
+	{ target: { num: 1, den: 2 }, equiv: { num: 4, den: 8 }, added: { num: 3, den: 4 }, oneTerm: { num: 1, den: 8 } },
 	{ target: { num: 1, den: 3 }, equiv: { num: 2, den: 6 }, added: { num: 2, den: 4 }, oneTerm: { num: 2, den: 3 } },
 	{ target: { num: 2, den: 3 }, equiv: { num: 4, den: 6 }, added: { num: 3, den: 4 }, oneTerm: { num: 2, den: 6 } },
 	{ target: { num: 1, den: 4 }, equiv: { num: 2, den: 8 }, added: { num: 2, den: 5 }, oneTerm: { num: 2, den: 4 } },

@@ -24,6 +24,7 @@ export type EquivalentFractionDemo = {
 export type EquivalentFractionStep = Step<EquivalentFractionProblem, EquivalentFractionDemo>;
 
 const opSymbol = (op: 'mul' | 'div', factor: number) => (op === 'mul' ? `×${factor}` : `:${factor}`);
+const opSpaced = (op: 'mul' | 'div', factor: number) => (op === 'mul' ? `× ${factor}` : `: ${factor}`);
 const opVerb = (op: 'mul' | 'div', factor: number) => (op === 'mul' ? `multiplicar por ${factor}` : `dividir entre ${factor}`);
 
 /** Question shown on both Practice Steps and Reto screens (never raw slashes). */
@@ -55,7 +56,8 @@ export function verdictOf(p: EquivalentFractionProblem): string {
 }
 
 function hintFor(p: EquivalentFractionProblem, mistake: EquivalentFractionMistake, support: Support): string {
-	const barsNote = support === 'guided' ? ' Fíjate en el largo pintado de las barras.' : '';
+	const barsNote =
+		support === 'guided' && p.type === 'visual-pick' ? ' Fíjate en el largo pintado de la barra.' : '';
 	switch (mistake) {
 		case 'equivalent-fractions:added-instead':
 			return `No sumes ni restes el mismo número arriba y abajo: para que la fracción sea equivalente hay que multiplicar o dividir por el mismo número.${barsNote}`;
@@ -85,7 +87,7 @@ export function workedEquivalent(p: EquivalentFractionProblem): string {
 			const knownTarget = p.missing === 'num' ? p.target.den : p.target.num;
 			const unknownBase = p.missing === 'num' ? p.base.num : p.base.den;
 			const unknownTarget = p.missing === 'num' ? p.target.num : p.target.den;
-			return `Como ${knownBase} ${opSymbol(p.op, p.factor)} = ${knownTarget}, hacemos lo mismo con el otro término: ${unknownBase} ${opSymbol(p.op, p.factor)} = ${unknownTarget}.`;
+			return `Como ${knownBase} ${opSpaced(p.op, p.factor)} = ${knownTarget}, hacemos lo mismo con el otro término: ${unknownBase} ${opSpaced(p.op, p.factor)} = ${unknownTarget}.`;
 		}
 		case 'simplify': {
 			const d = gcd(p.fraction.num, p.fraction.den);

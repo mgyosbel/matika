@@ -78,13 +78,27 @@ describe('visual-pick problems', () => {
 		expect(diagnoseEquivalent(p, 99)).toBe('equivalent-fractions:unknown');
 	});
 
-	it('generates valid visual-pick problems deterministically', () => {
-		const gen = visualPickProblem(42);
-		expect(gen.type).toBe('visual-pick');
-		expect(gen.options).toHaveLength(3);
-		expect(areEquivalent(gen.target, gen.options[gen.right])).toBe(true);
-		for (let i = 0; i < gen.options.length; i++) {
-			if (i !== gen.right) expect(areEquivalent(gen.target, gen.options[i])).toBe(false);
+	it('generates valid visual-pick problems deterministically and diagnoses distractors', () => {
+		for (let s = 1; s <= 40; s++) {
+			const gen = visualPickProblem(s);
+			expect(gen.type).toBe('visual-pick');
+			expect(gen.options).toHaveLength(3);
+			expect(areEquivalent(gen.target, gen.options[gen.right])).toBe(true);
+			const mistakes = gen.options
+				.filter((_, i) => i !== gen.right)
+				.map((_, idx) => {
+					const i = gen.options.findIndex((o, k) => k !== gen.right && k >= idx && o);
+					return i;
+				});
+			expect(mistakes).toHaveLength(2);
+			const wrongMistakes = gen.options
+				.map((o, i) => (i === gen.right ? null : diagnoseEquivalent(gen, i)))
+				.filter((m) => m !== null)
+				.sort();
+			expect(wrongMistakes).toEqual([
+				'equivalent-fractions:added-instead',
+				'equivalent-fractions:only-one-term'
+			]);
 		}
 	});
 });
@@ -105,11 +119,11 @@ describe('missing-term problems', () => {
 		expect(isCorrectEquivalent(mulNum, 5)).toBe(false);
 	});
 
-	it('diagnoses added-instead when child adds the difference (6-2=4 → 1+4=5)', () => {
+	it('diagnoses added-instead when learner adds the difference (6-2=4 → 1+4=5)', () => {
 		expect(diagnoseEquivalent(mulNum, 5)).toBe('equivalent-fractions:added-instead');
 	});
 
-	it('diagnoses only-one-term when child copies the base numerator', () => {
+	it('diagnoses only-one-term when learner copies the base numerator', () => {
 		expect(diagnoseEquivalent(mulNum, 1)).toBe('equivalent-fractions:only-one-term');
 	});
 

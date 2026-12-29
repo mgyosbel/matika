@@ -7,7 +7,6 @@
 		type EquivalentFractionAnswer,
 		type EquivalentFractionProblem
 	} from '$lib/math/equivalent-fractions';
-	import { fractionWords } from '$lib/math/fractions';
 	import Keypad from '$lib/widgets/Keypad.svelte';
 	import FractionText from '../fractions/FractionText.svelte';
 	import { opSymbol, questionOf, verdictOf } from './activity';
@@ -33,12 +32,7 @@
 
 	// Reset local digit buffers whenever the problem changes.
 	$effect(() => {
-		const _p = problem;
-		if (problem.type === 'missing-term') {
-			numText = '';
-			denText = '';
-			activeSlot = 'num';
-		} else if (problem.type === 'simplify') {
+		if (problem.type === 'missing-term' || problem.type === 'simplify') {
 			numText = '';
 			denText = '';
 			activeSlot = 'num';

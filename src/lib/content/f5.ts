@@ -45,7 +45,7 @@ export function unitF5(seed = 1): Unit<EquivalentFractionProblem, EquivalentFrac
 						{ num: 3, den: 6 }
 					],
 					showEquals: true,
-					caption: '1/2 y 3/6 ocupan exactamente lo mismo'
+					caption: 'Un medio y tres sextos ocupan exactamente lo mismo'
 				}),
 				practice('Elige la fracción que ocupa la misma parte.', 'guided', visualPickProblem(seed + 1)),
 				practice('Elige la fracción equivalente.', 'guided', visualPickProblem(seed + 2)),

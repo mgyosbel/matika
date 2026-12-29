@@ -81,7 +81,12 @@
 		return { bg, shade, cuts, outline };
 	}
 
-	const groupLabel = $derived(label ?? `Barras de la misma longitud: ${items.map((f) => fractionWords(f.num, f.den)).join(', ')}`);
+	const groupLabel = $derived(
+		label ??
+			(items.length === 1
+				? `Barra de ${fractionWords(items[0].num, items[0].den)}`
+				: `Barras de la misma longitud: ${items.map((f) => fractionWords(f.num, f.den)).join(', ')}`)
+	);
 	const rows = $derived(items.map((f, i) => ({ f, paths: barPaths(f, i) })));
 </script>
 
