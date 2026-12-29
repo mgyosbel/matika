@@ -235,6 +235,33 @@ describe('Grading and diagnosed mistakes', () => {
 		expect(diagnoseRoman({ type: 'read', n: 15 }, '20')).toBe('roman:symbol-value');
 	});
 
+	it('does not misdiagnose mixed numerals with subtract-instead-of-add or unsigned symbol swaps', () => {
+		// XLVI (46): 66 adds XL instead of subtracting; 64 must not diagnose subtract-instead-of-add
+		expect(diagnoseRoman({ type: 'read', n: 46 }, '66')).toBe('roman:add-instead-of-subtract');
+		expect(diagnoseRoman({ type: 'read', n: 46 }, '64')).not.toBe('roman:subtract-instead-of-add');
+		// XLV (45): 55 adds X+L+V = 65 or is unrelated — must not diagnose subtract-instead-of-add
+		expect(diagnoseRoman({ type: 'read', n: 45 }, '55')).not.toBe('roman:subtract-instead-of-add');
+		// XCVI (96): 106 is higher than 96 — must never diagnose subtract-instead-of-add
+		expect(diagnoseRoman({ type: 'read', n: 96 }, '106')).not.toBe('roman:subtract-instead-of-add');
+		// CMXI (911): 1091 is higher than 911 — must never diagnose subtract-instead-of-add
+		expect(diagnoseRoman({ type: 'read', n: 911 }, '1091')).not.toBe('roman:subtract-instead-of-add');
+		// XLVI (46): reading V+I as V−I gives 40 + 4 = 44 (strictly lower, true subtract-instead-of-add)
+		expect(diagnoseRoman({ type: 'read', n: 46 }, '44')).toBe('roman:subtract-instead-of-add');
+		// IV (4): confusing I→V gives VV (10), never 8
+		expect(diagnoseRoman({ type: 'read', n: 4 }, '8')).not.toBe('roman:symbol-value');
+		expect(diagnoseRoman({ type: 'read', n: 4 }, '10')).toBe('roman:symbol-value');
+	});
+
+	it('separates repeat-only valid problems from subtractive valid problems', () => {
+		for (let seed = 1; seed <= 30; seed++) {
+			const rep = generateValid(seed, 'repeat');
+			expect(hasSubtractivePair(toRoman(rep.n))).toBe(false);
+			expect(hasSubtractivePair(rep.wrong)).toBe(false);
+			const sub = generateValid(seed, 'subtractive');
+			expect(hasSubtractivePair(toRoman(sub.n))).toBe(true);
+		}
+	});
+
 	it('normalizes answers when checking correctness', () => {
 		expect(isCorrectRoman({ type: 'write', n: 14 }, ' xiv ')).toBe(true);
 		expect(isCorrectRoman({ type: 'read', n: 14 }, '014')).toBe(true);

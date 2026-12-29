@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { roman } from '$lib/activities/roman/activity';
-import { answerOf, optionsFor, toRoman } from '$lib/math/roman';
+import { answerOf, hasSubtractivePair, optionsFor, toRoman } from '$lib/math/roman';
 import { BUILT } from './built';
 import { checkInN7, CHECK_IN_SIZE, unitN7 } from './n7';
 
@@ -29,6 +29,18 @@ describe('unitN7', () => {
 			const ranks = l.steps.map((s) => (s.kind === 'explore' ? 0 : rank[s.support]));
 			expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
 			expect(new Set(ranks)).toEqual(new Set([0, 1, 2, 3]));
+		}
+	});
+
+	it('does not introduce subtractive pairs in L2 before L3 teaches subtraction', () => {
+		for (const seed of [1, 7, 13, 42, 99]) {
+			const l2 = unitN7(seed).lessons[1];
+			for (const s of l2.steps) {
+				if (s.kind === 'practice' && 'n' in s.problem) {
+					expect(hasSubtractivePair(toRoman(s.problem.n))).toBe(false);
+					if (s.problem.type === 'valid') expect(hasSubtractivePair(s.problem.wrong)).toBe(false);
+				}
+			}
 		}
 	});
 

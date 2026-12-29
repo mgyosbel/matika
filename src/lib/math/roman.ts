@@ -47,7 +47,7 @@ const ENCODE_TABLE: readonly [string, number][] = [
 ];
 
 const VALID_SUBTRACTIVE = new Set(['IV', 'IX', 'XL', 'XC', 'CD', 'CM']);
-const REPEAT_VLD = /V.*V|L.*L|D.*D/;
+export const REPEAT_VLD = /V.*V|L.*L|D.*D/;
 const REPEAT_OVER_3 = /I{4}|X{4}|C{4}|M{4}/;
 const ONLY_ROMAN = /^[IVXLCDM]+$/;
 
@@ -234,21 +234,22 @@ const CONFUSED_SYMBOLS: Record<RomanSymbol, readonly RomanSymbol[]> = {
 	M: ['D']
 };
 
-/** Possible values obtained by reading one additive pair (a > b) as subtraction (a − b). */
+/** Possible values obtained by reading one adjacent additive pair as subtraction (always strictly less than n). */
 function subtractInsteadCandidates(roman: string): Set<number> {
-	const vals = [...roman].map((ch) => ROMAN_VALUE[ch as RomanSymbol]);
+	const n = fromRoman(roman);
 	const out = new Set<number>();
-	for (let i = 0; i < vals.length - 1; i++) {
-		if (vals[i] > vals[i + 1]) {
-			const before = vals.slice(0, i).reduce((s, v) => s + v, 0);
-			const after = vals.slice(i + 2).reduce((s, v) => s + v, 0);
-			const pair = vals[i] - vals[i + 1];
-			const replaced = before + pair + after;
-			if (replaced > 0) out.add(replaced);
+	if (n === null) return out;
+	const parts = explainRomanParts(n);
+	for (let i = 0; i < parts.length - 1; i++) {
+		const a = parts[i];
+		const b = parts[i + 1];
+		if (a.kind === 'subtract' || b.kind === 'subtract') continue;
+		// Compare the single leading/trailing symbol values when descending (e.g. VI → 5 − 1 = 4, XLVI → 40 + 5 − 1 = 44, XII → 10 − 2 = 8).
+		if (a.value > b.value) {
+			const replaced = n - 2 * b.value;
+			if (replaced > 0 && replaced < n) out.add(replaced);
 		}
 	}
-	// Full right-hand-minus-left-hand for simple two-symbol descending pairs (e.g. VI -> 4, XI -> 9, LX -> 40)
-	if (vals.length === 2 && vals[0] > vals[1]) out.add(vals[0] - vals[1]);
 	return out;
 }
 
@@ -269,7 +270,23 @@ function addInsteadCandidates(roman: string): Set<number> {
 	return out;
 }
 
-/** Possible values obtained by replacing one symbol in `roman` with a commonly confused neighbour. */
+/** Evaluates a Roman symbol sequence using standard pairwise sign (subtractive when smaller precedes larger). */
+function evalSigned(chars: string[]): number {
+	let total = 0;
+	for (let i = 0; i < chars.length; i++) {
+		const cur = ROMAN_VALUE[chars[i] as RomanSymbol];
+		const next = i + 1 < chars.length ? ROMAN_VALUE[chars[i + 1] as RomanSymbol] : 0;
+		if (cur < next) {
+			total += next - cur;
+			i++;
+		} else {
+			total += cur;
+		}
+	}
+	return total;
+}
+
+/** Possible values obtained by replacing one symbol in `roman` with a commonly confused neighbour, respecting subtractive sign. */
 function confusedValueCandidates(roman: string): Set<number> {
 	const out = new Set<number>();
 	const target = fromRoman(roman);
@@ -277,12 +294,12 @@ function confusedValueCandidates(roman: string): Set<number> {
 	const chars = [...roman];
 	for (let i = 0; i < chars.length; i++) {
 		const sym = chars[i] as RomanSymbol;
-		const diff = (alt: RomanSymbol) => {
-			// Single-symbol replacement in the numeric contribution
-			const val = target - ROMAN_VALUE[sym] + ROMAN_VALUE[alt];
+		for (const alt of CONFUSED_SYMBOLS[sym]) {
+			const copy = [...chars];
+			copy[i] = alt;
+			const val = evalSigned(copy);
 			if (val > 0 && val !== target) out.add(val);
-		};
-		for (const alt of CONFUSED_SYMBOLS[sym]) diff(alt);
+		}
 	}
 	return out;
 }
@@ -432,18 +449,24 @@ const REPEAT_POOL = [2, 3, 7, 8, 12, 13, 20, 22, 23, 30, 32, 33, 60, 70, 80, 120
 const SUBTRACTIVE_POOL = [
 	4, 9, 14, 19, 24, 29, 34, 39, 40, 41, 44, 45, 49, 54, 59, 64, 69, 90, 94, 95, 99, 104, 109, 140, 190, 400, 420, 450, 490, 900, 910, 950, 990
 ] as const;
-const VALID_POOL: readonly { n: number; wrong: string }[] = [
+const VALID_REPEAT_POOL: readonly { n: number; wrong: string }[] = [
+	{ n: 10, wrong: 'VV' },
+	{ n: 15, wrong: 'VVV' },
+	{ n: 20, wrong: 'VVVV' },
+	{ n: 100, wrong: 'LL' },
+	{ n: 150, wrong: 'LLL' },
+	{ n: 1000, wrong: 'DD' }
+];
+const VALID_SUBTRACTIVE_POOL: readonly { n: number; wrong: string }[] = [
 	{ n: 4, wrong: 'IIII' },
 	{ n: 9, wrong: 'VIIII' },
-	{ n: 10, wrong: 'VV' },
 	{ n: 14, wrong: 'XIIII' },
 	{ n: 40, wrong: 'XXXX' },
 	{ n: 90, wrong: 'LXXXX' },
-	{ n: 100, wrong: 'LL' },
 	{ n: 400, wrong: 'CCCC' },
-	{ n: 900, wrong: 'DCCCC' },
-	{ n: 1000, wrong: 'DD' }
+	{ n: 900, wrong: 'DCCCC' }
 ];
+const VALID_POOL: readonly { n: number; wrong: string }[] = [...VALID_REPEAT_POOL, ...VALID_SUBTRACTIVE_POOL];
 const SIGLO_POOL = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] as const;
 const CAPITULO_POOL = [3, 4, 6, 7, 8, 9, 11, 12, 14, 15, 16, 19, 20] as const;
 
@@ -472,9 +495,12 @@ export function generateWrite(seed: number, mode: RomanMode): Extract<RomanProbl
 	return { type: 'write', n: pickForMode(seed, mode) };
 }
 
-export function generateValid(seed: number): Extract<RomanProblem, { type: 'valid' }> {
+export type RomanValidKind = 'all' | 'repeat' | 'subtractive';
+
+export function generateValid(seed: number, kind: RomanValidKind = 'all'): Extract<RomanProblem, { type: 'valid' }> {
 	const r = rng(seed);
-	const item = pick(VALID_POOL, r);
+	const pool = kind === 'repeat' ? VALID_REPEAT_POOL : kind === 'subtractive' ? VALID_SUBTRACTIVE_POOL : VALID_POOL;
+	const item = pick(pool, r);
 	return { type: 'valid', n: item.n, wrong: item.wrong };
 }
 

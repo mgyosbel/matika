@@ -6,6 +6,7 @@ import {
 	explainRomanParts,
 	hasSubtractivePair,
 	isCorrectRoman,
+	REPEAT_VLD,
 	ROMAN_MISTAKES,
 	ROMAN_VALUE,
 	subtractivePairsIn,
@@ -30,7 +31,7 @@ const CHART_NOTE = 'Recuerda: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M 
 const REPEAT_THREE = 'Las letras I, X, C y M solo se pueden repetir hasta 3 veces seguidas.';
 const REPEAT_ONCE = 'Las letras V, L y D nunca se repiten.';
 const SUB_RULE = 'Cuando una letra más pequeña va antes que una más grande, se resta.';
-const ADD_RULE = 'Cuando una letra igual o más pequeña va después de otra más grande, se suma.';
+const ADD_RULE = 'Cuando una letra igual o más pequeña va después de otra igual o más grande, se suma.';
 const SUB_PAIRS = 'Solo restan I delante de V o X (IV, IX), X delante de L o C (XL, XC) y C delante de D o M (CD, CM).';
 
 /** The short question shown inside the Practice widget (and above on compact screens). */
@@ -79,7 +80,7 @@ export function workedRoman(p: RomanProblem): string {
 			const reading = contextReading(p.context, p.n);
 			if (p.ask === 'say') return `${toRoman(p.n)} es ${p.n}: se lee «${reading}». ${partsFormula(p.n)}.`;
 			if (p.ask === 'read') return `${toRoman(p.n)} vale ${p.n}: ${partsFormula(p.n)}.`;
-			return `${CONTEXT_LABEL[p.context][0].toUpperCase()}${CONTEXT_LABEL[p.context].slice(1)} ${p.n} se escribe con ${toRoman(p.n)}: ${partsFormula(p.n)}.`;
+			return `El ${CONTEXT_LABEL[p.context]} ${p.n} se escribe ${toRoman(p.n)}: ${partsFormula(p.n)}.`;
 		}
 	}
 }
@@ -114,6 +115,9 @@ function hintFor(p: RomanProblem, mistake: RomanMistake, support: Support): stri
 		default:
 			if (p.type === 'valid') return `${REPEAT_THREE} ${REPEAT_ONCE} ${SUB_RULE}`;
 			if (p.type === 'write' || (p.type === 'context' && p.ask === 'write')) {
+				if (hasSubtractivePair(toRoman(p.n))) {
+					return `Separa el número en partes. Si una parte usa resta, la letra más pequeña va antes que la más grande.${chart}`;
+				}
 				return `Separa el número en partes y escribe cada parte de mayor a menor.${chart}`;
 			}
 			return `Lee las letras de izquierda a derecha: suma cuando van de mayor a menor y resta si una menor va delante de otra mayor.${chart}`;
@@ -143,7 +147,7 @@ export const roman: Activity<RomanProblem, RomanDemo, null, string> = {
 			return {
 				kind: 'explore',
 				text: `${REPEAT_THREE} ${REPEAT_ONCE}`,
-				widget: { type: 'repeat', rule: /[VLD]/.test(p.wrong) && p.wrong.match(/(V.*V|L.*L|D.*D)/) ? 'once' : 'three' }
+				widget: { type: 'repeat', rule: REPEAT_VLD.test(p.wrong) ? 'once' : 'three' }
 			};
 		}
 		if (p.type === 'context') {
@@ -159,5 +163,5 @@ export const roman: Activity<RomanProblem, RomanDemo, null, string> = {
 			widget: { type: 'breakdown', numerals: [p.n] }
 		};
 	},
-	checkInText: 'Lee bien cada número romano y responde.'
+	checkInText: 'Sigue las reglas de los números romanos y responde.'
 };

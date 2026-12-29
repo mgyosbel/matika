@@ -13,13 +13,15 @@
 		support,
 		answer = $bindable(null),
 		reveal = false,
-		locked = false
+		locked = false,
+		showAsk = false
 	}: {
 		problem: RomanProblem;
 		support: Support;
 		answer?: string | null;
 		reveal?: boolean;
 		locked?: boolean;
+		showAsk?: boolean;
 	} = $props();
 
 	let numAnswer = $state<number | null>(null);
@@ -64,6 +66,7 @@
 	</div>
 
 	<div class="controls">
+		{#if showAsk}<p class="ask">{askOf(p)}</p>{/if}
 		{#if p.type === 'symbol'}
 			<StringChoice {options} bind:answer {locked} serif={p.dir === 'toSymbol'} ariaLabel={askOf(p)} {correctValue} />
 		{:else if p.type === 'valid'}
@@ -104,6 +107,13 @@
 		gap: 0.5rem;
 		flex: 1 1 14rem;
 		min-width: 0;
+	}
+	.ask {
+		margin: 0;
+		font-size: clamp(1rem, 3.6cqi, 1.35rem);
+		font-weight: 700;
+		text-align: center;
+		color: var(--ink);
 	}
 	.answer-reveal {
 		margin: 0;

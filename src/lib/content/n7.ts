@@ -22,7 +22,10 @@ export function unitN7(seed = Date.now()): Unit<RomanProblem, RomanDemo> {
 				title: 'Las siete letras y sumar',
 				steps: [
 					explore('Los romanos usaban siete letras mayúsculas para escribir números. Mira cuánto vale cada una.', { type: 'chart' }),
-					explore('Cuando una letra igual o más pequeña va detrás de otra más grande, los valores se suman.', { type: 'breakdown', numerals: [6, 12, 160] }),
+					explore('Cuando una letra igual o más pequeña va detrás de otra igual o más grande, los valores se suman.', {
+						type: 'breakdown',
+						numerals: [6, 12, 160]
+					}),
 					step('¿Cuánto vale esta letra romana?', 'guided', { type: 'symbol', symbol: 'L', dir: 'toValue' }),
 					step('¿Qué letra vale 500?', 'guided', { type: 'symbol', symbol: 'D', dir: 'toSymbol' }),
 					step(`${READ_Q} Fíjate en la tabla de arriba y suma.`, 'guided', { type: 'read', n: 15 }),
@@ -30,7 +33,7 @@ export function unitN7(seed = Date.now()): Unit<RomanProblem, RomanDemo> {
 					step(READ_Q, 'independent', { type: 'read', n: 60 }),
 					step(READ_Q, 'independent', generateRead(seed + 2, 'additive')),
 					step(WRITE_Q, 'independent', generateWrite(seed + 3, 'additive')),
-					step('Copia el número en tu cuaderno y escríbelo con números romanos. Después márcalo aquí.', 'paper', { type: 'write', n: 120 })
+					step('Copia el número en tu cuaderno y escríbelo con números romanos. Después escríbelo aquí.', 'paper', { type: 'write', n: 120 })
 				]
 			},
 			{
@@ -43,7 +46,7 @@ export function unitN7(seed = Date.now()): Unit<RomanProblem, RomanDemo> {
 					step(VALID_Q, 'guided', { type: 'valid', n: 100, wrong: 'LL' }),
 					step(`${READ_Q} Cuenta cuántas veces se repite cada letra.`, 'guided', { type: 'read', n: 30 }),
 					step(VALID_Q, 'independent', { type: 'valid', n: 1000, wrong: 'DD' }),
-					step(VALID_Q, 'independent', generateValid(seed + 10)),
+					step(VALID_Q, 'independent', generateValid(seed + 10, 'repeat')),
 					step(WRITE_Q, 'independent', { type: 'write', n: 3 }),
 					step(WRITE_Q, 'independent', generateWrite(seed + 11, 'repeat')),
 					step('Escribe este número en tu cuaderno con números romanos y comprueba la regla de repetición.', 'paper', { type: 'write', n: 300 })
@@ -96,7 +99,7 @@ export function unitN7(seed = Date.now()): Unit<RomanProblem, RomanDemo> {
 					step('¿Qué número de capítulo es?', 'independent', generateContext(seed + 31, 'capitulo', 'read')),
 					step('Escribe este siglo con números romanos.', 'independent', { type: 'context', context: 'siglo', n: 19, ask: 'write' }),
 					step('Escribe este capítulo con números romanos.', 'independent', generateContext(seed + 32, 'capitulo', 'write')),
-					step('Dibuja una placa en tu cuaderno y escribe el siglo con números romanos. Después márcalo aquí.', 'paper', {
+					step('Dibuja una placa en tu cuaderno y escribe el siglo con números romanos. Después escríbelo aquí.', 'paper', {
 						type: 'context',
 						context: 'siglo',
 						n: 17,

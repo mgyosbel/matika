@@ -54,7 +54,6 @@
 	.chip.hi {
 		background: #ffe27a;
 		border-width: 3px;
-		border-style: solid;
 	}
 	.sym {
 		font-family: Georgia, 'Times New Roman', serif;

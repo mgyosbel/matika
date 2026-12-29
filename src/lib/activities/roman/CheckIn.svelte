@@ -5,4 +5,4 @@
 	let { problem, answer = $bindable(null) }: { problem: RomanProblem; answer?: string | null } = $props();
 </script>
 
-<Practice {problem} support="independent" bind:answer />
+<Practice {problem} support="independent" bind:answer showAsk />
