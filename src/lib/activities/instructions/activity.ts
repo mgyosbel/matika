@@ -63,7 +63,10 @@ function hintFor(p: InstructionsProblem, mistake: InstructionsMistake, _support:
 			if (p.type === 'find-bug') {
 				return 'Sigue las flechas desde S una a una y mira cuál lleva a un obstáculo (×).';
 			}
-			return 'Las casillas con × son obstáculos y no se pueden pisar. Sigue las flechas desde S esquivando las ×.';
+			if (p.type === 'trace' || p.type === 'loop-trace') {
+				return 'Las casillas con × son obstáculos y no se pueden pisar. Repasa las flechas desde S: el camino no termina en una ×.';
+			}
+			return 'Las casillas con × son obstáculos y no se pueden pisar. Elige un camino desde S que llegue a M sin pisar ninguna ×.';
 		case 'instructions:wrong-direction':
 			if (p.type === 'compress-loop') {
 				return 'Mira el orden y el sentido de las flechas dentro del grupo que se repite.';
@@ -74,7 +77,7 @@ function hintFor(p: InstructionsProblem, mistake: InstructionsMistake, _support:
 			return 'Comprueba bien cada flecha: arriba, abajo, izquierda y derecha. La casilla S no cuenta como paso.';
 		default:
 			if (p.type === 'loop-trace') {
-				return 'Haz primero lo que dice el bloque «Repetir» tantas veces como indica y luego los pasos sueltos. La casilla S no cuenta.';
+				return 'Sigue los bloques en orden desde S, sin contar la salida. Cada bloque «Repetir» se hace tantas veces como indica.';
 			}
 			if (p.type === 'compress-loop') {
 				return 'Busca el grupo corto de flechas que se repite y cuenta cuántas veces aparece.';
@@ -192,7 +195,7 @@ export const instructions: Activity<InstructionsProblem, InstructionsDemo, null,
 	worked: workedInstructions,
 	demoNeedsDone: () => true,
 	refuerzo: refuerzoFor,
-	checkInText: 'Observa la cuadrícula y las flechas.'
+	checkInText: 'Lee las instrucciones y responde.'
 };
 
 /** Helper to check whether a trace/loop-trace simulation ends cleanly. */

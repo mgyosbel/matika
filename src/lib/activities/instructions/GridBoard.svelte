@@ -190,8 +190,10 @@
 				<span class="crash-badge" aria-hidden="true">!</span>
 			{/if}
 
-			{#if (isPicked(c) && revealTarget === null && tap) || isRight(c)}
+			{#if isRight(c)}
 				<span class="badge ok" aria-hidden="true">&#x2713;&#xFE0E;</span>
+			{:else if isPicked(c) && revealTarget === null && tap}
+				<span class="badge sel" aria-hidden="true">&#x2713;&#xFE0E;</span>
 			{:else if isWrongPicked(c)}
 				<span class="badge no" aria-hidden="true">&#x2717;&#xFE0E;</span>
 			{/if}
@@ -314,6 +316,10 @@
 		font-size: 0.85rem;
 		font-weight: 700;
 		line-height: 1;
+	}
+	.badge.sel {
+		border-color: var(--ink);
+		color: var(--ink);
 	}
 	.badge.ok {
 		border-color: var(--good);

@@ -5,12 +5,16 @@ import {
 	COLS,
 	diagnoseInstructions,
 	expand,
+	FALLBACK_CHOOSE_SEQUENCE,
+	FALLBACK_FIND_BUG_DIRECTION,
+	FALLBACK_FIND_BUG_OBSTACLE,
 	generateChooseSequence,
 	generateCompressLoop,
 	generateFindBug,
 	generateLoopTrace,
 	generateTrace,
 	hasPos,
+	hasUniqueBugFix,
 	inBounds,
 	INSTRUCTIONS_MISTAKES,
 	pasos,
@@ -134,32 +138,62 @@ describe('generators', () => {
 		}
 	});
 
-	it('generates find-bug problems where fixing the single wrong step reaches the goal cleanly', () => {
+	it('generates find-bug problems with a unique single-step fix across 200 seeds', () => {
 		let sawObstacle = false;
 		let sawDirection = false;
-		for (let seed = 0; seed < 40; seed++) {
-			const kind = seed % 2 === 0 ? 'obstacle' : 'direction';
-			const p = generateFindBug(seed, kind);
-			if (p.bugKind === 'obstacle') sawObstacle = true;
-			if (p.bugKind === 'direction') sawDirection = true;
+		for (let seed = 0; seed < 200; seed++) {
+			for (const kind of ['obstacle', 'direction'] as const) {
+				const p = generateFindBug(seed, kind);
+				if (p.bugKind === 'obstacle') sawObstacle = true;
+				if (p.bugKind === 'direction') sawDirection = true;
 
-			const badSim = simulate(p.start, p.moves, p.obstacles);
-			if (p.bugKind === 'obstacle') {
-				expect(badSim.hitObstacleAt).toBe(p.bugIndex);
-			} else {
-				expect(samePos(badSim.end, p.goal) && badSim.valid).toBe(false);
+				const badSim = simulate(p.start, p.moves, p.obstacles);
+				if (p.bugKind === 'obstacle') {
+					expect(badSim.hitObstacleAt).toBe(p.bugIndex);
+				} else {
+					expect(samePos(badSim.end, p.goal) && badSim.valid).toBe(false);
+				}
+
+				const fixed = p.moves.map((d, i) => (i === p.bugIndex ? p.fixDir : d));
+				const goodSim = simulate(p.start, fixed, p.obstacles);
+				expect(goodSim.valid).toBe(true);
+				expect(samePos(goodSim.end, p.goal)).toBe(true);
+				expect(p.moves[p.bugIndex]).not.toBe(p.fixDir);
+				expect(hasUniqueBugFix(p.start, p.goal, p.obstacles, p.moves, p.bugIndex), `seed=${seed} kind=${kind}`).toBe(true);
+				expect(answerOf(p)).toBe(p.bugIndex);
+				expect(inBounds(p.goal, COLS, ROWS)).toBe(true);
 			}
-
-			const fixed = p.moves.map((d, i) => (i === p.bugIndex ? p.fixDir : d));
-			const goodSim = simulate(p.start, fixed, p.obstacles);
-			expect(goodSim.valid).toBe(true);
-			expect(samePos(goodSim.end, p.goal)).toBe(true);
-			expect(p.moves[p.bugIndex]).not.toBe(p.fixDir);
-			expect(answerOf(p)).toBe(p.bugIndex);
-			expect(inBounds(p.goal, COLS, ROWS)).toBe(true);
 		}
 		expect(sawObstacle).toBe(true);
 		expect(sawDirection).toBe(true);
+	});
+
+	it('validates all exported fallbacks directly', () => {
+		const cs = FALLBACK_CHOOSE_SEQUENCE;
+		expect(cs.options.filter((o) => o.mistake === null)).toHaveLength(1);
+		for (const opt of cs.options) {
+			const sim = simulate(cs.start, opt.moves, cs.obstacles);
+			if (opt.mistake === null) {
+				expect(sim.valid).toBe(true);
+				expect(samePos(sim.end, cs.goal)).toBe(true);
+			} else if (opt.mistake === 'instructions:hit-obstacle') {
+				expect(sim.hitObstacleAt).not.toBeNull();
+			} else {
+				expect(sim.valid).toBe(true);
+				expect(samePos(sim.end, cs.goal)).toBe(false);
+			}
+		}
+
+		for (const fb of [FALLBACK_FIND_BUG_OBSTACLE, FALLBACK_FIND_BUG_DIRECTION]) {
+			const bad = simulate(fb.start, fb.moves, fb.obstacles);
+			if (fb.bugKind === 'obstacle') expect(bad.hitObstacleAt).toBe(fb.bugIndex);
+			else expect(bad.valid && samePos(bad.end, fb.goal)).toBe(false);
+			const fixed = fb.moves.map((d, i) => (i === fb.bugIndex ? fb.fixDir : d));
+			const good = simulate(fb.start, fixed, fb.obstacles);
+			expect(good.valid).toBe(true);
+			expect(samePos(good.end, fb.goal)).toBe(true);
+			expect(hasUniqueBugFix(fb.start, fb.goal, fb.obstacles, fb.moves, fb.bugIndex)).toBe(true);
+		}
 	});
 });
 

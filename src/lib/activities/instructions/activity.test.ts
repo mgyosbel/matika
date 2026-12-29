@@ -91,4 +91,21 @@ describe('instructions Activity', () => {
 		}
 		expectNoMatch(texts, /\p{Extended_Pictographic}/u, /\b[A-E][1-5]\b/);
 	});
+
+	it('uses accurate hints for loop-trace order, hit-obstacle per problem type, and gridless checkInText', () => {
+		expect(instructions.checkInText).not.toContain('cuadrícula');
+
+		const loopP = generateLoopTrace(1, true);
+		const traceP = generateTrace(1);
+		const chooseP = generateChooseSequence(1);
+		for (const s of SUPPORTS) {
+			const loopDefault = instructions.hint(loopP, 'instructions:unknown', s);
+			expect(loopDefault).not.toContain('primero lo que dice el bloque');
+			expect(loopDefault).toContain('en orden');
+
+			expect(instructions.hint(traceP, 'instructions:hit-obstacle', s)).not.toContain('esquivando');
+			expect(instructions.hint(loopP, 'instructions:hit-obstacle', s)).not.toContain('esquivando');
+			expect(instructions.hint(chooseP, 'instructions:hit-obstacle', s)).toContain('sin pisar');
+		}
+	});
 });

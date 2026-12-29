@@ -56,14 +56,16 @@
 					]}
 					role="radio"
 					aria-checked={isPicked(i)}
-					aria-label={`Paso ${i + 1}: ${DIR_LABEL[instr.dir]}`}
+					aria-label={`Paso ${i + 1}: ${DIR_LABEL[isRight(i) && revealFix ? revealFix : instr.dir]}`}
 					disabled={locked}
 					onclick={() => pickStep(i)}
 				>
 					<span class="num">{i + 1}</span>
 					<ArrowIcon dir={isRight(i) && revealFix ? revealFix : instr.dir} size="1.25rem" />
-					{#if (isPicked(i) && revealBug === null) || isRight(i)}
+					{#if isRight(i)}
 						<span class="badge ok" aria-hidden="true">&#x2713;&#xFE0E;</span>
+					{:else if isPicked(i) && revealBug === null}
+						<span class="badge sel" aria-hidden="true">&#x2713;&#xFE0E;</span>
 					{:else if isWrongPicked(i)}
 						<span class="badge no" aria-hidden="true">&#x2717;&#xFE0E;</span>
 					{/if}
@@ -216,6 +218,10 @@
 		background: #fff;
 		font-size: 0.8rem;
 		line-height: 1;
+	}
+	.badge.sel {
+		border-color: var(--ink);
+		color: var(--ink);
 	}
 	.badge.ok {
 		border-color: var(--good);

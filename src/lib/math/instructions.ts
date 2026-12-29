@@ -360,22 +360,24 @@ export function generateChooseSequence(seed: number, length = 4): Extract<Instru
 		return { type: 'choose-sequence', start, goal, obstacles, options };
 	}
 
-	const fallbackOptions: SequenceOption[] = [
-		{ moves: ['right', 'up', 'right', 'up'], mistake: null },
-		{ moves: ['up', 'right', 'right', 'up'], mistake: 'instructions:hit-obstacle' },
-		{ moves: ['right', 'right', 'right', 'up'], mistake: 'instructions:wrong-direction' }
-	];
-	return {
-		type: 'choose-sequence',
-		start: { x: 0, y: 3 },
-		goal: { x: 2, y: 1 },
-		obstacles: [
-			{ x: 1, y: 2 },
-			{ x: 3, y: 3 }
-		],
-		options: fallbackOptions.slice(0, 3)
-	};
+	return FALLBACK_CHOOSE_SEQUENCE;
 }
+
+/** Exported fallback used when random search exhausts attempts; tested directly. */
+export const FALLBACK_CHOOSE_SEQUENCE: Extract<InstructionsProblem, { type: 'choose-sequence' }> = {
+	type: 'choose-sequence',
+	start: { x: 0, y: 3 },
+	goal: { x: 2, y: 1 },
+	obstacles: [
+		{ x: 1, y: 2 },
+		{ x: 3, y: 3 }
+	],
+	options: [
+		{ moves: ['right', 'right', 'up', 'up'], mistake: null },
+		{ moves: ['right', 'up', 'right', 'up'], mistake: 'instructions:hit-obstacle' },
+		{ moves: ['up', 'up', 'right', 'up'], mistake: 'instructions:wrong-direction' }
+	]
+};
 
 const LOOP_BODIES: readonly Dir[][] = [
 	['right', 'up'],
@@ -493,13 +495,50 @@ export function generateCompressLoop(seed: number): Extract<InstructionsProblem,
 	};
 }
 
-/** Generates a find-bug problem where exactly one arrow must be changed to reach `goal` cleanly. */
+/** True when `bugIndex` is the only step whose single-direction change reaches `goal` cleanly. */
+export function hasUniqueBugFix(start: Pos, goal: Pos, obstacles: readonly Pos[], moves: readonly Dir[], bugIndex: number): boolean {
+	for (let j = 0; j < moves.length; j++) {
+		if (j === bugIndex) continue;
+		for (const alt of DIRS) {
+			if (alt === moves[j]) continue;
+			const copy = moves.map((d, i) => (i === j ? alt : d));
+			const sim = simulate(start, copy, obstacles);
+			if (sim.valid && samePos(sim.end, goal)) return false;
+		}
+	}
+	return true;
+}
+
+/** Exported fallbacks used when random search exhausts attempts; tested directly. */
+export const FALLBACK_FIND_BUG_OBSTACLE: Extract<InstructionsProblem, { type: 'find-bug' }> = {
+	type: 'find-bug',
+	start: { x: 0, y: 3 },
+	goal: { x: 3, y: 2 },
+	obstacles: [{ x: 1, y: 2 }],
+	moves: ['right', 'up', 'up', 'right'],
+	bugIndex: 1,
+	fixDir: 'right',
+	bugKind: 'obstacle'
+};
+
+export const FALLBACK_FIND_BUG_DIRECTION: Extract<InstructionsProblem, { type: 'find-bug' }> = {
+	type: 'find-bug',
+	start: { x: 0, y: 3 },
+	goal: { x: 3, y: 2 },
+	obstacles: [{ x: 1, y: 1 }],
+	moves: ['right', 'right', 'down', 'right'],
+	bugIndex: 2,
+	fixDir: 'up',
+	bugKind: 'direction'
+};
+
+/** Generates a find-bug problem where exactly one step can be changed to reach `goal` cleanly. */
 export function generateFindBug(
 	seed: number,
 	bugKind: 'obstacle' | 'direction' = seed % 2 === 0 ? 'obstacle' : 'direction'
 ): Extract<InstructionsProblem, { type: 'find-bug' }> {
 	const r = rng(mix(seed * 53 + (bugKind === 'obstacle' ? 7 : 19)));
-	for (let attempt = 0; attempt < 300; attempt++) {
+	for (let attempt = 0; attempt < 600; attempt++) {
 		const length = between(r, 4, 5);
 		const start: Pos = { x: between(r, 0, COLS - 1), y: between(r, 0, ROWS - 1) };
 		const goodMoves = randomWalk(r, start, length);
@@ -530,6 +569,7 @@ export function generateFindBug(
 			const badMoves = goodMoves.map((d, i) => (i === bugIndex ? badDir : d));
 			const badSim = simulate(start, badMoves, obstacles);
 			if (badSim.hitObstacleAt !== bugIndex) continue;
+			if (!hasUniqueBugFix(start, goal, obstacles, badMoves, bugIndex)) continue;
 			return {
 				type: 'find-bug',
 				start,
@@ -558,6 +598,7 @@ export function generateFindBug(
 			const badSim = simulate(start, badMoves, obstacles);
 			if (badSim.hitObstacleAt !== null) continue;
 			if (badSim.valid && samePos(badSim.end, goal)) continue;
+			if (!hasUniqueBugFix(start, goal, obstacles, badMoves, bugIndex)) continue;
 			return {
 				type: 'find-bug',
 				start,
@@ -571,26 +612,5 @@ export function generateFindBug(
 		}
 	}
 
-	if (bugKind === 'obstacle') {
-		return {
-			type: 'find-bug',
-			start: { x: 0, y: 3 },
-			goal: { x: 3, y: 2 },
-			obstacles: [{ x: 1, y: 2 }],
-			moves: ['right', 'up', 'right', 'right'],
-			bugIndex: 1,
-			fixDir: 'right',
-			bugKind: 'obstacle'
-		};
-	}
-	return {
-		type: 'find-bug',
-		start: { x: 0, y: 3 },
-		goal: { x: 3, y: 2 },
-		obstacles: [{ x: 1, y: 1 }],
-		moves: ['right', 'right', 'down', 'right'],
-		bugIndex: 2,
-		fixDir: 'up',
-		bugKind: 'direction'
-	};
+	return bugKind === 'obstacle' ? FALLBACK_FIND_BUG_OBSTACLE : FALLBACK_FIND_BUG_DIRECTION;
 }

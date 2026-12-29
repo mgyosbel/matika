@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, DIR_LABEL, expand, loopText, simulate, type Instr, type InstructionsProblem } from '$lib/math/instructions';
+	import { answerOf, DIR_LABEL, DIR_TOWARDS, expand, loopText, simulate, type Instr, type InstructionsProblem } from '$lib/math/instructions';
 	import { promptText } from './activity';
 	import GridBoard from './GridBoard.svelte';
 	import ProgramStrip from './ProgramStrip.svelte';
@@ -133,8 +133,10 @@
 					>
 						<span class="opt-num" aria-hidden="true">{i + 1}</span>
 						<ProgramStrip program={opt.moves.map((dir) => ({ kind: 'step', dir }))} compact />
-						{#if (choiceState(i).picked && !reveal) || choiceState(i).isRight}
+						{#if choiceState(i).isRight}
 							<span class="badge ok" aria-hidden="true">&#x2713;&#xFE0E;</span>
+						{:else if choiceState(i).picked && !reveal}
+							<span class="badge sel" aria-hidden="true">&#x2713;&#xFE0E;</span>
 						{:else if choiceState(i).isWrongPicked}
 							<span class="badge no" aria-hidden="true">&#x2717;&#xFE0E;</span>
 						{/if}
@@ -162,8 +164,10 @@
 						onclick={() => (answer = i)}
 					>
 						<ProgramStrip program={[opt.loop]} compact />
-						{#if (choiceState(i).picked && !reveal) || choiceState(i).isRight}
+						{#if choiceState(i).isRight}
 							<span class="badge ok" aria-hidden="true">&#x2713;&#xFE0E;</span>
+						{:else if choiceState(i).picked && !reveal}
+							<span class="badge sel" aria-hidden="true">&#x2713;&#xFE0E;</span>
 						{:else if choiceState(i).isWrongPicked}
 							<span class="badge no" aria-hidden="true">&#x2717;&#xFE0E;</span>
 						{/if}
@@ -176,7 +180,7 @@
 			</div>
 			<p class="hint-line" aria-live="polite">
 				{#if reveal}
-					Paso {p.bugIndex + 1}: cambia a {DIR_LABEL[p.fixDir]}.
+					Paso {p.bugIndex + 1}: debe ir {DIR_TOWARDS[p.fixDir]}.
 				{:else if answer !== null}
 					Has marcado el paso {answer + 1}.
 				{:else}
@@ -324,6 +328,10 @@
 		font-size: 0.85rem;
 		font-weight: 700;
 		line-height: 1;
+	}
+	.badge.sel {
+		border-color: var(--ink);
+		color: var(--ink);
 	}
 	.badge.ok {
 		border-color: var(--good);
