@@ -55,6 +55,7 @@ import { sexagesimalEntry } from './sexagesimal';
 import { shareEntry } from './share';
 import { solidPartsEntry } from './solid-parts';
 import { solidsEntry } from './solids';
+import { surfaceEntry } from './surface';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
 import { unitConvertEntry } from './unit-convert';
@@ -71,6 +72,7 @@ export const ACTIVITIES = {
 	solids: solidsEntry,
 	'solid-parts': solidPartsEntry,
 	lines: linesEntry,
+	surface: surfaceEntry,
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
 	polygons: polygonsEntry,
