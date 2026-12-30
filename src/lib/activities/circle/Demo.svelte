@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from '$lib/widgets/Icon.svelte';
-	import { caption, THING_NAME, type CircleDemo } from './activity';
+	import { cap, caption, type CircleDemo } from './activity';
 	import Picture from './Picture.svelte';
 
 	let { widget }: { widget: CircleDemo; ondone: () => void } = $props();
@@ -9,7 +9,6 @@
 	const size = $derived(
 		count === 1 ? 'min(clamp(9rem, 38cqi, 18rem), 60cqb)' : `min(clamp(4rem, ${Math.floor(90 / count)}cqi - 1.5rem, 13rem), 100cqb - 5rem)`
 	);
-	const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 </script>
 
 <div class="row" style:--count={count}>
@@ -28,7 +27,7 @@
 		{#each widget.things as t, i (t)}
 			<figure>
 				<Icon id={t} seed={i + 3} {size} />
-				<figcaption>{cap(THING_NAME[t].the.split(' ')[1])}</figcaption>
+				<figcaption>{cap(t)}</figcaption>
 			</figure>
 		{/each}
 	{/if}

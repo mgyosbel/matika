@@ -31,7 +31,7 @@ export type CircleDemo = { type: 'circles'; panels: Panel[] } | { type: 'things'
 
 export type CircleStep = Step<CircleProblem, CircleDemo>;
 
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+export const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export const PART_NAME: Record<Part, string> = { circunferencia: 'circunferencia', circulo: 'círculo' };
 /** With its article: la circunferencia, el círculo. */
@@ -39,8 +39,6 @@ export const THE_PART: Record<Part, string> = { circunferencia: 'la circunferenc
 export const SEG_NAME: Record<SegKind, string> = { radio: 'radio', diametro: 'diámetro', cuerda: 'cuerda' };
 /** With its article: el radio, el diámetro, la cuerda. */
 export const THE_SEG: Record<SegKind, string> = { radio: 'el radio', diametro: 'el diámetro', cuerda: 'la cuerda' };
-/** un radio, un diámetro, una cuerda. */
-export const A_SEG: Record<SegKind, string> = { radio: 'un radio', diametro: 'un diámetro', cuerda: 'una cuerda' };
 export const THING_NAME: Record<Thing, { the: string; of: string }> = {
 	reloj: { the: 'el reloj', of: 'del reloj' },
 	rueda: { the: 'la rueda', of: 'de la rueda' },
@@ -191,6 +189,9 @@ export function optionLabels(p: CircleProblem): { label: string; value: number }
 	}
 }
 
+export const ASK_SEGMENT = '¿Qué es el segmento marcado?';
+export const ASK_THROUGH = 'Esta cuerda, ¿es un diámetro?';
+
 /** The question under the picture. */
 export function askOf(p: CircleProblem): string {
 	switch (p.type) {
@@ -201,9 +202,9 @@ export function askOf(p: CircleProblem): string {
 			}
 			return '¿Qué está marcado?';
 		case 'segment':
-			return '¿Qué es el segmento marcado?';
+			return ASK_SEGMENT;
 		case 'through':
-			return 'Esta cuerda, ¿es un diámetro?';
+			return ASK_THROUGH;
 		case 'measure':
 			return `${givenOf(p)} ${p.dir === 'r2d' ? '¿Cuánto mide el diámetro?' : '¿Cuánto mide el radio?'}`;
 	}

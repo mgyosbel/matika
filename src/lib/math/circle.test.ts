@@ -61,11 +61,12 @@ describe('generators', () => {
 			expect(classifySegment(p.seg)).not.toBe('radio');
 		}
 	});
-	it('never offers cuerda as a wrong option for a diameter', () => {
-		for (const s of seeds) {
-			const p = generateSegment(s, ['diametro']);
-			expect(offered(p)).not.toContain(SEG.indexOf('cuerda'));
-		}
+	it('always offers radio, diámetro and cuerda for segment problems so the button count never leaks the answer', () => {
+		for (const s of seeds)
+			for (const k of SEG) {
+				const p = generateSegment(s, [k]);
+				expect(offered(p)).toEqual([0, 1, 2]);
+			}
 	});
 	it('offers the answer and only one correct option, all distinct', () => {
 		for (const s of seeds) {
@@ -102,6 +103,7 @@ describe('diagnosis', () => {
 	it('segments', () => {
 		expect(diagnoseCircle(seg('radio'), said('diametro'))).toBe('circle:radius-diameter');
 		expect(diagnoseCircle(seg('diametro'), said('radio'))).toBe('circle:radius-diameter');
+		expect(diagnoseCircle(seg('diametro'), said('cuerda'))).toBe('circle:chord-centre');
 		expect(diagnoseCircle(seg('radio'), said('cuerda'))).toBe('circle:radius-centre');
 		expect(diagnoseCircle(seg('cuerda'), said('radio'))).toBe('circle:radius-centre');
 		expect(diagnoseCircle(seg('cuerda'), said('diametro'))).toBe('circle:chord-off-centre');
