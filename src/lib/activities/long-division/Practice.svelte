@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Keypad from '$lib/widgets/Keypad.svelte';
-	import { encodeLongDivAnswer, type LongDivProblem } from '$lib/math/long-division';
+	import { encodeLongDivAnswer, solveGalera, type LongDivProblem } from '$lib/math/long-division';
 	import type { Support } from '$lib/engine/types';
 	import GaleraBoard from './GaleraBoard.svelte';
 
@@ -14,6 +14,7 @@
 		answer?: string | null;
 	} = $props();
 
+	const plan = $derived(solveGalera(problem.dividend, problem.divisor));
 	const askExactOnly = $derived(Boolean(problem.askExactOnly));
 	const showGalera = $derived(support !== 'paper');
 	const showArc = $derived(support === 'guided');
@@ -21,6 +22,7 @@
 	let field: 'q' | 'r' = $state('q');
 	let qText = $state('');
 	let rText = $state('');
+	let revealedSteps = $state(0);
 
 	function syncAnswer() {
 		if (qText === '') {
@@ -39,6 +41,12 @@
 	function pressDigit(d: number) {
 		if (field === 'q') {
 			if (qText.length < 4) qText += String(d);
+			if (showGalera && revealedSteps < plan.steps.length) {
+				const target = String(plan.quotient).slice(0, revealedSteps + 1);
+				if (qText === target) {
+					revealedSteps += 1;
+				}
+			}
 		} else {
 			if (rText.length < 2) rText += String(d);
 		}
@@ -48,6 +56,9 @@
 	function pressBackspace() {
 		if (field === 'q') {
 			qText = qText.slice(0, -1);
+			if (showGalera) {
+				revealedSteps = Math.min(revealedSteps, qText.length);
+			}
 		} else {
 			rText = rText.slice(0, -1);
 		}
@@ -69,6 +80,7 @@
 		qText = '';
 		rText = '';
 		field = 'q';
+		revealedSteps = 0;
 		answer = null;
 	});
 </script>
@@ -81,6 +93,7 @@
 				divisor={problem.divisor}
 				{showArc}
 				reveal={false}
+				{revealedSteps}
 			/>
 		</div>
 	{:else}

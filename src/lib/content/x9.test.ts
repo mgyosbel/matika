@@ -22,7 +22,7 @@ describe('unitX9', () => {
 			const r = p.dividend % p.divisor;
 			const ans = encodeLongDivAnswer(q, r);
 			expect(longDivision.isCorrect(p, ans)).toBe(true);
-			expect(longDivision.worked(p)).toContain(`Prueba: ${q} × ${p.divisor} + ${r} = ${p.dividend}`);
+			expect(longDivision.worked(p)).toContain(`Prueba: ${q}\u00a0×\u00a0${p.divisor}\u00a0+\u00a0${r}\u00a0=\u00a0${p.dividend}`);
 		}
 	});
 });

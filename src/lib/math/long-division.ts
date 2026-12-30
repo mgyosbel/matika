@@ -16,6 +16,7 @@ export type LongDivParsedAnswer = { q: number; r: number };
 
 export type LongDivMistake =
 	| 'long-division:forgotten-zero'
+	| 'long-division:forgotten-bring-down'
 	| 'long-division:remainder-ge-divisor'
 	| 'long-division:subtraction-slip'
 	| 'long-division:wrong-quotient-fact'
@@ -101,7 +102,7 @@ export function solveGalera(dividend: number, divisor: number): GaleraPlan {
 
 /** Formats the division check (prueba de la división) per ADR 0005 and GLOSSARY. */
 export function formatPrueba(q: number, divisor: number, r: number, dividend: number): string {
-	return `${q} × ${divisor} + ${r} = ${dividend}`;
+	return `${q}\u00a0×\u00a0${divisor}\u00a0+\u00a0${r}\u00a0=\u00a0${dividend}`;
 }
 
 export function encodeLongDivAnswer(q: number, r: number): string {
@@ -149,6 +150,11 @@ export function diagnoseLongDiv(
 	const withoutZeros = Number(String(trueQ).replace(/0/g, ''));
 	if (String(trueQ).includes('0') && answer.q === withoutZeros) {
 		return 'long-division:forgotten-zero';
+	}
+	const trueQStr = String(trueQ);
+	const ansQStr = String(answer.q);
+	if (answer.q > 0 && ansQStr.length < trueQStr.length && trueQStr.startsWith(ansQStr)) {
+		return 'long-division:forgotten-bring-down';
 	}
 	if (answer.r >= problem.divisor) {
 		return 'long-division:remainder-ge-divisor';

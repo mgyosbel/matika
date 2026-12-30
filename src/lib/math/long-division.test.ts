@@ -113,8 +113,8 @@ describe('solveGalera', () => {
 
 describe('formatPrueba', () => {
 	it('always shows cociente × divisor + resto = dividendo', () => {
-		expect(formatPrueba(21, 4, 0, 84)).toBe('21 × 4 + 0 = 84');
-		expect(formatPrueba(102, 6, 3, 615)).toBe('102 × 6 + 3 = 615');
+		expect(formatPrueba(21, 4, 0, 84)).toBe('21\u00a0×\u00a04\u00a0+\u00a00\u00a0=\u00a084');
+		expect(formatPrueba(102, 6, 3, 615)).toBe('102\u00a0×\u00a06\u00a0+\u00a03\u00a0=\u00a0615');
 	});
 });
 
@@ -130,6 +130,12 @@ describe('diagnoseLongDiv', () => {
 	it('detects forgotten-zero (618 : 3 -> 26)', () => {
 		expect(diagnoseLongDiv({ type: 'galera', dividend: 618, divisor: 3 }, { q: 26, r: 0 })).toBe(
 			'long-division:forgotten-zero'
+		);
+	});
+
+	it('detects forgotten-bring-down (84 : 4 -> 2)', () => {
+		expect(diagnoseLongDiv({ type: 'galera', dividend: 84, divisor: 4 }, { q: 2, r: 0 })).toBe(
+			'long-division:forgotten-bring-down'
 		);
 	});
 

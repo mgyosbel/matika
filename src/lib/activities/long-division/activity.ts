@@ -20,6 +20,7 @@ export type LongDivStep = Step<LongDivProblem, LongDivDemo>;
 
 const MISTAKES: LongDivMistake[] = [
 	'long-division:forgotten-zero',
+	'long-division:forgotten-bring-down',
 	'long-division:remainder-ge-divisor',
 	'long-division:subtraction-slip',
 	'long-division:wrong-quotient-fact',
@@ -29,6 +30,8 @@ const MISTAKES: LongDivMistake[] = [
 const MISTAKE_HINTS: Record<LongDivMistake, string> = {
 	'long-division:forgotten-zero':
 		'Cuando bajas una cifra y el número es menor que el divisor, escribe 0 al cociente antes de bajar la siguiente.',
+	'long-division:forgotten-bring-down':
+		'Aún quedan cifras por bajar en el dividendo. Baja la cifra siguiente y continúa dividiendo.',
 	'long-division:remainder-ge-divisor':
 		'El resto no puede ser igual ni mayor que el divisor. Si cabe otro grupo, sube el cociente.',
 	'long-division:subtraction-slip':

@@ -7,12 +7,14 @@
 		divisor,
 		showArc = true,
 		reveal = true,
+		revealedSteps,
 		class: cls = ''
 	}: {
 		dividend: number;
 		divisor: number;
 		showArc?: boolean;
 		reveal?: boolean;
+		revealedSteps?: number;
 		class?: string;
 	} = $props();
 
@@ -30,15 +32,24 @@
 	const rightX = $derived(dividerX + 10);
 	const totalW = $derived(rightX + rightCols * cellW + padX);
 
+	const shownSteps = $derived(
+		revealedSteps !== undefined ? Math.min(revealedSteps, plan.steps.length) : reveal ? plan.steps.length : 0
+	);
+
 	type VisualRow =
 		| { kind: 'dividend' }
 		| { kind: 'minus'; stepIdx: number; productStr: string; startCol: number; endCol: number }
-		| { kind: 'remainder'; stepIdx: number; text: string; endCol: number; broughtDown: number | null; broughtDownCol: number | null };
+		| {
+				kind: 'remainder';
+				stepIdx: number;
+				text: string;
+				endCol: number;
+				broughtDownDigits: { digit: number; col: number }[];
+		  };
 
 	const rows: VisualRow[] = $derived.by(() => {
 		const out: VisualRow[] = [{ kind: 'dividend' }];
-		if (!reveal) return out;
-		for (let i = 0; i < plan.steps.length; i++) {
+		for (let i = 0; i < shownSteps; i++) {
 			const s = plan.steps[i];
 			if (s.kind === 'subtract') {
 				const prodStr = String(s.product);
@@ -55,16 +66,18 @@
 					stepIdx: i,
 					text: remStr,
 					endCol: s.endCol,
-					broughtDown: s.broughtDown,
-					broughtDownCol: s.broughtDownCol
+					broughtDownDigits:
+						s.broughtDown !== null && s.broughtDownCol !== null
+							? [{ digit: s.broughtDown, col: s.broughtDownCol }]
+							: []
 				});
 			} else {
 				// ADR 0005: cero al cociente skips the `− 0` row and brings down directly.
+				// Append to an array so consecutive zeros (X10) never overwrite earlier digits.
 				if (s.broughtDown !== null && s.broughtDownCol !== null) {
 					const last = out[out.length - 1];
 					if (last && last.kind === 'remainder') {
-						last.broughtDown = s.broughtDown;
-						last.broughtDownCol = s.broughtDownCol;
+						last.broughtDownDigits.push({ digit: s.broughtDown, col: s.broughtDownCol });
 					}
 				}
 			}
@@ -170,16 +183,16 @@
 				{@const col = row.endCol - row.text.length + 1 + i}
 				<text class="g-digit g-rem" x={padX + col * cellW + cellW / 2} y={cy}>{d}</text>
 			{/each}
-			{#if row.broughtDown !== null && row.broughtDownCol !== null}
-				<text class="g-digit g-down" x={padX + row.broughtDownCol * cellW + cellW / 2} y={cy}>
-					{row.broughtDown}
+			{#each row.broughtDownDigits as bd (bd.col)}
+				<text class="g-digit g-down" x={padX + bd.col * cellW + cellW / 2} y={cy}>
+					{bd.digit}
 				</text>
-			{/if}
+			{/each}
 		{/if}
 	{/each}
 
-	{#if reveal}
-		{#each quotientDigits as d, ci (ci)}
+	{#if shownSteps > 0}
+		{#each quotientDigits.slice(0, shownSteps) as d, ci (ci)}
 			<text
 				class="g-digit g-quot"
 				x={rightX + ci * cellW + cellW / 2}
