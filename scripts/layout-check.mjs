@@ -304,6 +304,7 @@ async function answerReto(page, next) {
 		const c = candidates.nth(i);
 		if ((await c.textContent())?.includes('Siguiente') || !(await c.isEnabled().catch(() => false))) continue;
 		await c.click({ timeout: 2000 }).catch(() => {});
+		if ((await c.textContent())?.trim() === '?' && (await one.count())) await one.first().click({ timeout: 2000 }).catch(() => {});
 	}
 	return enabled();
 }
