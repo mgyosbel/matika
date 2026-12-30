@@ -40,6 +40,7 @@ import { moneyEntry } from './money';
 import { massEntry } from './mass';
 import { measureEntry } from './measure';
 import { linesEntry } from './lines';
+import { longDivisionEntry } from './long-division';
 import { longMultiplicationEntry } from './long-multiplication';
 import { powersOfTenEntry } from './powers-of-ten';
 import { powersEntry } from './powers';
@@ -117,6 +118,7 @@ export const ACTIVITIES = {
 	money: moneyEntry,
 	tables: tablesEntry,
 	share: shareEntry,
+	'long-division': longDivisionEntry,
 	'long-multiplication': longMultiplicationEntry,
 	'powers-of-ten': powersOfTenEntry,
 	mass: massEntry,
