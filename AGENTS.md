@@ -10,13 +10,13 @@ Matika: a math learning app for Spanish children aged 7+. SvelteKit (Svelte 5 ru
 
 ## Commands
 
-- `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`: all three must pass before pushing. CI also runs `pnpm test:offline` and `pnpm test:layout`.
+- `pnpm test`, `pnpm check`, `BASE_PATH=/matika pnpm build`: all three must pass before pushing. CI also runs `pnpm test:offline`. `pnpm test:layout` is not run in CI — run it locally before pushing UI, Unit, or layout changes (and before merging any epic or layout PR into `main`).
 - Local Node is 20; CI uses 22. Use `/tmp` for scratch files.
 - `pnpm format` and `pnpm format:check` exist, but the repo is not yet formatted: run Prettier only on NEW files (`pnpm exec prettier --write <new files>`). In existing files, match the surrounding style by hand and never run Prettier on them until the one-off reformat (#127).
 
 ## Deploy
 
-- `.github/workflows/ci.yml` runs the full checks (test, check, build, offline, and layout) on PRs into `main` only. PRs into an epic branch get no CI.
+- `.github/workflows/ci.yml` runs test, check, build, and offline on PRs into `main` only (`test:layout` is local-only). PRs into an epic branch get no CI.
 - A push to `main` only builds and deploys to GitHub Pages: https://mgyosbel.github.io/matika/
 - The app is served under `/matika`. Every internal link or asset path must use `base` from `$app/paths`.
 
@@ -55,9 +55,9 @@ Topic work goes through one integration branch per Topic, an **epic**. Only the 
    - Not ready: the reviewer returns the required changes to the orchestrator. The orchestrator sends them to the implementer (same worktree and branch), then asks for a re-review of the new commits. Repeat until it merges.
 8. **Clean up.** Only after confirming the merge, remove the worktree (`git worktree remove ../matika-worktrees/issue-<N>`), then delete the branches: `git branch -D <branch>` and `git push origin --delete <branch>`.
 9. **Keep epics up to date.** After another epic (or any PR) lands on `main`, merge `origin/main` into each open epic branch.
-10. **Epic → `main`.** When every Unit of the Topic is in the epic, the orchestrator opens a PR from the epic branch to `main` that says `Closes #<tracking>`. A reviewer does a light integration review and waits until `gh pr checks <PR> --watch` passes (full CI). It merges with `gh pr merge <PR> --merge` (a merge commit, not squash), run on its own, and confirms `MERGED`. Then it checks the deploy run on `main` and that the site responds, and deletes the epic branch locally and remotely.
+10. **Epic → `main`.** When every Unit of the Topic is in the epic, the orchestrator opens a PR from the epic branch to `main` that says `Closes #<tracking>`. A reviewer does a light integration review, runs `pnpm test:layout` locally, and waits until `gh pr checks <PR> --watch` passes (CI). It merges with `gh pr merge <PR> --merge` (a merge commit, not squash), run on its own, and confirms `MERGED`. Then it checks the deploy run on `main` and that the site responds, and deletes the epic branch locally and remotely.
 
-- **Non-Topic work** (layout, narration, engine, CI) skips epics: branch from `origin/main`, PR to `main`, wait for full CI, squash-merge, then check the deploy and the site.
+- **Non-Topic work** (layout, narration, engine, CI) skips epics: branch from `origin/main`, run `pnpm test:layout` locally for any UI or layout change, PR to `main`, wait for CI, squash-merge, then check the deploy and the site.
 - Run at most 3 issues in parallel, each in its own worktree. Issues that depend on another wait until it is merged.
 
 ## How to add a Unit

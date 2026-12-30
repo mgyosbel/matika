@@ -34,24 +34,6 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:offline
 
-  # The no-scroll check across all four Layout sizes.
-  layout:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    env:
-      BASE_PATH: /matika
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:layout
-
   # Push to main: the PR already passed the checks, so only build and deploy.
   pages:
     if: github.event_name == 'push'
