@@ -59,11 +59,12 @@ import { f3 } from './f3';
 import { f4 } from './f4';
 import { f5 } from './f5';
 import { f6a } from './f6a';
+import { f6b } from './f6b';
 import { f8 } from './f8';
 import { f9 } from './f9';
 
 export type { BuiltUnit } from './unit';
 
-export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, n6, s1, s2, s3, s4, s5, s6, s7a, s7b, s8, s9, s10, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, p1, p2, e1, e2, e4, m1, m2, m3, m4, m5, m6, m7, m8, m10, x1, x2, x3, x4, x5, x6, x7, x8, x11, x12, x13, x14, x15, f1, f2, f3, f4, f5, f6a, f8, f9 };
+export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, n6, s1, s2, s3, s4, s5, s6, s7a, s7b, s8, s9, s10, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, p1, p2, e1, e2, e4, m1, m2, m3, m4, m5, m6, m7, m8, m10, x1, x2, x3, x4, x5, x6, x7, x8, x11, x12, x13, x14, x15, f1, f2, f3, f4, f5, f6a, f6b, f8, f9 };
 
 export const BUILT_IDS = new Set(Object.keys(BUILT));
