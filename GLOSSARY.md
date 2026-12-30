@@ -26,9 +26,12 @@ _Avoid_: Subject, course
 A coherent skill within a Topic; the unit of mastery.
 _Avoid_: Module, chapter, skill
 
-**Place** (UI: unidades, decenas, centenas, unidades de millar):
-A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit. The thousands place is «unidades de millar» (UM), as in Spanish textbooks: feminine like the others («¿Cuántas unidades de millar…?»). «Millar» names the block (a thousand cube, «hacer un millar»), not the place. Column subtraction still says «millares».
+**Place** (UI: unidades, decenas, centenas, unidades de millar, unidades de millón):
+A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit. The thousands and millions places are feminine like the others: «unidades de millar» (UM), «decenas de millar» (DM), «centenas de millar» (CM), «unidades de millón» (UMM), «decenas de millón» (DMM), «centenas de millón» (CMM) («¿Cuántas unidades de millón…?»). «Millar» names the block (a thousand cube, «hacer un millar»), not the place; cardinal *mil* and *millón/millones* stay masculine («un millón», «dos millones», «doscientos mil», «veintiún mil»). Column subtraction still says «millares».
 _Avoid_: Column (except in written column work)
+
+**Big numbers** (Activity `big-numbers`, UI: Grandes números):
+The Activity for N8: numbers up to 999 999 999 grouped in threes from the right with a narrow no-break space (U+202F, ADR 0001) across three periods (*Millones*, *Millares*, *Unidades*). Uses a nine-column place-value table (`CMM DMM UMM | CM DM UM | C D U`), live grouped digit entry, Spanish readings with apocopation (*un millón*, *veintiún millones*, *cien mil*), expanded decomposition, comparison (`<`, `=`, `>`) and ordering. Answers are JSON strings (ADR 0004).
 
 **Lesson** (UI: Lección):
 A 5–10 minute sequence of Steps within a Unit.
@@ -136,6 +139,14 @@ _Avoid_: Ruler, scale
 Replacing a number by the nearest ten or hundred, shown on a Number line between the two. Only the next digit down decides (the units for a ten, the tens for a hundred); a 5 rounds up, as taught in Spain, and the text says so.
 _Avoid_: Truncating, approximating
 
+**Roman numeral** (Activity `roman`, UI: números romanos):
+Numbers from I (1) to M (1000) written with the seven uppercase symbols (I, V, X, L, C, D, M), using additive order, repetition rules (I, X, C, M up to 3 times; never V, L, D) and the six subtractive pairs (IV, IX, XL, XC, CD, CM). In Spain they appear in centuries (*siglo XXI*, read «siglo veintiuno») and book chapters (*capítulo IX*, read «capítulo nueve»). Answers are stored as JSON strings (digits, uppercase Roman numerals, or the Spanish reading).
+_Avoid_: Latin numbers
+
+**Negative numbers** (Activity `negative`, UI: números negativos, bajo cero, nivel del mar, sótano):
+Signed integers below 0 written with a true minus sign `−` (U+2212), compared with 0 and positive integers (`+`). Contexts are the thermometer (`−3 °C`, no-break space before `°C`), sea level (`−20 m` *bajo el nivel del mar*, `0 m` *nivel del mar*), building basements (*sótano −1*, *−2*), and the horizontal Number line extending left of 0. Zero carries no sign.
+_Avoid_: Hyphen-minus `-` in the UI, «menos grande» for smaller negative numbers
+
 **Estimate** (UI: estimar, más o menos, ≈):
 A sum or difference worked with each number rounded first (38 + 51 ≈ 40 + 50 = 90). Used to check a result.
 _Avoid_: Guess
@@ -205,6 +216,14 @@ _Avoid_: Paralelogramo (in the UI)
 A face is a flat surface of a Solid; a curved surface is not a face. A cylinder has 2 faces (circles) and 1 curved surface; a sphere has no faces. A Solid rolls when it has a curved surface. Counting faces, edges and vertices is G12.
 _Avoid_: Cara curva
 
+**Edge / vertex** (of a Solid, Activity `solid-parts`, UI: arista / vértice):
+An edge is the straight segment where two flat faces of a polyhedron meet; a vertex is the corner (pico) where edges meet. Every polyhedron in G12 satisfies Euler's rule: caras + vértices − aristas = 2. Hidden edges are drawn dashed in oblique views.
+_Avoid_: Lado (for a Solid's edge), esquina (for a vertex)
+
+**Volume** (Activity `solid-parts`, UI: volumen, cubos):
+How many equal unit cubes fill a Solid (G12). Stacks are always full rectangular layers (`largo × ancho × alto`), with no hidden gaps, so Learners can count one layer and multiply by the number of equal layers.
+_Avoid_: Capacidad (that is liquid measure, M1/M8)
+
 **Line** (Activity `lines`, UI: línea recta / curva / poligonal; abierta / cerrada):
 The Activity for G4. A straight line never bends; a curved line bends smoothly, without corners; a poligonal line is made of straight pieces joined at corners. A closed line returns to where it started and encloses a region; an open one has two loose ends. A closed poligonal line is a polygon.
 _Avoid_: Quebrada (in code), zigzag
@@ -216,6 +235,10 @@ _Avoid_: Vertical (for perpendicular), cruzadas
 **Square name** (Activity `grid`, UI: casilla B3; columna, fila; pista):
 The Activity for G10. A square of a 5 × 5 grid is named letter then number, «B3»: the letter names the column, counted from the left (A–E), and the number names the row, counted from the bottom (1–5), like x then y (ADR 0001). A move (pista) says how many squares and which way, «2 casillas a la derecha»; the starting square never counts. G10 uses square names only, not number pairs.
 _Avoid_: Coordinate pair, (x, y) (until a Unit adds pairs)
+
+**Area** (Activity `area`, UI: área, superficie interior; `cm²`, `m²`):
+The Activity for G11: the interior surface of a shape, contrasted with perimeter (the border). Measured by counting unit squares on a grid (including exact 45° diagonal half squares where two halves make one whole square), `base × altura` for a rectangle, `lado × lado` for a square, and `(base × altura) : 2` for a triangle inside its enclosing rectangle (using Spain's colon `:`, ADR 0001). Written in the UI with superscript `cm²` / `m²` and read aloud in words («centímetros cuadrados», «metros cuadrados»), never raw superscript in TTS text.
+_Avoid_: Superficie alone (used in M12 for unit conversions), `÷`
 
 **Odd one out** (UI: ¿Cuál es distinta? / ¿Cuál es distinto? for Solids):
 Four shapes where three are the same kind, drawn at different sizes and turns, and one is another kind. A turned shape is still the same shape.
@@ -429,3 +452,11 @@ _Avoid_: «3/4» in UI/TTS/aria-labels, «÷», calling unequal pieces a fractio
 **Decimal** (Activity `decimals`, UI: décimas y centésimas; coma decimal):
 The Activity for F8: tenths (décimas, 1/10 = 0,1) on a 10-bar, hundredths (centésimas, 1/100 = 0,01) on a 10×10 grid, the place-value table `U, d c`, reading aloud in Spanish words («tres décimas», «una unidad y veinticinco centésimas» / «uno coma veinticinco»), and locating tenths on a number line between integers. Always written with Spain's decimal comma (ADR 0001), never a decimal point. In code, every decimal value is stored as an integer `value100` (hundredths) to avoid floating-point errors.
 _Avoid_: Decimal point «0.3», floats in code
+
+**Inverse operations / Fact family** (Activity `inverse`, UI: operaciones inversas, familia de operaciones):
+Two operations that undo each other: addition ↔ subtraction (`8 + 5 = 13`, `13 − 5 = 8`, `13 − 8 = 5`, including two-digit sums/differences matching S6) and multiplication ↔ exact division (`4 × 6 = 24`, `24 : 4 = 6`, `24 : 6 = 4`, always using Spain's colon `:` notation per ADR 0001). Used in P3 to draw fact-family triangles and linked part–part–whole bars, to check answers (*prueba de la resta*: resultado + sustraendo = minuendo; *prueba de la división*: cociente × divisor = dividendo), and to find a missing number (`? + 7 = 15`, `? × 4 = 24`).
+_Avoid_: ÷, «operación opuesta» (for inverse)
+
+**Instructions / Loop** (Activity `instructions`, UI: instrucciones paso a paso, bucle, «Repetir N veces»):
+Ordered directional moves (*arriba*, *abajo*, *izquierda*, *derecha* drawn as inline SVG arrows, never device emoji) executed on a 5 × 5 grid with start `S`, goal `M` and hatched obstacles `×`. Independent of G10 coordinates (P4 requires only G1), so Learners tap cells directly. A **loop** (*bucle*) repeats a short block of arrows (*Repetir 3 veces: → ↑*). Includes tracing sequences, choosing obstacle-free paths, compressing repeated arrows into loops, predicting loop outputs, and finding a single wrong step (debugging).
+_Avoid_: Algorithm jargon in UI, emoji arrows, coordinate pairs/names before G10

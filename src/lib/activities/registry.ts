@@ -2,6 +2,8 @@ import { distinctMistakes } from '$lib/engine/registry';
 import type { ActivityEntry } from '$lib/engine/view';
 import { additionEntry } from './addition';
 import { anglesEntry } from './angles';
+import { areaEntry } from './area';
+import { bigNumbersEntry } from './big-numbers';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
 import { circleEntry } from './circle';
@@ -13,6 +15,7 @@ import { compareFractionsEntry } from './compare-fractions';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { decimalsEntry } from './decimals';
+import { decimalAddSubEntry } from './decimal-add-sub';
 import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
@@ -26,6 +29,8 @@ import { fractionOfEntry } from './fraction-of';
 import { mixedNumbersEntry } from './mixed-numbers';
 import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
+import { instructionsEntry } from './instructions';
+import { inverseEntry } from './inverse';
 import { moneyEntry } from './money';
 import { massEntry } from './mass';
 import { measureEntry } from './measure';
@@ -34,10 +39,12 @@ import { longMultiplicationEntry } from './long-multiplication';
 import { powersOfTenEntry } from './powers-of-ten';
 import { powersEntry } from './powers';
 import { mentalEntry } from './mental';
+import { negativeEntry } from './negative';
 import { muldivEntry } from './muldiv';
 import { combinedEntry } from './combined';
 import { patternEntry } from './pattern';
 import { problemsEntry } from './problems';
+import { romanEntry } from './roman';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
 import { placeValueEntry } from './place-value';
@@ -46,6 +53,7 @@ import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
 import { shareEntry } from './share';
+import { solidPartsEntry } from './solid-parts';
 import { solidsEntry } from './solids';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
@@ -60,6 +68,7 @@ export const ACTIVITIES = {
 	add: additionEntry,
 	shapes: shapesEntry,
 	solids: solidsEntry,
+	'solid-parts': solidPartsEntry,
 	lines: linesEntry,
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
@@ -67,7 +76,9 @@ export const ACTIVITIES = {
 	circle: circleEntry,
 	grid: gridEntry,
 	perimeter: perimeterEntry,
+	area: areaEntry,
 	place: placeValueEntry,
+	'big-numbers': bigNumbersEntry,
 	pattern: patternEntry,
 	data: dataEntry,
 	measure: measureEntry,
@@ -77,9 +88,13 @@ export const ACTIVITIES = {
 	to20: to20Entry,
 	column: columnEntry,
 	round: roundEntry,
+	roman: romanEntry,
+	negative: negativeEntry,
 	mental: mentalEntry,
 	problems: problemsEntry,
 	equality: equalityEntry,
+	inverse: inverseEntry,
+	instructions: instructionsEntry,
 	chance: chanceEntry,
 	calendar: calendarEntry,
 	position: positionEntry,
@@ -106,7 +121,8 @@ export const ACTIVITIES = {
 	'compare-decimals': compareDecimalsEntry,
 	'fraction-of': fractionOfEntry,
 	'mixed-numbers': mixedNumbersEntry,
-	decimals: decimalsEntry
+	decimals: decimalsEntry,
+	'decimal-add-sub': decimalAddSubEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
