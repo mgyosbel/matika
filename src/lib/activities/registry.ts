@@ -6,6 +6,7 @@ import { areaEntry } from './area';
 import { bigNumbersEntry } from './big-numbers';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
+import { probabilityEntry } from './probability';
 import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
@@ -95,6 +96,7 @@ export const ACTIVITIES = {
 	inverse: inverseEntry,
 	instructions: instructionsEntry,
 	chance: chanceEntry,
+	probability: probabilityEntry,
 	combinations: combinationsEntry,
 	calendar: calendarEntry,
 	position: positionEntry,
