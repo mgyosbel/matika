@@ -21,6 +21,7 @@ import { equivalentFractionsEntry } from './equivalent-fractions';
 import { fractionsEntry } from './fractions';
 import { fractionAddSameEntry } from './fraction-add-same';
 import { fractionAddUnlikeEntry } from './fraction-add-unlike';
+import { fractionMultiplyEntry } from './fraction-multiply';
 import { fractionOfEntry } from './fraction-of';
 import { mixedNumbersEntry } from './mixed-numbers';
 import { gridEntry } from './grid';
@@ -100,6 +101,7 @@ export const ACTIVITIES = {
 	fractions: fractionsEntry,
 	'fraction-add-same': fractionAddSameEntry,
 	'fraction-add-unlike': fractionAddUnlikeEntry,
+	'fraction-multiply': fractionMultiplyEntry,
 	'compare-fractions': compareFractionsEntry,
 	'compare-decimals': compareDecimalsEntry,
 	'fraction-of': fractionOfEntry,
