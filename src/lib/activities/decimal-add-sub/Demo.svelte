@@ -2,14 +2,16 @@
 	import { resultOfDecimalAddSub, toColumnDigits } from '$lib/math/decimal-add-sub';
 	import type { DecimalAddSubDemo } from './activity';
 
-	let { data }: { data: DecimalAddSubDemo } = $props();
+	let { widget }: { widget: DecimalAddSubDemo; ondone?: () => void } = $props();
 
-	const hasHundredths = $derived(Boolean(data.padZero) || data.a100 % 10 !== 0 || data.b100 % 10 !== 0 || resultOfDecimalAddSub(data) % 10 !== 0);
-	const a = $derived(toColumnDigits(data.a100, hasHundredths));
-	const b = $derived(toColumnDigits(data.b100, hasHundredths));
-	const res = $derived(toColumnDigits(resultOfDecimalAddSub(data), hasHundredths));
-	const aPadded = $derived(Boolean(data.padZero) && data.a100 % 10 === 0);
-	const bPadded = $derived(Boolean(data.padZero) && data.b100 % 10 === 0);
+	const hasHundredths = $derived(
+		Boolean(widget.padZero) || widget.a100 % 10 !== 0 || widget.b100 % 10 !== 0 || resultOfDecimalAddSub(widget) % 10 !== 0
+	);
+	const a = $derived(toColumnDigits(widget.a100, hasHundredths));
+	const b = $derived(toColumnDigits(widget.b100, hasHundredths));
+	const res = $derived(toColumnDigits(resultOfDecimalAddSub(widget), hasHundredths));
+	const aPadded = $derived(Boolean(widget.padZero) && widget.a100 % 10 === 0);
+	const bPadded = $derived(Boolean(widget.padZero) && widget.b100 % 10 === 0);
 </script>
 
 <div class="demo-wrap">
@@ -30,7 +32,7 @@
 			<div class={['digit', aPadded && 'padded']}>{a.hundredths}</div>
 		{/if}
 
-		<div class="op-cell">{data.op}</div>
+		<div class="op-cell">{widget.op}</div>
 		<div class="digit">{b.intPart}</div>
 		<div class="comma">,</div>
 		<div class="digit">{b.tenths}</div>
@@ -40,7 +42,7 @@
 
 		<div class="bar"></div>
 
-		{#if data.showResult}
+		{#if widget.showResult}
 			<div class="op-cell"></div>
 			<div class="digit res">{res.intPart}</div>
 			<div class="comma res">,</div>
@@ -59,8 +61,8 @@
 		{/if}
 	</div>
 
-	{#if data.caption}
-		<p class="caption">{data.caption}</p>
+	{#if widget.caption}
+		<p class="caption">{widget.caption}</p>
 	{/if}
 </div>
 

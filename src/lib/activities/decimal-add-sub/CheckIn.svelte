@@ -1,9 +1,8 @@
 <script lang="ts">
-	import type { CheckInProps } from '$lib/engine/view';
 	import type { DecimalAddSubAnswer, DecimalAddSubProblem } from '$lib/math/decimal-add-sub';
 	import Practice from './Practice.svelte';
 
-	let { problem, answer, phase, onchange }: CheckInProps<DecimalAddSubProblem, DecimalAddSubAnswer> = $props();
+	let { problem, answer = $bindable(null) }: { problem: DecimalAddSubProblem; answer?: DecimalAddSubAnswer | null } = $props();
 </script>
 
-<Practice {problem} work={null} {answer} {phase} support="independent" {onchange} />
+<Practice {problem} support="independent" reveal={false} locked={false} showAsk={true} bind:answer />

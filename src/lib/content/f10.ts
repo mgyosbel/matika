@@ -24,18 +24,18 @@ const pWord = (op: DecimalAddSubOp, a100: number, b100: number, context: string,
 });
 
 const CHECK_IN_POOL: DecimalAddSubProblem[] = [
-	pCalc('+', 140, 25, [165, 39, 155], 0),
+	pCalc('+', 140, 25, [39, 165, 155], 1),
 	pCalc('+', 230, 145, [375, 168, 365], 0),
-	pCalc('+', 175, 65, [240, 230, 140], 0),
-	pCalc('+', 380, 155, [535, 435, 525], 0),
+	pCalc('+', 175, 65, [230, 140, 240], 2),
+	pCalc('+', 380, 155, [435, 535, 525], 1),
 	pCalc('−', 280, 130, [150, 160, 410], 0),
-	pCalc('−', 350, 125, [225, 235, 475], 0),
-	pCalc('−', 400, 165, [235, 245, 335], 0),
+	pCalc('−', 350, 125, [235, 475, 225], 2),
+	pCalc('−', 400, 165, [245, 235, 335], 1),
 	pCalc('−', 520, 285, [235, 245, 335], 0),
-	pWord('+', 125, 240, 'Un lápiz cuesta 1,25\u00a0€ y un cuaderno 2,4\u00a0€. ¿Cuánto cuestan juntos?', '€', [365, 149, 355], 0),
-	pWord('−', 500, 175, 'Tienes 5\u00a0€ y pagas un bocadillo de 1,75\u00a0€. ¿Cuánto te sobra?', '€', [325, 335, 425], 0),
+	pWord('+', 125, 240, 'Un lápiz cuesta 1,25\u00a0€ y un cuaderno 2,4\u00a0€. ¿Cuánto cuestan juntos?', '€', [149, 365, 355], 1),
+	pWord('−', 500, 175, 'Tienes 5\u00a0€ y pagas un bocadillo de 1,75\u00a0€. ¿Cuánto te sobra?', '€', [335, 425, 325], 2),
 	pWord('+', 160, 85, 'Una cuerda mide 1,6\u00a0m y otra 0,85\u00a0m. ¿Cuánto miden unidas?', 'm', [245, 101, 235], 0),
-	pWord('−', 250, 75, 'Una botella tiene 2,5\u00a0L de agua y bebes 0,75\u00a0L. ¿Cuánto queda?', 'L', [175, 185, 325], 0)
+	pWord('−', 250, 75, 'Una botella tiene 2,5\u00a0L de agua y bebes 0,75\u00a0L. ¿Cuánto queda?', 'L', [185, 175, 325], 1)
 ];
 
 /** Unit F10: Sumar y restar decimales (4 Lessons fading support: explore → guided → independent → paper). */

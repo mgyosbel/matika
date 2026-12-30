@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import type { PracticeProps } from '$lib/engine/view';
 	import {
 		formatDecimalExpression,
 		formatDecimalWithUnit,
@@ -10,22 +9,27 @@
 		type DecimalAddSubAnswer,
 		type DecimalAddSubProblem
 	} from '$lib/math/decimal-add-sub';
-	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
-	import { questionOf } from './activity';
+	import { questionOf, verdictOf } from './activity';
 
 	let {
 		problem,
-		answer,
-		phase,
 		support = 'independent',
+		reveal = false,
+		locked = false,
 		showAsk = true,
-		onchange
-	}: PracticeProps<DecimalAddSubProblem, null, DecimalAddSubAnswer> & {
+		answer = $bindable(null)
+	}: {
+		problem: DecimalAddSubProblem;
 		support?: Support;
+		reveal?: boolean;
+		locked?: boolean;
 		showAsk?: boolean;
+		answer?: DecimalAddSubAnswer | null;
 	} = $props();
 
-	const hasHundredths = $derived(problem.a100 % 10 !== 0 || problem.b100 % 10 !== 0 || resultOfDecimalAddSub(problem) % 10 !== 0);
+	const hasHundredths = $derived(
+		problem.a100 % 10 !== 0 || problem.b100 % 10 !== 0 || resultOfDecimalAddSub(problem) % 10 !== 0
+	);
 	const showColumn = $derived(Boolean(problem.showGrid) || support === 'guided');
 	const a = $derived(toColumnDigits(problem.a100, hasHundredths));
 	const b = $derived(toColumnDigits(problem.b100, hasHundredths));
@@ -39,9 +43,10 @@
 		}))
 	);
 
-	const revealed = $derived(phase === 'revealed');
-	const correctIndex = $derived(revealed ? problem.correct : null);
-	const pick = $derived(answer);
+	function pick(idx: number) {
+		if (locked || reveal) return;
+		answer = idx;
+	}
 </script>
 
 <div class="practice">
@@ -91,18 +96,33 @@
 			{/if}
 		</div>
 
-		<div class="controls">
-			<MultipleChoice
-				{options}
-				value={pick}
-				locked={revealed}
-				correct={correctIndex}
-				onselect={(val) => {
-					if (!revealed) onchange(val);
-				}}
-			/>
+		<div class="choices" role="radiogroup" aria-label="Opciones de respuesta">
+			{#each options as o (o.value)}
+				{@const picked = answer === o.value}
+				{@const isRight = reveal && o.value === problem.correct}
+				{@const isWrongPicked = reveal && picked && o.value !== problem.correct}
+				<button
+					type="button"
+					class={['btn', 'choice', picked && !reveal && 'picked', isRight && 'right', isWrongPicked && 'wrong']}
+					role="radio"
+					aria-checked={picked}
+					disabled={locked || reveal}
+					onclick={() => pick(o.value)}
+				>
+					<span>{o.label}</span>
+					{#if isRight}
+						<span class="mark" aria-hidden="true">&#x2713;&#xFE0E;</span>
+					{:else if isWrongPicked}
+						<span class="mark" aria-hidden="true">&#x2717;&#xFE0E;</span>
+					{/if}
+				</button>
+			{/each}
 		</div>
 	</div>
+
+	{#if reveal}
+		<p class="verdict">{verdictOf(problem)}</p>
+	{/if}
 </div>
 
 <style>
@@ -133,10 +153,47 @@
 		justify-content: center;
 		align-items: center;
 	}
-	.controls {
+	.choices {
 		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
 		justify-content: center;
-		min-width: 12rem;
+	}
+	.choice {
+		position: relative;
+		font-family: var(--digits);
+		font-size: clamp(1.15rem, 3.2cqi, 1.5rem);
+		font-weight: 800;
+		min-width: 4.5em;
+		min-height: 44px;
+		padding: 0.5rem 0.9rem;
+		color: var(--ink);
+	}
+	.choice.picked {
+		background: #ffe27a;
+		outline: 3px solid var(--ink);
+		outline-offset: 2px;
+	}
+	.choice.right {
+		background: #dcfce7;
+		border-color: var(--ok, #15803d);
+		outline: 3px solid var(--ok, #15803d);
+		outline-offset: 2px;
+	}
+	.choice.wrong {
+		background: #fee2e2;
+		border-style: dashed;
+		border-color: var(--bad, #b91c1c);
+	}
+	.mark {
+		margin-left: 0.35rem;
+		font-weight: 900;
+	}
+	.verdict {
+		margin: 0;
+		font-weight: 700;
+		color: var(--ink);
+		text-align: center;
 	}
 	.col-grid {
 		display: grid;
