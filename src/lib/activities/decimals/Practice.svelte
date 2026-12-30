@@ -221,6 +221,8 @@
 	}
 	.choice-btn.picked {
 		background: #ffe27a;
+		outline: 3px solid var(--ink);
+		outline-offset: 2px;
 	}
 	.choice-btn.right {
 		background: #d8f3dc;

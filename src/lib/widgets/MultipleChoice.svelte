@@ -4,7 +4,7 @@
 		options,
 		answer = $bindable(null),
 		locked = false,
-		tick = false
+		tick = true
 	}: { options: { label: string; value: number }[]; answer?: number | null; locked?: boolean; tick?: boolean } = $props();
 </script>
 

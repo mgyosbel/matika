@@ -135,6 +135,8 @@
 	}
 	.picked {
 		background: #ffe27a;
+		outline: 3px solid var(--ink);
+		outline-offset: 2px;
 	}
 	.right {
 		outline: 4px solid var(--good);
