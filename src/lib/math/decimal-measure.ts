@@ -130,18 +130,18 @@ export function generateToDecimal(seed: number, minor: DecimalPairUnit, major: D
 	const rightLabel = `${formatScaled(value, scale)}\u00a0${major}`;
 	const right: DecimalMeasureOption = { label: rightLabel, spoken: spokenScaled(value, scale, major) };
 
-	const wrongShift = `${formatScaled(value * 10, scale)}\u00a0${major}`;
-	const wrongSmall = `${formatScaled(Math.floor(value / 10), scale)}\u00a0${major}`;
-	const wrongDir = `${formatNumber(value * 10)}\u00a0${major}`;
-	const wrongMissingZero = `${whole},${String(rem).replace(/^0+/, '').replace(/0+$/, '')}\u00a0${major}`;
-	const wrongPlus = `${formatScaled(value + scale, scale)}\u00a0${major}`;
+	const wrongShift = value * 10;
+	const wrongSmall = Math.floor(value / 10);
+	const wrongDir = value * 10;
+	const wrongMissingZero = whole * scale + Number(String(rem).replace(/^0+/, '').replace(/0+$/, ''));
+	const wrongPlus = value + scale;
 
 	const { options, correct } = finalizeOptions(r, right, [
-		{ label: wrongShift, spoken: `${wrongShift.replace('\u00a0', ' ').replace(',', ' coma ')}`, mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongMissingZero, spoken: `${wrongMissingZero.replace('\u00a0', ' ').replace(',', ' coma ')}`, mistake: 'decimal-measure:missing-zero' },
-		{ label: wrongSmall, spoken: `${wrongSmall.replace('\u00a0', ' ').replace(',', ' coma ')}`, mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongDir, spoken: `${value * 10} ${UNIT_NAMES[major].plural}`, mistake: 'decimal-measure:wrong-direction' },
-		{ label: wrongPlus, spoken: spokenScaled(value + scale, scale, major), mistake: 'decimal-measure:unknown' }
+		{ label: `${formatScaled(wrongShift, scale)}\u00a0${major}`, spoken: spokenScaled(wrongShift, scale, major), mistake: 'decimal-measure:wrong-place' },
+		{ label: `${formatScaled(wrongMissingZero, scale)}\u00a0${major}`, spoken: spokenScaled(wrongMissingZero, scale, major), mistake: 'decimal-measure:missing-zero' },
+		{ label: `${formatScaled(wrongSmall, scale)}\u00a0${major}`, spoken: spokenScaled(wrongSmall, scale, major), mistake: 'decimal-measure:wrong-place' },
+		{ label: `${formatNumber(wrongDir)}\u00a0${major}`, spoken: qtySpoken(wrongDir, major), mistake: 'decimal-measure:wrong-direction' },
+		{ label: `${formatScaled(wrongPlus, scale)}\u00a0${major}`, spoken: spokenScaled(wrongPlus, scale, major), mistake: 'decimal-measure:unknown' }
 	]);
 
 	return {
@@ -168,16 +168,16 @@ export function generateToSimple(seed: number, major: DecimalPairUnit, minor: De
 	const rightLabel = qty(value, minor);
 	const right: DecimalMeasureOption = { label: rightLabel, spoken: qtySpoken(value, minor) };
 
-	const wrongNoZero = qty(Number(`${whole}${String(rem).replace(/0+$/, '')}`), minor);
-	const wrongTen = qty(Math.floor(value / 10), minor);
-	const wrongBig = qty(value * 10, minor);
-	const wrongAlt = qty(whole * (scale / 10) + rem, minor);
+	const wrongNoZero = Number(`${whole}${String(rem).replace(/0+$/, '')}`);
+	const wrongTen = Math.floor(value / 10);
+	const wrongBig = value * 10;
+	const wrongAlt = whole * (scale / 10) + rem;
 
 	const { options, correct } = finalizeOptions(r, right, [
-		{ label: wrongNoZero, spoken: wrongNoZero.replace('\u00a0', ' '), mistake: 'decimal-measure:missing-zero' },
-		{ label: wrongTen, spoken: wrongTen.replace('\u00a0', ' '), mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongBig, spoken: wrongBig.replace('\u00a0', ' '), mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongAlt, spoken: wrongAlt.replace('\u00a0', ' '), mistake: 'decimal-measure:wrong-direction' }
+		{ label: qty(wrongNoZero, minor), spoken: qtySpoken(wrongNoZero, minor), mistake: 'decimal-measure:missing-zero' },
+		{ label: qty(wrongTen, minor), spoken: qtySpoken(wrongTen, minor), mistake: 'decimal-measure:wrong-place' },
+		{ label: qty(wrongBig, minor), spoken: qtySpoken(wrongBig, minor), mistake: 'decimal-measure:wrong-place' },
+		{ label: qty(wrongAlt, minor), spoken: qtySpoken(wrongAlt, minor), mistake: 'decimal-measure:wrong-direction' }
 	]);
 
 	return {
@@ -212,17 +212,22 @@ export function generateComplexToDecimal(seed: number, major: DecimalPairUnit, m
 
 	const remTrim = String(rem).replace(/0+$/, '');
 	const wrongMissingZero = `${whole},${remTrim}\u00a0${major}`;
+	const wrongMissingZeroSpoken = `${whole} coma ${remTrim} ${UNIT_NAMES[major].plural}`;
 	const wrongPlace = `${whole},0${remTrim}\u00a0${major}`;
+	const wrongPlaceSpoken = `${whole} coma 0 ${remTrim} ${UNIT_NAMES[major].plural}`;
 	const wrongSwapped = `${rem},${whole}\u00a0${major}`;
-	const wrongExtra = `${whole},${String(rem).padStart(scale === 100 ? 3 : 2, '0')}\u00a0${major}`;
-	const wrongPlus = `${formatScaled(value + scale, scale)}\u00a0${major}`;
+	const wrongSwappedSpoken = `${rem} coma ${whole} ${UNIT_NAMES[major].plural}`;
+	const wrongExtraFrac = String(rem).padStart(scale === 100 ? 3 : 2, '0');
+	const wrongExtra = `${whole},${wrongExtraFrac}\u00a0${major}`;
+	const wrongExtraSpoken = `${whole} coma ${wrongExtraFrac} ${UNIT_NAMES[major].plural}`;
+	const wrongPlus = value + scale;
 
 	const { options, correct } = finalizeOptions(r, right, [
-		{ label: wrongMissingZero, spoken: wrongMissingZero.replace('\u00a0', ' ').replace(',', ' coma '), mistake: 'decimal-measure:missing-zero' },
-		{ label: wrongPlace, spoken: wrongPlace.replace('\u00a0', ' ').replace(',', ' coma '), mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongExtra, spoken: wrongExtra.replace('\u00a0', ' ').replace(',', ' coma '), mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongSwapped, spoken: wrongSwapped.replace('\u00a0', ' ').replace(',', ' coma '), mistake: 'decimal-measure:unknown' },
-		{ label: wrongPlus, spoken: spokenScaled(value + scale, scale, major), mistake: 'decimal-measure:unknown' }
+		{ label: wrongMissingZero, spoken: wrongMissingZeroSpoken, mistake: 'decimal-measure:missing-zero' },
+		{ label: wrongPlace, spoken: wrongPlaceSpoken, mistake: 'decimal-measure:wrong-place' },
+		{ label: wrongExtra, spoken: wrongExtraSpoken, mistake: 'decimal-measure:wrong-place' },
+		{ label: wrongSwapped, spoken: wrongSwappedSpoken, mistake: 'decimal-measure:unknown' },
+		{ label: `${formatScaled(wrongPlus, scale)}\u00a0${major}`, spoken: spokenScaled(wrongPlus, scale, major), mistake: 'decimal-measure:unknown' }
 	]);
 
 	const expr = `${qty(whole, major)} ${qty(rem, minor)}`;
@@ -252,14 +257,25 @@ export function generateDecimalToComplex(seed: number, major: DecimalPairUnit, m
 	const rightLabel = `${qty(whole, major)} ${qty(rem, minor)}`;
 	const right: DecimalMeasureOption = { label: rightLabel, spoken: `${qtySpoken(whole, major)} y ${qtySpoken(rem, minor)}` };
 
-	const wrongSmall = `${qty(whole, major)} ${qty(Math.max(1, Math.floor(rem / 10)), minor)}`;
-	const wrongBig = `${qty(whole, major)} ${qty(rem * 10, minor)}`;
-	const wrongSwap = `${qty(rem, major)} ${qty(whole, minor)}`;
+	const wrongSmallRem = Math.max(1, Math.floor(rem / 10));
+	const wrongBigRem = rem * 10;
 
 	const { options, correct } = finalizeOptions(r, right, [
-		{ label: wrongSmall, spoken: wrongSmall.replace('\u00a0', ' '), mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongBig, spoken: wrongBig.replace('\u00a0', ' '), mistake: 'decimal-measure:wrong-place' },
-		{ label: wrongSwap, spoken: wrongSwap.replace('\u00a0', ' '), mistake: 'decimal-measure:unknown' }
+		{
+			label: `${qty(whole, major)} ${qty(wrongSmallRem, minor)}`,
+			spoken: `${qtySpoken(whole, major)} y ${qtySpoken(wrongSmallRem, minor)}`,
+			mistake: 'decimal-measure:wrong-place'
+		},
+		{
+			label: `${qty(whole, major)} ${qty(wrongBigRem, minor)}`,
+			spoken: `${qtySpoken(whole, major)} y ${qtySpoken(wrongBigRem, minor)}`,
+			mistake: 'decimal-measure:wrong-place'
+		},
+		{
+			label: `${qty(rem, major)} ${qty(whole, minor)}`,
+			spoken: `${qtySpoken(rem, major)} y ${qtySpoken(whole, minor)}`,
+			mistake: 'decimal-measure:unknown'
+		}
 	]);
 
 	return {
@@ -285,15 +301,16 @@ export function generateMoneyProblem(seed: number, direction: 'to-euros' | 'to-c
 	if (direction === 'to-euros') {
 		const rightLabel = formatEuros(total);
 		const right: DecimalMeasureOption = { label: rightLabel, spoken: spokenEuros(total) };
-		const wrongShift = formatEuros(total * 10);
-		const wrongMissing = `${euros},${String(cents).replace(/0+$/, '')}\u00a0€`;
+		const wrongShift = total * 10;
+		const wrongZero = euros * 100 + (cents < 10 ? cents * 10 : Math.floor(cents / 10));
 		const wrongSmall = `${formatScaled(total, 1000, true)}\u00a0€`;
-		const wrongPlus = formatEuros(total + 100);
+		const wrongSmallSpoken = `${formatScaled(total, 1000, true).replace(',', ' coma ')} euros`;
+		const wrongPlus = total + 100;
 		const { options, correct } = finalizeOptions(r, right, [
-			{ label: wrongShift, spoken: `${euros * 10} euros`, mistake: 'decimal-measure:wrong-place' },
-			{ label: wrongMissing, spoken: `${euros} coma ${cents} euros`, mistake: 'decimal-measure:missing-zero' },
-			{ label: wrongSmall, spoken: `${formatScaled(total, 1000)} euros`, mistake: 'decimal-measure:wrong-place' },
-			{ label: wrongPlus, spoken: spokenEuros(total + 100), mistake: 'decimal-measure:unknown' }
+			{ label: formatEuros(wrongShift), spoken: spokenEuros(wrongShift), mistake: 'decimal-measure:wrong-place' },
+			{ label: formatEuros(wrongZero), spoken: spokenEuros(wrongZero), mistake: 'decimal-measure:missing-zero' },
+			{ label: wrongSmall, spoken: wrongSmallSpoken, mistake: 'decimal-measure:wrong-place' },
+			{ label: formatEuros(wrongPlus), spoken: spokenEuros(wrongPlus), mistake: 'decimal-measure:unknown' }
 		]);
 		return {
 			kind: 'money',
