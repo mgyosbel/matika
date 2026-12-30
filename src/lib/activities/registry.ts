@@ -8,6 +8,7 @@ import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
 import { compareEntry } from './compare';
+import { compareDecimalsEntry } from './compare-decimals';
 import { compareFractionsEntry } from './compare-fractions';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
@@ -99,6 +100,7 @@ export const ACTIVITIES = {
 	'fraction-add-same': fractionAddSameEntry,
 	'fraction-add-unlike': fractionAddUnlikeEntry,
 	'compare-fractions': compareFractionsEntry,
+	'compare-decimals': compareDecimalsEntry,
 	'fraction-of': fractionOfEntry,
 	decimals: decimalsEntry
 };
