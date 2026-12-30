@@ -33,7 +33,7 @@
 
 	const options = $derived(
 		problem.choices.map((val, i) => ({
-			label: formatDecimalMulDivWithUnit(val, problem.unit),
+			label: formatDecimalMulDivWithUnit(val, problem.unit, problem.unit === '€'),
 			value: i
 		}))
 	);

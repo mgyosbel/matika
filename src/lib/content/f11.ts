@@ -53,8 +53,8 @@ const CHECK_IN_POOL: DecimalMulDivProblem[] = [
 	pCalc('div-whole', ':', 500, 200, [25, 250, 2500], 1),
 	pCalc('div-dec', ':', 600, 50, [300, 120, 1200], 2),
 	pCalc('div-dec', ':', 400, 25, [1600, 100, 160], 0),
-	pWord('mul', '×', 120, 400, 'Cada cuaderno cuesta 1,2\u00a0€. ¿Cuánto cuestan 4 cuadernos?', '€', [480, 48, 4800], 0),
-	pWord('div-dec', ':', 300, 50, 'Tienes 3\u00a0L de zumo y llenas vasos de 0,5\u00a0L. ¿Cuántos vasos llenas?', '', [150, 600, 60], 1)
+	pWord('mul', '×', 120, 400, 'Cada cuaderno cuesta 1,20\u00a0€. ¿Cuánto cuestan 4 cuadernos?', '€', [480, 48, 4800], 0),
+	pWord('div-dec', ':', 300, 50, 'Tienes 3\u00a0l de zumo y llenas vasos de 0,5\u00a0l. ¿Cuántos vasos llenas?', '', [150, 600, 60], 1)
 ];
 
 /** Unit F11: Multiplicar y dividir decimales (4 Lessons fading support: explore → guided → independent → paper). */
