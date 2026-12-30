@@ -141,7 +141,7 @@
 	@media (max-height: 500px) and (orientation: landscape) {
 		main {
 			grid-template-columns: minmax(0, 1fr) 9rem;
-			grid-template-rows: auto auto minmax(0, 1fr);
+			grid-template-rows: auto minmax(0, 1fr) auto;
 			align-items: start;
 		}
 		main > :global(*) {
@@ -161,6 +161,15 @@
 			grid-column: 1;
 			grid-row: 1 / -1;
 			height: 100%;
+		}
+		.question {
+			min-width: 0;
+			min-height: 0;
+			max-height: 100%;
+			overflow-y: auto;
+			overflow-wrap: break-word;
+			font-size: 0.95rem;
+			line-height: 1.25;
 		}
 		.next {
 			grid-column: 2;
