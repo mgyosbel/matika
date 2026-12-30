@@ -461,6 +461,14 @@ _Avoid_: «3/4» in UI/TTS/aria-labels, «÷», calling unequal pieces a fractio
 The Activity for F8: tenths (décimas, 1/10 = 0,1) on a 10-bar, hundredths (centésimas, 1/100 = 0,01) on a 10×10 grid, the place-value table `U, d c`, reading aloud in Spanish words («tres décimas», «una unidad y veinticinco centésimas» / «uno coma veinticinco»), and locating tenths on a number line between integers. Always written with Spain's decimal comma (ADR 0001), never a decimal point. In code, every decimal value is stored as an integer `value100` (hundredths) to avoid floating-point errors.
 _Avoid_: Decimal point «0.3», floats in code
 
+**Long division** (UI: división en galera, *con resta escrita*, *cero al cociente*, *bajar la cifra*):
+Spain's written division layout (`dividendo | divisor`, `cociente` under the divisor) used in X9 and X10. Always uses the **full layout (*con resta escrita*)** per ADR 0005: each partial product is subtracted explicitly under the partial dividend before bringing down the next digit (*bajar la cifra siguiente*). When bringing down a digit yields a partial dividend smaller than the divisor, write `0` in the quotient (*cero al cociente*) and bring down the next digit directly without a `− 0` row. Feedback always includes the check (*prueba de la división*): `cociente × divisor + resto = dividendo`.
+_Avoid_: Abbreviated *división directa* layout, `÷`, «R» for remainder
+
+**Mean, Mode and Range** (UI: media, moda, rango):
+The three summary statistics taught in E3 on small datasets (4–7 whole numbers). The **media** is the sum divided by the count of values (always an exact whole number in E3). The **moda** is the value that appears most often (always unique, no ties). The **rango** is the difference between the largest and smallest values (`máximo − mínimo`).
+_Avoid_: Decimal or repeating means, multimodal ties in E3
+
 **Inverse operations / Fact family** (Activity `inverse`, UI: operaciones inversas, familia de operaciones):
 Two operations that undo each other: addition ↔ subtraction (`8 + 5 = 13`, `13 − 5 = 8`, `13 − 8 = 5`, including two-digit sums/differences matching S6) and multiplication ↔ exact division (`4 × 6 = 24`, `24 : 4 = 6`, `24 : 6 = 4`, always using Spain's colon `:` notation per ADR 0001). Used in P3 to draw fact-family triangles and linked part–part–whole bars, to check answers (*prueba de la resta*: resultado + sustraendo = minuendo; *prueba de la división*: cociente × divisor = dividendo), and to find a missing number (`? + 7 = 15`, `? × 4 = 24`).
 _Avoid_: ÷, «operación opuesta» (for inverse)
