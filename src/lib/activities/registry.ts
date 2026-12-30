@@ -28,6 +28,7 @@ import { equivalentFractionsEntry } from './equivalent-fractions';
 import { fdpEntry } from './fdp';
 import { fractionsEntry } from './fractions';
 import { graphsEntry } from './graphs';
+import { statsSummaryEntry } from './stats-summary';
 import { fractionAddSameEntry } from './fraction-add-same';
 import { fractionAddUnlikeEntry } from './fraction-add-unlike';
 import { fractionMultiplyEntry } from './fraction-multiply';
@@ -95,6 +96,7 @@ export const ACTIVITIES = {
 	pattern: patternEntry,
 	data: dataEntry,
 	graphs: graphsEntry,
+	'stats-summary': statsSummaryEntry,
 	measure: measureEntry,
 	compare: compareEntry,
 	ruler: rulerEntry,
