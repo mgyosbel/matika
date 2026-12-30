@@ -23,6 +23,7 @@ import { equalityEntry } from './equality';
 import { equalPartsEntry } from './equal-parts';
 import { equivalentFractionsEntry } from './equivalent-fractions';
 import { fractionsEntry } from './fractions';
+import { graphsEntry } from './graphs';
 import { fractionAddSameEntry } from './fraction-add-same';
 import { fractionAddUnlikeEntry } from './fraction-add-unlike';
 import { fractionOfEntry } from './fraction-of';
@@ -81,6 +82,7 @@ export const ACTIVITIES = {
 	'big-numbers': bigNumbersEntry,
 	pattern: patternEntry,
 	data: dataEntry,
+	graphs: graphsEntry,
 	measure: measureEntry,
 	compare: compareEntry,
 	ruler: rulerEntry,
