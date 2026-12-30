@@ -127,8 +127,8 @@ const MIX: ((seed: number) => TablesProblem)[] = [
 	(s) => generateProduct(s, 'word', undefined, X4_TABLES)
 ];
 
-/** A product and a strategy can ask the same n × t: the Reto asks each fact once. */
-const factKey = (p: TablesProblem) => (p.type === 'pattern' ? tables.key(p) : `${p.n} × ${p.t}`);
+/** A product and a strategy can ask the same fact, and n × t is the same fact as t × n: the Reto asks each fact once. */
+const factKey = (p: TablesProblem) => (p.type === 'pattern' ? tables.key(p) : `${Math.min(p.n, p.t)} × ${Math.max(p.n, p.t)}`);
 const TRIES = 50;
 
 /**

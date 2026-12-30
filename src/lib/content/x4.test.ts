@@ -208,11 +208,12 @@ describe('unitX4', () => {
 
 describe('checkInX4', () => {
 	it('mixes every table, a strategy and every problem kind without repeats', () => {
-		for (let seed = 0; seed < 20; seed++) {
+		const fact = (p: TablesProblem) => (p.type === 'pattern' ? '' : `${Math.min(p.n, p.t)} × ${Math.max(p.n, p.t)}`);
+		for (let seed = 0; seed < 200; seed++) {
 			const ps = checkInX4(seed);
 			expect(ps).toHaveLength(CHECK_IN_SIZE);
 			expect(new Set(ps.map(tables.key)).size).toBe(CHECK_IN_SIZE);
-			expect(new Set(ps.map((p) => (p.type === 'pattern' ? '' : `${p.n} × ${p.t}`))).size).toBe(CHECK_IN_SIZE);
+			expect(new Set(ps.map(fact)).size).toBe(CHECK_IN_SIZE);
 			expect(new Set(ps.map((p) => p.type))).toEqual(new Set(['product', 'strategy', 'turn', 'missing']));
 			expect(ps.some((p) => p.type === 'product' && p.ask === 'known')).toBe(true);
 			expect(new Set(ps.filter((p) => p.type === 'product' && p.ask === 'times').map((p) => p.t))).toEqual(new Set(X4_TABLES));
