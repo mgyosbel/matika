@@ -5,6 +5,9 @@ import { n3 } from './n3';
 import { n4 } from './n4';
 import { n5 } from './n5';
 import { n6 } from './n6';
+import { n7 } from './n7';
+import { n8 } from './n8';
+import { n9 } from './n9';
 import { s1 } from './s1';
 import { s2 } from './s2';
 import { s3 } from './s3';
@@ -26,8 +29,12 @@ import { g7 } from './g7';
 import { g8 } from './g8';
 import { g9 } from './g9';
 import { g10 } from './g10';
+import { g11 } from './g11';
+import { g12 } from './g12';
 import { p1 } from './p1';
 import { p2 } from './p2';
+import { p3 } from './p3';
+import { p4 } from './p4';
 import { e1 } from './e1';
 import { e2 } from './e2';
 import { e4 } from './e4';
@@ -66,6 +73,6 @@ import { f9 } from './f9';
 
 export type { BuiltUnit } from './unit';
 
-export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, n6, s1, s2, s3, s4, s5, s6, s7a, s7b, s8, s9, s10, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, p1, p2, e1, e2, e4, m1, m2, m3, m4, m5, m6, m7, m8, m10, x1, x2, x3, x4, x5, x6, x7, x8, x11, x12, x13, x14, x15, f1, f2, f3, f4, f5, f6a, f6b, f7, f8, f9 };
+export const BUILT: Record<string, BuiltUnit> = { n1, n2, n3, n4, n5, n6, n7, n8, n9, s1, s2, s3, s4, s5, s6, s7a, s7b, s8, s9, s10, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, p1, p2, p3, p4, e1, e2, e4, m1, m2, m3, m4, m5, m6, m7, m8, m10, x1, x2, x3, x4, x5, x6, x7, x8, x11, x12, x13, x14, x15, f1, f2, f3, f4, f5, f6a, f6b, f7, f8, f9 };
 
 export const BUILT_IDS = new Set(Object.keys(BUILT));
