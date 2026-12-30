@@ -17,6 +17,7 @@
 	const { unitId } = data;
 	const built = BUILT[unitId];
 	const { activity, view } = activityEntry(built.activity.id);
+	const checkInText = built.checkInText ?? activity.checkInText;
 	const CheckIn = view.CheckIn;
 	const problems = built.checkIn!();
 
@@ -33,7 +34,7 @@
 	})();
 
 	$effect(() => {
-		if (!result) speak(activity.checkInText);
+		if (!result) speak(checkInText);
 	});
 
 	async function next({ learnerId, passMark }: { learnerId: string; passMark: number }) {
@@ -64,7 +65,7 @@
 					<a class="btn primary" href="{base}{unitPath(unitId)}">Volver a las lecciones</a>
 				</div>
 			{:else}
-				<p class="question"><span class="count">{index + 1} de {problems.length}</span> {activity.checkInText}</p>
+				<p class="question"><span class="count">{index + 1} de {problems.length}</span> {checkInText}</p>
 				<Fit>
 					{#key index}
 						<CheckIn problem={problems[index]} bind:answer />

@@ -152,4 +152,4 @@ export function checkInX6(seed = Date.now()): ShareProblem[] {
 	return checkInProblems(share, (s, i) => MIX[i % MIX.length](s), seed, CHECK_IN_SIZE);
 }
 
-export const x6 = defineUnit({ activity: share, unit: unitX6, checkIn: checkInX6 });
+export const x6 = defineUnit({ activity: share, unit: unitX6, checkIn: checkInX6, checkInText: 'Divide y busca lo que sobra.' });
