@@ -18,6 +18,7 @@ import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { decimalsEntry } from './decimals';
 import { decimalAddSubEntry } from './decimal-add-sub';
+import { decimalMulDivEntry } from './decimal-mul-div';
 import { decimalMeasureEntry } from './decimal-measure';
 import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
@@ -140,6 +141,7 @@ export const ACTIVITIES = {
 	'mixed-numbers': mixedNumbersEntry,
 	decimals: decimalsEntry,
 	'decimal-add-sub': decimalAddSubEntry,
+	'decimal-mul-div': decimalMulDivEntry,
 	'decimal-measure': decimalMeasureEntry,
 	percentages: percentagesEntry,
 	proportionality: proportionalityEntry
