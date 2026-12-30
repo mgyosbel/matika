@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
 	import { answerOf, isChoiceProblem, isLineProblem, type GraphProblem } from '$lib/math/graphs';
-	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import { question } from './activity';
 	import LineGraph from './LineGraph.svelte';
@@ -49,7 +48,7 @@
 
 	const choiceOptions = $derived(isChoiceProblem(problem) ? problem.choices.map((label, i) => ({ value: i, label })) : []);
 	const correctIndex = $derived(answerOf(problem));
-	const unitSuffix = $derived(problem.kind === 'pie-percent' || problem.kind === 'pie-missing' ? '%' : '');
+	const unitSuffix = $derived(problem.kind === 'pie-percent' || problem.kind === 'pie-missing' ? '\u00a0%' : '');
 </script>
 
 <div class="practice graphs-practice">
@@ -64,14 +63,34 @@
 	<div class="controls">
 		<p class="ask">{prompt}</p>
 		{#if isChoiceProblem(problem)}
-			<MultipleChoice options={choiceOptions} bind:answer {locked} tick={true} />
+			<div class="choices" role="radiogroup">
+				{#each choiceOptions as o (o.value)}
+					<button
+						type="button"
+						class={[
+							'btn choice',
+							{
+								picked: !reveal && answer === o.value,
+								right: reveal && o.value === correctIndex,
+								wrong: reveal && answer === o.value && o.value !== correctIndex
+							}
+						]}
+						role="radio"
+						aria-checked={answer === o.value}
+						disabled={locked}
+						onclick={() => (answer = o.value)}
+					>
+						{o.label}{#if reveal && o.value === correctIndex}<span class="badge" aria-hidden="true">&#x2713;&#xFE0E;</span>{:else if reveal && answer === o.value && o.value !== correctIndex}<span class="badge wrong-badge" aria-hidden="true">&#x2717;&#xFE0E;</span>{:else if !reveal && answer === o.value}<span class="badge" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+					</button>
+				{/each}
+			</div>
 			{#if reveal}
 				<p class="reveal-msg">Respuesta correcta: {problem.choices[correctIndex]}</p>
 			{/if}
 		{:else}
 			<NumberEntry text={unitSuffix ? `${unitSuffix}` : '='} maxLength={3} bind:answer {locked} />
 			{#if reveal}
-				<p class="reveal-msg">Respuesta correcta: {answerOf(problem)}{unitSuffix ? `\u00a0${unitSuffix}` : ''}</p>
+				<p class="reveal-msg">Respuesta correcta: {answerOf(problem)}{unitSuffix}</p>
 			{/if}
 		{/if}
 	</div>
@@ -109,13 +128,57 @@
 		color: var(--ink);
 		text-align: center;
 	}
-	.controls :global(.choices) {
+	.choices {
+		display: flex;
+		flex-wrap: wrap;
 		gap: 0.5rem;
+		justify-content: center;
 	}
-	.controls :global(.choice) {
+	.choice {
+		position: relative;
+		font-family: var(--digits);
 		font-size: clamp(1.1rem, 2.6cqi, 1.45rem);
 		min-width: 3.4em;
 		padding: 0.45rem 0.75rem;
+		border: 2px solid var(--ink);
+	}
+	.choice.picked {
+		background: #ffe27a;
+		outline: 3px solid var(--ink);
+		outline-offset: 2px;
+	}
+	.choice.right {
+		background: #dcfce7;
+		border: 3px solid var(--ink);
+	}
+	.choice.wrong {
+		background: #fee2e2;
+		border: 3px dashed var(--ink);
+	}
+	.badge {
+		position: absolute;
+		top: -0.55rem;
+		right: -0.55rem;
+		display: grid;
+		place-items: center;
+		width: 1.3rem;
+		height: 1.3rem;
+		border: 2px solid var(--ink);
+		border-radius: 50%;
+		background: #fff;
+		color: var(--ink);
+		font-family: var(--body, inherit);
+		font-size: 0.85rem;
+		line-height: 1;
+	}
+	.wrong-badge {
+		border-style: dashed;
+	}
+	.reveal-msg {
+		margin: 0;
+		font-weight: 700;
+		color: var(--ink);
+		font-size: 0.9rem;
 	}
 	@media (orientation: portrait) and (max-width: 600px) {
 		.graphs-practice {

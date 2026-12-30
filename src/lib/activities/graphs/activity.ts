@@ -4,6 +4,7 @@ import {
 	diagnoseGraph,
 	GRAPH_MISTAKES,
 	isCorrectGraph,
+	isLineProblem,
 	type GraphMistake,
 	type GraphProblem,
 	type LineSeries,
@@ -151,7 +152,7 @@ export const graphs: Activity<GraphProblem, GraphDemo, null, number> = {
 		return `pmo:${p.chart.title}:${p.chart.sectors.map((s) => s.percent).join(',')}`;
 	},
 	isCorrect: isCorrectGraph,
-	diagnose: (p, attempt) => diagnoseGraph(p, attempt.answer) ?? 'graphs:wrong-point',
+	diagnose: (p, attempt) => diagnoseGraph(p, attempt.answer) ?? (isLineProblem(p) ? 'graphs:wrong-point' : 'graphs:wrong-sector'),
 	hint: (p, mistake) => hintFor(p, mistake as GraphMistake),
 	worked: workedFor,
 	refuerzo: () => null,

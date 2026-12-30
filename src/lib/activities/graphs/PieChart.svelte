@@ -94,7 +94,10 @@
 		<ul class="legend">
 			{#each chart.sectors as s, i (s.label + i)}
 				<li class={['legend-item', { highlighted: highlightIndex === i }]}>
-					<span class="swatch" style:background={s.color}></span>
+					<span
+						class={['swatch', `pat-${FILL_STYLES[i % FILL_STYLES.length]}`]}
+						style:--swatch-color={s.color}
+					></span>
 					<span class="legend-text">
 						{s.label}
 						{#if hiddenIndex === i}
@@ -171,10 +174,49 @@
 		font-weight: 800;
 	}
 	.swatch {
-		width: 14px;
-		height: 14px;
+		width: 16px;
+		height: 16px;
 		border-radius: 3px;
 		border: 1.5px solid #1e293b;
 		flex: 0 0 auto;
+		background-color: #fff;
+	}
+	.swatch.pat-solid {
+		background-color: var(--swatch-color);
+	}
+	.swatch.pat-hachure {
+		background-image: repeating-linear-gradient(
+			-45deg,
+			var(--swatch-color),
+			var(--swatch-color) 2.5px,
+			transparent 2.5px,
+			transparent 5.5px
+		);
+	}
+	.swatch.pat-cross-hatch {
+		background-image:
+			repeating-linear-gradient(
+				-45deg,
+				var(--swatch-color),
+				var(--swatch-color) 2px,
+				transparent 2px,
+				transparent 5.5px
+			),
+			repeating-linear-gradient(
+				45deg,
+				var(--swatch-color),
+				var(--swatch-color) 2px,
+				transparent 2px,
+				transparent 5.5px
+			);
+	}
+	.swatch.pat-zigzag {
+		background-image: repeating-linear-gradient(
+			90deg,
+			var(--swatch-color),
+			var(--swatch-color) 2.5px,
+			transparent 2.5px,
+			transparent 5px
+		);
 	}
 </style>
