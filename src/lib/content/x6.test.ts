@@ -191,5 +191,6 @@ describe('X6 unlocking', () => {
 		expect(BUILT.x6.activity).toBe(share);
 		expect(BUILT.x6.unit(1).id).toBe('x6');
 		expect(BUILT.x6.checkIn).toBeTypeOf('function');
+		expect(BUILT.x6.checkInText).toBe('Divide y busca lo que sobra.');
 	});
 });
