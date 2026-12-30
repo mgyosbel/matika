@@ -254,3 +254,90 @@ export function generateX9Story(seed: number): LongDivProblem {
 		unit: s.unit
 	};
 }
+
+const MULT10_DIVISORS = [20, 30, 40, 50, 60, 70, 80, 90];
+const EASY_2DIGIT_DIVISORS = [11, 12, 21, 22, 31, 32, 41, 42];
+
+function makeTwoDigitProblem(
+	rng: () => number,
+	divisor: number,
+	exactOnly: boolean | undefined,
+	minDividend = 100,
+	maxDividend = 9999
+): LongDivProblem {
+	const exact = exactOnly !== undefined ? exactOnly : rng() < 0.5;
+	const minQ = Math.max(11, Math.ceil(minDividend / divisor));
+	const maxQ = Math.min(399, Math.floor((maxDividend - (exact ? 0 : divisor - 1)) / divisor));
+	const q = between(rng, minQ, Math.max(minQ, maxQ));
+	const r = exact ? 0 : between(rng, 1, divisor - 1);
+	return { type: 'galera', dividend: q * divisor + r, divisor, askExactOnly: exact };
+}
+
+export function generateX10Mult10(seed: number, exactOnly?: boolean): LongDivProblem {
+	const rng = makeRng(seed);
+	const divisor = pick(rng, MULT10_DIVISORS);
+	return makeTwoDigitProblem(rng, divisor, exactOnly, 120, 4999);
+}
+
+export function generateX10Easy(seed: number, exactOnly?: boolean): LongDivProblem {
+	const rng = makeRng(seed);
+	const divisor = pick(rng, EASY_2DIGIT_DIVISORS);
+	return makeTwoDigitProblem(rng, divisor, exactOnly, 120, 4999);
+}
+
+export function generateX10General(seed: number, exactOnly?: boolean): LongDivProblem {
+	const rng = makeRng(seed);
+	const divisor = between(rng, 13, 49);
+	return makeTwoDigitProblem(rng, divisor, exactOnly, 150, 9999);
+}
+
+export function generateX10ZeroQuotient(seed: number): LongDivProblem {
+	const rng = makeRng(seed);
+	for (let tries = 0; tries < 100; tries++) {
+		const divisor = rng() < 0.5 ? pick(rng, EASY_2DIGIT_DIVISORS) : between(rng, 13, 49);
+		const q = between(rng, 1, 9) * 100 + between(rng, 1, 9);
+		const r = rng() < 0.5 ? 0 : between(rng, 1, divisor - 1);
+		const dividend = q * divisor + r;
+		if (dividend >= 1000 && dividend <= 9999) {
+			return { type: 'galera', dividend, divisor, askExactOnly: r === 0 };
+		}
+	}
+	return { type: 'galera', dividend: 2424, divisor: 12, askExactOnly: true };
+}
+
+const X10_STORIES: {
+	text: (total: number, d: number) => string;
+	unit: string;
+}[] = [
+	{
+		text: (t, d) =>
+			`En una excursión van ${t}\u00a0estudiantes en autobuses de ${d}\u00a0plazas. ¿Cuántos autobuses se llenan?`,
+		unit: 'autobuses'
+	},
+	{
+		text: (t, d) =>
+			`Una editorial empaqueta ${t}\u00a0libros en cajas de ${d}\u00a0ejemplares. ¿Cuántas cajas completas prepara?`,
+		unit: 'cajas'
+	},
+	{
+		text: (t, d) =>
+			`Se reparten ${t}\u00a0canicas en partes iguales entre ${d}\u00a0bolsas. ¿Cuántas canicas van en cada bolsa?`,
+		unit: 'canicas'
+	},
+	{
+		text: (t, d) =>
+			`Un teatro tiene ${t}\u00a0entradas para repartir en filas de ${d}\u00a0butacas. ¿Cuántas filas completas se ocupan?`,
+		unit: 'filas'
+	}
+];
+
+export function generateX10Story(seed: number): LongDivProblem {
+	const rng = makeRng(seed);
+	const base = rng() < 0.5 ? generateX10Easy(seed + 17) : generateX10General(seed + 31);
+	const s = pick(rng, X10_STORIES);
+	return {
+		...base,
+		story: s.text(base.dividend, base.divisor),
+		unit: s.unit
+	};
+}

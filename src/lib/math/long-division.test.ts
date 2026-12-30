@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
 	diagnoseLongDiv,
 	formatPrueba,
+	generateX10Easy,
+	generateX10General,
+	generateX10Mult10,
+	generateX10Story,
+	generateX10ZeroQuotient,
 	generateX9Exact2,
 	generateX9Exact3,
 	generateX9Remainder,
@@ -199,6 +204,58 @@ describe('generators', () => {
 			const p = generateX9Story(500 + i);
 			expect(p.story).toBeTruthy();
 			expect(p.unit).toBeTruthy();
+		}
+	});
+});
+
+describe('X10 generators', () => {
+	it('generateX10Mult10 produces 3- to 4-digit divisions by multiples of 10', () => {
+		for (let i = 0; i < 20; i++) {
+			const p = generateX10Mult10(600 + i);
+			expect(p.dividend).toBeGreaterThanOrEqual(100);
+			expect(p.dividend).toBeLessThanOrEqual(9999);
+			expect(p.divisor % 10).toBe(0);
+			expect(p.divisor).toBeGreaterThanOrEqual(20);
+			expect(p.divisor).toBeLessThanOrEqual(90);
+		}
+	});
+
+	it('generateX10Easy produces 3- to 4-digit divisions by easy 2-digit divisors', () => {
+		for (let i = 0; i < 20; i++) {
+			const p = generateX10Easy(700 + i);
+			expect(p.dividend).toBeGreaterThanOrEqual(100);
+			expect(p.dividend).toBeLessThanOrEqual(9999);
+			expect([11, 12, 21, 22, 31, 32, 41, 42]).toContain(p.divisor);
+		}
+	});
+
+	it('generateX10General produces 3- to 4-digit divisions by divisors 13-49', () => {
+		for (let i = 0; i < 20; i++) {
+			const p = generateX10General(800 + i);
+			expect(p.dividend).toBeGreaterThanOrEqual(100);
+			expect(p.dividend).toBeLessThanOrEqual(9999);
+			expect(p.divisor).toBeGreaterThanOrEqual(13);
+			expect(p.divisor).toBeLessThanOrEqual(49);
+		}
+	});
+
+	it('generateX10ZeroQuotient always includes a zero step', () => {
+		for (let i = 0; i < 20; i++) {
+			const p = generateX10ZeroQuotient(900 + i);
+			expect(p.dividend).toBeGreaterThanOrEqual(100);
+			expect(p.dividend).toBeLessThanOrEqual(9999);
+			const plan = solveGalera(p.dividend, p.divisor);
+			expect(plan.steps.some((s) => s.kind === 'zero')).toBe(true);
+		}
+	});
+
+	it('generateX10Story produces problems with story and unit', () => {
+		for (let i = 0; i < 10; i++) {
+			const p = generateX10Story(1000 + i);
+			expect(p.story).toBeTruthy();
+			expect(p.unit).toBeTruthy();
+			expect(p.dividend).toBeGreaterThanOrEqual(100);
+			expect(p.dividend).toBeLessThanOrEqual(9999);
 		}
 	});
 });
