@@ -7,12 +7,14 @@
 	let {
 		problem,
 		support: _support = 'independent',
+		showAsk = true,
 		reveal = false,
 		locked = false,
 		answer = $bindable(null)
 	}: {
 		problem: PercentageProblem;
 		support?: Support;
+		showAsk?: boolean;
 		reveal?: boolean;
 		locked?: boolean;
 		answer?: PercentageAnswer | null;
@@ -34,7 +36,9 @@
 </script>
 
 <div class="practice pct-practice">
-	<p class="ask">{prompt}</p>
+	{#if showAsk}
+		<p class="ask">{prompt}</p>
+	{/if}
 
 	<div class="body">
 		{#if problem.type === 'grid'}
