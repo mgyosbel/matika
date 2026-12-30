@@ -21,7 +21,7 @@
 		compact?: boolean;
 	} = $props();
 
-	const size = $derived(compact ? 'min(clamp(8rem, 34cqi, 12rem), 30dvh)' : 'min(clamp(10rem, 44cqi, 20rem), 70cqb)');
+	const size = $derived(compact ? 'min(clamp(8rem, 34cqi, 12rem), 30cqb)' : 'min(clamp(10rem, 44cqi, 20rem), 70cqb)');
 	const ask = $derived(askOf(p));
 	const options = $derived(optionLabels(p));
 	const seed = $derived(JSON.stringify(p).length);

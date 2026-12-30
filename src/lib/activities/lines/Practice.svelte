@@ -24,7 +24,7 @@
 	} = $props();
 
 	const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-	const size = $derived(compact ? 'min(clamp(8rem, 34cqi, 12rem), 30dvh)' : 'min(clamp(10rem, 44cqi, 20rem), 70cqb)');
+	const size = $derived(compact ? 'min(clamp(8rem, 34cqi, 12rem), 30cqb)' : 'min(clamp(10rem, 44cqi, 20rem), 70cqb)');
 	const KINDS = LINE_KINDS.map((k, i) => ({ label: cap(k), value: i }));
 	const CLOSED = CLOSURES.map((k, i) => ({ label: cap(k), value: i }));
 	const rels = $derived(RELATIONS.map((r, i) => ({ label: cap(relWord(r, isMasc(p))), value: i })));
@@ -69,7 +69,7 @@
 	{:else}
 		<div class="picture">
 			{#if p.type === 'object'}
-				<Icon id={p.object} size={compact ? 'min(clamp(6rem, 28cqi, 9rem), 26dvh)' : 'min(clamp(7rem, 32cqi, 11rem), 45cqb)'} {seed} />
+				<Icon id={p.object} size={compact ? 'min(clamp(6rem, 28cqi, 9rem), 26cqb)' : 'min(clamp(7rem, 32cqi, 11rem), 45cqb)'} {seed} />
 				<p class="ask">{cap(LINE_OBJECTS[p.object].name)}</p>
 			{:else if p.type === 'kind' || p.type === 'closure'}
 				<Picture line={p.line} {seed} {size} />

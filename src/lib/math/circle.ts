@@ -7,8 +7,9 @@ import { between, rng } from './random';
  * circumference or the centre, a chord that nearly passes through the centre, or a tiny chord.
  *
  * Conventions (Spain primaria): the circunferencia is the curved line; the círculo is the flat region
- * it encloses, line included. A diameter is a chord through the centre, so «cuerda» is never offered
- * as a wrong option for a diameter. Arcs are left out.
+ * it encloses, line included. A diameter is a chord through the centre; `segment` questions always
+ * offer radio, diámetro and cuerda so the button count never gives the answer away, accepting
+ * «diámetro» and diagnosing «cuerda» on a diameter as `circle:chord-centre`. Arcs are left out.
  */
 
 export type Pt = [number, number];
@@ -112,13 +113,13 @@ export function answerOf(p: CircleProblem): number {
 
 export const isCorrectCircle = (p: CircleProblem, answer: number) => answer === answerOf(p);
 
-/** The answers a problem offers, in order. A diameter is never offered «cuerda»: it is one. */
+/** The answers a problem offers, in order. */
 export function offered(p: CircleProblem): number[] {
 	switch (p.type) {
 		case 'part':
 			return [0, 1];
 		case 'segment':
-			return classifySegment(p.seg) === 'diametro' ? [0, 1] : [0, 1, 2];
+			return [0, 1, 2];
 		case 'through':
 			return [YES, NO];
 		case 'measure': {
@@ -153,6 +154,7 @@ export function diagnoseCircle(p: CircleProblem, answer: number): CircleMistake 
 			const said = SEG[answer];
 			if (!said) return 'circle:unknown';
 			if ((truth === 'radio' && said === 'diametro') || (truth === 'diametro' && said === 'radio')) return 'circle:radius-diameter';
+			if (truth === 'diametro' && said === 'cuerda') return 'circle:chord-centre';
 			if (truth === 'cuerda' && said === 'diametro') return 'circle:chord-off-centre';
 			return 'circle:radius-centre';
 		}

@@ -1,4 +1,4 @@
-import { askOf, circle, givenOf, type CircleDemo, type CircleStep } from '$lib/activities/circle/activity';
+import { ASK_SEGMENT, ASK_THROUGH, askOf, circle, givenOf, type CircleDemo, type CircleStep } from '$lib/activities/circle/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import {
@@ -25,15 +25,15 @@ function part(seed: number, support: Support, things = false): CircleStep {
 
 const SEGMENT_TEXT: Record<Support, string> = {
 	guided: 'El punto negro es el centro. Mira dónde empieza y dónde acaba el segmento marcado, y si pasa por el centro.',
-	independent: '¿Qué es el segmento marcado?',
-	paper: '¿Qué es el segmento marcado?'
+	independent: ASK_SEGMENT,
+	paper: ASK_SEGMENT
 };
 const segment = (seed: number, support: Support, kinds?: SegKind[]) => step(SEGMENT_TEXT[support], support, generateSegment(seed, kinds));
 
 const THROUGH_TEXT: Record<Support, string> = {
 	guided: 'El punto negro es el centro. Una cuerda que pasa por el centro es un diámetro.',
-	independent: 'Esta cuerda, ¿es un diámetro?',
-	paper: 'Esta cuerda, ¿es un diámetro?'
+	independent: ASK_THROUGH,
+	paper: ASK_THROUGH
 };
 const through = (seed: number, support: Support, yes?: boolean) => step(THROUGH_TEXT[support], support, generateThrough(seed, yes));
 

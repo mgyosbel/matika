@@ -24,7 +24,7 @@
 	} = $props();
 
 	const FILLS = ['#9fd4a8', '#7fb3f0', '#f5c542', '#f08a8a'];
-	const size = $derived(compact ? 'min(clamp(7rem, 32cqi, 11rem), 30dvh)' : 'min(clamp(8rem, 36cqi, 14rem), 40dvh)');
+	const size = $derived(compact ? 'min(clamp(7rem, 32cqi, 11rem), 30cqb)' : 'min(clamp(8rem, 36cqi, 14rem), 40cqb)');
 	const label = (o: NameOption) => ((SOLIDS as readonly string[]).includes(o) ? SOLID_NAME[o as SolidKind] : SHAPE_NAME[o as ShapeKind]);
 	const names = (os: NameOption[]) => os.map((o) => ({ label: label(o), value: optionCode(o) }));
 	const shapes = (ks: ShapeKind[]) => ks.map((k) => ({ label: SHAPE_NAME[k], value: shapeCode(k) }));
@@ -63,7 +63,7 @@
 	{:else}
 		<div class="picture">
 			{#if p.type === 'object'}
-				<Icon id={p.object} size={compact ? 'min(clamp(6rem, 28cqi, 9rem), 26dvh)' : 'min(clamp(7rem, 32cqi, 11rem), 30dvh)'} seed={seed} />
+				<Icon id={p.object} size={compact ? 'min(clamp(6rem, 28cqi, 9rem), 26cqb)' : 'min(clamp(7rem, 32cqi, 11rem), 30cqb)'} seed={seed} />
 				<p class="ask">{SOLID_OBJECTS[p.object].name}</p>
 			{:else}
 				<Solid solid={p.solid} {seed} {size} face={p.type === 'face'} />

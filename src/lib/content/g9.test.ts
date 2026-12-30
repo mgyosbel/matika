@@ -100,13 +100,13 @@ describe('unitG9', () => {
 		for (const p of panels([...demos, ...refuerzos.map((r) => r.widget)])) if (p.mark === 'seg') expect(classifySegment(p.seg)).toBe(truth(p.seg));
 	});
 
-	it('truth table: offers the answer, accepts only true options, never offers cuerda for a diameter', () => {
+	it('truth table: offers the answer, accepts only true options, always offers all 3 segment choices', () => {
 		for (const p of problems) {
 			const opts = offered(p);
 			expect(new Set(opts).size).toBe(opts.length);
 			expect(opts.filter((a) => isTrue(p, a))).toHaveLength(1);
 			for (const a of opts) expect(circle.isCorrect(p, a)).toBe(isTrue(p, a));
-			if ((p.type === 'segment' || p.type === 'through') && truth(p.seg) === 'diametro' && p.type === 'segment') expect(opts).not.toContain(SEG.indexOf('cuerda'));
+			if (p.type === 'segment') expect(opts).toEqual([0, 1, 2]);
 		}
 	});
 
