@@ -310,9 +310,12 @@
 		}
 		.prompt {
 			grid-area: prompt;
-			/* A long explanation scrolls in its column rather than pushing the button off screen. */
+			/* A long explanation wraps and scrolls in its column rather than clipping or pushing the button off screen. */
+			min-width: 0;
+			min-height: 0;
 			overflow-y: auto;
-			font-size: 1.05rem;
+			overflow-wrap: break-word;
+			font-size: 0.95rem;
 		}
 		.runner > :global(.fit) {
 			grid-area: stage;
@@ -327,8 +330,10 @@
 		}
 		.bubble {
 			flex: none;
+			min-width: 0;
+			overflow-wrap: break-word;
 			padding: 0.4rem 0.6rem;
-			font-size: 0.95rem;
+			font-size: 0.9rem;
 		}
 		.end {
 			grid-column: 1 / -1;

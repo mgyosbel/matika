@@ -7,6 +7,7 @@
 	import { submitPin, type GateState } from '$lib/progress/pin-gate';
 	import type { Learner } from '$lib/progress/progress';
 	import BackButton from '$lib/theme/BackButton.svelte';
+	import { SAMPLE_VOICE_TEXT, getNarratorVoice, listSpanishVoices, setNarratorVoice, speak } from '$lib/theme/narration';
 
 	const BACKUP_ERRORS: Record<BackupError, string> = {
 		'not-json': 'Ese archivo no es una copia de Matika.',
@@ -22,6 +23,28 @@
 	let challenge = $state(adultChallenge());
 	let challengeAnswer = $state('');
 	let learners = $state<Learner[]>([]);
+	let voices = $state<SpeechSynthesisVoice[]>([]);
+	let selectedVoice = $state(getNarratorVoice());
+
+	function loadVoices() {
+		voices = listSpanishVoices();
+	}
+
+	function chooseVoice(name: string) {
+		selectedVoice = name;
+		setNarratorVoice(name);
+	}
+
+	function testVoice() {
+		speak(SAMPLE_VOICE_TEXT, { forceTts: !!selectedVoice });
+	}
+
+	$effect(() => {
+		if (typeof speechSynthesis === 'undefined') return;
+		loadVoices();
+		speechSynthesis.addEventListener('voiceschanged', loadVoices);
+		return () => speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+	});
 
 	async function start() {
 		if (isParentZoneOpen()) return open();
@@ -125,6 +148,16 @@
 			{#if learners.length > 0}<button class="btn" onclick={exportBackup}>Guardar copia</button>{/if}
 			<label class="btn">Recuperar copia<input type="file" accept="application/json,.json" onchange={importBackup} hidden /></label>
 		</div>
+		<h2>Voz</h2>
+		<div class="row">
+			<select class="btn voice-select" aria-label="Voz para leer" value={selectedVoice} onchange={(e) => chooseVoice(e.currentTarget.value)}>
+				<option value="">Automática</option>
+				{#each voices as v (v.name)}
+					<option value={v.name}>{v.name} ({v.lang})</option>
+				{/each}
+			</select>
+			<button class="btn" type="button" onclick={testVoice}>Probar</button>
+		</div>
 	{/if}
 	{#if message}<p class="message">{message}</p>{/if}
 </main>
@@ -167,6 +200,9 @@
 	}
 	label.btn {
 		cursor: pointer;
+	}
+	.voice-select {
+		max-width: 100%;
 	}
 	.small {
 		font: inherit;

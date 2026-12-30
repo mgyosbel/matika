@@ -17,15 +17,19 @@ import { compareFractionsEntry } from './compare-fractions';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { decimalsEntry } from './decimals';
+import { decimalAddSubEntry } from './decimal-add-sub';
+import { decimalMeasureEntry } from './decimal-measure';
 import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
 import { equalPartsEntry } from './equal-parts';
 import { equivalentFractionsEntry } from './equivalent-fractions';
+import { fdpEntry } from './fdp';
 import { fractionsEntry } from './fractions';
 import { graphsEntry } from './graphs';
 import { fractionAddSameEntry } from './fraction-add-same';
 import { fractionAddUnlikeEntry } from './fraction-add-unlike';
+import { fractionMultiplyEntry } from './fraction-multiply';
 import { fractionOfEntry } from './fraction-of';
 import { mixedNumbersEntry } from './mixed-numbers';
 import { gridEntry } from './grid';
@@ -44,7 +48,9 @@ import { negativeEntry } from './negative';
 import { muldivEntry } from './muldiv';
 import { combinedEntry } from './combined';
 import { patternEntry } from './pattern';
+import { percentagesEntry } from './percentages';
 import { problemsEntry } from './problems';
+import { proportionalityEntry } from './proportionality';
 import { romanEntry } from './roman';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
@@ -53,11 +59,14 @@ import { perimeterEntry } from './perimeter';
 import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
+import { sexagesimalEntry } from './sexagesimal';
 import { shareEntry } from './share';
 import { solidPartsEntry } from './solid-parts';
 import { solidsEntry } from './solids';
+import { surfaceEntry } from './surface';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
+import { unitConvertEntry } from './unit-convert';
 import { subtractionEntry } from './subtraction';
 import { subtraction10Entry } from './sub10';
 import { to20Entry } from './to20';
@@ -71,6 +80,7 @@ export const ACTIVITIES = {
 	solids: solidsEntry,
 	'solid-parts': solidPartsEntry,
 	lines: linesEntry,
+	surface: surfaceEntry,
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
 	polygons: polygonsEntry,
@@ -110,7 +120,9 @@ export const ACTIVITIES = {
 	'long-multiplication': longMultiplicationEntry,
 	'powers-of-ten': powersOfTenEntry,
 	mass: massEntry,
+	'unit-convert': unitConvertEntry,
 	duration: durationEntry,
+	sexagesimal: sexagesimalEntry,
 	divisibility: divisibilityEntry,
 	muldiv: muldivEntry,
 	powers: powersEntry,
@@ -118,13 +130,19 @@ export const ACTIVITIES = {
 	'equal-parts': equalPartsEntry,
 	'equivalent-fractions': equivalentFractionsEntry,
 	fractions: fractionsEntry,
+	fdp: fdpEntry,
 	'fraction-add-same': fractionAddSameEntry,
 	'fraction-add-unlike': fractionAddUnlikeEntry,
+	'fraction-multiply': fractionMultiplyEntry,
 	'compare-fractions': compareFractionsEntry,
 	'compare-decimals': compareDecimalsEntry,
 	'fraction-of': fractionOfEntry,
 	'mixed-numbers': mixedNumbersEntry,
-	decimals: decimalsEntry
+	decimals: decimalsEntry,
+	'decimal-add-sub': decimalAddSubEntry,
+	'decimal-measure': decimalMeasureEntry,
+	percentages: percentagesEntry,
+	proportionality: proportionalityEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
