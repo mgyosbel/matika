@@ -27,7 +27,7 @@
 
 	const prompt = $derived(question(problem));
 	const guided = $derived(support === 'guided');
-	const showGuide = $derived(guided || reveal);
+	const showGuide = $derived(reveal);
 	const expected = $derived(answerOf(problem));
 </script>
 

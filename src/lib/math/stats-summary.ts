@@ -20,7 +20,8 @@ export const STATS_SUMMARY_MISTAKES = [
 	'stats-summary:picked-frequency',
 	'stats-summary:added-min-max',
 	'stats-summary:range-off-by-one',
-	'stats-summary:wrong-statistic'
+	'stats-summary:wrong-statistic',
+	'stats-summary:other'
 ] as const;
 
 export type StatsSummaryMistake = (typeof STATS_SUMMARY_MISTAKES)[number];
@@ -162,7 +163,7 @@ export interface DatasetOptions {
 const FALLBACK_DATASETS: Record<number, number[]> = {
 	4: [2, 4, 4, 6],
 	5: [2, 4, 4, 6, 9],
-	6: [1, 3, 3, 5, 5, 7].map((v, i) => (i === 5 ? 3 : v)),
+	6: [1, 3, 3, 3, 5, 9],
 	7: [2, 3, 4, 4, 4, 5, 6]
 };
 
