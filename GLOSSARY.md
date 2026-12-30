@@ -441,6 +441,18 @@ A prime has exactly 2 divisors, 1 and itself, so its squares make only one recta
 The Activity for X14: a base multiplied by itself as many times as the exponent says, 4² = 4 × 4 = 16. Written with a real superscript exponent (ADR 0001) and read «cuatro al cuadrado», «dos al cubo», «tres a la cuarta», «dos a la quinta»; that reading is its accessible label, and every spoken text says «4 al cuadrado», never a superscript character. Squares are drawn as square arrays of dots, cubes as layers of cubes. Scope: squares up to 10², cubes up to 5³, 2⁴, 2⁵, 3⁴ and 10² to 10⁴ (X11's place value); exponents from 2 to 5. The child types the value or the missing exponent on the Keypad, or picks how a power is read from the same four readings. Its Diagnosed mistakes, in this precedence: base-times-exponent (4² = 8, which is also 4 + 4: repeated addition of the base is base × exponent), swapped (2³ = 9), factor-off (one factor too many or too few), added (4² = 6), misread.
 _Avoid_: «elevado a» as the main reading, «4^2», «4**2»
 
+**Equal parts** (Activity `equal-parts`, UI: partes iguales; mitad, tercio, cuarto):
+The Activity for F1: splitting a shape (circle, square, rectangle, bar) into 2 (mitad), 3 (tercio) or 4 (cuarto) parts of the same size. Pieces of different sizes are never mitades, tercios or cuartos (3 unequal pieces are not tercios). Finding la mitad, un tercio or un cuarto of a small collection of objects links directly to X5's exact division with Spain's colon («8 : 2 = 4», «12 : 3 = 4», «20 : 4 = 5»).
+_Avoid_: «÷», calling unequal pieces tercios/cuartos/mitades
+
+**Fraction** (Activity `fractions`, UI: fracción; numerador, denominador):
+The Activity for F2: proper fractions with denominators 2 to 10 (numerator 1 to denominator) on circles, rectangles, fraction bars and countable sets. Always drawn vertically (numerator above a horizontal bar above denominator) and read aloud in Spain Spanish («un medio», «tres cuartos», «dos quintos», «un octavo», «cinco décimos»), never as a raw slash. The **numerador** counts the shaded or marked parts; the **denominador** counts all equal parts in the whole or set. When numerator equals denominator, it is *la unidad completa*. In code, a written fraction answer is `{ num, den }`.
+_Avoid_: «3/4» in UI/TTS/aria-labels, «÷», calling unequal pieces a fraction
+
+**Decimal** (Activity `decimals`, UI: décimas y centésimas; coma decimal):
+The Activity for F8: tenths (décimas, 1/10 = 0,1) on a 10-bar, hundredths (centésimas, 1/100 = 0,01) on a 10×10 grid, the place-value table `U, d c`, reading aloud in Spanish words («tres décimas», «una unidad y veinticinco centésimas» / «uno coma veinticinco»), and locating tenths on a number line between integers. Always written with Spain's decimal comma (ADR 0001), never a decimal point. In code, every decimal value is stored as an integer `value100` (hundredths) to avoid floating-point errors.
+_Avoid_: Decimal point «0.3», floats in code
+
 **Inverse operations / Fact family** (Activity `inverse`, UI: operaciones inversas, familia de operaciones):
 Two operations that undo each other: addition ↔ subtraction (`8 + 5 = 13`, `13 − 5 = 8`, `13 − 8 = 5`, including two-digit sums/differences matching S6) and multiplication ↔ exact division (`4 × 6 = 24`, `24 : 4 = 6`, `24 : 6 = 4`, always using Spain's colon `:` notation per ADR 0001). Used in P3 to draw fact-family triangles and linked part–part–whole bars, to check answers (*prueba de la resta*: resultado + sustraendo = minuendo; *prueba de la división*: cociente × divisor = dividendo), and to find a missing number (`? + 7 = 15`, `? × 4 = 24`).
 _Avoid_: ÷, «operación opuesta» (for inverse)

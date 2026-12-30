@@ -10,11 +10,21 @@ import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
 import { compareEntry } from './compare';
+import { compareDecimalsEntry } from './compare-decimals';
+import { compareFractionsEntry } from './compare-fractions';
 import { countingEntry } from './counting';
 import { dataEntry } from './data';
+import { decimalsEntry } from './decimals';
 import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
+import { equalPartsEntry } from './equal-parts';
+import { equivalentFractionsEntry } from './equivalent-fractions';
+import { fractionsEntry } from './fractions';
+import { fractionAddSameEntry } from './fraction-add-same';
+import { fractionAddUnlikeEntry } from './fraction-add-unlike';
+import { fractionOfEntry } from './fraction-of';
+import { mixedNumbersEntry } from './mixed-numbers';
 import { gridEntry } from './grid';
 import { groupsEntry } from './groups';
 import { instructionsEntry } from './instructions';
@@ -98,7 +108,17 @@ export const ACTIVITIES = {
 	divisibility: divisibilityEntry,
 	muldiv: muldivEntry,
 	powers: powersEntry,
-	combined: combinedEntry
+	combined: combinedEntry,
+	'equal-parts': equalPartsEntry,
+	'equivalent-fractions': equivalentFractionsEntry,
+	fractions: fractionsEntry,
+	'fraction-add-same': fractionAddSameEntry,
+	'fraction-add-unlike': fractionAddUnlikeEntry,
+	'compare-fractions': compareFractionsEntry,
+	'compare-decimals': compareDecimalsEntry,
+	'fraction-of': fractionOfEntry,
+	'mixed-numbers': mixedNumbersEntry,
+	decimals: decimalsEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
