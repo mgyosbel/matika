@@ -10,7 +10,7 @@ exports[`X1 stays unchanged > keeps the same Lessons and Check-ins 1`] = `
         "steps": [
           {
             "kind": "explore",
-            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay las mismas: son grupos iguales.",
+            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay el mismo número de galletas: son grupos iguales.",
             "widget": {
               "caption": undefined,
               "picture": {
@@ -661,7 +661,7 @@ exports[`X1 stays unchanged > keeps the same Lessons and Check-ins 1`] = `
         "steps": [
           {
             "kind": "explore",
-            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay las mismas: son grupos iguales.",
+            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay el mismo número de galletas: son grupos iguales.",
             "widget": {
               "caption": undefined,
               "picture": {
@@ -1312,7 +1312,7 @@ exports[`X1 stays unchanged > keeps the same Lessons and Check-ins 1`] = `
         "steps": [
           {
             "kind": "explore",
-            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay las mismas: son grupos iguales.",
+            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay el mismo número de galletas: son grupos iguales.",
             "widget": {
               "caption": undefined,
               "picture": {
@@ -1963,7 +1963,7 @@ exports[`X1 stays unchanged > keeps the same Lessons and Check-ins 1`] = `
         "steps": [
           {
             "kind": "explore",
-            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay las mismas: son grupos iguales.",
+            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay el mismo número de galletas: son grupos iguales.",
             "widget": {
               "caption": undefined,
               "picture": {
@@ -2615,7 +2615,7 @@ exports[`X1 stays unchanged > keeps the same Lessons and Check-ins 1`] = `
         "steps": [
           {
             "kind": "explore",
-            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay las mismas: son grupos iguales.",
+            "text": "Hay 3 platos con 4 galletas en cada uno. En todos hay el mismo número de galletas: son grupos iguales.",
             "widget": {
               "caption": undefined,
               "picture": {
