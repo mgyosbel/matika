@@ -42,7 +42,7 @@ export function unitX1(seed = Date.now()): Unit<GroupsProblem, GroupsDemo> {
 				id: 'x1-l1',
 				title: '¿Son grupos iguales?',
 				steps: [
-					explore('Hay 3 platos con 4 galletas en cada uno. En todos hay las mismas: son grupos iguales.', pic([4, 4, 4], 'galleta')),
+					explore('Hay 3 platos con 4 galletas en cada uno. En todos hay el mismo número de galletas: son grupos iguales.', pic([4, 4, 4], 'galleta')),
 					explore('Estos no son grupos iguales: en una caja hay 2 huevos y en las otras hay 5.', pic([5, 2, 5], 'huevo')),
 					explore('Los grupos iguales se cuentan de tantos en tantos, como en la recta: de 2 en 2, de 5 en 5… Hay 4 cestas con 5 manzanas: 5, 10, 15, 20.', pic([5, 5, 5, 5], 'manzana', '5, 10, 15, 20')),
 					equal(1, 'guided', true),
