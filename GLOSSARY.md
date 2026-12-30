@@ -295,6 +295,10 @@ _Avoid_: Weight (as the Activity name), volume
 A kitchen scale with a needle. Its gram dial has a mark every 100 g up to 1000 g, numbered at 0, 500 and 1000; its kilo dial a mark every medio kilo up to 5 kg, numbered at each kilo. The reading is the mark the needle's angle points at, computed, never typed by hand.
 _Avoid_: Scale (in the UI), weighing machine
 
+**Unit conversion** (Activity `unit-convert`, UI: Cambio de unidades; escalera de unidades):
+The Activity for M9: whole-number metric conversions across length (km, m, cm, mm), mass (kg, g) and capacity (l, ml), plus mixed-to-simple conversions (2 m y 35 cm = 235 cm), using ×10, ×100, ×1000 and :10, :100, :1000 (X11). No decimals (M11). Shown on a hand-drawn Rough.js *escalera de unidades* on Explore and Guided Steps, hidden on Independent, Paper and Reto.
+_Avoid_: Adding zeros (as the rule), hm/dam/dm (until introduced)
+
 **Chance** (Activity `chance`, UI: seguro, posible, imposible; más probable, menos probable):
 The Activity for E4. Everyday events come from a small reviewed list, never generated text. Drawing one ball from a bag without looking: seguro only when every ball has the colour, imposible only when none does, otherwise posible. «Más/menos probable» compares two colours in one bag whose counts differ by 2 or more. Balls carry a letter and a fill pattern as well as a colour. No numeric probabilities (E5).
 _Avoid_: Probability, likely (as a number), random

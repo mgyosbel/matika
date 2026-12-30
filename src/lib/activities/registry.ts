@@ -16,6 +16,7 @@ import { countingEntry } from './counting';
 import { dataEntry } from './data';
 import { decimalsEntry } from './decimals';
 import { decimalAddSubEntry } from './decimal-add-sub';
+import { decimalMeasureEntry } from './decimal-measure';
 import { divisibilityEntry } from './divisibility';
 import { durationEntry } from './duration';
 import { equalityEntry } from './equality';
@@ -55,11 +56,14 @@ import { perimeterEntry } from './perimeter';
 import { polygonsEntry } from './polygons';
 import { positionEntry } from './position';
 import { shapesEntry } from './shapes';
+import { sexagesimalEntry } from './sexagesimal';
 import { shareEntry } from './share';
 import { solidPartsEntry } from './solid-parts';
 import { solidsEntry } from './solids';
+import { surfaceEntry } from './surface';
 import { symmetryEntry } from './symmetry';
 import { tablesEntry } from './tables';
+import { unitConvertEntry } from './unit-convert';
 import { subtractionEntry } from './subtraction';
 import { subtraction10Entry } from './sub10';
 import { to20Entry } from './to20';
@@ -73,6 +77,7 @@ export const ACTIVITIES = {
 	solids: solidsEntry,
 	'solid-parts': solidPartsEntry,
 	lines: linesEntry,
+	surface: surfaceEntry,
 	symmetry: symmetryEntry,
 	angles: anglesEntry,
 	polygons: polygonsEntry,
@@ -109,7 +114,9 @@ export const ACTIVITIES = {
 	'long-multiplication': longMultiplicationEntry,
 	'powers-of-ten': powersOfTenEntry,
 	mass: massEntry,
+	'unit-convert': unitConvertEntry,
 	duration: durationEntry,
+	sexagesimal: sexagesimalEntry,
 	divisibility: divisibilityEntry,
 	muldiv: muldivEntry,
 	powers: powersEntry,
@@ -127,6 +134,7 @@ export const ACTIVITIES = {
 	'mixed-numbers': mixedNumbersEntry,
 	decimals: decimalsEntry,
 	'decimal-add-sub': decimalAddSubEntry,
+	'decimal-measure': decimalMeasureEntry,
 	percentages: percentagesEntry,
 	proportionality: proportionalityEntry
 };
