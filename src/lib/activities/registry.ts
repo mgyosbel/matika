@@ -45,6 +45,7 @@ import { combinedEntry } from './combined';
 import { patternEntry } from './pattern';
 import { percentagesEntry } from './percentages';
 import { problemsEntry } from './problems';
+import { proportionalityEntry } from './proportionality';
 import { romanEntry } from './roman';
 import { roundEntry } from './round';
 import { rulerEntry } from './ruler';
@@ -124,7 +125,8 @@ export const ACTIVITIES = {
 	'mixed-numbers': mixedNumbersEntry,
 	decimals: decimalsEntry,
 	'decimal-add-sub': decimalAddSubEntry,
-	percentages: percentagesEntry
+	percentages: percentagesEntry,
+	proportionality: proportionalityEntry
 };
 
 // One erased entry type: each entry was type-checked by defineActivity, but Svelte components can't widen to `unknown` props.
