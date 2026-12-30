@@ -66,7 +66,9 @@ export const ICON_IDS = [
 	'rueda',
 	'plato',
 	'moneda',
-	'piedra'
+	'piedra',
+	'cromo',
+	'canica'
 ] as const;
 export type IconId = (typeof ICON_IDS)[number];
 
@@ -421,5 +423,16 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: ell(50, 50, 40, 40), fill: '#e0b23a', solid: true },
 		{ d: ell(50, 50, 32, 32) },
 		{ d: 'M44 42 L52 36 L52 64 M44 64 L60 64' }
+	],
+	cromo: [
+		{ d: 'M18 10 L82 10 L82 90 L18 90 Z', fill: '#fffdf7', solid: true },
+		{ d: 'M26 20 L74 20 L74 66 L26 66 Z', fill: '#cfe3ff' },
+		{ d: 'M50 28 L55 40 L68 41 L58 49 L61 61 L50 54 L39 61 L42 49 L32 41 L45 40 Z', fill: '#f5b301', solid: true },
+		{ d: 'M30 76 L70 76' }
+	],
+	canica: [
+		{ d: ell(50, 50, 38, 38), fill: '#7fb3f0', solid: true },
+		{ d: 'M24 38 C36 26 56 30 62 46 C68 62 56 76 42 74 C34 72 30 62 36 52 C42 44 54 44 60 54', fill: '#1f5fd6' },
+		{ d: ell(34, 30, 8, 6), fill: '#fff', solid: true }
 	]
 };
