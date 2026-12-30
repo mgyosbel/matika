@@ -6,9 +6,11 @@ import { areaEntry } from './area';
 import { bigNumbersEntry } from './big-numbers';
 import { calendarEntry } from './calendar';
 import { chanceEntry } from './chance';
+import { probabilityEntry } from './probability';
 import { circleEntry } from './circle';
 import { clockEntry } from './clock';
 import { columnEntry } from './column';
+import { combinationsEntry } from './combinations';
 import { compareEntry } from './compare';
 import { compareDecimalsEntry } from './compare-decimals';
 import { compareFractionsEntry } from './compare-fractions';
@@ -24,6 +26,7 @@ import { equalPartsEntry } from './equal-parts';
 import { equivalentFractionsEntry } from './equivalent-fractions';
 import { fdpEntry } from './fdp';
 import { fractionsEntry } from './fractions';
+import { graphsEntry } from './graphs';
 import { fractionAddSameEntry } from './fraction-add-same';
 import { fractionAddUnlikeEntry } from './fraction-add-unlike';
 import { fractionMultiplyEntry } from './fraction-multiply';
@@ -89,6 +92,7 @@ export const ACTIVITIES = {
 	'big-numbers': bigNumbersEntry,
 	pattern: patternEntry,
 	data: dataEntry,
+	graphs: graphsEntry,
 	measure: measureEntry,
 	compare: compareEntry,
 	ruler: rulerEntry,
@@ -104,6 +108,8 @@ export const ACTIVITIES = {
 	inverse: inverseEntry,
 	instructions: instructionsEntry,
 	chance: chanceEntry,
+	probability: probabilityEntry,
+	combinations: combinationsEntry,
 	calendar: calendarEntry,
 	position: positionEntry,
 	clock: clockEntry,
