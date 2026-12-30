@@ -34,14 +34,10 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:offline
 
-  # The no-scroll check, one job per Layout size so they run side by side.
+  # The no-scroll check across all four Layout sizes.
   layout:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        size: [390x844, 844x390, 1024x700, 1280x800]
     env:
       BASE_PATH: /matika
     steps:
@@ -55,8 +51,6 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:layout
-        env:
-          SIZES: ${{ matrix.size }}
 
   # Push to main: the PR already passed the checks, so only build and deploy.
   pages:
