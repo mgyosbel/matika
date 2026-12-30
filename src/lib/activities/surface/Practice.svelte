@@ -31,12 +31,11 @@
 		const wrong = reveal && picked && !right;
 		return ['btn choice', { picked, right, wrong }];
 	};
-	const badgeKind = (value: number): 'right' | 'wrong' | 'picked' | null => {
+	const badgeKind = (value: number): 'right' | 'wrong' | null => {
 		const picked = answer === value;
 		const right = reveal && isCorrectSurface(p, value);
 		if (right) return 'right';
 		if (reveal && picked) return 'wrong';
-		if (picked) return 'picked';
 		return null;
 	};
 </script>
@@ -75,8 +74,6 @@
 							<span class="badge" aria-hidden="true">&#x2713;&#xFE0E;</span>
 						{:else if badgeKind(o.value) === 'wrong'}
 							<span class="badge wrong-badge" aria-hidden="true">&#x2717;&#xFE0E;</span>
-						{:else if badgeKind(o.value) === 'picked'}
-							<span class="badge" aria-hidden="true">&#x2713;&#xFE0E;</span>
 						{/if}
 					</button>
 				{/each}
