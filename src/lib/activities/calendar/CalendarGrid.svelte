@@ -15,7 +15,7 @@
 
 	const HEAD = ['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'];
 	const CW = 40;
-	const CH = 28;
+	const CH = 34;
 	const TOP = 48;
 	const first = $derived(weekday(year, month, 1));
 	const days = $derived(daysInMonth(year, month));
@@ -34,9 +34,9 @@
 		{#if rings.includes(d)}
 			<rect x={x + 3} y={y + 3} width={CW - 6} height={CH - 6} rx="8" class="ring" />
 		{/if}
-		<text x={x + CW / 2} y={y + (notes[d] ? 15 : 20)} text-anchor="middle" class="num">{d}</text>
+		<text x={x + CW / 2} y={y + (notes[d] ? 16 : 23)} text-anchor="middle" class="num" class:with-note={Boolean(notes[d])}>{d}</text>
 		{#if notes[d]}
-			<text x={x + CW / 2} y={y + 26} text-anchor="middle" class="note">{notes[d]}</text>
+			<text x={x + CW / 2} y={y + 27} text-anchor="middle" class="note">{notes[d]}</text>
 		{/if}
 	{/each}
 	{#if column !== null}
@@ -82,8 +82,11 @@
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}
+	.num.with-note {
+		font-size: 15px;
+	}
 	.note {
-		font-size: 11px;
+		font-size: 10px;
 		font-weight: 700;
 		fill: var(--ink, #222);
 	}
