@@ -262,7 +262,7 @@
 		padding: 0.2rem 0.65rem;
 		border: 2.5px dashed var(--ink);
 		border-radius: 12px;
-		background: #fff6d6;
+		background: var(--warn-soft);
 		white-space: nowrap;
 	}
 	.sign-box {

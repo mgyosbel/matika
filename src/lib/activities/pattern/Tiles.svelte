@@ -58,7 +58,7 @@
 	.hole {
 		border: 3px dashed var(--warn);
 		border-radius: 0.5rem;
-		background: #fff6d6;
+		background: var(--warn-soft);
 		box-sizing: border-box;
 	}
 	.q {

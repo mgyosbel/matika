@@ -1,8 +1,9 @@
+import { calc, type Op } from './format';
 import { between, rng } from './random';
 
 /** Mental calculation within 100 (S8): each problem names the strategy it practises. */
 
-export type Op = '+' | '-';
+export type { Op };
 
 export type MentalProblem =
 	/** a ± a whole number of tens (47 + 30): only the tens change. */
@@ -57,14 +58,14 @@ export type Jump = { from: number; to: number };
 
 const MAX_TRIES = 10_000;
 
-const calc = (a: number, b: number, op: Op) => (op === '+' ? a + b : a - b);
-
 /** The ten just above a (a not a ten). */
 export const tenAbove = (a: number) => Math.ceil(a / 10) * 10;
 /** The ten just below a (a not a ten). */
 export const tenBelow = (a: number) => Math.floor(a / 10) * 10;
+/** First jump of a bridge problem: the distance from a to the ten it crosses. */
+export const bridgeFirst = (a: number, op: Op) => (op === '+' ? tenAbove(a) - a : a - tenBelow(a));
 /** The ten that compensation goes to: 10 for 9, 20 for 19, 30 for 29. */
-export const roundUp = (b: number) => b + 1;
+export const nextTen = (b: number) => b + 1;
 
 export function answerOf(p: MentalProblem): number {
 	switch (p.type) {
@@ -96,12 +97,12 @@ export function jumpsOf(p: MentalProblem): Jump[] {
 			return chain(p.a, Array.from({ length: p.b / 10 }, () => sign * 10));
 		}
 		case 'bridge': {
-			const first = p.op === '+' ? tenAbove(p.a) - p.a : p.a - tenBelow(p.a);
+			const first = bridgeFirst(p.a, p.op);
 			const sign = p.op === '+' ? 1 : -1;
 			return chain(p.a, [sign * first, sign * (p.b - first)]);
 		}
 		case 'compensate':
-			return p.op === '+' ? chain(p.a, [roundUp(p.b), -1]) : chain(p.a, [-roundUp(p.b), 1]);
+			return p.op === '+' ? chain(p.a, [nextTen(p.b), -1]) : chain(p.a, [-nextTen(p.b), 1]);
 		case 'double':
 			return chain(0, [p.n, p.n]);
 		case 'half':
@@ -125,8 +126,8 @@ export function diagnoseMental(p: MentalProblem, answer: number): MentalMistake 
 	if (p.type === 'difference') return Math.abs(answer - right) === 1 ? 'mental:off-by-one' : 'mental:unknown';
 	const sign = p.op === '+' ? 1 : -1;
 	if (p.type === 'compensate') {
-		if (answer === p.a + sign * (roundUp(p.b) + 1)) return 'mental:compensate-wrong-way';
-		if (answer === p.a + sign * roundUp(p.b)) return 'mental:forgot-compensate';
+		if (answer === p.a + sign * (nextTen(p.b) + 1)) return 'mental:compensate-wrong-way';
+		if (answer === p.a + sign * nextTen(p.b)) return 'mental:forgot-compensate';
 	}
 	if (answer === right - sign * 10) return 'mental:lost-ten';
 	if (p.type === 'tens' && answer === p.a + (sign * p.b) / 10) return 'mental:tens-as-units';

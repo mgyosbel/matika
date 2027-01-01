@@ -12,7 +12,7 @@
 			seed: i * 11 + 2,
 			stroke: hole ? 'var(--warn)' : 'var(--ink)',
 			strokeWidth: 2.5,
-			fill: hole ? '#fff6d6' : '#fff',
+			fill: hole ? 'var(--warn-soft)' : '#fff',
 			fillStyle: 'solid'
 		});
 </script>

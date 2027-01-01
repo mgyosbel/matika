@@ -108,7 +108,7 @@
 		{@const isZero = v === 0}
 		<line class={['tick', { zero: isZero }]} x1={x} y1={Y - (isZero ? 18 : 11)} x2={x} y2={Y + (isZero ? 18 : 11)} />
 		{#if v === hole}
-			<Sketch paths={sketchCircle(x, Y, 22, { seed: 99, stroke: 'var(--warn)', strokeWidth: 2.5, fill: '#fff6d6', fillStyle: 'solid' })} />
+			<Sketch paths={sketchCircle(x, Y, 22, { seed: 99, stroke: 'var(--warn)', strokeWidth: 2.5, fill: 'var(--warn-soft)', fillStyle: 'solid' })} />
 			<text class="hole" {x} y={Y + 46}>{reveal ? signedInt(v) : '?'}</text>
 		{:else if showTickLabel(v, i)}
 			<text class={['lbl', { zero: isZero }]} {x} y={Y + 42}>{signedInt(v)}</text>

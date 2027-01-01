@@ -149,7 +149,7 @@
 		font-size: 0.9em;
 	}
 	.editing {
-		background: #fff6d6;
+		background: var(--warn-soft);
 	}
 	.key {
 		margin: 0.4rem 0 0;

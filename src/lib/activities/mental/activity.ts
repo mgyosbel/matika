@@ -1,9 +1,10 @@
 import {
 	answerOf,
+	bridgeFirst,
 	diagnoseMental,
 	jumpsOf,
 	MENTAL_MISTAKES,
-	roundUp,
+	nextTen,
 	tenAbove,
 	tenBelow,
 	type MentalMistake,
@@ -49,12 +50,12 @@ function strategy(p: MentalProblem): string {
 				: `Restar ${p.b} es quitar ${tens(p.b / 10)}: las unidades no cambian.`;
 		case 'bridge':
 			return p.op === '+'
-				? `Primero completa la decena: del ${p.a} al ${tenAbove(p.a)} ${falta(tenAbove(p.a) - p.a)}. Luego suma lo que queda del ${p.b}.`
-				: `Primero baja al ${tenBelow(p.a)}: quita ${p.a - tenBelow(p.a)}. Luego quita lo que queda del ${p.b}.`;
+				? `Primero completa la decena: del ${p.a} al ${tenAbove(p.a)} ${falta(bridgeFirst(p.a, p.op))}. Luego suma lo que queda del ${p.b}.`
+				: `Primero baja al ${tenBelow(p.a)}: quita ${bridgeFirst(p.a, p.op)}. Luego quita lo que queda del ${p.b}.`;
 		case 'compensate':
 			return p.op === '+'
-				? `Sumar ${p.b} es sumar ${roundUp(p.b)} y quitar 1, porque ${p.b} es 1 menos que ${roundUp(p.b)}.`
-				: `Restar ${p.b} es restar ${roundUp(p.b)} y sumar 1, porque al restar ${roundUp(p.b)} quitas 1 de más.`;
+				? `Sumar ${p.b} es sumar ${nextTen(p.b)} y quitar 1, porque ${p.b} es 1 menos que ${nextTen(p.b)}.`
+				: `Restar ${p.b} es restar ${nextTen(p.b)} y sumar 1, porque al restar ${nextTen(p.b)} quitas 1 de más.`;
 		case 'double':
 			return `El doble de ${p.n} es ${p.n} + ${p.n}.`;
 		case 'half':
@@ -73,16 +74,16 @@ function mistakeText(p: MentalProblem, m: MentalMistake): string {
 		case 'mental:compensate-wrong-way':
 			if (p.type !== 'compensate') break;
 			return p.op === '+'
-				? `Cuidado: al sumar ${roundUp(p.b)} sumas 1 de más, así que luego hay que quitar 1.`
-				: `Cuidado: al restar ${roundUp(p.b)} quitas 1 de más, así que luego hay que sumar 1.`;
+				? `Cuidado: al sumar ${nextTen(p.b)} sumas 1 de más, así que luego hay que quitar 1.`
+				: `Cuidado: al restar ${nextTen(p.b)} quitas 1 de más, así que luego hay que sumar 1.`;
 		case 'mental:forgot-compensate':
 			if (p.type !== 'compensate') break;
 			return p.op === '+'
-				? `Sumar ${roundUp(p.b)} es 1 más que sumar ${p.b}: después hay que quitar 1.`
-				: `Restar ${roundUp(p.b)} es quitar 1 más que restar ${p.b}: después hay que sumar 1.`;
+				? `Sumar ${nextTen(p.b)} es 1 más que sumar ${p.b}: después hay que quitar 1.`
+				: `Restar ${nextTen(p.b)} es quitar 1 más que restar ${p.b}: después hay que sumar 1.`;
 		case 'mental:off-by-one':
 			if (p.type === 'bridge') {
-				const first = p.op === '+' ? tenAbove(p.a) - p.a : p.a - tenBelow(p.a);
+				const first = bridgeFirst(p.a, p.op);
 				const ten = p.op === '+' ? tenAbove(p.a) : tenBelow(p.a);
 				return `Cuenta bien: del ${p.a} al ${ten} van ${first}, así que del ${p.b} te ${queda(p.b - first)} por ${p.op === '+' ? 'sumar' : 'quitar'}.`;
 			}
@@ -91,7 +92,7 @@ function mistakeText(p: MentalProblem, m: MentalMistake): string {
 			break;
 		case 'mental:lost-ten':
 			if (p.type === 'double' || p.type === 'half' || p.type === 'difference') break;
-			return `${p.op === '+' ? 'Te falta una decena' : 'Has quitado una decena de menos'}: revisa las decenas. ${strategy(p)}`;
+			return `${p.op === '+' ? 'Te falta una decena' : 'Te falta quitar una decena'}: revisa las decenas. ${strategy(p)}`;
 		case 'mental:tens-as-units':
 			if (p.type !== 'tens') break;
 			return `El ${p.b} ${p.b === 10 ? 'es' : 'son'} ${tens(p.b / 10)}, no unidades: ${p.op === '+' ? 'suma' : 'quita'} ${p.b / 10} a la cifra de las decenas.`;
@@ -129,7 +130,7 @@ export function workedMental(p: MentalProblem): string {
 			return `${start}: ${p.a} ${s(p.op)} ${d1} = ${j1.to}. ${cap(queda(d2))}: ${j1.to} ${s(p.op)} ${d2} = ${ans}. ${done}`;
 		}
 		case 'compensate': {
-			const r = roundUp(p.b);
+			const r = nextTen(p.b);
 			const mid = p.op === '+' ? p.a + r : p.a - r;
 			return p.op === '+'
 				? `Sumar ${p.b} es sumar ${r} y quitar 1: ${p.a} + ${r} = ${mid}, y ${mid} − 1 = ${ans}. ${done}`

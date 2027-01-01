@@ -42,7 +42,7 @@
 	{#each ticks as i (i)}
 		<Sketch paths={tick(i)} />
 		{#if i === hole}
-			<Sketch paths={sketchCircle(x(from + i * step), Y, 16, { seed: 99, stroke: 'var(--warn)', fill: '#fff6d6', fillStyle: 'solid' })} />
+			<Sketch paths={sketchCircle(x(from + i * step), Y, 16, { seed: 99, stroke: 'var(--warn)', fill: 'var(--warn-soft)', fillStyle: 'solid' })} />
 			<text class="hole" x={x(from + i * step)} y={Y + 46}>{reveal ? from + i * step : '?'}</text>
 		{:else if shown(i)}
 			<text x={x(from + i * step)} y={Y + 46}>{from + i * step}</text>

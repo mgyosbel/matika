@@ -63,7 +63,7 @@
 	<Sketch paths={line} />
 	{#each points as v, i (v)}
 		{#if v === hidden}
-			<Sketch paths={sketchCircle(xs.get(v)!, Y + 34, 42, { seed: 99, stroke: 'var(--warn)', fill: '#fff6d6', fillStyle: 'solid' })} />
+			<Sketch paths={sketchCircle(xs.get(v)!, Y + 34, 42, { seed: 99, stroke: 'var(--warn)', fill: 'var(--warn-soft)', fillStyle: 'solid' })} />
 		{/if}
 		<Sketch paths={sketchLine(xs.get(v)!, Y - 10, xs.get(v)!, Y + 10, { seed: 40 + i, stroke: 'var(--ink)', strokeWidth: 2 })} />
 		<text class={{ hole: v === hidden }} x={xs.get(v)} y={Y + 45}>{label(v)}</text>

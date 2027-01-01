@@ -1,3 +1,4 @@
+import { calc, type Op } from './format';
 import { between, rng } from './random';
 
 /**
@@ -6,7 +7,7 @@ import { between, rng } from './random';
  * problems as sums whose units pass 9, so the units carry 1 ten (the answer stays at most 99).
  */
 
-export type ColumnOp = '+' | '-';
+export type ColumnOp = Op;
 
 export type ColumnProblem =
 	/** a and b as base-10 blocks, tens rods and unit cubes: join them, or take b away. */
@@ -41,7 +42,7 @@ export type ColumnMistake = (typeof COLUMN_MISTAKES)[number];
 export const tensOf = (n: number) => Math.floor(n / 10);
 export const unitsOf = (n: number) => n % 10;
 
-export const apply = (op: ColumnOp, a: number, b: number) => (op === '+' ? a + b : a - b);
+export const apply = (op: ColumnOp, a: number, b: number) => calc(a, b, op);
 
 export const answerOf = (p: ColumnProblem) => apply(p.op, p.a, p.b);
 
