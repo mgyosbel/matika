@@ -104,8 +104,10 @@ export function workedColumn(p: ColumnProblem): string {
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	const [rt, ru] = [tensOf(c), unitsOf(c)];
 	const head = `${a} ${s} ${b}. `;
-	if (p.type === 'split')
-		return head + `Separamos en decenas y unidades: ${at * 10} ${s} ${bt * 10} = ${rt * 10} y ${au} ${s} ${bu} = ${ru}. Juntamos ${rt * 10} y ${ru}. ¡Son ${c}!`;
+	if (p.type === 'split') {
+		const tail = rt === 0 ? `No quedan decenas, solo ${ru}.` : `Juntamos ${rt * 10} y ${ru}.`;
+		return head + `Separamos en decenas y unidades: ${at * 10} ${s} ${bt * 10} = ${rt * 10} y ${au} ${s} ${bu} = ${ru}. ${tail} ¡Son ${c}!`;
+	}
 	if (b % 10 === 0)
 		return head + `Solo cambian las decenas: ${at} ${s} ${bt} = ${rt}. Las unidades se quedan igual. Ahora hay ${placesText([ru, rt])}. ¡Son ${c}!`;
 	const units = `En las unidades, ${au} ${s} ${bu} = ${ru}.`;
