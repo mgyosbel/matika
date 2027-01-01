@@ -191,7 +191,7 @@
 		flex: 1 1 14rem;
 		margin: 0;
 		padding: 0.6rem 1rem;
-		background: #fff6d6;
+		background: var(--warn-soft);
 		border: 2px dashed var(--warn);
 		border-radius: 14px;
 		line-height: 1.35;

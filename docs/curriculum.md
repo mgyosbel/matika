@@ -36,7 +36,7 @@ Unit codes: N Números, S Suma y resta, X Multiplicación y división, F Fraccio
   - Blocks: break a hundred into tens, then a ten into units
   - Mistakes to diagnose: skipping the hundred, writing 10 instead of 9
 - **S8 Cálculo mental** ← S4
-  - Within 100, no columns: tens, through the next ten, compensation (+9, −9, +19), doubles and halves, tens then units, counting on to a difference; each drawn as jumps on an empty number line. No timers.
+  - Within 100, no columns: tens, through the next ten, compensation (+9, +19, +29, −9, −19), doubles and halves, tens then units, counting on to a difference; each drawn as jumps on an empty number line. No timers.
   - Mistakes to diagnose: compensating the wrong way, forgetting to put the 1 back, off by one across the ten, losing a ten, tens added as units
 - **S9 Problemas** (one step, bar models) ← S4
 - **S10 Problemas de dos pasos** ← S9★, S7a

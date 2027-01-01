@@ -1,3 +1,4 @@
+import { calc, type Op } from './format';
 import { between, rng } from './random';
 
 /** Rounding to the nearest ten or hundred (to 999) and estimating sums and differences (N6). */
@@ -11,7 +12,7 @@ export type RoundProblem =
 	/** Round n to the nearest ten or hundred. */
 	| { type: 'round'; n: number; to: Place }
 	/** Estimate a + b or a − b by rounding both numbers to `to` first. */
-	| { type: 'estimate'; a: number; b: number; op: '+' | '-'; to: Place };
+	| { type: 'estimate'; a: number; b: number; op: Op; to: Place };
 
 export const ROUND_MISTAKES = [
 	'round:half-down',
@@ -35,8 +36,6 @@ export const decider = (n: number, to: Place) => Math.floor((n % to) / (to / 10)
 
 /** The nearest ten or hundred; a 5 in the deciding digit rounds up, as taught in Spain. */
 export const roundTo = (n: number, to: Place) => neighbours(n, to)[decider(n, to) >= 5 ? 1 : 0];
-
-const calc = (a: number, b: number, op: '+' | '-') => (op === '+' ? a + b : a - b);
 
 export function answerOf(p: RoundProblem): number {
 	return p.type === 'round' ? roundTo(p.n, p.to) : calc(roundTo(p.a, p.to), roundTo(p.b, p.to), p.op);
@@ -86,7 +85,7 @@ export function generateRound(seed: number, to: Place, kind: 'any' | 'half' | 't
 }
 
 /** Two numbers (two digits for tens, three for hundreds) whose estimate differs from the exact result; both are at least two tens or hundreds, so a difference is never tiny. */
-export function generateEstimate(seed: number, op: '+' | '-', to: Place): { type: 'estimate'; a: number; b: number; op: '+' | '-'; to: Place } {
+export function generateEstimate(seed: number, op: Op, to: Place): { type: 'estimate'; a: number; b: number; op: Op; to: Place } {
 	const r = rng(seed);
 	for (let tries = 0; tries < MAX_TRIES; tries++) {
 		const [lo, hi] = to === 10 ? [11, 99] : [101, 949];

@@ -25,7 +25,7 @@
 				seed: n * 3 + 1,
 				stroke: 'var(--ink)',
 				strokeWidth: 2,
-				fill: n === from ? '#d6e8ff' : n === hidden ? '#fff6d6' : '#fff',
+				fill: n === from ? '#d6e8ff' : n === hidden ? 'var(--warn-soft)' : '#fff',
 				fillStyle: 'solid'
 			})
 		)

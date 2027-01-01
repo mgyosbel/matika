@@ -66,7 +66,7 @@
 		font-weight: 700;
 	}
 	.hl {
-		background: #fff6d6;
+		background: var(--warn-soft);
 	}
 	.compact th,
 	.compact td {

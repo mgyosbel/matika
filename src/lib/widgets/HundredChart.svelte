@@ -85,7 +85,7 @@
 		border-radius: 50%;
 	}
 	.hole {
-		background: #fff6d6;
+		background: var(--warn-soft);
 		outline: 3px dashed var(--warn);
 		outline-offset: -5px;
 		color: var(--warn);

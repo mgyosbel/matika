@@ -165,7 +165,7 @@
 		stroke-dasharray: 5 4;
 	}
 	.slot {
-		fill: #fff6d6;
+		fill: var(--warn-soft);
 		stroke: var(--warn);
 		stroke-width: 2;
 		stroke-dasharray: 6 4;
