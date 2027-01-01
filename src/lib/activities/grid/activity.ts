@@ -10,23 +10,23 @@ import {
 	targetOf,
 	THING,
 	type Cell,
+	type GridIcon,
 	type GridMistake,
 	type GridProblem,
 	type Leg,
 	type Mark
 } from '$lib/math/grid';
-import type { IconId } from '$lib/widgets/icons';
 import type { Activity, Step } from '$lib/engine/types';
 
 /**
  * Demo Widgets: a grid whose squares say their name when tapped (done after three), and a route
  * walked one move at a time, each jump numbered so the start square is plainly not counted.
  */
-export type GridDemo = { type: 'name'; marks: Mark[] } | { type: 'walk'; item: IconId; start: Cell; legs: Leg[]; marks: Mark[] };
+export type GridDemo = { type: 'name'; marks: Mark[] } | { type: 'walk'; item: GridIcon; start: Cell; legs: Leg[]; marks: Mark[] };
 
 export type GridStep = Step<GridProblem, GridDemo>;
 
-export const thing = (icon: IconId) => THING[icon]!;
+export const thing = (icon: GridIcon) => THING[icon];
 const colRow = ([x, y]: Cell) => `la columna ${LETTERS[x]} y la fila ${y + 1}`;
 
 /** What a square is called, aloud: «Columna C, fila 2: la casilla C2.» */
@@ -67,7 +67,7 @@ function hintFor(p: GridProblem, mistake: GridMistake): string {
 }
 
 /** Each move and where it lands. */
-export function walkText(item: IconId, start: Cell, legs: Leg[]): string {
+export function walkText(item: GridIcon, start: Cell, legs: Leg[]): string {
 	const parts = [`${cap(thing(item))} sale de la casilla ${cellName(start)}.`];
 	let at = start;
 	legs.forEach((l, i) => {

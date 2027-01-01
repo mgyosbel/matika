@@ -98,12 +98,14 @@ describe('diagnoseGrid', () => {
 		expect(diagnoseGrid(read, 'Z9')).toBe('grid:other');
 	});
 
-	it('follows a stated precedence: swapped, rows from the top, counted start, wrong way, misread', () => {
+	it('follows a stated precedence: counted start (moves), swapped, rows from the top, wrong way, misread', () => {
 		expect(GRID_MISTAKES).toEqual(['grid:swapped', 'grid:rows-from-top', 'grid:counted-start', 'grid:wrong-way', 'grid:misread', 'grid:other']);
-		// C4 is both the swap of D3 and both moves one short: swapped wins.
+		// C4 is both the swap of D3 and both moves one short: on a move problem, counted-start wins.
 		const a: GridProblem = { type: 'move', item: 'perro', start: [1, 4], legs: [{ dir: 'derecha', n: 2 }, { dir: 'abajo', n: 2 }], marks: [] };
 		expect(cellName(targetOf(a))).toBe('D3');
-		expect(diagnoseGrid(a, 'C4')).toBe('grid:swapped');
+		expect(diagnoseGrid(a, 'C4')).toBe('grid:counted-start');
+		// On a read problem, swapped still wins.
+		expect(diagnoseGrid({ type: 'read', item: 'perro', at: [3, 2] }, 'C4')).toBe('grid:swapped');
 		// From row 3, going up the wrong way lands on the row counted from the top: rows-from-top wins.
 		const b: GridProblem = { type: 'move', item: 'perro', start: [0, 2], legs: [{ dir: 'arriba', n: 1 }], marks: [] };
 		expect(cellName(targetOf(b))).toBe('A4');
