@@ -28,11 +28,15 @@ describe('equality maths', () => {
 
 	it('solves the blank wherever it is', () => {
 		expect(answerOf(blank({ a: 7, op: '+', b: null }, { a: 12 }))).toBe(5);
+		expect(answerOf(blank({ a: null, op: '+', b: 7 }, { a: 12 }))).toBe(5);
 		expect(answerOf(blank({ a: null, op: '-', b: 4 }, { a: 9 }))).toBe(13);
 		expect(answerOf(blank({ a: 13, op: '-', b: null }, { a: 6 }))).toBe(7);
 		expect(answerOf(blank({ a: 12 }, { a: 7, op: '+', b: null }))).toBe(5);
 		expect(answerOf(blank({ a: 5, op: '+', b: 3 }, { a: 4, op: '+', b: null }))).toBe(4);
+		expect(answerOf(blank({ a: null }, { a: 8 }))).toBe(8);
 		expect(answerOf({ type: 'story', join: false, change: 4, end: 9, story: 0 })).toBe(13);
+		// Works beyond the old 0–40 brute-force loop.
+		expect(answerOf(blank({ a: 50, op: '+', b: null }, { a: 120 }))).toBe(70);
 	});
 
 	it('grades true or false as 1 or 0', () => {

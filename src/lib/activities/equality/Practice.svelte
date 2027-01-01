@@ -7,7 +7,7 @@
 	import Balance from './Balance.svelte';
 
 	let {
-		problem: p,
+		problem,
 		support,
 		answer = $bindable(null),
 		reveal = false,
@@ -15,35 +15,35 @@
 	}: { problem: EqProblem; support: Support; answer?: number | null; reveal?: boolean; locked?: boolean } = $props();
 
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
-	const c = $derived(answerOf(p));
-	const [left, right] = $derived(sides(p));
-	const tf = $derived(p.type === 'true-false');
+	const expected = $derived(answerOf(problem));
+	const [left, right] = $derived(sides(problem));
+	const isTrueFalse = $derived(problem.type === 'true-false');
 	const OPTIONS = [
 		{ label: 'Verdadera', value: 1 },
 		{ label: 'Falsa', value: 0 }
 	];
 	/** A story's equality is the support: shown only when guided. */
-	const showEquation = $derived(p.type !== 'story' || support === 'guided');
+	const showEquation = $derived(problem.type !== 'story' || support === 'guided');
 	const sign = (op: '+' | '-') => (op === '+' ? '+' : '−');
 </script>
 
-{#snippet term(t: Term | undefined)}
-	{#if t === null}<span class="q">{reveal ? c : '?'}</span>{:else}{t}{/if}
+{#snippet term(value: Term | undefined)}
+	{#if value === null}<span class="q">{reveal ? expected : '?'}</span>{:else}{value}{/if}
 {/snippet}
 
 <div class="practice">
-	<div class={['picture', { told: p.type === 'story' }]}>
-		{#if p.type === 'story'}<p class="story">{storyText(p)}</p>{/if}
-		{#if support === 'guided'}<Balance {left} {right} hole={reveal && !tf ? c : null} />{/if}
+	<div class={['picture', { told: problem.type === 'story' }]}>
+		{#if problem.type === 'story'}<p class="story">{storyText(problem)}</p>{/if}
+		{#if support === 'guided'}<Balance {left} {right} hole={reveal && !isTrueFalse ? expected : null} />{/if}
 		{#if showEquation}
 			<Equation>
-				{#each [left, right] as s, i (i)}{#if i}{' = '}{/if}{@render term(s.a)}{#if s.op}{` ${sign(s.op)} `}{@render term(s.b)}{/if}{/each}
+				{#each [left, right] as side, idx (idx)}{#if idx}{' = '}{/if}{@render term(side.a)}{#if side.op}{` ${sign(side.op)} `}{@render term(side.b)}{/if}{/each}
 			</Equation>
 		{/if}
-		{#if tf && reveal}<p class="verdict">Es {c ? 'verdadera' : 'falsa'}.</p>{/if}
+		{#if isTrueFalse && reveal}<p class="verdict">Es {expected ? 'verdadera' : 'falsa'}.</p>{/if}
 	</div>
 
-	{#if tf}
+	{#if isTrueFalse}
 		<div class="choice">
 			{#if note}<p class="note">{note}</p>{/if}
 			<MultipleChoice options={OPTIONS} bind:answer {locked} />
