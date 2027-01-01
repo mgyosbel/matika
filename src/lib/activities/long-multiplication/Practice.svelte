@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, estimateOf, roundTens, storyText, type LongMulProblem } from '$lib/math/long-multiplication';
+	import { answerOf, estimateOf, isX8, roundTens, storyText, type LongMulProblem } from '$lib/math/long-multiplication';
 	import { formatNumber } from '$lib/math/format';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import Equation from '$lib/widgets/Equation.svelte';
@@ -59,7 +59,7 @@
 				<Equation>{questionOf(p)} <span class="q">{hole}</span></Equation>
 			{/if}
 		</div>
-		<NumberEntry {note} text="" maxLength={5} bind:answer {locked} />
+		<NumberEntry {note} text="" maxLength={isX8(p) ? 5 : 4} bind:answer {locked} />
 	</div>
 {/if}
 

@@ -6,15 +6,17 @@ import {
 	diagnoseLongMul,
 	digitsOf,
 	estimateOf,
+	factorOf,
 	faultyProducts,
 	isX8,
 	LONG_MUL_MISTAKES,
 	partialProducts,
 	roundTens,
+	TABLE_FACT,
 	type LongMulX8Problem,
-	storyText,
 	type LongMulMistake,
-	type LongMulProblem
+	type LongMulProblem,
+	wholePlace
 } from '$lib/math/long-multiplication';
 import { PLACE_NAMES, placeCount } from '$lib/math/place-value';
 
@@ -31,16 +33,6 @@ export type LongMulDemo =
 export type LongMulStep = Step<LongMulProblem, LongMulDemo>;
 
 const n = formatNumber;
-
-/** The factor the child multiplies: a itself, or a rounded to the hundred when estimating. */
-export const factorOf = (p: LongMulProblem) => (p.type === 'estimate' || p.type === 'long-estimate' ? estimateOf(p.a) : p.a);
-
-/** Whole tens or hundreds: its place (1 or 2) and how many; null for any other number. */
-function wholePlace(x: number): { place: 1 | 2; k: number } | null {
-	if (x % 100 === 0 && x < 1000) return { place: 2, k: x / 100 };
-	if (x % 10 === 0 && x < 100) return { place: 1, k: x / 10 };
-	return null;
-}
 
 /** The question in a line: «3 × 27 =», or for an estimate «3 × 212 es más o menos». */
 export const questionOf = (p: LongMulProblem) => (p.type === 'estimate' || p.type === 'long-estimate' ? `${p.b} × ${n(p.a)} es más o menos` : `${p.b} × ${n(p.a)} =`);
@@ -98,12 +90,12 @@ export function hintFor(p: LongMulProblem, mistake: LongMulMistake): string {
 		case 'long-multiplication:lost-zeros': {
 			const w = wholePlace(x);
 			if (!w) break;
-			return `Cuidado con los ceros: ${n(x)} ${w.k === 1 ? 'es' : 'son'} ${placeCount(w.k, w.place)}. ${b} veces ${placeCount(w.k, w.place)} son ${b * w.k} ${PLACE_NAMES[w.place]}, no ${b * w.k} unidades.`;
+			return `Cuidado con los ceros: ${n(x)} ${w.k === 1 ? 'es' : 'son'} ${placeCount(w.k, w.place)}. ${b} veces ${placeCount(w.k, w.place)} son ${b * w.k} ${PLACE_NAMES[w.place]}, ¿cuántas unidades son?`;
 		}
 		case 'long-multiplication:table-fact-units':
 		case 'long-multiplication:table-fact-tens':
 		case 'long-multiplication:table-fact-hundreds': {
-			const place = ['long-multiplication:table-fact-units', 'long-multiplication:table-fact-tens', 'long-multiplication:table-fact-hundreds'].indexOf(mistake);
+			const place = TABLE_FACT.indexOf(mistake);
 			const s = steps[place];
 			if (!s) break;
 			return `Revisa la tabla en las ${PLACE_NAMES[place]}: ${b} × ${s.digit} = ${s.fact}.`;
@@ -269,5 +261,3 @@ export const longMultiplication: Activity<LongMulProblem, LongMulDemo, null> = {
 	refuerzo: refuerzoOf,
 	checkInText: 'Piensa y responde.'
 };
-
-export { storyText };
