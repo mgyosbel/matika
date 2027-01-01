@@ -37,7 +37,8 @@
 		for (let y = 0; y <= ROWS; y++) p.push(...sketchLine(0, y * S, COLS * S, y * S, o));
 		return p;
 	});
-	const cross = sketchPath('M4 4 L16 16 M16 4 L4 16', { seed: 7, stroke: '#c0392b', strokeWidth: 2.5 });
+	const cross = sketchPath('M4 4 L16 16 M16 4 L4 16', { seed: 7, stroke: 'var(--tens)', strokeWidth: 2.5 });
+	const tappable = $derived(tap || Boolean(ontap));
 	const cells = Array.from({ length: ROWS }, (_, i) => ROWS - 1 - i).flatMap((y) => LETTERS.map((_, x) => [x, y] as Cell));
 	const markAt = (c: Cell) => marks.find((m) => m.at[0] === c[0] && m.at[1] === c[1]);
 	const trailAt = (c: Cell) => trail.find((t) => t.at[0] === c[0] && t.at[1] === c[1]);
@@ -65,15 +66,15 @@
 		{@const t = trailAt(c)}
 		{@const picked = answer === cellName(c)}
 		<svelte:element
-			this={tap || ontap ? 'button' : 'div'}
-			class={['cell', { tap: tap || ontap, picked, right: isReveal(c) }]}
+			this={tappable ? 'button' : 'div'}
+			class={['cell', { tap: tappable, picked, right: isReveal(c) }]}
 			style:grid-column={c[0] + 2}
 			style:grid-row={ROWS - c[1]}
-			aria-label={tap || ontap ? `Casilla ${cellName(c)}` : undefined}
+			aria-label={tappable ? `Casilla ${cellName(c)}` : undefined}
 			aria-pressed={tap ? picked : undefined}
-			disabled={tap || ontap ? locked : undefined}
-			onclick={tap || ontap ? () => pick(c) : undefined}
-			role={tap || ontap ? undefined : 'presentation'}
+			disabled={tappable ? locked : undefined}
+			onclick={tappable ? () => pick(c) : undefined}
+			role={tappable ? undefined : 'presentation'}
 		>
 			{#if m}<Icon id={m.icon} size="80%" seed={c[0] * 5 + c[1] + 1} />{/if}
 			{#if isReveal(c) && revealIcon && !m}
@@ -139,10 +140,10 @@
 		cursor: pointer;
 	}
 	button.cell:hover:not(:disabled) {
-		background: #fff6d0;
+		background: color-mix(in srgb, var(--warn) 18%, var(--paper));
 	}
 	.picked {
-		background: #ffe27a;
+		background: color-mix(in srgb, var(--warn) 45%, var(--paper));
 		box-shadow: inset 0 0 0 4px var(--ink);
 	}
 	.right {
@@ -161,7 +162,7 @@
 		justify-content: center;
 		font-size: 1.2em;
 		color: var(--ink);
-		background: #f5c54288;
+		background: color-mix(in srgb, var(--warn) 45%, transparent);
 		border-radius: 50%;
 		margin: 18%;
 	}

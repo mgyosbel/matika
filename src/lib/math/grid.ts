@@ -42,7 +42,7 @@ export const casillas = (n: number) => `${n} ${n === 1 ? 'casilla' : 'casillas'}
 export const legText = (l: Leg) => `${casillas(l.n)} ${DIR_TEXT[l.dir]}`;
 
 /** Things put on the grid, with their article. */
-export const THING: Partial<Record<IconId, string>> = {
+export const THING = {
 	pelota: 'la pelota',
 	perro: 'el perro',
 	manzana: 'la manzana',
@@ -54,11 +54,12 @@ export const THING: Partial<Record<IconId, string>> = {
 	tienda: 'la tienda',
 	piscina: 'la piscina',
 	vaca: 'la vaca'
-};
-const THINGS: IconId[] = ['pelota', 'perro', 'manzana', 'libro', 'globo', 'mariposa'];
-const LANDMARKS: IconId[] = ['arbol', 'tienda', 'piscina', 'vaca'];
+} as const satisfies Partial<Record<IconId, string>>;
+export type GridIcon = keyof typeof THING;
+const THINGS: GridIcon[] = ['pelota', 'perro', 'manzana', 'libro', 'globo', 'mariposa'];
+const LANDMARKS: GridIcon[] = ['arbol', 'tienda', 'piscina', 'vaca'];
 
-export type Mark = { icon: IconId; at: Cell };
+export type Mark = { icon: GridIcon; at: Cell };
 
 /**
  * read: say the square a thing is on; place: tap the square named; move: tap the square reached by
@@ -66,9 +67,9 @@ export type Mark = { icon: IconId; at: Cell };
  * other squares, the child starts out and the treasure is where the moves end.
  */
 export type GridProblem =
-	| { type: 'read'; item: IconId; at: Cell }
-	| { type: 'place'; item: IconId; at: Cell }
-	| { type: 'move'; item: IconId; start: Cell; legs: Leg[]; marks: Mark[] };
+	| { type: 'read'; item: GridIcon; at: Cell }
+	| { type: 'place'; item: GridIcon; at: Cell }
+	| { type: 'move'; item: GridIcon; start: Cell; legs: Leg[]; marks: Mark[] };
 
 export const targetOf = (p: GridProblem): Cell => (p.type === 'move' ? follow(p.start, p.legs) : p.at);
 
@@ -83,17 +84,18 @@ function variants(start: Cell, legs: Leg[], change: (l: Leg) => Leg): Cell[] {
 	return out;
 }
 
-/** The Diagnosed mistake of a wrong square, by the precedence of GRID_MISTAKES. */
+/**
+ * The Diagnosed mistake of a wrong square. For `move` problems, `grid:counted-start` is checked
+ * before `grid:swapped` so a square that is both gets the more helpful counted-start hint.
+ */
 export function diagnoseGrid(p: GridProblem, answer: string): GridMistake {
 	const a = parseCell(answer);
 	const t = targetOf(p);
 	if (!a || same(a, t)) return 'grid:other';
+	if (p.type === 'move' && variants(p.start, p.legs, (l) => ({ ...l, n: l.n - 1 })).some((c) => same(c, a))) return 'grid:counted-start';
 	if (t[0] !== t[1] && same(a, [t[1], t[0]])) return 'grid:swapped';
 	if (same(a, [t[0], ROWS - 1 - t[1]])) return 'grid:rows-from-top';
-	if (p.type === 'move') {
-		if (variants(p.start, p.legs, (l) => ({ ...l, n: l.n - 1 })).some((c) => same(c, a))) return 'grid:counted-start';
-		if (variants(p.start, p.legs, (l) => ({ ...l, dir: OPPOSITE[l.dir] })).some((c) => same(c, a))) return 'grid:wrong-way';
-	}
+	if (p.type === 'move' && variants(p.start, p.legs, (l) => ({ ...l, dir: OPPOSITE[l.dir] })).some((c) => same(c, a))) return 'grid:wrong-way';
 	if (a[0] === t[0] || a[1] === t[1]) return 'grid:misread';
 	return 'grid:other';
 }

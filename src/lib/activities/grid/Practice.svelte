@@ -131,7 +131,7 @@
 		font-size: 1.3rem;
 	}
 	.on {
-		background: #ffe27a;
+		background: color-mix(in srgb, var(--warn) 45%, var(--paper));
 		border-width: 4px;
 	}
 	.tick {
@@ -150,7 +150,7 @@
 		border: 2px solid var(--ink);
 		border-radius: 0.6rem;
 		padding: 0.15rem 0.6rem;
-		background: #fff;
+		background: var(--paper);
 		font-size: clamp(1rem, 3.5cqi, 1.2rem);
 	}
 	@container (max-width: 560px) {
