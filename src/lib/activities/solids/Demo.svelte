@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { SHAPE_INFO, SHAPE_NAME, type ShapeDraw, type ShapeKind } from '$lib/math/shapes';
-	import { faceOf, rolls, SOLID_INFO, SOLID_NAME, SOLID_OBJECTS, type SolidDraw } from '$lib/math/solids';
+	import { FACE_COLOR, faceOf, rolls, SOLID_INFO, SOLID_NAME, SOLID_OBJECTS, type SolidDraw } from '$lib/math/solids';
 	import { speak } from '$lib/theme/narration';
 	import Icon from '$lib/widgets/Icon.svelte';
 	import Shape from '$lib/widgets/Shape.svelte';
@@ -38,6 +38,15 @@
 			</button>
 		{/each}
 	</div>
+{:else if widget.type === 'show'}
+	<div class="meet">
+		{#each widget.solids as d, i (i)}
+			<figure class="card">
+				<Solid solid={d} seed={i + 3} fill={FILLS[i % FILLS.length]} size="100%" />
+				<figcaption>{cap(SOLID_NAME[d.kind])}</figcaption>
+			</figure>
+		{/each}
+	</div>
 {:else if widget.type === 'roll'}
 	<div class="meet">
 		{#each widget.solids as d, i (i)}
@@ -70,7 +79,7 @@
 		</figure>
 		<span class="arrow" aria-hidden="true">→</span>
 		<figure>
-			<Shape shape={flat(f)} seed={4} fill="#f5c542" solid size={sized} />
+			<Shape shape={flat(f)} seed={4} fill={FACE_COLOR} solid size={sized} />
 			<figcaption>La cara es un <b>{SHAPE_NAME[f]}</b></figcaption>
 		</figure>
 	</div>

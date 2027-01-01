@@ -24,6 +24,7 @@ import type { Activity, Step } from '$lib/engine/types';
  */
 export type SolidDemo =
 	| { type: 'meet'; solids: SolidDraw[] }
+	| { type: 'show'; solids: SolidDraw[] }
 	| { type: 'twin'; solid: SolidDraw }
 	| { type: 'roll'; solids: SolidDraw[] }
 	| { type: 'face'; solid: SolidDraw }
@@ -32,7 +33,7 @@ export type SolidDemo =
 export type SolidStep = Step<SolidProblem, SolidDemo>;
 
 /** "un cubo", "una pirámide", for sentences. */
-export const aSolid = (k: SolidKind) => `${k === 'piramide' || k === 'esfera' ? 'una' : 'un'} ${SOLID_NAME[k]}`;
+export const aSolid = (k: SolidKind) => `${SOLID_INFO[k].feminine ? 'una' : 'un'} ${SOLID_NAME[k]}`;
 
 /** What a solid is like, in a child's words. Faces are only its flat surfaces; counting them is for later (G12). */
 export function describeSolid(k: SolidKind): string {

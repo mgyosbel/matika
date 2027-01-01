@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { arcPath, solidParts } from '$lib/activities/solids/draw';
-	import type { SolidDraw } from '$lib/math/solids';
+	import { FACE_COLOR, type SolidDraw } from '$lib/math/solids';
 	import { sketchLine, sketchPath, sketchPolygon, type SketchPath } from '$lib/theme/rough';
 
 	/**
@@ -15,14 +15,13 @@
 		face = false
 	}: { solid: SolidDraw; seed?: number; fill?: string; size?: string; face?: boolean } = $props();
 
-	const FACE = '#f5c542';
 	type Drawn = SketchPath & { dashed?: boolean };
 
 	const paths = $derived.by((): Drawn[] => {
 		const ink = { stroke: 'var(--ink)', strokeWidth: 3.5, seed };
 		const tint = (marked: boolean) =>
 			marked
-				? { stroke: 'none', strokeWidth: 0, seed, fill: FACE, fillStyle: 'solid' as const }
+				? { stroke: 'none', strokeWidth: 0, seed, fill: FACE_COLOR, fillStyle: 'solid' as const }
 				: { stroke: 'none', strokeWidth: 0, seed, fill, fillStyle: 'hachure' as const, hachureGap: 10, fillWeight: 1.5 };
 		return solidParts(solid, face).flatMap((p, i): Drawn[] => {
 			const s = { ...ink, seed: seed + i };

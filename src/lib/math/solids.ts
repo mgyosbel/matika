@@ -11,19 +11,26 @@ export type SolidKind = (typeof SOLIDS)[number];
 export const SURFACES = ['planas', 'mixtas', 'curva'] as const;
 export type Surfaces = (typeof SURFACES)[number];
 
+/** Highlight colour for a face in face problems, and its Spanish name for prompts. */
+export const FACE_COLOR = '#f5c542';
+export const FACE_COLOR_NAME = 'amarilla';
+
 /**
- * Everything known about each solid: its UI name and plural, its surfaces (so whether it rolls),
- * the other solid names that are also true of it (a cube is a prism, so "prisma" is never a wrong
- * option for it), the look-alike solid offered as a wrong option, and the flat shape a child may
- * take it for.
+ * Everything known about each solid: its UI name, plural and grammatical gender, its surfaces (so
+ * whether it rolls), the other solid names that are also true of it (a cube is a prism, so "prisma"
+ * is never a wrong option for it), the look-alike solid offered as a wrong option, and the flat
+ * shape a child may take it for.
  */
-export const SOLID_INFO: Record<SolidKind, { name: string; plural: string; surfaces: Surfaces; alsoIs: SolidKind[]; lookalike: SolidKind; flat: ShapeKind }> = {
-	cubo: { name: 'cubo', plural: 'cubos', surfaces: 'planas', alsoIs: ['prisma'], lookalike: 'piramide', flat: 'cuadrado' },
-	prisma: { name: 'prisma', plural: 'prismas', surfaces: 'planas', alsoIs: [], lookalike: 'piramide', flat: 'rectangulo' },
-	piramide: { name: 'pirámide', plural: 'pirámides', surfaces: 'planas', alsoIs: [], lookalike: 'prisma', flat: 'triangulo' },
-	cilindro: { name: 'cilindro', plural: 'cilindros', surfaces: 'mixtas', alsoIs: [], lookalike: 'cono', flat: 'circulo' },
-	cono: { name: 'cono', plural: 'conos', surfaces: 'mixtas', alsoIs: [], lookalike: 'cilindro', flat: 'triangulo' },
-	esfera: { name: 'esfera', plural: 'esferas', surfaces: 'curva', alsoIs: [], lookalike: 'cilindro', flat: 'circulo' }
+export const SOLID_INFO: Record<
+	SolidKind,
+	{ name: string; plural: string; feminine: boolean; surfaces: Surfaces; alsoIs: SolidKind[]; lookalike: SolidKind; flat: ShapeKind }
+> = {
+	cubo: { name: 'cubo', plural: 'cubos', feminine: false, surfaces: 'planas', alsoIs: ['prisma'], lookalike: 'piramide', flat: 'cuadrado' },
+	prisma: { name: 'prisma', plural: 'prismas', feminine: false, surfaces: 'planas', alsoIs: [], lookalike: 'piramide', flat: 'rectangulo' },
+	piramide: { name: 'pirámide', plural: 'pirámides', feminine: true, surfaces: 'planas', alsoIs: [], lookalike: 'prisma', flat: 'triangulo' },
+	cilindro: { name: 'cilindro', plural: 'cilindros', feminine: false, surfaces: 'mixtas', alsoIs: [], lookalike: 'cono', flat: 'circulo' },
+	cono: { name: 'cono', plural: 'conos', feminine: false, surfaces: 'mixtas', alsoIs: [], lookalike: 'cilindro', flat: 'triangulo' },
+	esfera: { name: 'esfera', plural: 'esferas', feminine: true, surfaces: 'curva', alsoIs: [], lookalike: 'cilindro', flat: 'circulo' }
 };
 
 export const SOLID_NAME = Object.fromEntries(SOLIDS.map((k) => [k, SOLID_INFO[k].name])) as Record<SolidKind, string>;
@@ -176,7 +183,7 @@ export function randomSolid(r: () => number, kind: SolidKind): SolidDraw {
 		case 'prisma': {
 			const base = r() < 0.35 ? 'triangulo' : 'rectangulo';
 			const ratio = base === 'triangulo' ? between(r, 8, 12) / 10 : pick(r, [0.5, 0.6, 1.5, 1.8, 2]);
-			return { kind, size, ratio, mirror, base, lying: base === 'triangulo' && r() < 0.6 };
+			return { kind, size, ratio, mirror, base, lying: base === 'triangulo' };
 		}
 		case 'piramide':
 			return { kind, size, ratio: between(r, 9, 14) / 10, mirror };
@@ -218,7 +225,13 @@ export function generateFace(seed: number, kinds: readonly SolidKind[]): Extract
 	const flat = kinds.filter((k) => k !== 'esfera');
 	const base = randomSolid(r, pick(r, flat.length ? flat : ['cubo']));
 	const solid: SolidDraw =
-		base.kind === 'cilindro' ? { ...base, lying: true } : base.kind === 'cono' ? { ...base, down: true } : base.kind === 'prisma' ? { ...base, lying: false } : base;
+		base.kind === 'cilindro'
+			? { ...base, lying: true }
+			: base.kind === 'cono'
+				? { ...base, down: true }
+				: base.kind === 'prisma'
+					? { ...base, lying: base.base === 'triangulo' }
+					: base;
 	const face = faceOf(solid);
 	const wrong = FACE_CHOICES.filter((k) => k !== face && !SHAPE_INFO[face].alsoIs.includes(k));
 	const out = new Set<ShapeKind>([face]);
