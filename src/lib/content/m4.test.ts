@@ -89,6 +89,44 @@ describe('unitM4', () => {
 		for (const s of practiceOf(3)) if (/azules/.test(s.text)) expect(s.support === 'guided' && (s.problem.type === 'read' || s.problem.type === 'digital')).toBe(true);
 	});
 
+	it('gives hints that fit each problem kind', () => {
+		const isDigitsOnly = (p: ClockProblem) => p.type === 'digital' || ((p.type === 'set' || p.type === 'pick') && p.show === 'digital');
+		const phraseRead: ClockProblem = { type: 'read', time: { h: 2, m: 50 }, options: [], fives: true };
+		const digitalRead: ClockProblem = { type: 'digital', time: { h: 2, m: 50 }, options: [], fives: true };
+		const digitalSet: ClockProblem = { type: 'set', time: { h: 2, m: 50 }, show: 'digital', fives: true };
+		const digitalPick: ClockProblem = { type: 'pick', time: { h: 2, m: 50 }, show: 'digital', options: [], fives: true };
+		const phraseSet: ClockProblem = { type: 'set', time: { h: 2, m: 50 }, show: 'phrase', fives: true };
+		const phrasePick: ClockProblem = { type: 'pick', time: { h: 2, m: 50 }, show: 'phrase', options: [], fives: true };
+
+		for (const p of [digitalRead, digitalSet, digitalPick]) {
+			expect(isDigitsOnly(p)).toBe(true);
+			const h = clock.hint(p, 'clock:menos-as-y', 'guided');
+			expect(h).toMatch(/reloj digital/);
+			expect(h).toContain('2:50');
+			expect(h).not.toMatch(/«menos»|«y»/);
+		}
+		for (const p of [phraseRead, phraseSet, phrasePick]) {
+			expect(isDigitsOnly(p)).toBe(false);
+			const h = clock.hint(p, 'clock:menos-as-y', 'guided');
+			expect(h).toMatch(/«y»/);
+			expect(h).toMatch(/«menos»/);
+			expect(h).not.toMatch(/reloj digital/);
+		}
+
+		expect(clock.hint(digitalRead, 'clock:hour-past-half-next', 'guided')).toMatch(/reloj digital/);
+		expect(clock.hint(digitalRead, 'clock:hour-past-half-next', 'guided')).not.toMatch(/«menos»/);
+		expect(clock.hint(phraseRead, 'clock:hour-past-half-prev', 'guided')).toMatch(/«menos»/);
+		expect(clock.hint(phraseRead, 'clock:hour-past-half-prev', 'guided')).not.toMatch(/reloj digital/);
+
+		for (const m of ['clock:number-as-minutes', 'clock:minute-hand'] as const) {
+			const h = clock.hint(phraseRead, m, 'guided');
+			expect(h).toMatch(/5 en 5/);
+			expect(h).not.toMatch(/y cuarto|y media|menos cuarto/);
+		}
+		expect(clock.hint(phraseRead, 'clock:hour-on-number', 'guided')).toMatch(/en punto/);
+		expect(clock.hint(phraseRead, 'clock:hour-on-number', 'guided')).not.toMatch(/y cuarto|y media|menos cuarto/);
+	});
+
 	it('offers each answer once, never as a wrong option', () => {
 		for (let seed = 0; seed < 20; seed++)
 			for (const p of [...practiceOf(seed).map((s) => s.problem), ...checkInM4(seed)]) {
