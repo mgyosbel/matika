@@ -27,7 +27,7 @@
 		"svelte-check": "^4.1.5",
 		"typescript": "^5.8.2",
 		"vite": "^6.2.0",
-		"vitest": "^3.0.9"
+		"vitest": "^4.1.11"
 	},
 	"dependencies": {
 		"roughjs": "^4.6.6"
