@@ -2,15 +2,7 @@ import { powersOfTen, type PowersDemo, type PowersStep } from '$lib/activities/p
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import { formatNumber } from '$lib/math/format';
-import {
-	generateDivide,
-	generateMultiple,
-	generateShift,
-	generateStory,
-	generateTimes,
-	type Op,
-	type PowersProblem
-} from '$lib/math/powers-of-ten';
+import { generateDivide, generateMultiple, generateShift, generateStory, generateTimes, type Op, type PowersProblem } from '$lib/math/powers-of-ten';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: PowersProblem): PowersStep => ({ kind: 'practice', text, support, problem });
@@ -63,7 +55,10 @@ export function unitX11(seed = Date.now()): Unit<PowersProblem, PowersDemo> {
 						'En la tabla de valores, cada lugar vale 10 veces más que el de su derecha. 34 × 10: el 3 pasa de las decenas a las centenas, y el 4, de las unidades a las decenas. Cada cifra se mueve 1 lugar a la izquierda. Las unidades se quedan vacías: escribimos un 0. ¡Son 340!',
 						chart(34, 1, 'times')
 					),
-					explore('34 × 100: cada cifra se mueve 2 lugares a la izquierda. Las decenas y las unidades se quedan vacías: escribimos 2 ceros. ¡Son 3400!', chart(34, 2, 'times')),
+					explore(
+						'34 × 100: cada cifra se mueve 2 lugares a la izquierda. Las decenas y las unidades se quedan vacías: escribimos 2 ceros. ¡Son 3400!',
+						chart(34, 2, 'times')
+					),
 					explore(
 						`34 × 1000: 3 lugares a la izquierda. ¡Son ${formatNumber(34000)}! Por eso parece que «añadimos ceros»: en realidad, las cifras se mueven y los huecos se llenan con ceros.`,
 						chart(34, 3, 'times')
@@ -113,7 +108,10 @@ export function unitX11(seed = Date.now()): Unit<PowersProblem, PowersDemo> {
 				title: 'Por decenas, centenas y unidades de millar',
 				steps: [
 					explore('3 × 40: 40 son 4 decenas. 3 × 4 = 12, así que son 12 decenas: el 12 se mueve 1 lugar a la izquierda. ¡Son 120!', chart(12, 1, 'times')),
-					explore('6 × 300: 300 son 3 centenas. 6 × 3 = 18, así que son 18 centenas: el 18 se mueve 2 lugares a la izquierda. ¡Son 1800!', chart(18, 2, 'times')),
+					explore(
+						'6 × 300: 300 son 3 centenas. 6 × 3 = 18, así que son 18 centenas: el 18 se mueve 2 lugares a la izquierda. ¡Son 1800!',
+						chart(18, 2, 'times')
+					),
 					multiple(30, 1, 'guided'),
 					multiple(31, 2, 'guided'),
 					multiple(32, 3, 'guided'),

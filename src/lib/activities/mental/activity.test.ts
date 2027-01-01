@@ -48,9 +48,7 @@ describe('mental Activity', () => {
 		expect(mental.worked({ type: 'bridge', a: 38, b: 5, op: '+' })).toBe(
 			'Primero completamos la decena: 38 + 2 = 40. Quedan 3: 40 + 3 = 43. Así que 38 + 5 = 43.'
 		);
-		expect(mental.worked({ type: 'bridge', a: 43, b: 5, op: '-' })).toBe(
-			'Primero bajamos al 40: 43 − 3 = 40. Quedan 2: 40 − 2 = 38. Así que 43 − 5 = 38.'
-		);
+		expect(mental.worked({ type: 'bridge', a: 43, b: 5, op: '-' })).toBe('Primero bajamos al 40: 43 − 3 = 40. Quedan 2: 40 − 2 = 38. Así que 43 − 5 = 38.');
 		expect(mental.worked({ type: 'bridge', a: 39, b: 2, op: '+' })).toContain('Queda 1:');
 		expect(mental.worked({ type: 'tens', a: 47, b: 30, op: '+' })).toBe('Sumar 30 es sumar 3 decenas: 47, 57, 67, 77. Así que 47 + 30 = 77.');
 		expect(mental.worked({ type: 'tens', a: 76, b: 10, op: '-' })).toBe('Restar 10 es quitar 1 decena: 76, 66. Así que 76 − 10 = 66.');

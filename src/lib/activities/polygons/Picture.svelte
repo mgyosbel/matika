@@ -8,7 +8,12 @@
 	 * draws one side as an arc. With `marks`, dots show the vertices, small dashes the equal sides
 	 * (one dash for the first set, two for the next) and a small square each right angle.
 	 */
-	let { fig, marks = false, seed = 1, size = 'min(clamp(10rem, 44cqi, 20rem), 70cqb)' }: { fig: Figure; marks?: boolean; seed?: number; size?: string } = $props();
+	let {
+		fig,
+		marks = false,
+		seed = 1,
+		size = 'min(clamp(10rem, 44cqi, 20rem), 70cqb)'
+	}: { fig: Figure; marks?: boolean; seed?: number; size?: string } = $props();
 
 	const INK = 'var(--ink)';
 	const MARK = '#d0402b';

@@ -25,8 +25,7 @@ const STORY_TEXT: Record<Support, string> = {
 
 /** Unit P2 · El número que falta: the = as a balanza, then the missing number anywhere in an equality. */
 export function unitP2(seed = Date.now()): Unit<EqProblem, EqDemo> {
-	const tf = (s: number, support: Support, form: TfForm, truth: boolean) =>
-		step(TF_TEXT[support], support, generateTrueFalse(seed + s, form, truth));
+	const tf = (s: number, support: Support, form: TfForm, truth: boolean) => step(TF_TEXT[support], support, generateTrueFalse(seed + s, form, truth));
 	const blank = (s: number, support: Support, form: BlankForm) => step(BLANK_TEXT[support], support, generateBlank(seed + s, form));
 	const story = (s: number, support: Support, join: boolean) => step(STORY_TEXT[support], support, generateStory(seed + s, join));
 

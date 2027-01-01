@@ -90,7 +90,7 @@ const ends = (s: Seg): [Pt, Pt] => [
 export function angleBetween(a: Seg, b: Seg): number {
 	const da = Math.atan2(a[3] - a[1], a[2] - a[0]);
 	const db = Math.atan2(b[3] - b[1], b[2] - b[0]);
-	const d = (((da - db) / DEG) % 180 + 180) % 180;
+	const d = ((((da - db) / DEG) % 180) + 180) % 180;
 	return Math.min(d, 180 - d);
 }
 
@@ -273,17 +273,22 @@ export function randomGridPair(r: () => number, rel: Relation): Pair {
 		const onPaper = [...a, ...b].every((c) => Math.abs(c) <= 80);
 		if (onPaper && isClear(p)) return p;
 	}
-	return { paralelas: { a: [-60, -40, 20, 40], b: [-20, -60, 60, 20], rel }, perpendiculares: { a: [-60, 40, 20, -40], b: [-40, -20, 20, 40], rel }, secantes: { a: [-80, 40, 80, 40], b: [-60, -60, 20, 20], rel } }[rel] as Pair;
+	return {
+		paralelas: { a: [-60, -40, 20, 40], b: [-20, -60, 60, 20], rel },
+		perpendiculares: { a: [-60, 40, 20, -40], b: [-40, -20, 20, 40], rel },
+		secantes: { a: [-80, 40, 80, 40], b: [-60, -60, 20, 20], rel }
+	}[rel] as Pair;
 }
 
 // ——— Lines and shapes ———
 
 /** A line's points before its turn: a straight line has 2, a curve's are smoothed, a poligonal line's are its corners. */
 function basePoints(d: LineDraw): Pt[] {
-	if (d.kind === 'recta') return [
-		[-80, 0],
-		[80, 0]
-	];
+	if (d.kind === 'recta')
+		return [
+			[-80, 0],
+			[80, 0]
+		];
 	if (d.closed)
 		return Array.from({ length: d.n }, (_, i) => {
 			const a = (2 * Math.PI * i) / d.n;
@@ -390,7 +395,10 @@ export function diagnoseLines(p: LinesProblem, answer: number): LinesMistake {
 	if (truth === 'paralelas') return 'lines:parallel';
 	// truth: secantes
 	if (said === 'perpendiculares') {
-		const upright = p.type === 'pair' ? isUpright(p.pair.a) || isUpright(p.pair.b) : p.type === 'shape' && (isUpright(sideSeg(p.shape, p.sides[0])) || isUpright(sideSeg(p.shape, p.sides[1])));
+		const upright =
+			p.type === 'pair'
+				? isUpright(p.pair.a) || isUpright(p.pair.b)
+				: p.type === 'shape' && (isUpright(sideSeg(p.shape, p.sides[0])) || isUpright(sideSeg(p.shape, p.sides[1])));
 		return upright ? 'lines:vertical' : 'lines:crossing';
 	}
 	return p.type === 'pair' && !segmentsMeet(p.pair.a, p.pair.b) ? 'lines:short-segments' : 'lines:unknown';

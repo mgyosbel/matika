@@ -1,13 +1,23 @@
 import { tables, type TablesDemo } from '$lib/activities/tables/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import { generateMissing, generatePattern, generateProduct, generateTurn, type PatternTable, type ProductAsk, type Table, type TablesProblem } from '$lib/math/tables';
+import {
+	generateMissing,
+	generatePattern,
+	generateProduct,
+	generateTurn,
+	type PatternTable,
+	type ProductAsk,
+	type Table,
+	type TablesProblem
+} from '$lib/math/tables';
 import { explore, MISSING_TEXT, PATTERN_TEXT, PRODUCT_TEXT, rows, step, TURN_TEXT } from './tables-steps';
 import { defineUnit } from './unit';
 
 /** Unit X2 · Tablas del 2, 5 y 10: each table built from equal groups, its patterns, the order, the missing factor and word problems. */
 export function unitX2(seed = Date.now()): Unit<TablesProblem, TablesDemo> {
-	const product = (s: number, support: Support, ask: ProductAsk, t?: Table) => step(ask === 'turned' && support === 'independent' ? 'Multiplica.' : PRODUCT_TEXT[ask][support], support, generateProduct(seed + s, ask, t));
+	const product = (s: number, support: Support, ask: ProductAsk, t?: Table) =>
+		step(ask === 'turned' && support === 'independent' ? 'Multiplica.' : PRODUCT_TEXT[ask][support], support, generateProduct(seed + s, ask, t));
 	const pattern = (s: number, support: Support, t?: PatternTable) => step(PATTERN_TEXT[support], support, generatePattern(seed + s, t));
 	const turn = (s: number, support: Support) => step(TURN_TEXT[support], support, generateTurn(seed + s));
 	const missing = (s: number, support: Support) => step(MISSING_TEXT[support], support, generateMissing(seed + s));

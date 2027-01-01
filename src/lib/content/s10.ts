@@ -1,10 +1,4 @@
-import {
-	generateTwoStepProblem,
-	problems,
-	type TwoStepDemo,
-	type TwoStepProblem,
-	type TwoStepStep
-} from '$lib/activities/problems/activity';
+import { generateTwoStepProblem, problems, type TwoStepDemo, type TwoStepProblem, type TwoStepStep } from '$lib/activities/problems/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import type { TwoStep, TwoStepType } from '$lib/math/two-step';
@@ -74,20 +68,24 @@ export function unitS10(seed = Date.now()): Unit<TwoStepProblem, TwoStepDemo> {
 				id: 's10-l2',
 				title: 'Paso a paso',
 				steps: [
-					explore(
-						'Cada paso tiene sus barras. Paso 1: juntamos 23 y 14. El total es lo que no sabemos todavía: el signo ?',
-						{ type: 'join-separate', a: 23, b: 14, c: 8 }
-					),
+					explore('Cada paso tiene sus barras. Paso 1: juntamos 23 y 14. El total es lo que no sabemos todavía: el signo ?', {
+						type: 'join-separate',
+						a: 23,
+						b: 14,
+						c: 8
+					}),
 					explore(
 						'Paso 2: el resultado del paso 1, 37, pasa a las segundas barras. Le quitamos 8 y nos quedan 29.',
 						{ type: 'join-separate', a: 23, b: 14, c: 8 },
 						true,
 						true
 					),
-					explore(
-						'Cuidado: «menos» no siempre es restar. Rocío hace 6 pulseras menos que Mario, así que Mario hace 6 más que Rocío: sumamos.',
-						{ type: 'less-separate', a: 25, b: 6, c: 12 }
-					),
+					explore('Cuidado: «menos» no siempre es restar. Rocío hace 6 pulseras menos que Mario, así que Mario hace 6 más que Rocío: sumamos.', {
+						type: 'less-separate',
+						a: 25,
+						b: 6,
+						c: 12
+					}),
 					steps(10, 'join-separate', 'guided'),
 					steps(11, 'separate-join', 'guided'),
 					steps(12, 'less-separate', 'guided'),

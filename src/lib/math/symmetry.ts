@@ -124,7 +124,7 @@ export function centreOf(s: FigShape): Pt {
 }
 
 const DEG = Math.PI / 180;
-const norm = (deg: number) => Math.round((((deg % 180) + 180) % 180) * 100) / 100 % 180;
+const norm = (deg: number) => (Math.round((((deg % 180) + 180) % 180) * 100) / 100) % 180;
 
 /** Reflects p across the line through c at `deg` degrees. */
 export function reflect(p: Pt, c: Pt, deg: number): Pt {
@@ -300,9 +300,7 @@ export function diagnoseSymmetry(p: SymmetryProblem, answer: number): SymmetryMi
 	switch (p.type) {
 		case 'fold':
 			if (answer === 1) return 'symmetry:missed-axis';
-			return isDiagonalFold(p)
-				? 'symmetry:diagonal'
-				: 'symmetry:halves-differ';
+			return isDiagonalFold(p) ? 'symmetry:diagonal' : 'symmetry:halves-differ';
 		case 'count':
 			return (p.shape === 'rectangulo' && answer === 4) || (p.shape === 'paralelogramo' && answer === 2) ? 'symmetry:diagonal' : 'symmetry:count';
 		case 'complete': {

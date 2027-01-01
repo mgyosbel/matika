@@ -7,12 +7,7 @@ const MAX_TRIES = 200;
  * problems exist. Gives up after a bounded number of tries and fills the rest with repeats,
  * so it always terminates.
  */
-export function checkInProblems<P>(
-	activity: Pick<Activity<P>, 'key'>,
-	generate: (seed: number, index: number) => P,
-	seed: number,
-	size: number
-): P[] {
+export function checkInProblems<P>(activity: Pick<Activity<P>, 'key'>, generate: (seed: number, index: number) => P, seed: number, size: number): P[] {
 	const out: P[] = [];
 	const seen = new Set<string>();
 	for (let i = 0; out.length < size && i < MAX_TRIES; i++) {

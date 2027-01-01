@@ -15,5 +15,4 @@ export function learnerOf(l: Pick<Learner, 'id' | 'name' | 'avatar' | 'createdAt
 	};
 }
 
-export const toggleUnlock = (unlocked: string[], unitId: string) =>
-	unlocked.includes(unitId) ? unlocked.filter((u) => u !== unitId) : [...unlocked, unitId];
+export const toggleUnlock = (unlocked: string[], unitId: string) => (unlocked.includes(unitId) ? unlocked.filter((u) => u !== unitId) : [...unlocked, unitId]);

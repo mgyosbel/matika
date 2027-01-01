@@ -57,7 +57,9 @@ describe('unitG9', () => {
 	});
 	const panels = (ws: CircleDemo[]) => ws.flatMap((w) => (w.type === 'circles' ? w.panels : []));
 	const wrongs = (p: CircleProblem) => offered(p).filter((a) => !circle.isCorrect(p, a));
-	const hints = problems.flatMap((p) => wrongs(p).flatMap((a) => SUPPORTS.map((s) => circle.hint(p, circle.diagnose(p, { answer: a, support: s, work: null }), s))));
+	const hints = problems.flatMap((p) =>
+		wrongs(p).flatMap((a) => SUPPORTS.map((s) => circle.hint(p, circle.diagnose(p, { answer: a, support: s, work: null }), s)))
+	);
 	const texts = [
 		...steps.map((s) => s.text),
 		...problems.map(workedCircle),
@@ -138,7 +140,15 @@ describe('unitG9', () => {
 	it('diagnoses the issue’s mistakes', () => {
 		const seen = new Set<string>();
 		for (const p of problems) for (const a of wrongs(p)) seen.add(circle.diagnose(p, { answer: a, support: 'independent', work: null }));
-		for (const m of ['circle:line-region', 'circle:radius-diameter', 'circle:plus-two', 'circle:chord-centre', 'circle:chord-off-centre', 'circle:radius-centre']) expect(seen).toContain(m);
+		for (const m of [
+			'circle:line-region',
+			'circle:radius-diameter',
+			'circle:plus-two',
+			'circle:chord-centre',
+			'circle:chord-off-centre',
+			'circle:radius-centre'
+		])
+			expect(seen).toContain(m);
 	});
 
 	it('worked explanations say what is true of the segment', () => {
@@ -158,7 +168,9 @@ describe('unitG9', () => {
 		const all = texts.join('\n');
 		expect(all).toMatch(/circunferencia es (solo )?(la|una) línea/i);
 		expect(all).toMatch(/círculo es la (superficie|línea y todo)/i);
-		expect(all).not.toMatch(/círculo es (solo )?(la|una) línea(?! y)|circunferencia es la superficie|borde del círculo|dentro de la circunferencia es|radio va del centro al círculo|puntos del círculo/i);
+		expect(all).not.toMatch(
+			/círculo es (solo )?(la|una) línea(?! y)|circunferencia es la superficie|borde del círculo|dentro de la circunferencia es|radio va del centro al círculo|puntos del círculo/i
+		);
 		// Segments end on the circunferencia, never «on the círculo».
 		expect(all).not.toMatch(/(punto|puntos) del círculo/);
 	});

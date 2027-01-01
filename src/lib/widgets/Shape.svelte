@@ -34,11 +34,7 @@
 	const R = 100;
 	const pts = $derived(corners(shape).map(([x, y]) => [x * R, y * R] as [number, number]));
 	const opts = $derived({ seed, stroke: 'var(--ink)', strokeWidth: 3, fill, fillStyle: solid ? 'solid' : 'hachure', hachureGap: 9, fillWeight: 1.5 });
-	const paths = $derived(
-		sidesOf(shape.kind)
-			? sketchPolygon(pts, opts)
-			: sketchEllipse(0, 0, 2 * R * shape.w, 2 * R * shape.h, opts)
-	);
+	const paths = $derived(sidesOf(shape.kind) ? sketchPolygon(pts, opts) : sketchEllipse(0, 0, 2 * R * shape.w, 2 * R * shape.h, opts));
 	const targets = $derived(
 		mark === 'lados'
 			? pts.map((p, i) => {
@@ -78,7 +74,7 @@
 		>
 			<circle cx={x} cy={y} r="24" fill="transparent" />
 			<circle cx={x} cy={y} r="15" fill={n ? '#ffe27a' : 'white'} stroke="var(--ink)" stroke-width="2.5" stroke-dasharray={n ? '' : '4 3'} />
-			{#if n}<text x={x} y={y + 7} text-anchor="middle">{n}</text>{/if}
+			{#if n}<text {x} y={y + 7} text-anchor="middle">{n}</text>{/if}
 		</g>
 	{/each}
 </svg>

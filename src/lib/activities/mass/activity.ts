@@ -147,7 +147,9 @@ export function workedMass(p: MassProblem): string {
 		case 'convert':
 			switch (p.what) {
 				case 'kg-g':
-					return p.n === 1 ? '1 kilo son 1000 gramos: 1 kg = 1000 g.' : `1 kilo son 1000 gramos, así que ${kilos(p.n)} son ${p.n * 1000} gramos: ${kg(p.n)} = ${g(p.n * 1000)}.`;
+					return p.n === 1
+						? '1 kilo son 1000 gramos: 1 kg = 1000 g.'
+						: `1 kilo son 1000 gramos, así que ${kilos(p.n)} son ${p.n * 1000} gramos: ${kg(p.n)} = ${g(p.n * 1000)}.`;
 				case 'half-kg':
 					return '1 kilo son 1000 gramos. Medio kilo es la mitad: 500 gramos, 500 g.';
 				case 'quarter-kg':

@@ -25,7 +25,12 @@ export type ChanceEvent = { text: string; cls: number; why: string; icon?: IconI
 export const EVENTS: readonly ChanceEvent[] = [
 	{ text: 'Mañana se hará de día.', cls: SEGURO, why: 'Después de cada noche, siempre se hace de día.', icon: 'sol' },
 	{ text: 'Después del lunes llegará el martes.', cls: SEGURO, why: 'Después del lunes siempre viene el martes.' },
-	{ text: 'Al tirar un dado saldrá un número del 1 al 6.', cls: SEGURO, why: 'Un dado solo tiene números del 1 al 6, y siempre sale uno de ellos.', icon: 'dado' },
+	{
+		text: 'Al tirar un dado saldrá un número del 1 al 6.',
+		cls: SEGURO,
+		why: 'Un dado solo tiene números del 1 al 6, y siempre sale uno de ellos.',
+		icon: 'dado'
+	},
 	{ text: 'Si sueltas una pelota, caerá hacia abajo.', cls: SEGURO, why: 'Lo que sueltas siempre cae hacia abajo.', icon: 'pelota' },
 	{ text: 'Mañana lloverá.', cls: POSIBLE, why: 'Unos días llueve y otros no.', icon: 'lluvia' },
 	{ text: 'Al tirar un dado saldrá un 6.', cls: POSIBLE, why: 'Puede salir el 6, pero también puede salir otro número.', icon: 'dado' },

@@ -53,8 +53,24 @@ export function polyhedron(verts: V3[], faces: number[][], marked = -1): Part[] 
 
 const box = (w: number, h: number, d: number, mark: boolean): Part[] =>
 	polyhedron(
-		[[0, 0, 0], [w, 0, 0], [w, h, 0], [0, h, 0], [0, 0, d], [w, 0, d], [w, h, d], [0, h, d]],
-		[[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [3, 2, 6, 7], [0, 3, 7, 4], [1, 2, 6, 5]],
+		[
+			[0, 0, 0],
+			[w, 0, 0],
+			[w, h, 0],
+			[0, h, 0],
+			[0, 0, d],
+			[w, 0, d],
+			[w, h, d],
+			[0, h, d]
+		],
+		[
+			[0, 1, 2, 3],
+			[4, 5, 6, 7],
+			[0, 1, 5, 4],
+			[3, 2, 6, 7],
+			[0, 3, 7, 4],
+			[1, 2, 6, 5]
+		],
 		mark ? 0 : -1
 	);
 
@@ -70,14 +86,39 @@ function model(s: SolidDraw, mark: boolean): Part[] {
 		case 'prisma':
 			if (s.base !== 'triangulo') return box(1, h, 0.75, mark);
 			return polyhedron(
-				[[0, 0, 0], [1, 0, 0], [0.5, h * 0.85, 0], [0, 0, 1.3], [1, 0, 1.3], [0.5, h * 0.85, 1.3]],
-				[[0, 1, 2], [3, 4, 5], [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]],
+				[
+					[0, 0, 0],
+					[1, 0, 0],
+					[0.5, h * 0.85, 0],
+					[0, 0, 1.3],
+					[1, 0, 1.3],
+					[0.5, h * 0.85, 1.3]
+				],
+				[
+					[0, 1, 2],
+					[3, 4, 5],
+					[0, 1, 4, 3],
+					[1, 2, 5, 4],
+					[2, 0, 3, 5]
+				],
 				mark ? 0 : -1
 			);
 		case 'piramide':
 			return polyhedron(
-				[[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1], [0.5, h, 0.5]],
-				[[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]],
+				[
+					[0, 0, 0],
+					[1, 0, 0],
+					[1, 0, 1],
+					[0, 0, 1],
+					[0.5, h, 0.5]
+				],
+				[
+					[0, 1, 2, 3],
+					[0, 1, 4],
+					[1, 2, 4],
+					[2, 3, 4],
+					[3, 0, 4]
+				],
 				mark ? 1 : -1
 			);
 		case 'esfera':
@@ -102,8 +143,8 @@ function model(s: SolidDraw, mark: boolean): Part[] {
 						face: false
 					},
 					{ type: 'fill', d: arcPath([0, 0], r, r, 0, 2 * PI), face: mark },
-					ellipse(b, r, r, -3 * PI / 4, PI / 4, false),
-					ellipse(b, r, r, PI / 4, 5 * PI / 4, true),
+					ellipse(b, r, r, (-3 * PI) / 4, PI / 4, false),
+					ellipse(b, r, r, PI / 4, (5 * PI) / 4, true),
 					{ type: 'line', a: [-u, -u], b: [b[0] - u, b[1] - u], dashed: false },
 					{ type: 'line', a: [u, u], b: [b[0] + u, b[1] + u], dashed: false },
 					ellipse([0, 0], r, r, 0, 2 * PI, false)
@@ -167,7 +208,10 @@ function reach(p: Part): Pt[] {
 		case 'line':
 			return [p.a, p.b];
 		case 'arc':
-			return [[p.c[0] - p.rx, p.c[1] - p.ry], [p.c[0] + p.rx, p.c[1] + p.ry]];
+			return [
+				[p.c[0] - p.rx, p.c[1] - p.ry],
+				[p.c[0] + p.rx, p.c[1] + p.ry]
+			];
 		case 'fill':
 			return [];
 	}
@@ -202,9 +246,7 @@ export function solidParts(s: SolidDraw, mark = false): Part[] {
 			case 'line':
 				return { ...p, a: f(p.a), b: f(p.b) };
 			case 'arc':
-				return s.mirror
-					? { ...p, c: f(p.c), rx: p.rx * k, ry: p.ry * k, t0: PI - p.t1, t1: PI - p.t0 }
-					: { ...p, c: f(p.c), rx: p.rx * k, ry: p.ry * k };
+				return s.mirror ? { ...p, c: f(p.c), rx: p.rx * k, ry: p.ry * k, t0: PI - p.t1, t1: PI - p.t0 } : { ...p, c: f(p.c), rx: p.rx * k, ry: p.ry * k };
 			case 'fill':
 				return { ...p, d: mapPath(p.d, f, k, s.mirror) };
 		}

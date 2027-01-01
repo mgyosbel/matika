@@ -20,10 +20,7 @@ import {
  * that tells a story, always out of the same two (without and with brackets).
  */
 export type CombinedProblem =
-	| { task: 'pick'; expr: string }
-	| { task: 'step'; expr: string }
-	| { task: 'eval'; expr: string }
-	| { task: 'story'; story: CombStory };
+	{ task: 'pick'; expr: string } | { task: 'step'; expr: string } | { task: 'eval'; expr: string } | { task: 'story'; story: CombStory };
 
 /** Demo Widget: an expression worked out line by line, each with its next operation underlined; a story above it if any. */
 export type CombinedDemo = { expr: string; story?: CombStory; steps?: boolean };

@@ -31,7 +31,7 @@
 	const note = $derived(support === 'paper' ? '✏️ En tu cuaderno' : undefined);
 </script>
 
-<div class={["practice", { compact }]}>
+<div class={['practice', { compact }]}>
 	<div class="picture">
 		{#if p.type === 'objects'}
 			<Counters count={p.count} thing={p.thing} counter={support === 'guided'} {locked} {compact} />
@@ -45,11 +45,7 @@
 			{/if}
 		{:else if p.type === 'neighbour'}
 			{#if support === 'guided'}
-				<HundredChart
-					hidden={reveal ? undefined : c}
-					rows={[row(Math.min(p.n, c)), row(Math.max(p.n, c))]}
-					size={44}
-				/>
+				<HundredChart hidden={reveal ? undefined : c} rows={[row(Math.min(p.n, c)), row(Math.max(p.n, c))]} size={44} />
 			{:else}
 				<NumberTiles items={p.dir === 'after' ? [p.n, hole] : [hole, p.n]} />
 			{/if}

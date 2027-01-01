@@ -37,11 +37,11 @@ export const axesWords = (n: number) => (n === 0 ? 'ningún eje de simetría' : 
 
 export const figureName = (f: Figure) => (f.kind === 'shape' ? FIG_NAME[f.id].the : ICON_NAME[f.id]);
 
-
 function hintFor(p: SymmetryProblem, mistake: SymmetryMistake): string {
 	switch (mistake) {
 		case 'symmetry:diagonal':
-			if (p.type === 'count') return `Las diagonales de ${FIG_NAME[p.shape].the} no son ejes de simetría: si lo doblas por una, las dos mitades no coinciden y las esquinas quedan fuera.`;
+			if (p.type === 'count')
+				return `Las diagonales de ${FIG_NAME[p.shape].the} no son ejes de simetría: si lo doblas por una, las dos mitades no coinciden y las esquinas quedan fuera.`;
 			return 'Es una diagonal. Si doblas por ella, las dos mitades no coinciden: las esquinas quedan fuera. Una diagonal no siempre es un eje de simetría.';
 		case 'symmetry:halves-differ':
 			return 'Imagina que doblas por la raya de puntos. Si una mitad no cae justo encima de la otra, no es un eje de simetría.';
@@ -121,11 +121,19 @@ export const symmetry: Activity<SymmetryProblem, SymmetryDemo, null> = {
 				};
 			case 'count': {
 				const n = symmetryAxes(p.shape).length;
-				return { kind: 'explore', text: `${cap(FIG_NAME[p.shape].the)} ${n === 0 ? 'no tiene' : 'tiene'} ${axesWords(n)}. Mira por dónde se puede doblar.`, widget: { type: 'axes', shape: p.shape } };
+				return {
+					kind: 'explore',
+					text: `${cap(FIG_NAME[p.shape].the)} ${n === 0 ? 'no tiene' : 'tiene'} ${axesWords(n)}. Mira por dónde se puede doblar.`,
+					widget: { type: 'axes', shape: p.shape }
+				};
 			}
 			case 'complete':
 			case 'draw':
-				return { kind: 'explore', text: 'Cada cuadro tiene su pareja al otro lado de la raya, a la misma distancia, como en un espejo.', widget: { type: 'mirror', half: p.half } };
+				return {
+					kind: 'explore',
+					text: 'Cada cuadro tiene su pareja al otro lado de la raya, a la misma distancia, como en un espejo.',
+					widget: { type: 'mirror', half: p.half }
+				};
 			default:
 				return {
 					kind: 'explore',

@@ -62,14 +62,12 @@ export function unitS3(seed = Date.now()): Unit<To20Problem, To20Demo> {
 	const teen = (s: number, support: Support) => step(SUM_TEXT[support], support, plus(generateTeenSum(seed + s)));
 	const countOn = (s: number, support: Support) => step(COUNT_ON_TEXT[support], support, plus(generateCountOn(seed + s, undefined, 20, 10)));
 	const makeTen = (s: number, support: Support) => step(MAKE_TEN_TEXT[support], support, plus(generateMakeTen(seed + s)));
-	const double = (s: number, support: Support, near: boolean) =>
-		step(DOUBLE_TEXT[support], support, plus(generateDouble(seed + s, near)));
+	const double = (s: number, support: Support, near: boolean) => step(DOUBLE_TEXT[support], support, plus(generateDouble(seed + s, near)));
 	const cross = (s: number, support: Support) => step(CROSS_TEXT[support], support, minus(generateCross(seed + s)));
 	const back = (s: number, support: Support) => step(BACK_TEXT[support], support, minus(generateBack(seed + s, 20)));
 	const family = (s: number, support: Support) => step(FAMILY_TEXT[support], support, crossFamily(seed + s));
 	const addStory = (s: number, support: Support) => step(ADD_STORY_TEXT[support], support, plus(generateStory(seed + s, 20)));
-	const takeStory = (s: number, support: Support) =>
-		step(TAKE_STORY_TEXT[support], support, minus(generateTakeStory(seed + s, 20)));
+	const takeStory = (s: number, support: Support) => step(TAKE_STORY_TEXT[support], support, minus(generateTakeStory(seed + s, 20)));
 
 	return {
 		id: 's3',
@@ -139,10 +137,10 @@ export function unitS3(seed = Date.now()): Unit<To20Problem, To20Demo> {
 				id: 's3-l4',
 				title: 'Restar pasando por el 10',
 				steps: [
-					explore(
-						'13 − 5: primero bajamos al 10. 13 − 3 = 10, y del 5 quedan 2 por quitar. 10 − 2 = 8. Toca los botones.',
-						{ op: 'sub', widget: { type: 'cross', a: 13, b: 5 } }
-					),
+					explore('13 − 5: primero bajamos al 10. 13 − 3 = 10, y del 5 quedan 2 por quitar. 10 − 2 = 8. Toca los botones.', {
+						op: 'sub',
+						widget: { type: 'cross', a: 13, b: 5 }
+					}),
 					explore('También puedes contar hacia atrás en la recta. 15 − 3: empieza en el 15, que no se cuenta, y salta 3 veces.', {
 						op: 'sub',
 						widget: { type: 'back', a: 15, b: 3 }
@@ -162,10 +160,10 @@ export function unitS3(seed = Date.now()): Unit<To20Problem, To20Demo> {
 				id: 's3-l5',
 				title: 'Familias y problemas',
 				steps: [
-					explore(
-						'Con 5, 8 y 13 salen dos sumas y dos restas. Si sabes que 8 + 5 = 13, también sabes que 13 − 5 = 8. Toca «Otra cuenta».',
-						{ op: 'sub', widget: { type: 'family', a: 13, b: 5 } }
-					),
+					explore('Con 5, 8 y 13 salen dos sumas y dos restas. Si sabes que 8 + 5 = 13, también sabes que 13 − 5 = 8. Toca «Otra cuenta».', {
+						op: 'sub',
+						widget: { type: 'family', a: 13, b: 5 }
+					}),
 					explore('En un problema, piensa qué pasa. Si algo se junta o llega, sumamos. Si algo se va, se come o se regala, restamos.'),
 					family(40, 'guided'),
 					addStory(41, 'guided'),

@@ -15,13 +15,7 @@ export type EqProblem =
 	| { type: 'blank'; left: Side; right: Side }
 	| { type: 'story'; join: boolean; change: number; end: number; story: number };
 
-export const EQUALITY_MISTAKES = [
-	'equality:answer-is',
-	'equality:add-all',
-	'equality:wrong-way',
-	'equality:off-by-one',
-	'equality:unknown'
-] as const;
+export const EQUALITY_MISTAKES = ['equality:answer-is', 'equality:add-all', 'equality:wrong-way', 'equality:off-by-one', 'equality:unknown'] as const;
 
 export type EqualityMistake = (typeof EQUALITY_MISTAKES)[number];
 
@@ -61,7 +55,10 @@ export function sideText(s: Side, hole = '?'): string {
 	return s.op ? `${t(s.a)} ${s.op === '+' ? '+' : '−'} ${t(s.b)}` : t(s.a);
 }
 
-export const equationText = (p: EqProblem, hole = '?') => sides(p).map((s) => sideText(s, hole)).join(' = ');
+export const equationText = (p: EqProblem, hole = '?') =>
+	sides(p)
+		.map((s) => sideText(s, hole))
+		.join(' = ');
 
 /** True when both sides of a true-or-false item are worth the same. */
 export const isTrue = (p: EqProblem) => sideValue(sides(p)[0]) === sideValue(sides(p)[1]);
@@ -207,10 +204,7 @@ export function generateStory(seed: number, join: boolean): EqProblem {
 
 const EXPR = String.raw`\d+(?:\s*[+−]\s*\d+)*`;
 const CHAIN = new RegExp(String.raw`${EXPR}(?:\s*=\s*${EXPR})+`, 'g');
-const evaluate = (e: string) =>
-	e
-		.split(/\s*(?=[+−])/)
-		.reduce((s, t) => (t.startsWith('−') ? s - Number(t.slice(1)) : s + Number(t.replace('+', ''))), 0);
+const evaluate = (e: string) => e.split(/\s*(?=[+−])/).reduce((s, t) => (t.startsWith('−') ? s - Number(t.slice(1)) : s + Number(t.replace('+', ''))), 0);
 
 /** Every equality written in `text` (5 + 3 = 8) whose sides are not worth the same; ones with a blank (?) are skipped. */
 export function falseEqualities(text: string): string[] {

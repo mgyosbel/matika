@@ -121,7 +121,15 @@ describe('diagnosis', () => {
 
 describe('generators', () => {
 	const seeds = Array.from({ length: 300 }, (_, i) => i * 7 + 1);
-	const all = seeds.flatMap((s) => [generateWalk(s), generateWalk(s, true), generateRuler(s), generateGrid(s), generateEqual(s), generateMissing(s), generateWord(s)]);
+	const all = seeds.flatMap((s) => [
+		generateWalk(s),
+		generateWalk(s, true),
+		generateRuler(s),
+		generateGrid(s),
+		generateEqual(s),
+		generateMissing(s),
+		generateWord(s)
+	]);
 
 	it('keeps perimeters within S4 range and sides at least 1', () => {
 		for (const p of all) {

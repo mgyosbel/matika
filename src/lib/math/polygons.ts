@@ -211,11 +211,19 @@ export function isClearFigure(f: Figure): boolean {
 	if (!allSidesEqual(pts) && Math.max(...l) / Math.min(...l) < 1.15) return false;
 	if (!allAnglesEqual(pts) && Math.max(...a) - Math.min(...a) < 10) return false;
 	if (pts.length === 3) {
-		for (const [x, y] of [[l[0], l[1]], [l[1], l[2]], [l[0], l[2]]]) if (!near(x, y, 0.01) && !(Math.max(x, y) / Math.min(x, y) >= 1.1)) return false;
+		for (const [x, y] of [
+			[l[0], l[1]],
+			[l[1], l[2]],
+			[l[0], l[2]]
+		])
+			if (!near(x, y, 0.01) && !(Math.max(x, y) / Math.min(x, y) >= 1.1)) return false;
 		if (a.some((x) => !(Math.abs(x - 90) < 0.5 || (x >= 20 && x <= 76) || (x >= 110 && x <= 160)))) return false;
 	}
 	if (pts.length === 4) {
-		for (const [i, j] of [[0, 2], [1, 3]]) {
+		for (const [i, j] of [
+			[0, 2],
+			[1, 3]
+		]) {
 			const d = sidesAngle(pts, i, j);
 			if (d >= 0.5 && d < 8) return false;
 		}
@@ -309,7 +317,11 @@ export function diagnosePolygons(p: PolygonsProblem, answer: number): PolygonsMi
 // ——— Generators ———
 
 const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
-const shuffle = <T>(r: () => number, xs: T[]): T[] => xs.map((x) => [r(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+const shuffle = <T>(r: () => number, xs: T[]): T[] =>
+	xs
+		.map((x) => [r(), x] as const)
+		.sort((a, b) => a[0] - b[0])
+		.map(([, x]) => x);
 
 /** Turn the points, centre them, and scale them to fill the box (up to ±85). */
 export function place(pts: Pt[], rot: number): Pt[] {
@@ -432,10 +444,20 @@ export function randomQuad(r: () => number, kind: QuadKind): Figure {
 			let pts: Pt[];
 			switch (kind) {
 				case 'cuadrado':
-					pts = [[0, 0], [1, 0], [1, -1], [0, -1]];
+					pts = [
+						[0, 0],
+						[1, 0],
+						[1, -1],
+						[0, -1]
+					];
 					break;
 				case 'rectangulo':
-					pts = [[0, 0], [w, 0], [w, -1], [0, -1]];
+					pts = [
+						[0, 0],
+						[w, 0],
+						[w, -1],
+						[0, -1]
+					];
 					break;
 				case 'rombo': {
 					const s = slant(1);
@@ -450,14 +472,29 @@ export function randomQuad(r: () => number, kind: QuadKind): Figure {
 				case 'trapecio': {
 					const top = between(r, 4, 7) / 10;
 					const left = r() < 0.3 ? 0 : between(r, 5, 30) / 100;
-					pts = [[0, 0], [1, 0], [left + top, -0.6], [left, -0.6]];
+					pts = [
+						[0, 0],
+						[1, 0],
+						[left + top, -0.6],
+						[left, -0.6]
+					];
 					break;
 				}
 				case 'trapezoide':
 					pts =
 						r() < 0.3
-							? [[0, 0], [1, -between(r, 25, 45) / 100], [between(r, 30, 45) / 100, -between(r, 25, 40) / 100], [0.15, -1]]
-							: [[0, 0], [1, between(r, -10, 15) / 100], [between(r, 70, 95) / 100, -between(r, 60, 90) / 100], [between(r, 5, 25) / 100, -between(r, 40, 70) / 100]];
+							? [
+									[0, 0],
+									[1, -between(r, 25, 45) / 100],
+									[between(r, 30, 45) / 100, -between(r, 25, 40) / 100],
+									[0.15, -1]
+								]
+							: [
+									[0, 0],
+									[1, between(r, -10, 15) / 100],
+									[between(r, 70, 95) / 100, -between(r, 60, 90) / 100],
+									[between(r, 5, 25) / 100, -between(r, 40, 70) / 100]
+								];
 					break;
 			}
 			const start = between(r, 0, 3);
@@ -477,7 +514,12 @@ export function randomNonPolygon(r: () => number, how: 'open' | 'curved'): Figur
 export function generatePolygonQ(seed: number, kind?: 'open' | 'curved' | 'convex' | 'concave'): Extract<PolygonsProblem, { type: 'polygon' }> {
 	const r = rng(seed);
 	const k = kind ?? pick(r, ['open', 'curved', 'convex', 'concave'] as const);
-	const fig = k === 'open' || k === 'curved' ? randomNonPolygon(r, k) : k === 'concave' ? randomPolygon(r, between(r, 4, 7), 'concave') : randomPolygon(r, between(r, 3, 8), r() < 0.5 ? 'regular' : 'irregular');
+	const fig =
+		k === 'open' || k === 'curved'
+			? randomNonPolygon(r, k)
+			: k === 'concave'
+				? randomPolygon(r, between(r, 4, 7), 'concave')
+				: randomPolygon(r, between(r, 3, 8), r() < 0.5 ? 'regular' : 'irregular');
 	return { type: 'polygon', fig };
 }
 
@@ -487,11 +529,19 @@ export function generateName(seed: number, sides: readonly number[] = [3, 4, 5, 
 	const r = rng(seed);
 	const n = pick(r, sides);
 	const fig = randomPolygon(r, n, shapeFor(r, n, concave));
-	const others = shuffle(r, [n - 1, n + 1, n - 2, n + 2].filter((k) => k >= 3 && k <= 8)).slice(0, 2);
+	const others = shuffle(
+		r,
+		[n - 1, n + 1, n - 2, n + 2].filter((k) => k >= 3 && k <= 8)
+	).slice(0, 2);
 	return { type: 'name', fig, options: [n, ...others].sort((a, b) => a - b) };
 }
 
-export function generateCount(seed: number, what?: CountWhat, concave = false, sides: readonly number[] = [4, 5, 6, 7, 8]): Extract<PolygonsProblem, { type: 'count' }> {
+export function generateCount(
+	seed: number,
+	what?: CountWhat,
+	concave = false,
+	sides: readonly number[] = [4, 5, 6, 7, 8]
+): Extract<PolygonsProblem, { type: 'count' }> {
 	const r = rng(seed);
 	const n = pick(r, sides);
 	return { type: 'count', fig: randomPolygon(r, n, shapeFor(r, n, concave)), what: what ?? pick(r, ['lados', 'vertices', 'angulos'] as const) };
@@ -542,12 +592,14 @@ export function generateQuad(seed: number, kinds: readonly QuadKind[] = QUADS): 
 /** Is this quadrilateral also a …? A square asked about rectángulo or rombo, or a rectangle or rhombus asked about cuadrado. */
 export function generateAlso(seed: number, pair?: [QuadKind, QuadKind]): Extract<PolygonsProblem, { type: 'also' }> {
 	const r = rng(seed);
-	const [kind, name] = pair ?? pick(r, [
-		['cuadrado', 'rectangulo'],
-		['cuadrado', 'rombo'],
-		['cuadrado', 'rectangulo'],
-		['rectangulo', 'cuadrado'],
-		['rombo', 'cuadrado']
-	] as [QuadKind, QuadKind][]);
+	const [kind, name] =
+		pair ??
+		pick(r, [
+			['cuadrado', 'rectangulo'],
+			['cuadrado', 'rombo'],
+			['cuadrado', 'rectangulo'],
+			['rectangulo', 'cuadrado'],
+			['rombo', 'cuadrado']
+		] as [QuadKind, QuadKind][]);
 	return { type: 'also', fig: randomQuad(r, kind), name };
 }

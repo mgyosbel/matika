@@ -20,11 +20,20 @@
 		if (heard.length === total) ondone();
 	}
 
-	const rollSay = (d: SolidDraw) => (rolls(d.kind) ? `¡Rueda! ${cap(SOLID_NAME[d.kind])}: tiene una superficie curva.` : `No rueda: se desliza. Todas sus caras son planas.`);
+	const rollSay = (d: SolidDraw) =>
+		rolls(d.kind) ? `¡Rueda! ${cap(SOLID_NAME[d.kind])}: tiene una superficie curva.` : `No rueda: se desliza. Todas sus caras son planas.`;
 	const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 	const solidObj = (id: keyof typeof SOLID_OBJECTS): SolidDraw => {
 		const o: { solid: SolidDraw['kind']; base?: 'triangulo' } = SOLID_OBJECTS[id];
-		return { kind: o.solid, size: 0.85, ratio: o.solid === 'cubo' || o.solid === 'esfera' ? 1 : o.solid === 'cono' ? 1.5 : 0.6, mirror: false, base: o.base, lying: !!o.base, down: o.solid === 'cono' };
+		return {
+			kind: o.solid,
+			size: 0.85,
+			ratio: o.solid === 'cubo' || o.solid === 'esfera' ? 1 : o.solid === 'cono' ? 1.5 : 0.6,
+			mirror: false,
+			base: o.base,
+			lying: !!o.base,
+			down: o.solid === 'cono'
+		};
 	};
 </script>
 

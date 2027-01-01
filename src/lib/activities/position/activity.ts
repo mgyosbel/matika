@@ -27,10 +27,7 @@ import type { Activity, Step } from '$lib/engine/types';
  * "derecha" written under a shelf when `labels`), a child facing us with his hands named, and a
  * route walked one move at a time.
  */
-export type PosDemo =
-	| { type: 'scene'; scene: Scene; labels?: boolean }
-	| { type: 'hand'; item: IconId; side: HandSide }
-	| { type: 'route'; route: Route };
+export type PosDemo = { type: 'scene'; scene: Scene; labels?: boolean } | { type: 'hand'; item: IconId; side: HandSide } | { type: 'route'; route: Route };
 
 export type PosStep = Step<PosProblem, PosDemo>;
 
@@ -63,18 +60,24 @@ const WHY: Partial<Record<Rel, string>> = {
 	derecha: 'mirando el dibujo desde donde estás tú, está más hacia tu mano derecha'
 };
 /** "lo"/"la" fits the thing's gender in the explanations. */
-const fix = (text: string, name: string) => (name.startsWith('la ') ? text.replace(/metido/, 'metida').replace(/apoyado/, 'apoyada').replace(/\blo\b/, 'la') : text);
+const fix = (text: string, name: string) =>
+	name.startsWith('la ')
+		? text
+				.replace(/metido/, 'metida')
+				.replace(/apoyado/, 'apoyada')
+				.replace(/\blo\b/, 'la')
+		: text;
 
 const FAMILY_HINT: Record<string, string> = {
 	encima: 'Encima es sobre la mesa, tocándola por arriba. Debajo es por abajo, entre las patas. Míralo otra vez.',
 	dentro: 'Dentro es metido en la caja, y solo asoma por arriba. Fuera es en el suelo, sin tocar la caja. Míralo otra vez.',
-	delante:
-		'Mira desde donde estás tú. Lo que está delante del árbol lo tapa un poco. Lo que está detrás queda tapado en parte por el árbol.',
+	delante: 'Mira desde donde estás tú. Lo que está delante del árbol lo tapa un poco. Lo que está detrás queda tapado en parte por el árbol.',
 	cerca: 'Cerca es casi al lado. Lejos es al otro lado del dibujo. Míralo otra vez.'
 };
 const familyOf = (r: Rel): string => ({ debajo: 'encima', fuera: 'dentro', detras: 'delante', lejos: 'cerca' })[r as string] ?? r;
 
-const LR_HINT = 'Izquierda y derecha se miran desde donde estás tú, delante del dibujo. Estira las manos: con la izquierda, el pulgar y el índice forman una L.';
+const LR_HINT =
+	'Izquierda y derecha se miran desde donde estás tú, delante del dibujo. Estira las manos: con la izquierda, el pulgar y el índice forman una L.';
 const TOWARDS: Record<Dir, string> = { arriba: 'hacia arriba', abajo: 'hacia abajo', derecha: 'hacia tu derecha', izquierda: 'hacia tu izquierda' };
 
 function hintFor(p: PosProblem, mistake: PositionMistake): string {
@@ -97,7 +100,6 @@ function hintFor(p: PosProblem, mistake: PositionMistake): string {
 			return 'Busca bien dónde está cada cosa en el dibujo.';
 	}
 }
-
 
 /** The route, move by move, as the walker sees it. */
 function walk(p: Extract<PosProblem, { type: 'route' }>): string {
@@ -158,7 +160,11 @@ export const position: Activity<PosProblem, PosDemo, null> = {
 					widget: { type: 'scene', scene: p.scene, labels: p.scene.anchor.kind === 'estanteria' }
 				};
 			case 'hand':
-				return { kind: 'explore', text: 'Este niño nos mira. Su mano derecha queda en tu lado izquierdo, y su izquierda en tu lado derecho.', widget: { type: 'hand', item: p.item, side: p.side } };
+				return {
+					kind: 'explore',
+					text: 'Este niño nos mira. Su mano derecha queda en tu lado izquierdo, y su izquierda en tu lado derecho.',
+					widget: { type: 'hand', item: p.item, side: p.side }
+				};
 			case 'route':
 				return { kind: 'explore', text: 'Mira cómo anda el robot, orden a orden. Pulsa «Siguiente orden».', widget: { type: 'route', route: p.route } };
 		}

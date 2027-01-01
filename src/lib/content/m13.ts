@@ -131,12 +131,7 @@ const CHECK_IN_GENERATORS: ((seed: number) => SexagesimalProblem)[] = [
 ];
 
 export function checkInM13(seed = Date.now()): SexagesimalProblem[] {
-	return checkInProblems(
-		sexagesimal,
-		(s, i) => CHECK_IN_GENERATORS[i % CHECK_IN_GENERATORS.length](s),
-		seed,
-		CHECK_IN_SIZE
-	);
+	return checkInProblems(sexagesimal, (s, i) => CHECK_IN_GENERATORS[i % CHECK_IN_GENERATORS.length](s), seed, CHECK_IN_SIZE);
 }
 
 export const m13 = defineUnit({

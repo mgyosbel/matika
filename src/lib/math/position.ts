@@ -167,10 +167,13 @@ export function clearOf(scene: Scene): boolean {
 			if (ox < 0.3) return false;
 			const k = scene.anchor.kind;
 			const clear =
-				k === 'mesa' ? b.bottom === a.top || b.top >= a.top + TABLE_THICK + 15
-				: k === 'caja' ? holds(scene, i, -1, 'dentro')
-				: k === 'arbol' ? Math.abs(b.bottom - a.bottom) >= 15
-				: b.bottom === a.top;
+				k === 'mesa'
+					? b.bottom === a.top || b.top >= a.top + TABLE_THICK + 15
+					: k === 'caja'
+						? holds(scene, i, -1, 'dentro')
+						: k === 'arbol'
+							? Math.abs(b.bottom - a.bottom) >= 15
+							: b.bottom === a.top;
 			if (!clear) return false;
 		}
 		for (let j = i + 1; j < scene.items.length; j++) {
@@ -255,7 +258,14 @@ export function answerOf(p: PosProblem): number {
 
 export const isCorrectPosition = (p: PosProblem, answer: number) => answer === answerOf(p);
 
-export const POSITION_MISTAKES = ['position:left-right', 'position:opposite', 'position:viewer-view', 'position:wrong-turn', 'position:counted-start', 'position:other'] as const;
+export const POSITION_MISTAKES = [
+	'position:left-right',
+	'position:opposite',
+	'position:viewer-view',
+	'position:wrong-turn',
+	'position:counted-start',
+	'position:other'
+] as const;
 export type PositionMistake = (typeof POSITION_MISTAKES)[number];
 
 const LR = new Set<Rel>(['izquierda', 'derecha']);

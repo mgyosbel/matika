@@ -1,13 +1,5 @@
 <script lang="ts">
-	import {
-		buildDuplicateList,
-		countCombinations,
-		enumeratePairs,
-		itemsOf,
-		pairKey,
-		plural,
-		SCENARIOS
-	} from '$lib/math/combinations';
+	import { buildDuplicateList, countCombinations, enumeratePairs, itemsOf, pairKey, plural, SCENARIOS } from '$lib/math/combinations';
 	import type { CombinationsDemo } from './activity';
 	import ComboTable from './ComboTable.svelte';
 	import ItemArt from './ItemArt.svelte';
@@ -42,7 +34,8 @@
 		</div>
 		<p class="caption">
 			{#if dupKey}
-				{s.resultFem ? 'La marcada' : 'El marcado'} sale 2 veces, pero se cuenta solo 1: <strong>{plural(total, s.resultOne, s.resultMany)}</strong> {s.resultFem ? 'distintas' : 'distintos'}.
+				{s.resultFem ? 'La marcada' : 'El marcado'} sale 2 veces, pero se cuenta solo 1: <strong>{plural(total, s.resultOne, s.resultMany)}</strong>
+				{s.resultFem ? 'distintas' : 'distintos'}.
 			{:else}
 				En total: <strong>{plural(total, s.resultOne, s.resultMany)}</strong> ({repeatedSum} = {total}).
 			{/if}
@@ -50,7 +43,8 @@
 	{:else if widget.kind === 'table'}
 		<ComboTable scenario={widget.scenario} a={widget.a} b={widget.b} showRowTotals={true} highlightSwap={widget.highlightSwap ?? false} />
 		<p class="caption">
-			{widget.a} {widget.a === 1 ? 'fila' : 'filas'} de {widget.b}: <strong>{repeatedSum} = {widget.a} × {widget.b} = {total}</strong>
+			{widget.a}
+			{widget.a === 1 ? 'fila' : 'filas'} de {widget.b}: <strong>{repeatedSum} = {widget.a} × {widget.b} = {total}</strong>
 		</p>
 	{:else if widget.kind === 'tree'}
 		<TreeDiagram scenario={widget.scenario} a={widget.a} b={widget.b} showCounts={true} />

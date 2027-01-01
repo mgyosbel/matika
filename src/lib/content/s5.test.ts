@@ -77,7 +77,7 @@ describe('unitS5', () => {
 			/\p{Extended_Pictographic}/u,
 			/=\s*(dice|da) cuánto|después del =/,
 			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
-			/\b(0|[2-9]|\d\d) (decena|unidad|cuento|cromo|niña|gorrión|canica|croqueta)\b(?!s|es)/,
+			/\b(0|[2-9]|\d\d) (decena|unidad|cuento|cromo|niña|gorrión|canica|croqueta)\b(?!s|es)/
 		);
 	});
 

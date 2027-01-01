@@ -23,7 +23,9 @@
 		{#if guided}
 			<div class="picture">
 				<NumberLine from={neighbours(p.n, p.to)[0]} step={p.to / 10} labels="ends-mid" marks={[p.n]} />
-				<p class="ask">Redondea el {p.n} a la <b>{placeName(p.to)}</b>.{#if reveal}&nbsp; {p.n} → {roundTo(p.n, p.to)}{/if}</p>
+				<p class="ask">
+					Redondea el {p.n} a la <b>{placeName(p.to)}</b>.{#if reveal}&nbsp; {p.n} → {roundTo(p.n, p.to)}{/if}
+				</p>
 			</div>
 			<MultipleChoice options={roundOptions(p)} bind:answer {locked} />
 		{:else}
@@ -38,13 +40,7 @@
 				{#if support === 'independent'}<p class="ask">{estimateAsk(p.to)}</p>{/if}
 			{/if}
 		</div>
-		<NumberEntry
-			{note}
-			text={guided ? `${roundTo(p.a, p.to)} ${opSign(p.op)} ${roundTo(p.b, p.to)} =` : '≈'}
-			maxLength={3}
-			bind:answer
-			{locked}
-		/>
+		<NumberEntry {note} text={guided ? `${roundTo(p.a, p.to)} ${opSign(p.op)} ${roundTo(p.b, p.to)} =` : '≈'} maxLength={3} bind:answer {locked} />
 	{/if}
 </div>
 

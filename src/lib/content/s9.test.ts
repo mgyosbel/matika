@@ -33,9 +33,7 @@ describe('unitS9', () => {
 	});
 
 	it('goes find the question → choose the bars → fill in the bars → solve, every paper Step a solve', () => {
-		const tasks = unit.lessons.map(
-			(l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' && s.support !== 'paper' ? [s.problem.task] : [])))
-		);
+		const tasks = unit.lessons.map((l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' && s.support !== 'paper' ? [s.problem.task] : []))));
 		expect(tasks).toEqual([new Set(['question']), new Set(['model']), new Set(['label']), new Set(['solve'])]);
 		for (const s of practice(1)) if (s.support === 'paper') expect(s.problem.task).toBe('solve');
 	});
@@ -89,7 +87,7 @@ describe('unitS9', () => {
 			/\p{Extended_Pictographic}/u,
 			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
 			/\b([02-9]|\d\d) (cromo|niño|gorrión|canica|página|vaso|gol|vez|pegatina|paloma|pulsera)\b/,
-			/€|euro|dinero/,
+			/€|euro|dinero/
 		);
 	});
 
@@ -119,8 +117,7 @@ describe('unitS9', () => {
 				if (p.task === 'question') expect(d((answerOf(p) + 1) % 3)).toBe('problems:known-question');
 				if (p.task === 'model') expect(d(1 - p.right)).toBe('problems:wrong-model');
 				if (p.task === 'label') expect(d(p.story[p.blank === 'x' ? 'y' : 'x'])).toBe('problems:wrong-label');
-				if (p.task === 'solve')
-					for (const m of PROBLEMS_MISTAKES) expect(problems.hint(p, m, support)).not.toMatch(/barra|dibujo/);
+				if (p.task === 'solve') for (const m of PROBLEMS_MISTAKES) expect(problems.hint(p, m, support)).not.toMatch(/barra|dibujo/);
 			}
 	});
 });

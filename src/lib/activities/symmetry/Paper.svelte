@@ -50,7 +50,10 @@
 		{@const [x1, y1] = mid(arrow.from)}
 		{@const [x2, y2] = mid(arrow.to)}
 		{@const a = Math.atan2(y2 - y1, x2 - x1)}
-		<path class="arrow" d="M{x1} {y1} L{x2} {y2} M{x2 - 5 * Math.cos(a - 0.5)} {y2 - 5 * Math.sin(a - 0.5)} L{x2} {y2} L{x2 - 5 * Math.cos(a + 0.5)} {y2 - 5 * Math.sin(a + 0.5)}" />
+		<path
+			class="arrow"
+			d="M{x1} {y1} L{x2} {y2} M{x2 - 5 * Math.cos(a - 0.5)} {y2 - 5 * Math.sin(a - 0.5)} L{x2} {y2} L{x2 - 5 * Math.cos(a + 0.5)} {y2 - 5 * Math.sin(a + 0.5)}"
+		/>
 	{/if}
 </svg>
 

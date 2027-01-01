@@ -28,7 +28,16 @@ type ShapeOf<T> = { [K in keyof T]-?: Kind };
 type Shape = Record<string, Kind>;
 
 const SHAPES: { [K in keyof ProgressData]: ShapeOf<ProgressData[K][number]> } = {
-	learners: { id: 'string', name: 'string', avatar: 'string', createdAt: 'number', passMark: 'number', narration: 'boolean', sounds: 'boolean', unlocked: 'strings' },
+	learners: {
+		id: 'string',
+		name: 'string',
+		avatar: 'string',
+		createdAt: 'number',
+		passMark: 'number',
+		narration: 'boolean',
+		sounds: 'boolean',
+		unlocked: 'strings'
+	},
 	attempts: {
 		learnerId: 'string',
 		unitId: 'string',
@@ -51,13 +60,15 @@ const MIGRATIONS: Record<number, (r: Record<string, unknown>) => Record<string, 
 	1: (r) => ({
 		...r,
 		version: 2,
-		learners: Array.isArray(r.learners)
-			? r.learners.map((l) => (typeof l === 'object' && l !== null ? { passMark: DEFAULT_PASS_MARK, ...l } : l))
-			: r.learners,
+		learners: Array.isArray(r.learners) ? r.learners.map((l) => (typeof l === 'object' && l !== null ? { passMark: DEFAULT_PASS_MARK, ...l } : l)) : r.learners,
 		checkIns: []
 	}),
 	// v2 → v3: Stickers are saved; earlier passes earn theirs.
-	2: (r) => ({ ...r, version: 3, stickers: Array.isArray(r.checkIns) ? stickersFrom(r.checkIns.filter((c) => pick(c, SHAPES.checkIns)) as CheckIn[]) : r.stickers }),
+	2: (r) => ({
+		...r,
+		version: 3,
+		stickers: Array.isArray(r.checkIns) ? stickersFrom(r.checkIns.filter((c) => pick(c, SHAPES.checkIns)) as CheckIn[]) : r.stickers
+	}),
 	// v3 → v4: Learners get narration and sounds on, and no Units unlocked by hand.
 	3: (r) => ({
 		...r,
@@ -112,9 +123,7 @@ export function parseBackup(text: string): { ok: true; data: ProgressData } | { 
 	}
 	const result = data as unknown as ProgressData;
 	const ids = new Set(result.learners.map((l) => l.id));
-	const orphan = [...result.attempts, ...result.completions, ...result.bookmarks, ...result.checkIns, ...result.stickers].some(
-		(x) => !ids.has(x.learnerId)
-	);
+	const orphan = [...result.attempts, ...result.completions, ...result.bookmarks, ...result.checkIns, ...result.stickers].some((x) => !ids.has(x.learnerId));
 	const badPassMark = result.learners.some((l) => !isValidPassMark(l.passMark));
 	const duplicateSticker = new Set(result.stickers.map(stickerKey)).size !== result.stickers.length;
 	if (orphan || badPassMark || duplicateSticker || ids.size !== result.learners.length) return { ok: false, error: 'invalid' };

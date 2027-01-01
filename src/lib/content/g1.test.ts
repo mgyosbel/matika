@@ -34,9 +34,7 @@ describe('unitG1', () => {
 	});
 
 	it('asks every relation, both points of view and routes', () => {
-		const asked = new Set(
-			practice.flatMap(({ problem: p }) => (p.type === 'where' ? [RELATIONS[answerOf(p)]] : p.type === 'which' ? [p.rel] : []))
-		);
+		const asked = new Set(practice.flatMap(({ problem: p }) => (p.type === 'where' ? [RELATIONS[answerOf(p)]] : p.type === 'which' ? [p.rel] : [])));
 		expect(asked).toEqual(new Set(RELATIONS));
 		expect(new Set(practice.map((s) => s.problem.type))).toEqual(new Set(['where', 'which', 'hand', 'route']));
 	});
@@ -64,7 +62,9 @@ describe('unitG1', () => {
 			if (p.type === 'hand') expect(s.text).toMatch(/^Más difícil/);
 		}
 		const firstHand = steps.findIndex((s) => s.kind === 'practice' && s.problem.type === 'hand');
-		const lastSide = steps.findLastIndex((s) => s.kind === 'practice' && s.problem.type !== 'hand' && 'scene' in s.problem && s.problem.scene.anchor.kind === 'estanteria');
+		const lastSide = steps.findLastIndex(
+			(s) => s.kind === 'practice' && s.problem.type !== 'hand' && 'scene' in s.problem && s.problem.scene.anchor.kind === 'estanteria'
+		);
 		expect(firstHand).toBeGreaterThan(lastSide);
 	});
 

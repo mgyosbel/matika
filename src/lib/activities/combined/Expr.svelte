@@ -18,16 +18,17 @@
 </script>
 
 {#snippet node(n: Node)}
-	{#if 'num' in n}<span class="num">{n.num}</span>{:else}<span class={['op', { under: under === n.id }]}
-			>{#if n.paren}<span class="par">(</span>{/if}{@render node(n.left)}{#if pick}<button
+	{#if 'num' in n}<span class="num">{n.num}</span>{:else}<span class={['op', { under: under === n.id }]}>
+			{#if n.paren}<span class="par">(</span>{/if}{@render node(n.left)}{#if pick}<button
 					class={['btn', 'sign', { ticked: picked === n.id }]}
 					aria-label={`${opName(expr, n.id)}${under === n.id ? ', subrayada' : ''}`}
 					aria-pressed={picked === n.id}
 					disabled={locked}
 					onclick={() => (picked = n.id)}
-					>{COMB_SIGN[n.op]}{#if picked === n.id}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
-				>{:else}<span class="sign">{COMB_SIGN[n.op]}</span>{/if}{@render node(n.right)}{#if n.paren}<span class="par">)</span>{/if}</span
-		>{/if}
+				>
+					{COMB_SIGN[n.op]}{#if picked === n.id}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+				</button>{:else}<span class="sign">{COMB_SIGN[n.op]}</span>{/if}{@render node(n.right)}{#if n.paren}<span class="par">)</span>{/if}
+		</span>{/if}
 {/snippet}
 
 {#if pick}

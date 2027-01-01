@@ -4,8 +4,7 @@ import { carries, type ColumnOp } from './column';
 export const CARRY_CELL = 2;
 
 /** Units first; the carry cell only when the sheet has a carry row and the sum carries; then tens. */
-export const typingOrder = (op: ColumnOp, a: number, b: number, carryRow: boolean) =>
-	carryRow && carries(op, a, b) ? [1, CARRY_CELL, 0] : [1, 0];
+export const typingOrder = (op: ColumnOp, a: number, b: number, carryRow: boolean) => (carryRow && carries(op, a, b) ? [1, CARRY_CELL, 0] : [1, 0]);
 
 export type Sheet = { typed: string[]; cursor: number };
 

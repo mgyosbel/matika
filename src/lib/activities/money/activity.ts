@@ -102,8 +102,14 @@ export function columnText(price: number, paid: number) {
 /** One sentence per column, from the right, as S7a works them: borrow from the column to the left when the top is smaller. */
 export function columnSteps(price: number, paid: number): string[] {
 	const scale = withCents(price, paid) ? 1 : 100;
-	const top = String(paid / scale).split('').reverse().map(Number);
-	const bottom = String(price / scale).split('').reverse().map(Number);
+	const top = String(paid / scale)
+		.split('')
+		.reverse()
+		.map(Number);
+	const bottom = String(price / scale)
+		.split('')
+		.reverse()
+		.map(Number);
 	let borrowed = 0;
 	return top.map((t0, i) => {
 		const t = t0 - borrowed;
@@ -116,7 +122,10 @@ export function columnSteps(price: number, paid: number): string[] {
 }
 
 /** «3,50 €, 4 €, 5 €»: where counting up lands. */
-const landings = (price: number, paid: number) => countUp(price, paid).map((s) => formatMoney(s.to)).join(', ');
+const landings = (price: number, paid: number) =>
+	countUp(price, paid)
+		.map((s) => formatMoney(s.to))
+		.join(', ');
 
 /** «10 céntimos + 50 céntimos + 1 € = 1,60 €», in the order counted. */
 function countUpText(price: number, paid: number): string {
@@ -211,9 +220,7 @@ export function workedMoney(p: MoneyProblem): string {
 		case 'name':
 			return `Es ${isCoin(p.value) ? 'una' : 'un'} ${pieceName(p.value)}: lleva escrito ${formatMoney(p.value)}.`;
 		case 'count':
-			return p.pieces.length === 1
-				? `Hay ${formatMoney(p.pieces[0])}.`
-				: `De mayor a menor: ${sumText(p.pieces)} = ${formatMoney(total(p.pieces))}.`;
+			return p.pieces.length === 1 ? `Hay ${formatMoney(p.pieces[0])}.` : `De mayor a menor: ${sumText(p.pieces)} = ${formatMoney(total(p.pieces))}.`;
 		case 'compare': {
 			const [a, b] = p.purses.map(total);
 			const rich = a > b ? 0 : 1;

@@ -27,11 +27,11 @@ A coherent skill within a Topic; the unit of mastery.
 _Avoid_: Module, chapter, skill
 
 **Place** (UI: unidades, decenas, centenas, unidades de millar, unidades de millón):
-A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit. The thousands and millions places are feminine like the others: «unidades de millar» (UM), «decenas de millar» (DM), «centenas de millar» (CM), «unidades de millón» (UMM), «decenas de millón» (DMM), «centenas de millón» (CMM) («¿Cuántas unidades de millón…?»). «Millar» names the block (a thousand cube, «hacer un millar»), not the place; cardinal *mil* and *millón/millones* stay masculine («un millón», «dos millones», «doscientos mil», «veintiún mil»). Column subtraction still says «millares».
+A digit's position in a number, counted from the right. In the UI, "unidades" (the ones place) is not a Unit ("Unidad"); in code, call it the units place, never a Unit. The thousands and millions places are feminine like the others: «unidades de millar» (UM), «decenas de millar» (DM), «centenas de millar» (CM), «unidades de millón» (UMM), «decenas de millón» (DMM), «centenas de millón» (CMM) («¿Cuántas unidades de millón…?»). «Millar» names the block (a thousand cube, «hacer un millar»), not the place; cardinal _mil_ and _millón/millones_ stay masculine («un millón», «dos millones», «doscientos mil», «veintiún mil»). Column subtraction still says «millares».
 _Avoid_: Column (except in written column work)
 
 **Big numbers** (Activity `big-numbers`, UI: Grandes números):
-The Activity for N8: numbers up to 999 999 999 grouped in threes from the right with a narrow no-break space (U+202F, ADR 0001) across three periods (*Millones*, *Millares*, *Unidades*). Uses a nine-column place-value table (`CMM DMM UMM | CM DM UM | C D U`), live grouped digit entry, Spanish readings with apocopation (*un millón*, *veintiún millones*, *cien mil*), expanded decomposition, comparison (`<`, `=`, `>`) and ordering. Answers are JSON strings (ADR 0004).
+The Activity for N8: numbers up to 999 999 999 grouped in threes from the right with a narrow no-break space (U+202F, ADR 0001) across three periods (_Millones_, _Millares_, _Unidades_). Uses a nine-column place-value table (`CMM DMM UMM | CM DM UM | C D U`), live grouped digit entry, Spanish readings with apocopation (_un millón_, _veintiún millones_, _cien mil_), expanded decomposition, comparison (`<`, `=`, `>`) and ordering. Answers are JSON strings (ADR 0004).
 
 **Lesson** (UI: Lección):
 A 5–10 minute sequence of Steps within a Unit.
@@ -126,10 +126,10 @@ The hour hand is short and thick, the minute hand long and thin, so they differ 
 _Avoid_: Needle, arrow, big/little hand
 
 **Money** (UI: monedas, billetes, céntimos, euros):
-Euro coins (1, 2, 5, 10, 20 and 50 céntimos; 1 and 2 euros) and notes (5, 10, 20 and 50 euros), drawn by hand with their value printed on them. Coins differ by size, rim and printed value, never by colour alone. Amounts are written the Spain way (ADR 0001): «2,50 €», «1 €», and «50 céntimos» or «1 céntimo» under a euro. In code, every amount and every money answer is a whole number of céntimos. A *Monedero* is a purse of coins to compare. To make an amount, any combination of coins with the right total is correct.
+Euro coins (1, 2, 5, 10, 20 and 50 céntimos; 1 and 2 euros) and notes (5, 10, 20 and 50 euros), drawn by hand with their value printed on them. Coins differ by size, rim and printed value, never by colour alone. Amounts are written the Spain way (ADR 0001): «2,50 €», «1 €», and «50 céntimos» or «1 céntimo» under a euro. In code, every amount and every money answer is a whole number of céntimos. A _Monedero_ is a purse of coins to compare. To make an amount, any combination of coins with the right total is correct.
 
 **Change** (UI: la vuelta):
-What a shopper gets back: the amount paid minus the price. M7 finds it by *counting up* (UI: contar desde el precio): from the price to the next round amount (10 céntimos, 50 céntimos, 1 €, 5 €…) and on to the amount paid, one coin or note per hop, drawn on an empty number line. Without zeros to cross it is also a subtraction in columns: whole euros when both amounts are whole, céntimos under céntimos otherwise. To pay a price, any exact payment is correct; only where *the fewest pieces* (UI: las menos monedas y billetes) are asked must the count be the optimum, found by search. On paying and change problems the money answer is the pieces tapped.
+What a shopper gets back: the amount paid minus the price. M7 finds it by _counting up_ (UI: contar desde el precio): from the price to the next round amount (10 céntimos, 50 céntimos, 1 €, 5 €…) and on to the amount paid, one coin or note per hop, drawn on an empty number line. Without zeros to cross it is also a subtraction in columns: whole euros when both amounts are whole, céntimos under céntimos otherwise. To pay a price, any exact payment is correct; only where _the fewest pieces_ (UI: las menos monedas y billetes) are asked must the count be the optimum, found by search. On paying and change problems the money answer is the pieces tapped.
 
 **Number line** (UI: recta numérica):
 A line with evenly spaced ticks, numbers growing to the right; each tick is a rayita.
@@ -140,11 +140,11 @@ Replacing a number by the nearest ten or hundred, shown on a Number line between
 _Avoid_: Truncating, approximating
 
 **Roman numeral** (Activity `roman`, UI: números romanos):
-Numbers from I (1) to M (1000) written with the seven uppercase symbols (I, V, X, L, C, D, M), using additive order, repetition rules (I, X, C, M up to 3 times; never V, L, D) and the six subtractive pairs (IV, IX, XL, XC, CD, CM). In Spain they appear in centuries (*siglo XXI*, read «siglo veintiuno») and book chapters (*capítulo IX*, read «capítulo nueve»). Answers are stored as JSON strings (digits, uppercase Roman numerals, or the Spanish reading).
+Numbers from I (1) to M (1000) written with the seven uppercase symbols (I, V, X, L, C, D, M), using additive order, repetition rules (I, X, C, M up to 3 times; never V, L, D) and the six subtractive pairs (IV, IX, XL, XC, CD, CM). In Spain they appear in centuries (_siglo XXI_, read «siglo veintiuno») and book chapters (_capítulo IX_, read «capítulo nueve»). Answers are stored as JSON strings (digits, uppercase Roman numerals, or the Spanish reading).
 _Avoid_: Latin numbers
 
 **Negative numbers** (Activity `negative`, UI: números negativos, bajo cero, nivel del mar, sótano):
-Signed integers below 0 written with a true minus sign `−` (U+2212), compared with 0 and positive integers (`+`). Contexts are the thermometer (`−3 °C`, no-break space before `°C`), sea level (`−20 m` *bajo el nivel del mar*, `0 m` *nivel del mar*), building basements (*sótano −1*, *−2*), and the horizontal Number line extending left of 0. Zero carries no sign.
+Signed integers below 0 written with a true minus sign `−` (U+2212), compared with 0 and positive integers (`+`). Contexts are the thermometer (`−3 °C`, no-break space before `°C`), sea level (`−20 m` _bajo el nivel del mar_, `0 m` _nivel del mar_), building basements (_sótano −1_, _−2_), and the horizontal Number line extending left of 0. Zero carries no sign.
 _Avoid_: Hyphen-minus `-` in the UI, «menos grande» for smaller negative numbers
 
 **Estimate** (UI: estimar, más o menos, ≈):
@@ -296,7 +296,7 @@ A kitchen scale with a needle. Its gram dial has a mark every 100 g up to 1000 g
 _Avoid_: Scale (in the UI), weighing machine
 
 **Unit conversion** (Activity `unit-convert`, UI: Cambio de unidades; escalera de unidades):
-The Activity for M9: whole-number metric conversions across length (km, m, cm, mm), mass (kg, g) and capacity (l, ml), plus mixed-to-simple conversions (2 m y 35 cm = 235 cm), using ×10, ×100, ×1000 and :10, :100, :1000 (X11). No decimals (M11). Shown on a hand-drawn Rough.js *escalera de unidades* on Explore and Guided Steps, hidden on Independent, Paper and Reto.
+The Activity for M9: whole-number metric conversions across length (km, m, cm, mm), mass (kg, g) and capacity (l, ml), plus mixed-to-simple conversions (2 m y 35 cm = 235 cm), using ×10, ×100, ×1000 and :10, :100, :1000 (X11). No decimals (M11). Shown on a hand-drawn Rough.js _escalera de unidades_ on Explore and Guided Steps, hidden on Independent, Paper and Reto.
 _Avoid_: Adding zeros (as the rule), hm/dam/dm (until introduced)
 
 **Chance** (Activity `chance`, UI: seguro, posible, imposible; más probable, menos probable):
@@ -454,25 +454,25 @@ The Activity for F1: splitting a shape (circle, square, rectangle, bar) into 2 (
 _Avoid_: «÷», calling unequal pieces tercios/cuartos/mitades
 
 **Fraction** (Activity `fractions`, UI: fracción; numerador, denominador):
-The Activity for F2: proper fractions with denominators 2 to 10 (numerator 1 to denominator) on circles, rectangles, fraction bars and countable sets. Always drawn vertically (numerator above a horizontal bar above denominator) and read aloud in Spain Spanish («un medio», «tres cuartos», «dos quintos», «un octavo», «cinco décimos»), never as a raw slash. The **numerador** counts the shaded or marked parts; the **denominador** counts all equal parts in the whole or set. When numerator equals denominator, it is *la unidad completa*. In code, a written fraction answer is `{ num, den }`.
+The Activity for F2: proper fractions with denominators 2 to 10 (numerator 1 to denominator) on circles, rectangles, fraction bars and countable sets. Always drawn vertically (numerator above a horizontal bar above denominator) and read aloud in Spain Spanish («un medio», «tres cuartos», «dos quintos», «un octavo», «cinco décimos»), never as a raw slash. The **numerador** counts the shaded or marked parts; the **denominador** counts all equal parts in the whole or set. When numerator equals denominator, it is _la unidad completa_. In code, a written fraction answer is `{ num, den }`.
 _Avoid_: «3/4» in UI/TTS/aria-labels, «÷», calling unequal pieces a fraction
 
 **Decimal** (Activity `decimals`, UI: décimas y centésimas; coma decimal):
 The Activity for F8: tenths (décimas, 1/10 = 0,1) on a 10-bar, hundredths (centésimas, 1/100 = 0,01) on a 10×10 grid, the place-value table `U, d c`, reading aloud in Spanish words («tres décimas», «una unidad y veinticinco centésimas» / «uno coma veinticinco»), and locating tenths on a number line between integers. Always written with Spain's decimal comma (ADR 0001), never a decimal point. In code, every decimal value is stored as an integer `value100` (hundredths) to avoid floating-point errors.
 _Avoid_: Decimal point «0.3», floats in code
 
-**Long division** (UI: división en galera, *con resta escrita*, *cero al cociente*, *bajar la cifra*):
-Spain's written division layout (`dividendo | divisor`, `cociente` under the divisor) used in X9 and X10. Always uses the **full layout (*con resta escrita*)** per ADR 0005: each partial product is subtracted explicitly under the partial dividend before bringing down the next digit (*bajar la cifra siguiente*). When bringing down a digit yields a partial dividend smaller than the divisor, write `0` in the quotient (*cero al cociente*) and bring down the next digit directly without a `− 0` row. Feedback always includes the check (*prueba de la división*): `cociente × divisor + resto = dividendo`.
-_Avoid_: Abbreviated *división directa* layout, `÷`, «R» for remainder
+**Long division** (UI: división en galera, _con resta escrita_, _cero al cociente_, _bajar la cifra_):
+Spain's written division layout (`dividendo | divisor`, `cociente` under the divisor) used in X9 and X10. Always uses the **full layout (_con resta escrita_)** per ADR 0005: each partial product is subtracted explicitly under the partial dividend before bringing down the next digit (_bajar la cifra siguiente_). When bringing down a digit yields a partial dividend smaller than the divisor, write `0` in the quotient (_cero al cociente_) and bring down the next digit directly without a `− 0` row. Feedback always includes the check (_prueba de la división_): `cociente × divisor + resto = dividendo`.
+_Avoid_: Abbreviated _división directa_ layout, `÷`, «R» for remainder
 
 **Mean, Mode and Range** (UI: media, moda, rango):
 The three summary statistics taught in E3 on small datasets (4–7 whole numbers). The **media** is the sum divided by the count of values (always an exact whole number in E3). The **moda** is the value that appears most often (always unique, no ties). The **rango** is the difference between the largest and smallest values (`máximo − mínimo`).
 _Avoid_: Decimal or repeating means, multimodal ties in E3
 
 **Inverse operations / Fact family** (Activity `inverse`, UI: operaciones inversas, familia de operaciones):
-Two operations that undo each other: addition ↔ subtraction (`8 + 5 = 13`, `13 − 5 = 8`, `13 − 8 = 5`, including two-digit sums/differences matching S6) and multiplication ↔ exact division (`4 × 6 = 24`, `24 : 4 = 6`, `24 : 6 = 4`, always using Spain's colon `:` notation per ADR 0001). Used in P3 to draw fact-family triangles and linked part–part–whole bars, to check answers (*prueba de la resta*: resultado + sustraendo = minuendo; *prueba de la división*: cociente × divisor = dividendo), and to find a missing number (`? + 7 = 15`, `? × 4 = 24`).
+Two operations that undo each other: addition ↔ subtraction (`8 + 5 = 13`, `13 − 5 = 8`, `13 − 8 = 5`, including two-digit sums/differences matching S6) and multiplication ↔ exact division (`4 × 6 = 24`, `24 : 4 = 6`, `24 : 6 = 4`, always using Spain's colon `:` notation per ADR 0001). Used in P3 to draw fact-family triangles and linked part–part–whole bars, to check answers (_prueba de la resta_: resultado + sustraendo = minuendo; _prueba de la división_: cociente × divisor = dividendo), and to find a missing number (`? + 7 = 15`, `? × 4 = 24`).
 _Avoid_: ÷, «operación opuesta» (for inverse)
 
 **Instructions / Loop** (Activity `instructions`, UI: instrucciones paso a paso, bucle, «Repetir N veces»):
-Ordered directional moves (*arriba*, *abajo*, *izquierda*, *derecha* drawn as inline SVG arrows, never device emoji) executed on a 5 × 5 grid with start `S`, goal `M` and hatched obstacles `×`. Independent of G10 coordinates (P4 requires only G1), so Learners tap cells directly. A **loop** (*bucle*) repeats a short block of arrows (*Repetir 3 veces: → ↑*). Includes tracing sequences, choosing obstacle-free paths, compressing repeated arrows into loops, predicting loop outputs, and finding a single wrong step (debugging).
+Ordered directional moves (_arriba_, _abajo_, _izquierda_, _derecha_ drawn as inline SVG arrows, never device emoji) executed on a 5 × 5 grid with start `S`, goal `M` and hatched obstacles `×`. Independent of G10 coordinates (P4 requires only G1), so Learners tap cells directly. A **loop** (_bucle_) repeats a short block of arrows (_Repetir 3 veces: → ↑_). Includes tracing sequences, choosing obstacle-free paths, compressing repeated arrows into loops, predicting loop outputs, and finding a single wrong step (debugging).
 _Avoid_: Algorithm jargon in UI, emoji arrows, coordinate pairs/names before G10

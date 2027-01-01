@@ -82,14 +82,13 @@ export function unitX12(seed = Date.now()): Unit<MulDivProblem, MulDivDemo> {
 						'Luis tiene 4 cromos y Ana tiene el triple. El triple es 3 veces: la barra de Ana son 3 trozos como la de Luis. 3 × 4 = 12. ¡Cuidado! El triple de 4 no es 4 + 3.',
 						{ story: { type: 'times', ctx: 0, a: 4, b: 3 }, reveal: true }
 					),
-					explore(
-						'El doble es 2 veces, y el triple, 3 veces. Si Ana tiene 5 veces los cromos de Luis, su barra son 5 trozos como la de Luis.',
-						{ story: { type: 'times', ctx: 0, a: 3, b: 5 } }
-					),
-					explore(
-						'La mitad es partir en 2 trozos iguales. Si en el parque hay 14 palomas, en la plaza hay la mitad: 14 : 2 = 7, porque 2 × 7 = 14.',
-						{ story: { type: 'half', ctx: 1, a: 14, b: 2 }, reveal: true }
-					),
+					explore('El doble es 2 veces, y el triple, 3 veces. Si Ana tiene 5 veces los cromos de Luis, su barra son 5 trozos como la de Luis.', {
+						story: { type: 'times', ctx: 0, a: 3, b: 5 }
+					}),
+					explore('La mitad es partir en 2 trozos iguales. Si en el parque hay 14 palomas, en la plaza hay la mitad: 14 : 2 = 7, porque 2 × 7 = 14.', {
+						story: { type: 'half', ctx: 1, a: 14, b: 2 },
+						reveal: true
+					}),
 					solve(20, 'times', 'guided', 2),
 					solve(21, 'times', 'guided', 3),
 					solve(22, 'half', 'guided'),

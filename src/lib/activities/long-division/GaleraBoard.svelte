@@ -32,9 +32,7 @@
 	const rightX = $derived(dividerX + 10);
 	const totalW = $derived(rightX + rightCols * cellW + padX);
 
-	const shownSteps = $derived(
-		revealedSteps !== undefined ? Math.min(revealedSteps, plan.steps.length) : reveal ? plan.steps.length : 0
-	);
+	const shownSteps = $derived(revealedSteps !== undefined ? Math.min(revealedSteps, plan.steps.length) : reveal ? plan.steps.length : 0);
 
 	type VisualRow =
 		| { kind: 'dividend' }
@@ -66,10 +64,7 @@
 					stepIdx: i,
 					text: remStr,
 					endCol: s.endCol,
-					broughtDownDigits:
-						s.broughtDown !== null && s.broughtDownCol !== null
-							? [{ digit: s.broughtDown, col: s.broughtDownCol }]
-							: []
+					broughtDownDigits: s.broughtDown !== null && s.broughtDownCol !== null ? [{ digit: s.broughtDown, col: s.broughtDownCol }] : []
 				});
 			} else {
 				// ADR 0005: cero al cociente skips the `− 0` row and brings down directly.
@@ -151,13 +146,7 @@
 	});
 </script>
 
-<svg
-	bind:this={svgEl}
-	class={['galera-svg', cls]}
-	viewBox="0 0 {totalW} {totalH}"
-	role="img"
-	aria-label="División en galera de {dividend} entre {divisor}"
->
+<svg bind:this={svgEl} class={['galera-svg', cls]} viewBox="0 0 {totalW} {totalH}" role="img" aria-label="División en galera de {dividend} entre {divisor}">
 	{#each rows as row, ri (ri)}
 		{@const cy = arcTop + ri * rowH + rowH * 0.68}
 		{#if row.kind === 'dividend'}
@@ -168,13 +157,7 @@
 				<text class="g-digit g-divisor" x={rightX + ci * cellW + cellW / 2} y={cy}>{d}</text>
 			{/each}
 		{:else if row.kind === 'minus'}
-			<text
-				class="g-minus"
-				x={padX + Math.max(0, row.startCol) * cellW - 4}
-				y={cy}
-			>
-				−
-			</text>
+			<text class="g-minus" x={padX + Math.max(0, row.startCol) * cellW - 4} y={cy}> − </text>
 			{#each row.productStr.split('') as d, i (i)}
 				<text class="g-digit g-prod" x={padX + (row.startCol + i) * cellW + cellW / 2} y={cy}>{d}</text>
 			{/each}
@@ -193,11 +176,7 @@
 
 	{#if shownSteps > 0}
 		{#each quotientDigits.slice(0, shownSteps) as d, ci (ci)}
-			<text
-				class="g-digit g-quot"
-				x={rightX + ci * cellW + cellW / 2}
-				y={arcTop + rowH + rowH * 0.68}
-			>
+			<text class="g-digit g-quot" x={rightX + ci * cellW + cellW / 2} y={arcTop + rowH + rowH * 0.68}>
 				{d}
 			</text>
 		{/each}

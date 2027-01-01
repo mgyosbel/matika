@@ -1,20 +1,8 @@
-import {
-	answerOf,
-	decider,
-	diagnoseRound,
-	neighbours,
-	roundTo,
-	ROUND_MISTAKES,
-	type Place,
-	type RoundMistake,
-	type RoundProblem
-} from '$lib/math/rounding';
+import { answerOf, decider, diagnoseRound, neighbours, roundTo, ROUND_MISTAKES, type Place, type RoundMistake, type RoundProblem } from '$lib/math/rounding';
 import type { Activity, Step, Support } from '$lib/engine/types';
 
 /** Demo Widgets: a number on the number line between its two neighbours, and an estimate worked out. */
-export type RoundDemo =
-	| { type: 'line'; n: number; to: Place }
-	| { type: 'estimate'; a: number; b: number; op: '+' | '-'; to: Place };
+export type RoundDemo = { type: 'line'; n: number; to: Place } | { type: 'estimate'; a: number; b: number; op: '+' | '-'; to: Place };
 
 export type RoundStep = Step<RoundProblem, RoundDemo>;
 
@@ -68,10 +56,8 @@ function hintFor(p: RoundProblem, mistake: RoundMistake, support: Support): stri
 		}
 	}
 	const place = placeName(p.to);
-	if (support === 'guided')
-		return `Calcula con los números redondeados: ${roundTo(p.a, p.to)} ${opSign(p.op)} ${roundTo(p.b, p.to)}.`;
-	if (mistake === 'round:estimate-rounding')
-		return `Revisa cómo has redondeado cada número a la ${place}: mira la cifra de las ${digitName(p.to)}. ${RULE}`;
+	if (support === 'guided') return `Calcula con los números redondeados: ${roundTo(p.a, p.to)} ${opSign(p.op)} ${roundTo(p.b, p.to)}.`;
+	if (mistake === 'round:estimate-rounding') return `Revisa cómo has redondeado cada número a la ${place}: mira la cifra de las ${digitName(p.to)}. ${RULE}`;
 	return `Para estimar, primero redondea cada número a la ${place}. Luego ${opVerb(p.op)} los números redondeados.`;
 }
 

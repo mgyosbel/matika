@@ -133,33 +133,23 @@ describe('parseLongDivAnswer', () => {
 
 describe('diagnoseLongDiv', () => {
 	it('detects forgotten-zero (618 : 3 -> 26)', () => {
-		expect(diagnoseLongDiv({ type: 'galera', dividend: 618, divisor: 3 }, { q: 26, r: 0 })).toBe(
-			'long-division:forgotten-zero'
-		);
+		expect(diagnoseLongDiv({ type: 'galera', dividend: 618, divisor: 3 }, { q: 26, r: 0 })).toBe('long-division:forgotten-zero');
 	});
 
 	it('detects forgotten-bring-down (84 : 4 -> 2)', () => {
-		expect(diagnoseLongDiv({ type: 'galera', dividend: 84, divisor: 4 }, { q: 2, r: 0 })).toBe(
-			'long-division:forgotten-bring-down'
-		);
+		expect(diagnoseLongDiv({ type: 'galera', dividend: 84, divisor: 4 }, { q: 2, r: 0 })).toBe('long-division:forgotten-bring-down');
 	});
 
 	it('detects remainder-ge-divisor', () => {
-		expect(diagnoseLongDiv({ type: 'galera', dividend: 47, divisor: 4 }, { q: 10, r: 7 })).toBe(
-			'long-division:remainder-ge-divisor'
-		);
+		expect(diagnoseLongDiv({ type: 'galera', dividend: 47, divisor: 4 }, { q: 10, r: 7 })).toBe('long-division:remainder-ge-divisor');
 	});
 
 	it('detects subtraction-slip when quotient is right and remainder is wrong (< divisor)', () => {
-		expect(diagnoseLongDiv({ type: 'galera', dividend: 615, divisor: 6 }, { q: 102, r: 2 })).toBe(
-			'long-division:subtraction-slip'
-		);
+		expect(diagnoseLongDiv({ type: 'galera', dividend: 615, divisor: 6 }, { q: 102, r: 2 })).toBe('long-division:subtraction-slip');
 	});
 
 	it('detects wrong-quotient-fact when quotient is off', () => {
-		expect(diagnoseLongDiv({ type: 'galera', dividend: 84, divisor: 4 }, { q: 22, r: 0 })).toBe(
-			'long-division:wrong-quotient-fact'
-		);
+		expect(diagnoseLongDiv({ type: 'galera', dividend: 84, divisor: 4 }, { q: 22, r: 0 })).toBe('long-division:wrong-quotient-fact');
 	});
 });
 

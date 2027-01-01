@@ -7,20 +7,19 @@
 	 * The hundred chart (1–100), or a few of its rows. Digits use the place-value colours; `hidden`
 	 * shows a "?" box, `step` shades the numbers reached hopping by that step. Tapping a number says it.
 	 */
-	let {
-		hidden,
-		step,
-		rows = [0, 9],
-		size = 44
-	}: { hidden?: number; step?: number; rows?: [number, number]; size?: number } = $props();
+	let { hidden, step, rows = [0, 9], size = 44 }: { hidden?: number; step?: number; rows?: [number, number]; size?: number } = $props();
 
 	const nRows = $derived(rows[1] - rows[0] + 1);
 	const W = $derived(size * 10);
 	const H = $derived(size * nRows);
 	const grid = $derived([
 		...sketchRect(2, 2, W, H, { seed: 3, stroke: 'var(--ink)', strokeWidth: 2.5 }),
-		...Array.from({ length: 9 }, (_, i) => sketchLine(2 + (i + 1) * size, 2, 2 + (i + 1) * size, 2 + H, { seed: 10 + i, stroke: 'var(--pencil)', strokeWidth: 1 })).flat(),
-		...Array.from({ length: nRows - 1 }, (_, i) => sketchLine(2, 2 + (i + 1) * size, 2 + W, 2 + (i + 1) * size, { seed: 30 + i, stroke: 'var(--pencil)', strokeWidth: 1 })).flat()
+		...Array.from({ length: 9 }, (_, i) =>
+			sketchLine(2 + (i + 1) * size, 2, 2 + (i + 1) * size, 2 + H, { seed: 10 + i, stroke: 'var(--pencil)', strokeWidth: 1 })
+		).flat(),
+		...Array.from({ length: nRows - 1 }, (_, i) =>
+			sketchLine(2, 2 + (i + 1) * size, 2 + W, 2 + (i + 1) * size, { seed: 30 + i, stroke: 'var(--pencil)', strokeWidth: 1 })
+		).flat()
 	]);
 	const cells = $derived(Array.from({ length: nRows * 10 }, (_, i) => rows[0] * 10 + i + 1));
 	let lit: number | null = $state(null);
@@ -42,7 +41,9 @@
 			onclick={() => tap(n)}
 			aria-label={n === hidden ? 'hueco' : String(n)}
 		>
-			{#if n === hidden}?{:else if n === 100}<span class="h">1</span><span class="t">0</span><span class="u">0</span>{:else}{#if n >= 10}<span class="t">{Math.floor(n / 10)}</span>{/if}<span class="u">{n % 10}</span>{/if}
+			{#if n === hidden}?{:else if n === 100}<span class="h">1</span><span class="t">0</span><span class="u">0</span>{:else}{#if n >= 10}<span class="t">
+						{Math.floor(n / 10)}
+					</span>{/if}<span class="u">{n % 10}</span>{/if}
 		</button>
 	{/each}
 </div>

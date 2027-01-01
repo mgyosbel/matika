@@ -135,7 +135,12 @@ export function diagnosePowersOfTen(p: PowersProblem, answer: number): PowersMis
 
 /** Place-value chart rows, one per number, `width` columns from the top place down to the units; blank above a number's top digit. */
 export function chartRows(nums: number[], width: number): string[][] {
-	return nums.map((x) => String(x).padStart(width, ' ').split('').map((ch) => (ch === ' ' ? '' : ch)));
+	return nums.map((x) =>
+		String(x)
+			.padStart(width, ' ')
+			.split('')
+			.map((ch) => (ch === ' ' ? '' : ch))
+	);
 }
 
 /** The chart's column labels, units last. */
@@ -181,9 +186,22 @@ const euros = (x: number) => `${formatNumber(x)}\u00a0€`;
 /** Word problems: the operation, the powers it allows and the text. Every count is 2 or more, so plural. */
 export const STORIES: { op: Op; ks: number[]; text: (n: number, k: number) => string }[] = [
 	{ op: 'divide', ks: [1, 2], text: (n, k) => `Tienes ${euros(n)} en billetes de ${euros(10 ** k)}. ¿Cuántos billetes son?` },
-	{ op: 'times', ks: [1, 2, 3], text: (n, k) => `En una caja caben ${formatNumber(10 ** k)} lápices. ¿Cuántos lápices hay en ${formatNumber(n)} cajas llenas?` },
-	{ op: 'times', ks: [1], text: (n) => `Un billete de 10\u00a0€ vale lo mismo que 10 monedas de 1\u00a0€. ¿Cuántas monedas de 1\u00a0€ valen lo mismo que ${formatNumber(n)} billetes de 10\u00a0€?` },
-	{ op: 'divide', ks: [1, 2, 3], text: (n, k) => `Repartimos ${formatNumber(n)} cromos en ${formatNumber(10 ** k)} sobres, los mismos en cada uno. ¿Cuántos cromos hay en cada sobre?` },
+	{
+		op: 'times',
+		ks: [1, 2, 3],
+		text: (n, k) => `En una caja caben ${formatNumber(10 ** k)} lápices. ¿Cuántos lápices hay en ${formatNumber(n)} cajas llenas?`
+	},
+	{
+		op: 'times',
+		ks: [1],
+		text: (n) =>
+			`Un billete de 10\u00a0€ vale lo mismo que 10 monedas de 1\u00a0€. ¿Cuántas monedas de 1\u00a0€ valen lo mismo que ${formatNumber(n)} billetes de 10\u00a0€?`
+	},
+	{
+		op: 'divide',
+		ks: [1, 2, 3],
+		text: (n, k) => `Repartimos ${formatNumber(n)} cromos en ${formatNumber(10 ** k)} sobres, los mismos en cada uno. ¿Cuántos cromos hay en cada sobre?`
+	},
 	{ op: 'times', ks: [2], text: (n) => `Un paquete de folios trae 100 hojas. ¿Cuántas hojas hay en ${formatNumber(n)} paquetes?` },
 	{ op: 'times', ks: [2], text: (n) => `1 m = 100 cm. Una cuerda mide ${formatNumber(n)} m. ¿Cuántos cm mide?` },
 	{ op: 'divide', ks: [2], text: (n) => `1 m = 100 cm. Un camino mide ${formatNumber(n)} cm. ¿Cuántos metros mide?` }

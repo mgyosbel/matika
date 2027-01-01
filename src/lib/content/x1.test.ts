@@ -49,7 +49,9 @@ describe('unitX1', () => {
 	});
 
 	it('goes equal groups → sums → × → rows and word problems, with a drawing in the notebook', () => {
-		const asks = unit.lessons.map((l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' ? [s.problem.type === 'total' ? s.problem.ask : s.problem.type] : []))));
+		const asks = unit.lessons.map(
+			(l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' ? [s.problem.type === 'total' ? s.problem.ask : s.problem.type] : [])))
+		);
 		expect(asks[0]).toEqual(new Set(['equal', 'count', 'draw']));
 		expect(asks[1]).toEqual(new Set(['sum', 'count']));
 		expect(asks[2]).toEqual(new Set(['expression', 'times']));
@@ -101,9 +103,7 @@ describe('unitX1', () => {
 	});
 
 	it('gives a Worked explanation that ends at the answer', () => {
-		for (let seed = 0; seed < 30; seed++)
-			for (const p of problems(seed))
-				if (p.type !== 'equal') expect(groups.worked(p)).toContain(`${p.groups * p.size}`);
+		for (let seed = 0; seed < 30; seed++) for (const p of problems(seed)) if (p.type !== 'equal') expect(groups.worked(p)).toContain(`${p.groups * p.size}`);
 	});
 
 	it('uses no emoji, and agrees in number and gender', () => {

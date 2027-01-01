@@ -3,8 +3,7 @@ import { feedbackFor } from '$lib/engine/feedback';
 import { EVEN, ODD, type CountProblem } from '$lib/math/counting';
 import { counting } from './activity';
 
-const at = (p: CountProblem, answer: number, attempt = 1) =>
-	feedbackFor(counting, p, { answer, attempt, support: 'independent', work: null });
+const at = (p: CountProblem, answer: number, attempt = 1) => feedbackFor(counting, p, { answer, attempt, support: 'independent', work: null });
 
 describe('counting Activity', () => {
 	it('prefixes every Diagnosed mistake id', () => {
@@ -37,8 +36,7 @@ describe('counting Activity', () => {
 			{ type: 'parity', n: 9 }
 		];
 		for (const p of ps)
-			for (const m of counting.mistakes)
-				for (const s of ['guided', 'independent', 'paper'] as const) expect(counting.hint(p, m, s).length).toBeGreaterThan(10);
+			for (const m of counting.mistakes) for (const s of ['guided', 'independent', 'paper'] as const) expect(counting.hint(p, m, s).length).toBeGreaterThan(10);
 	});
 
 	it('explains the answer after two wrong tries', () => {

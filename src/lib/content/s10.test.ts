@@ -34,9 +34,7 @@ describe('unitS10', () => {
 	});
 
 	it('goes find the hidden question → two entries → one entry, whole problems only after step by step', () => {
-		const tasks = unit.lessons.map(
-			(l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' && s.support !== 'paper' ? [s.problem.task] : [])))
-		);
+		const tasks = unit.lessons.map((l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' && s.support !== 'paper' ? [s.problem.task] : []))));
 		expect(tasks).toEqual([new Set(['hidden']), new Set(['steps']), new Set(['whole'])]);
 		const paper = unitS10(1).lessons.map((l) => l.steps.flatMap((s) => (s.kind === 'practice' && s.support === 'paper' ? [s.problem.task] : [])));
 		expect(paper[0].every((t) => t === 'hidden')).toBe(true);
@@ -64,8 +62,7 @@ describe('unitS10', () => {
 	});
 
 	it('mentions the bars in a Step text only where they are on screen or drawn on paper', () => {
-		for (let seed = 0; seed < 20; seed++)
-			for (const s of practice(seed)) if (/Mira las barras/.test(s.text)) expect(s.support).toBe('guided');
+		for (let seed = 0; seed < 20; seed++) for (const s of practice(seed)) if (/Mira las barras/.test(s.text)) expect(s.support).toBe('guided');
 	});
 
 	it('uses no emoji, no money and true singulars in every text, story, option, hint and worked example', () => {
@@ -89,7 +86,7 @@ describe('unitS10', () => {
 			/\p{Extended_Pictographic}/u,
 			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
 			/\b([02-9]|\d\d) (cromo|niño|canica|gol|paloma|pulsera|pegatina)\b/,
-			/€|euro|dinero|precio|cuesta/,
+			/€|euro|dinero|precio|cuesta/
 		);
 	});
 

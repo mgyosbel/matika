@@ -16,9 +16,7 @@ import { CHILDREN, the } from '$lib/activities/measure/activity';
 
 /** Demo Widgets: two children laying their palmos, counting the cm spaces on a ruler, tiras of 10 cm making 1 m. */
 export type LengthDemo =
-	| { type: 'palmos'; thing: LongThing; size: number; widths: [number, number] }
-	| { type: 'ruler'; thing: LongThing; length: number }
-	| { type: 'metre' };
+	{ type: 'palmos'; thing: LongThing; size: number; widths: [number, number] } | { type: 'ruler'; thing: LongThing; length: number } | { type: 'metre' };
 
 export type LengthStep = Step<LengthProblem, LengthDemo>;
 

@@ -37,8 +37,7 @@ describe('unitS8', () => {
 		const types = new Set(practice.map((s) => s.problem.type));
 		expect(types).toEqual(new Set(['tens', 'bridge', 'compensate', 'double', 'half', 'split', 'difference']));
 		for (const t of ['tens', 'bridge', 'compensate', 'split'])
-			for (const op of ['+', '-'])
-				expect(practice.some((s) => s.problem.type === t && 'op' in s.problem && s.problem.op === op)).toBe(true);
+			for (const op of ['+', '-']) expect(practice.some((s) => s.problem.type === t && 'op' in s.problem && s.problem.op === op)).toBe(true);
 	});
 
 	it('states each demo truthfully: every number it lands on and its answer', () => {

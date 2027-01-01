@@ -88,9 +88,16 @@ describe('unitM6', () => {
 
 	it('accepts any combination of coins that makes the amount', () => {
 		const p: MoneyProblem = { type: 'make', target: 120, tray: [1, 2, 5, 10, 20, 50, 100, 200] };
-		for (const coins of [[100, 20], [50, 50, 20], [20, 20, 20, 20, 20, 20], [100, 10, 5, 2, 2, 1]])
+		for (const coins of [
+			[100, 20],
+			[50, 50, 20],
+			[20, 20, 20, 20, 20, 20],
+			[100, 10, 5, 2, 2, 1]
+		])
 			expect(money.isCorrect(p, total(coins))).toBe(true);
-		expect(money.worked(p)).toBe(`Por ejemplo: ${formatMoney(100)} + ${formatMoney(20)} = ${formatMoney(120)}. Vale cualquier otra forma de juntar 1 euro con 20 céntimos.`);
+		expect(money.worked(p)).toBe(
+			`Por ejemplo: ${formatMoney(100)} + ${formatMoney(20)} = ${formatMoney(120)}. Vale cualquier otra forma de juntar 1 euro con 20 céntimos.`
+		);
 	});
 
 	it('offers a Refuerzo that counts the money biggest first', () => {

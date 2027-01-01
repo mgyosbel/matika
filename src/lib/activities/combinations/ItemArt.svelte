@@ -22,18 +22,9 @@
 		seed?: number;
 	} = $props();
 
-	const fillStyle = $derived(
-		item.pattern === 'grid'
-			? 'cross-hatch'
-			: item.pattern === 'stripes'
-				? 'hachure'
-				: item.pattern === 'plain'
-					? 'solid'
-					: 'solid'
-	);
+	const fillStyle = $derived(item.pattern === 'grid' ? 'cross-hatch' : item.pattern === 'stripes' ? 'hachure' : item.pattern === 'plain' ? 'solid' : 'solid');
 
-	const shirtPath =
-		'M28 18 L10 30 L18 48 L28 42 L28 84 L72 84 L72 42 L82 48 L90 30 L72 18 L60 22 C56 30 44 30 40 22 Z';
+	const shirtPath = 'M28 18 L10 30 L18 48 L28 42 L28 84 L72 84 L72 42 L82 48 L90 30 L72 18 L60 22 C56 30 44 30 40 22 Z';
 	const pantsShort = 'M24 20 L76 20 L80 62 L56 62 L50 40 L44 62 L20 62 Z';
 	const pantsLong = 'M24 14 L76 14 L78 88 L55 88 L50 40 L45 88 L22 88 Z';
 	const pantsPeto = 'M30 12 L42 12 L42 28 L58 28 L58 12 L70 12 L76 88 L55 88 L50 50 L45 88 L24 88 Z';
@@ -60,7 +51,9 @@
 						];
 			for (let i = 0; i < coords.length; i++) {
 				const [cx, cy] = coords[i];
-				out.push(...sketchCircle(cx, cy, 8, { seed: seed + 20 + i, stroke: 'var(--ink)', strokeWidth: 1.5, fill: 'rgba(255,255,255,0.85)', fillStyle: 'solid' }));
+				out.push(
+					...sketchCircle(cx, cy, 8, { seed: seed + 20 + i, stroke: 'var(--ink)', strokeWidth: 1.5, fill: 'rgba(255,255,255,0.85)', fillStyle: 'solid' })
+				);
 			}
 		} else if (item.pattern === 'wave') {
 			out.push(
@@ -88,14 +81,7 @@
 			return [...sketchPath(shirtPath, opts), ...patternPaths];
 		}
 		if (scenario === 'ropa' && role === 'second') {
-			const d =
-				item.id === 'corto'
-					? pantsShort
-					: item.id === 'peto'
-						? pantsPeto
-						: item.id === 'deporte'
-							? pantsJog
-							: pantsLong;
+			const d = item.id === 'corto' ? pantsShort : item.id === 'peto' ? pantsPeto : item.id === 'deporte' ? pantsJog : pantsLong;
 			return [...sketchPath(d, opts), ...patternPaths];
 		}
 		if (scenario === 'helado') {
@@ -115,10 +101,7 @@
 			];
 		}
 		if (item.id === 'zumo') {
-			return [
-				...sketchPath('M28 24 L72 24 L66 88 L34 88 Z', opts),
-				...sketchPath('M58 24 L68 6', { seed: seed + 2, stroke: 'var(--ink)', strokeWidth: 3 })
-			];
+			return [...sketchPath('M28 24 L72 24 L66 88 L34 88 Z', opts), ...sketchPath('M58 24 L68 6', { seed: seed + 2, stroke: 'var(--ink)', strokeWidth: 3 })];
 		}
 		if (item.id === 'batido') {
 			return [

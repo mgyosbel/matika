@@ -320,10 +320,7 @@ export function diagnoseCombinations(p: CombinationsProblem, answer: number, wor
 export const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 
 /** Generates a deterministic problem for Check-ins or tests, keeping totals ≤ MAX_TOTAL. */
-export function generateCombinations(
-	seed: number,
-	type: Exclude<CombinationsProblem['type'], 'build' | 'paper'>
-): CombinationsProblem {
+export function generateCombinations(seed: number, type: Exclude<CombinationsProblem['type'], 'build' | 'paper'>): CombinationsProblem {
 	const r = rng(seed);
 	const scenarios: ScenarioId[] = type === 'tree' ? ['ropa', 'menu', 'merienda'] : ['ropa', 'menu', 'helado', 'merienda'];
 	const scenario = scenarios[Math.floor(r() * scenarios.length)];

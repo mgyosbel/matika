@@ -94,8 +94,7 @@ export function consistentAnswers(series: (Tile | null)[], at: number): Tile[] {
 }
 
 /** The tile asked for in a shape series. */
-export const askedTile = (p: Extract<PatternProblem, { type: 'shape-next' | 'shape-missing' }>) =>
-	tileAt(p.core, p.type === 'shape-next' ? p.length : p.hole);
+export const askedTile = (p: Extract<PatternProblem, { type: 'shape-next' | 'shape-missing' }>) => tileAt(p.core, p.type === 'shape-next' ? p.length : p.hole);
 
 export function answerOf(p: PatternProblem): number {
 	switch (p.type) {

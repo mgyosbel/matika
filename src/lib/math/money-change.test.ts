@@ -133,7 +133,12 @@ describe('paying', () => {
 	const fewest: MoneyProblem = { ...p, fewest: true };
 
 	it('accepts any exact payment', () => {
-		for (const coins of [[200, 100, 20, 20], [100, 100, 100, 20, 20], [50, 50, 50, 50, 50, 50, 20, 10, 10]]) expect(isCorrectMoney(p, coins)).toBe(true);
+		for (const coins of [
+			[200, 100, 20, 20],
+			[100, 100, 100, 20, 20],
+			[50, 50, 50, 50, 50, 50, 20, 10, 10]
+		])
+			expect(isCorrectMoney(p, coins)).toBe(true);
 	});
 
 	it('asks for the fewest pieces only when told to', () => {

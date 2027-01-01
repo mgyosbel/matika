@@ -21,11 +21,8 @@ function wrap(op: 'add' | 'sub', step: Step<AddProblem, AddDemo> | Step<SubProbl
 }
 
 /** Hands a problem to the add or sub10 Activity. */
-const by = <R>(
-	p: To20Problem,
-	add: (a: typeof addition, q: AddProblem) => R,
-	sub: (s: typeof subtraction10, q: SubProblem) => R
-): R => (p.op === 'add' ? add(addition, p.problem) : sub(subtraction10, p.problem));
+const by = <R>(p: To20Problem, add: (a: typeof addition, q: AddProblem) => R, sub: (s: typeof subtraction10, q: SubProblem) => R): R =>
+	p.op === 'add' ? add(addition, p.problem) : sub(subtraction10, p.problem);
 
 /**
  * Adding and subtracting to 20 (S3): each problem is handed to the add or sub10 Activity, so S3 shares
@@ -36,11 +33,36 @@ export const to20: Activity<To20Problem, To20Demo, null> = {
 	id: 'to20',
 	mistakes: [],
 	initialWork: () => null,
-	key: (p) => `${p.op}:${by(p, (a, q) => a.key(q), (s, q) => s.key(q))}`,
-	isCorrect: (p, answer) => by(p, (a, q) => a.isCorrect(q, answer), (s, q) => s.isCorrect(q, answer)),
-	diagnose: (p, work) => by(p, (a, q) => a.diagnose(q, work), (s, q) => s.diagnose(q, work)),
-	hint: (p, mistake, support) => by(p, (a, q) => a.hint(q, mistake, support), (s, q) => s.hint(q, mistake, support)),
-	worked: (p) => by(p, (a, q) => a.worked(q), (s, q) => s.worked(q)),
+	key: (p) =>
+		`${p.op}:${by(
+			p,
+			(a, q) => a.key(q),
+			(s, q) => s.key(q)
+		)}`,
+	isCorrect: (p, answer) =>
+		by(
+			p,
+			(a, q) => a.isCorrect(q, answer),
+			(s, q) => s.isCorrect(q, answer)
+		),
+	diagnose: (p, work) =>
+		by(
+			p,
+			(a, q) => a.diagnose(q, work),
+			(s, q) => s.diagnose(q, work)
+		),
+	hint: (p, mistake, support) =>
+		by(
+			p,
+			(a, q) => a.hint(q, mistake, support),
+			(s, q) => s.hint(q, mistake, support)
+		),
+	worked: (p) =>
+		by(
+			p,
+			(a, q) => a.worked(q),
+			(s, q) => s.worked(q)
+		),
 	demoNeedsDone: (w) => (w.op === 'add' ? addition.demoNeedsDone!(w.widget) : subtraction10.demoNeedsDone!(w.widget)),
 	refuerzo: (p) => (p.op === 'add' ? wrap('add', addition.refuerzo!(p.problem)) : wrap('sub', subtraction10.refuerzo!(p.problem))),
 	checkInText: 'Piensa y responde.'

@@ -46,9 +46,7 @@
 	const valueOf = (i: number) => (edit?.row === i ? edit.value : table.rows[i].count);
 	const x = (i: number) => AXIS + i * COL + (COL - BAR) / 2;
 
-	const grid = $derived(
-		Array.from({ length: top + 1 }, (_, n) => ({ n, y: y(n), labelled: n % labels === 0 }))
-	);
+	const grid = $derived(Array.from({ length: top + 1 }, (_, n) => ({ n, y: y(n), labelled: n % labels === 0 })));
 	const bars = $derived(
 		table.rows.map((_, i) =>
 			valueOf(i) > 0

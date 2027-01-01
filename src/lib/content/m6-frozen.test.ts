@@ -29,7 +29,9 @@ describe('M6 stays unchanged', () => {
 	it('keeps the same diagnosis, hints, worked examples and Refuerzos', () => {
 		const out = all.map((p) => {
 			const c = rightAnswer(p);
-			const tries = [...new Set([...Array.from({ length: 120 }, (_, i) => i * 5), c * 100, c + 1, c - 1, 1, 2, 3, 4, 300, 400])].filter((a) => a > 0 && a !== c);
+			const tries = [...new Set([...Array.from({ length: 120 }, (_, i) => i * 5), c * 100, c + 1, c - 1, 1, 2, 3, 4, 300, 400])].filter(
+				(a) => a > 0 && a !== c
+			);
 			return {
 				p,
 				key: money.key(p),

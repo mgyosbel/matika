@@ -1,15 +1,7 @@
 import { addition, type AddDemo, type AddStep } from '$lib/activities/addition/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateBond,
-	generateCountOn,
-	generateJoin,
-	generateStory,
-	generateSum,
-	generateTurn,
-	type AddProblem
-} from '$lib/math/addition';
+import { generateBond, generateCountOn, generateJoin, generateStory, generateSum, generateTurn, type AddProblem } from '$lib/math/addition';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: AddProblem): AddStep => ({ kind: 'practice', text, support, problem });
@@ -44,12 +36,10 @@ const STORY_TEXT: Record<Support, string> = {
 /** Unit S1 · Sumas hasta 10. Each Lesson goes concrete → pictorial → abstract. */
 export function unitS1(seed = Date.now()): Unit<AddProblem, AddDemo> {
 	const join = (s: number, support: Support, max = 10) => step(JOIN_TEXT[support], support, generateJoin(seed + s, max));
-	const countOn = (s: number, support: Support, order?: 'big-first' | 'small-first') =>
-		step(COUNT_ON_TEXT[support], support, generateCountOn(seed + s, order));
+	const countOn = (s: number, support: Support, order?: 'big-first' | 'small-first') => step(COUNT_ON_TEXT[support], support, generateCountOn(seed + s, order));
 	const bond = (s: number, support: Support) => step(BOND_TEXT[support], support, generateBond(seed + s));
 	const sum = (s: number, support: Support) => step(SUM_TEXT[support], support, generateSum(seed + s));
-	const turn = (s: number, support: Support) =>
-		step('Mira la suma de arriba. Si damos la vuelta a los números, ¿cuánto es?', support, generateTurn(seed + s));
+	const turn = (s: number, support: Support) => step('Mira la suma de arriba. Si damos la vuelta a los números, ¿cuánto es?', support, generateTurn(seed + s));
 	const story = (s: number, support: Support) => step(STORY_TEXT[support], support, generateStory(seed + s));
 
 	return {
@@ -109,11 +99,14 @@ export function unitS1(seed = Date.now()): Unit<AddProblem, AddDemo> {
 				id: 's1-l4',
 				title: 'Los signos + y =',
 				steps: [
-					explore('El signo + significa juntar, y el signo = significa «igual a»: lo de un lado vale lo mismo que lo del otro. 3 + 5 = 8 se lee «tres más cinco igual a ocho».', {
-						type: 'frame',
-						a: 3,
-						b: 5
-					}),
+					explore(
+						'El signo + significa juntar, y el signo = significa «igual a»: lo de un lado vale lo mismo que lo del otro. 3 + 5 = 8 se lee «tres más cinco igual a ocho».',
+						{
+							type: 'frame',
+							a: 3,
+							b: 5
+						}
+					),
 					explore('Si damos la vuelta a los números, la suma no cambia: 3 + 5 = 5 + 3. Toca «Dar la vuelta».', {
 						type: 'turn',
 						a: 3,
@@ -134,9 +127,7 @@ export function unitS1(seed = Date.now()): Unit<AddProblem, AddDemo> {
 				id: 's1-l5',
 				title: 'Problemas de sumar',
 				steps: [
-					explore(
-						'En un problema hay que pensar qué pasa. Si algo se junta, se añade o llega, ¡sumamos! Busca los dos números y júntalos.'
-					),
+					explore('En un problema hay que pensar qué pasa. Si algo se junta, se añade o llega, ¡sumamos! Busca los dos números y júntalos.'),
 					story(40, 'guided'),
 					story(41, 'guided'),
 					story(42, 'guided'),

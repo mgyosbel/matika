@@ -24,7 +24,11 @@
 			const [x0, x1] = [x(ends[i]), x(to)];
 			const cy = Y - Math.min(40, 14 + (x1 - x0) / 3);
 			const o = { seed: 20 + i, stroke: 'var(--ink)', strokeWidth: 2.5 };
-			return [...sketchPath(`M ${x0} ${Y - 4} Q ${(x0 + x1) / 2} ${cy} ${x1} ${Y - 4}`, o), ...sketchLine(x1, Y - 4, x1 - 9, Y - 16, o), ...sketchLine(x1, Y - 4, x1 + 3, Y - 18, o)];
+			return [
+				...sketchPath(`M ${x0} ${Y - 4} Q ${(x0 + x1) / 2} ${cy} ${x1} ${Y - 4}`, o),
+				...sketchLine(x1, Y - 4, x1 - 9, Y - 16, o),
+				...sketchLine(x1, Y - 4, x1 + 3, Y - 18, o)
+			];
 		})
 	);
 </script>
@@ -34,7 +38,14 @@
 	{#each points as v, i (v)}
 		<Sketch paths={sketchLine(x(v), Y - 10, x(v), Y + 10, { seed: 40 + i, stroke: 'var(--ink)', strokeWidth: v === paid ? 4 : 2 })} />
 		{#if labelled(v)}
-			<text class={{ goal: v === paid }} text-anchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'} x={x(v) + (i === 0 ? -14 : i === points.length - 1 ? 14 : 0)} y={Y + 32 + row(v) * 26}>{formatMoney(v)}</text>
+			<text
+				class={{ goal: v === paid }}
+				text-anchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}
+				x={x(v) + (i === 0 ? -14 : i === points.length - 1 ? 14 : 0)}
+				y={Y + 32 + row(v) * 26}
+			>
+				{formatMoney(v)}
+			</text>
 		{/if}
 	{/each}
 	<text class="small" text-anchor="end" x={x(paid) + 14} y={Y - 18 - (ends.includes(paid) ? 26 : 0)}>pagas</text>

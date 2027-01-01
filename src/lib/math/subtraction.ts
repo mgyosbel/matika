@@ -2,14 +2,7 @@ import { rng } from './random';
 export type SubtractionProblem = { minuend: number; subtrahend: number };
 
 export type SubtractionMistake =
-	| 'correct'
-	| 'smaller-from-larger'
-	| 'forgot-to-reduce'
-	| 'wrong-column'
-	| 'subtraction:skipped-hundred'
-	| 'subtraction:ten-not-nine'
-	| 'unknown';
-
+	'correct' | 'smaller-from-larger' | 'forgot-to-reduce' | 'wrong-column' | 'subtraction:skipped-hundred' | 'subtraction:ten-not-nine' | 'unknown';
 
 const digits = (n: number) => String(n).split('').reverse().map(Number);
 
@@ -184,8 +177,7 @@ export function generateSubtraction(template: SubtractionTemplate, seed: number,
 	const { digits: n, ok } = TEMPLATES[template];
 	const lo = 10 ** (n - 1);
 	const pickDigit = (min: number) => min + Math.floor(r() * (10 - min));
-	const number = (min: number) =>
-		Array.from({ length: n }, (_, i) => pickDigit(i === 0 ? 1 : min)).reduce((a, d) => a * 10 + d, 0);
+	const number = (min: number) => Array.from({ length: n }, (_, i) => pickDigit(i === 0 ? 1 : min)).reduce((a, d) => a * 10 + d, 0);
 	for (;;) {
 		const minuend = number(1);
 		const subtrahend = number(0);

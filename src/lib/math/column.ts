@@ -110,13 +110,14 @@ const verb = (k: number, one: string, many: string) => (k === 1 ? one : many);
 /** Word problems set in Spain, by operation. No money. */
 export const STORIES: Record<ColumnOp, ((a: number, b: number) => string)[]> = {
 	'+': [
-		(a, b) => `En la biblioteca del cole hay ${a} cuentos. Este mes ${b === 1 ? 'llega 1 cuento nuevo' : `llegan ${b} cuentos nuevos`}. ¿Cuántos cuentos hay ahora?`,
-		(a, b) => `Lucía tiene ${a} cromos en el álbum. Su abuela le regala ${n(b, 'cromo', 'cromos')} más. ¿Cuántos cromos tiene ahora?`,
 		(a, b) =>
-			`En el polideportivo hay ${a} niñas nadando. ${verb(b, 'Llega', 'Llegan')} ${n(b, 'niña', 'niñas')} más. ¿Cuántas niñas hay en la piscina?`
+			`En la biblioteca del cole hay ${a} cuentos. Este mes ${b === 1 ? 'llega 1 cuento nuevo' : `llegan ${b} cuentos nuevos`}. ¿Cuántos cuentos hay ahora?`,
+		(a, b) => `Lucía tiene ${a} cromos en el álbum. Su abuela le regala ${n(b, 'cromo', 'cromos')} más. ¿Cuántos cromos tiene ahora?`,
+		(a, b) => `En el polideportivo hay ${a} niñas nadando. ${verb(b, 'Llega', 'Llegan')} ${n(b, 'niña', 'niñas')} más. ¿Cuántas niñas hay en la piscina?`
 	],
 	'-': [
-		(a, b) => `En el árbol de la plaza hay ${a} gorriones. ${verb(b, 'Sale volando', 'Salen volando')} ${n(b, 'gorrión', 'gorriones')}. ¿Cuántos gorriones quedan?`,
+		(a, b) =>
+			`En el árbol de la plaza hay ${a} gorriones. ${verb(b, 'Sale volando', 'Salen volando')} ${n(b, 'gorrión', 'gorriones')}. ¿Cuántos gorriones quedan?`,
 		(a, b) => `Hugo tiene ${a} canicas. Pierde ${n(b, 'canica', 'canicas')} en el recreo. ¿Cuántas canicas le quedan?`,
 		(a, b) => `En la caja hay ${a} croquetas para la fiesta. Nos comemos ${n(b, 'croqueta', 'croquetas')}. ¿Cuántas croquetas quedan?`
 	]

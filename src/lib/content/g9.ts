@@ -44,7 +44,8 @@ function measure(seed: number, support: Support, dir?: MeasureDir): CircleStep {
 	const p = generateMeasure(seed, dir);
 	const ask = p.dir === 'r2d' ? '¿Cuánto mide el diámetro?' : '¿Cuánto mide el radio?';
 	const help = p.dir === 'r2d' ? 'El diámetro son dos radios en fila.' : 'El radio es la mitad del diámetro.';
-	const text = support === 'guided' ? `${givenOf(p)} ${help} ${ask}` : support === 'paper' ? `${PAPER} Luego responde: ${givenOf(p)} ${ask}` : `${givenOf(p)} ${ask}`;
+	const text =
+		support === 'guided' ? `${givenOf(p)} ${help} ${ask}` : support === 'paper' ? `${PAPER} Luego responde: ${givenOf(p)} ${ask}` : `${givenOf(p)} ${ask}`;
 	return step(text, support, p);
 }
 
@@ -62,10 +63,13 @@ export function unitG9(seed = Date.now()): Unit<CircleProblem, CircleDemo> {
 						type: 'circles',
 						panels: [{ mark: 'line' }, { mark: 'region' }]
 					}),
-					explore('Hay circunferencias y círculos por todas partes. El borde de un plato es una circunferencia; el plato entero, visto desde arriba, es un círculo.', {
-						type: 'things',
-						things: ['reloj', 'rueda', 'plato', 'moneda']
-					}),
+					explore(
+						'Hay circunferencias y círculos por todas partes. El borde de un plato es una circunferencia; el plato entero, visto desde arriba, es un círculo.',
+						{
+							type: 'things',
+							things: ['reloj', 'rueda', 'plato', 'moneda']
+						}
+					),
 					part(seed + 1, 'guided'),
 					part(seed + 2, 'guided'),
 					part(seed + 3, 'guided', true),

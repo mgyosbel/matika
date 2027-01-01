@@ -112,7 +112,8 @@ describe('unitG10', () => {
 				for (const l of p.legs) expect(w).toContain(leg(l));
 				expect(workedGrid(p)).toContain(`casilla ${truth(p)}.`);
 			}
-		for (const d of demos) if (d.type === 'walk') expect(parseCell(truth({ type: 'move', item: d.item, start: d.start, legs: d.legs, marks: d.marks }))).not.toBeNull();
+		for (const d of demos)
+			if (d.type === 'walk') expect(parseCell(truth({ type: 'move', item: d.item, start: d.start, legs: d.legs, marks: d.marks }))).not.toBeNull();
 	});
 
 	it('has a true, emoji-free hint for every wrong square at every support level', () => {
@@ -170,7 +171,11 @@ describe('G10 in the curriculum', () => {
 	const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 
 	it('needs G1 and N3 Completed', () => {
-		expect(prerequisites('g10').map((p) => p.unit).sort()).toEqual(['g1', 'n3']);
+		expect(
+			prerequisites('g10')
+				.map((p) => p.unit)
+				.sort()
+		).toEqual(['g1', 'n3']);
 		const built = new Set(['g1', 'n3', 'g10']);
 		expect(unitStatuses(built, { g1: m('completed'), n3: m('in-progress') }).g10).toBe('locked');
 		expect(unitStatuses(built, { g1: m('completed'), n3: m('completed') }).g10).toBe('available');

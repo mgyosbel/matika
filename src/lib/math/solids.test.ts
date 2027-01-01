@@ -168,9 +168,7 @@ describe('diagnoseSolids', () => {
 		expect(diagnoseSolids(at('cilindro', ['cilindro', 'cono', 'rectangulo']), nameCode('cono'))).toBe('solids:cylinder-cone');
 		expect(diagnoseSolids(at('cono', ['cilindro', 'cono', 'triangulo']), nameCode('cilindro'))).toBe('solids:cylinder-cone');
 		expect(diagnoseSolids(at('piramide', ['prisma', 'piramide', 'triangulo']), nameCode('prisma'))).toBe('solids:pyramid-prism');
-		expect(diagnoseSolids(at('prisma', ['prisma', 'piramide', 'rectangulo'], { base: 'rectangulo' }), nameCode('piramide'))).toBe(
-			'solids:pyramid-prism'
-		);
+		expect(diagnoseSolids(at('prisma', ['prisma', 'piramide', 'rectangulo'], { base: 'rectangulo' }), nameCode('piramide'))).toBe('solids:pyramid-prism');
 	});
 
 	it('spots a curved surface missed on rolling and surfaces questions', () => {

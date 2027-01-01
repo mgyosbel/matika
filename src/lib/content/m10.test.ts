@@ -44,7 +44,9 @@ describe('unitM10', () => {
 	});
 
 	it('covers every problem kind, crossing the hour, and the three stories', () => {
-		const ps = Array.from({ length: 5 }, (_, i) => i).flatMap(practiceOf).map((s) => s.problem);
+		const ps = Array.from({ length: 5 }, (_, i) => i)
+			.flatMap(practiceOf)
+			.map((s) => s.problem);
 		expect(new Set(ps.map((p) => p.type))).toEqual(new Set(['elapsed', 'end', 'start', 'convert', 'split', 'unit']));
 		expect(ps.some((p) => p.type === 'elapsed' && p.from.m > p.to.m)).toBe(true);
 		expect(new Set(ps.flatMap((p) => ('story' in p && p.story ? [p.story] : [])))).toEqual(new Set(['partido', 'receta', 'clase', 'pelicula']));
@@ -81,7 +83,8 @@ describe('unitM10', () => {
 				expect(refuerzo?.kind).toBe('explore');
 				if (refuerzo?.kind === 'explore' && refuerzo.widget) expect(refuerzo.widget.to).toBeGreaterThan(refuerzo.widget.from);
 			}
-		for (const m of ['duration:base-100', 'duration:hours-only', 'duration:no-carry', 'duration:swapped', 'duration:hundred', 'duration:wrong-unit']) expect(seen).toContain(m);
+		for (const m of ['duration:base-100', 'duration:hours-only', 'duration:no-carry', 'duration:swapped', 'duration:hundred', 'duration:wrong-unit'])
+			expect(seen).toContain(m);
 	});
 
 	it('offers each answer once and never a right answer as a wrong one', () => {
@@ -97,7 +100,9 @@ describe('unitM10', () => {
 	});
 
 	it('builds its worked text, not patches it', () => {
-		expect(duration.worked({ type: 'split', minutes: 130, options: [] })).toBe('60 minutos son 1 hora; 120 minutos son 2 horas. De 130 minutos sobran 10 minutos: 2\u00a0h y 10\u00a0min.');
+		expect(duration.worked({ type: 'split', minutes: 130, options: [] })).toBe(
+			'60 minutos son 1 hora; 120 minutos son 2 horas. De 130 minutos sobran 10 minutos: 2\u00a0h y 10\u00a0min.'
+		);
 		expect(duration.worked({ type: 'unit', thing: 'palmada', options: [] })).toMatch(/^Dar una palmada dura más o menos 1 segundo\./);
 		expect(duration.worked({ type: 'unit', thing: 'cole', options: [] })).toMatch(/^Un día de cole dura unas 5 horas\./);
 	});
@@ -120,7 +125,9 @@ describe('unitM10', () => {
 		const p: DurationProblem = { type: 'elapsed', from: { h: 10, m: 45 }, to: { h: 11, m: 20 }, options: [] };
 		expect(duration.worked(p)).toBe('Desde las 10:45 contamos 35 minutos hasta las 11:20. En total, 35 minutos: 35\u00a0min.');
 		const q: DurationProblem = { type: 'elapsed', from: { h: 9, m: 50 }, to: { h: 11, m: 20 }, options: [] };
-		expect(duration.worked(q)).toBe('Desde las 9:50 contamos 1 hora hasta las 10:50, y 30 minutos más hasta las 11:20. En total, 1 hora y 30 minutos: 1\u00a0h y 30\u00a0min.');
+		expect(duration.worked(q)).toBe(
+			'Desde las 9:50 contamos 1 hora hasta las 10:50, y 30 minutos más hasta las 11:20. En total, 1 hora y 30 minutos: 1\u00a0h y 30\u00a0min.'
+		);
 	});
 
 	it('needs M4 Mastered and S6 Completed', () => {

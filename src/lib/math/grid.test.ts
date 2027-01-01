@@ -42,7 +42,17 @@ describe('moves', () => {
 		expect(cellAt([2, 0], { dir: 'arriba', n: 1 })).toEqual([2, 1]);
 		expect(cellAt([3, 3], { dir: 'izquierda', n: 3 })).toEqual([0, 3]);
 		expect(cellAt([3, 3], { dir: 'abajo', n: 2 })).toEqual([3, 1]);
-		expect(cellName(follow([0, 0], [{ dir: 'derecha', n: 2 }, { dir: 'arriba', n: 1 }]))).toBe('C2');
+		expect(
+			cellName(
+				follow(
+					[0, 0],
+					[
+						{ dir: 'derecha', n: 2 },
+						{ dir: 'arriba', n: 1 }
+					]
+				)
+			)
+		).toBe('C2');
 	});
 
 	it('says each move with singular and plural', () => {
@@ -70,7 +80,8 @@ describe('generators', () => {
 					c = cellAt(c, l);
 				}
 				expect(cellName(c)).not.toBe(cellName(p.start));
-				for (let i = 1; i < p.legs.length; i++) expect(['derecha', 'izquierda'].includes(p.legs[i].dir)).not.toBe(['derecha', 'izquierda'].includes(p.legs[i - 1].dir));
+				for (let i = 1; i < p.legs.length; i++)
+					expect(['derecha', 'izquierda'].includes(p.legs[i].dir)).not.toBe(['derecha', 'izquierda'].includes(p.legs[i - 1].dir));
 				for (const m of p.marks) expect([cellName(p.start), cellName(c)]).not.toContain(cellName(m.at));
 			}
 		}
@@ -87,12 +98,30 @@ describe('diagnoseGrid', () => {
 		expect(diagnoseGrid(read, 'E5')).toBe('grid:other');
 		const top: GridProblem = { type: 'place', item: 'perro', at: [3, 0] }; // D1
 		expect(diagnoseGrid(top, 'D5')).toBe('grid:rows-from-top');
-		const move: GridProblem = { type: 'move', item: 'perro', start: [0, 0], legs: [{ dir: 'derecha', n: 2 }, { dir: 'arriba', n: 1 }], marks: [] }; // C2
+		const move: GridProblem = {
+			type: 'move',
+			item: 'perro',
+			start: [0, 0],
+			legs: [
+				{ dir: 'derecha', n: 2 },
+				{ dir: 'arriba', n: 1 }
+			],
+			marks: []
+		}; // C2
 		expect(diagnoseGrid(move, 'B2')).toBe('grid:counted-start');
 		expect(diagnoseGrid(move, 'C1')).toBe('grid:counted-start');
 		expect(diagnoseGrid(move, 'B1')).toBe('grid:counted-start');
 		expect(diagnoseGrid(move, 'B3')).toBe('grid:swapped');
-		const back: GridProblem = { type: 'move', item: 'perro', start: [2, 1], legs: [{ dir: 'derecha', n: 2 }, { dir: 'arriba', n: 2 }], marks: [] }; // E4
+		const back: GridProblem = {
+			type: 'move',
+			item: 'perro',
+			start: [2, 1],
+			legs: [
+				{ dir: 'derecha', n: 2 },
+				{ dir: 'arriba', n: 2 }
+			],
+			marks: []
+		}; // E4
 		expect(diagnoseGrid(back, 'A4')).toBe('grid:wrong-way');
 		expect(diagnoseGrid(back, 'A1')).toBe('grid:other');
 		expect(diagnoseGrid(read, 'Z9')).toBe('grid:other');
@@ -101,7 +130,16 @@ describe('diagnoseGrid', () => {
 	it('follows a stated precedence: counted start (moves), swapped, rows from the top, wrong way, misread', () => {
 		expect(GRID_MISTAKES).toEqual(['grid:swapped', 'grid:rows-from-top', 'grid:counted-start', 'grid:wrong-way', 'grid:misread', 'grid:other']);
 		// C4 is both the swap of D3 and both moves one short: on a move problem, counted-start wins.
-		const a: GridProblem = { type: 'move', item: 'perro', start: [1, 4], legs: [{ dir: 'derecha', n: 2 }, { dir: 'abajo', n: 2 }], marks: [] };
+		const a: GridProblem = {
+			type: 'move',
+			item: 'perro',
+			start: [1, 4],
+			legs: [
+				{ dir: 'derecha', n: 2 },
+				{ dir: 'abajo', n: 2 }
+			],
+			marks: []
+		};
 		expect(cellName(targetOf(a))).toBe('D3');
 		expect(diagnoseGrid(a, 'C4')).toBe('grid:counted-start');
 		// On a read problem, swapped still wins.

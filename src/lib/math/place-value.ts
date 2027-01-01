@@ -167,7 +167,12 @@ function diagnoseBig(p: PlaceProblem, answer: number, c: number, k: number): Pla
 	if (n !== null) {
 		if (droppedZeros(n).includes(answer)) return 'place:missing-zero';
 		if (n >= 10 ** (k - 1) && swaps(n).includes(answer)) return 'place:swapped';
-		const parts = p.type === 'compose' ? p.parts : placesDown(k).reverse().map((i) => digitAt(n, i));
+		const parts =
+			p.type === 'compose'
+				? p.parts
+				: placesDown(k)
+						.reverse()
+						.map((i) => digitAt(n, i));
 		if (p.type !== 'word' && p.type !== 'name' && parts.slice(1).some((x) => x > 0) && answer === parts.reduce((s, x) => s + x, 0))
 			return 'place:tens-as-units';
 	}
@@ -192,8 +197,7 @@ export function diagnosePlace(p: PlaceProblem, answer: number): PlaceMistake {
 		if (p.type === 'compose' && p.parts[0] > 9 && answer === p.parts[1] * 10 + (p.parts[0] % 10)) return 'place:unregrouped';
 		if (n >= 10 && reversed(n) !== n && answer === reversed(n)) return 'place:reversed';
 		const parts = p.type === 'compose' ? p.parts : [n % 10, Math.floor(n / 10)];
-		if (p.type !== 'word' && p.type !== 'name' && parts[1] > 0 && answer === parts.reduce((s, x) => s + x, 0))
-			return 'place:tens-as-units';
+		if (p.type !== 'word' && p.type !== 'name' && parts[1] > 0 && answer === parts.reduce((s, x) => s + x, 0)) return 'place:tens-as-units';
 	}
 	if (p.type === 'place') {
 		if (p.place > 0 && (answer === p.n || answer === c * 10 ** p.place)) return 'place:value-not-count';

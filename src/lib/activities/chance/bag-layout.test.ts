@@ -11,8 +11,7 @@ describe('ballLayout', () => {
 				expect(y - BALL_R).toBeGreaterThanOrEqual(BAG_INSIDE.top);
 				expect(y + BALL_R).toBeLessThanOrEqual(BAG_INSIDE.bottom);
 			}
-			for (let i = 0; i < n; i++)
-				for (let j = i + 1; j < n; j++) expect(Math.hypot(ps[i].x - ps[j].x, ps[i].y - ps[j].y)).toBeGreaterThanOrEqual(2 * BALL_R);
+			for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) expect(Math.hypot(ps[i].x - ps[j].x, ps[i].y - ps[j].y)).toBeGreaterThanOrEqual(2 * BALL_R);
 		}
 	});
 });

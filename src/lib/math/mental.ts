@@ -94,7 +94,10 @@ export function jumpsOf(p: MentalProblem): Jump[] {
 	switch (p.type) {
 		case 'tens': {
 			const sign = p.op === '+' ? 1 : -1;
-			return chain(p.a, Array.from({ length: p.b / 10 }, () => sign * 10));
+			return chain(
+				p.a,
+				Array.from({ length: p.b / 10 }, () => sign * 10)
+			);
 		}
 		case 'bridge': {
 			const first = bridgeFirst(p.a, p.op);

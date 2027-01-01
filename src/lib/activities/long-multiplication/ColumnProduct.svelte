@@ -66,8 +66,10 @@
 				<button
 					class={['cell', 'carried', PLACE[p], { cursor: !locked && cursor === carryCell(p) }]}
 					aria-label="lo que te llevas a las {NAME[p]}"
-					onclick={() => go(carryCell(p))}>{typed[carryCell(p)]}</button
+					onclick={() => go(carryCell(p))}
 				>
+					{typed[carryCell(p)]}
+				</button>
 			{:else}
 				<span></span>
 			{/if}
@@ -81,11 +83,9 @@
 
 		<span></span>
 		{#each places as p (p)}
-			<button
-				class={['cell', 'digit', 'answer', { cursor: !locked && cursor === p }]}
-				aria-label="{NAME[p]} del resultado"
-				onclick={() => go(p)}>{typed[p]}</button
-			>
+			<button class={['cell', 'digit', 'answer', { cursor: !locked && cursor === p }]} aria-label="{NAME[p]} del resultado" onclick={() => go(p)}>
+				{typed[p]}
+			</button>
 		{/each}
 	</div>
 

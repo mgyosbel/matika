@@ -11,7 +11,8 @@ const EMOJI = /\p{Extended_Pictographic}/u;
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 
 /** Every answer the Practice Widget offers for a problem. */
-const offered = (p: AnglesProblem): number[] => (p.type === 'compare' ? [0, 1, 2] : p.type === 'pick' ? p.angles.map((_, i) => i) : ANGLE_KINDS.map((_, i) => i));
+const offered = (p: AnglesProblem): number[] =>
+	p.type === 'compare' ? [0, 1, 2] : p.type === 'pick' ? p.angles.map((_, i) => i) : ANGLE_KINDS.map((_, i) => i);
 
 describe('unitG7', () => {
 	const unit = unitG7(42);
@@ -58,7 +59,8 @@ describe('unitG7', () => {
 	});
 
 	it('names each demo angle by its measured kind', () => {
-		for (const s of steps) if (s.kind === 'explore' && s.widget?.type === 'angle' && !s.widget.caption) expect(s.text).toContain(angleName(kindOf(degOf(s.widget.angle))));
+		for (const s of steps)
+			if (s.kind === 'explore' && s.widget?.type === 'angle' && !s.widget.caption) expect(s.text).toContain(angleName(kindOf(degOf(s.widget.angle))));
 	});
 
 	it('offers exactly one correct answer, so a true answer is never a wrong option', () => {

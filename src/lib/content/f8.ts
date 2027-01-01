@@ -224,12 +224,6 @@ export function unitF8(_seed = 0): Unit<DecimalProblem, DecimalDemo> {
 	};
 }
 
-export const checkInF8 = (seed = 0): DecimalProblem[] =>
-	checkInProblems(
-		decimals,
-		(s) => CHECK_IN_POOL[Math.abs(s) % CHECK_IN_POOL.length],
-		seed,
-		8
-	);
+export const checkInF8 = (seed = 0): DecimalProblem[] => checkInProblems(decimals, (s) => CHECK_IN_POOL[Math.abs(s) % CHECK_IN_POOL.length], seed, 8);
 
 export const f8 = defineUnit({ activity: decimals, unit: unitF8, checkIn: checkInF8 });

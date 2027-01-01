@@ -1,12 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 const FILES: Record<string, string> = import.meta.glob(
-	[
-		'/src/**/*.{ts,js,svelte,css,html,json,md,snap}',
-		'/docs/**/*.md',
-		'/scripts/**/*.{js,mjs,ts}',
-		'/*.md'
-	],
+	['/src/**/*.{ts,js,svelte,css,html,json,md,snap}', '/docs/**/*.md', '/scripts/**/*.{js,mjs,ts}', '/*.md'],
 	{ query: '?raw', import: 'default', eager: true }
 );
 

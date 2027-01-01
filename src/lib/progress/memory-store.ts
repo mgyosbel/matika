@@ -36,8 +36,7 @@ export function memoryStore(): ProgressStore {
 		},
 		recordCheckIn: async (c) => {
 			d.checkIns.push(clone(c));
-			if (c.passed && !d.stickers.some((s) => stickerKey(s) === stickerKey(c)))
-				d.stickers.push({ learnerId: c.learnerId, unitId: c.unitId, at: c.at });
+			if (c.passed && !d.stickers.some((s) => stickerKey(s) === stickerKey(c))) d.stickers.push({ learnerId: c.learnerId, unitId: c.unitId, at: c.at });
 		},
 		checkIns: async (id) => clone(d.checkIns.filter((c) => c.learnerId === id)),
 		stickers: async (id) => clone(d.stickers.filter((s) => s.learnerId === id)),

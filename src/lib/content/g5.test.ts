@@ -64,8 +64,7 @@ describe('unitG5', () => {
 	});
 
 	it('offers exactly one correct answer among the choices', () => {
-		for (const p of problems)
-			if (p.type !== 'complete' && p.type !== 'slide') expect(offered(p).filter((a) => symmetry.isCorrect(p, a))).toHaveLength(1);
+		for (const p of problems) if (p.type !== 'complete' && p.type !== 'slide') expect(offered(p).filter((a) => symmetry.isCorrect(p, a))).toHaveLength(1);
 	});
 
 	it('has a true, emoji-free hint for every wrong answer at every support level', () => {
@@ -100,7 +99,9 @@ describe('unitG5', () => {
 	it('spots the rectangle-diagonal mistake', () => {
 		expect(symmetry.diagnose({ type: 'count', shape: 'rectangulo' }, { answer: 4, support: 'independent', work: null })).toBe('symmetry:diagonal');
 		const diag = unit.lessons[0].steps[2];
-		expect(diag.kind === 'explore' && diag.widget?.type === 'fold' && !foldIsAxis({ type: 'fold', figure: diag.widget.figure, axis: diag.widget.axis })).toBe(true);
+		expect(diag.kind === 'explore' && diag.widget?.type === 'fold' && !foldIsAxis({ type: 'fold', figure: diag.widget.figure, axis: diag.widget.axis })).toBe(
+			true
+		);
 	});
 });
 

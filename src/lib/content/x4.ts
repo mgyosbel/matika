@@ -53,7 +53,10 @@ export function unitX4(seed = Date.now()): Unit<TablesProblem, TablesDemo> {
 				id: 'x4-l2',
 				title: 'El 9: diez menos uno en cada grupo',
 				steps: [
-					explore('4 × 9 son 4 grupos de 9. Es como 4 grupos de 10 quitando 1 en cada grupo: 4 × 10 = 40, y quitamos 4. 40 − 4 = 36.', crossed(4, '40 − 4 = 36')),
+					explore(
+						'4 × 9 son 4 grupos de 9. Es como 4 grupos de 10 quitando 1 en cada grupo: 4 × 10 = 40, y quitamos 4. 40 − 4 = 36.',
+						crossed(4, '40 − 4 = 36')
+					),
 					explore('Ojo: quitamos 1 de cada grupo, así que quitamos 4, no 1. 4 × 9 no es 39.', crossed(4, '4 × 9 = 36')),
 					explore('En la tabla del 9, de 1 × 9 a 10 × 9, las cifras de cada número suman 9: 1 + 8 = 9, 2 + 7 = 9, 3 + 6 = 9.', {
 						caption: '9, 18, 27, 36, 45, 54, 63, 72, 81, 90'

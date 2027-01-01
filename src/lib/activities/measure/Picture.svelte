@@ -52,7 +52,7 @@
 		box-sizing: border-box;
 	}
 	.compact {
-				padding: 0.5rem;
+		padding: 0.5rem;
 	}
 	.picture.compare:has(> svg),
 	.picture.weigh {

@@ -10,18 +10,20 @@
 	 * A jump that turns back is drawn below the line. `hidden` shows its point as "?" (or its number on `reveal`);
 	 * `sizes: false` leaves the jumps unlabelled.
 	 */
-	let {
-		jumps,
-		hidden = null,
-		reveal = false,
-		sizes = true
-	}: { jumps: Jump[]; hidden?: number | null; reveal?: boolean; sizes?: boolean } = $props();
+	let { jumps, hidden = null, reveal = false, sizes = true }: { jumps: Jump[]; hidden?: number | null; reveal?: boolean; sizes?: boolean } = $props();
 
 	const W = 640;
 	const Y = 100;
 	const UP = 62;
 	const DOWN = 34;
-	const xs = $derived(layoutPoints(jumps.flatMap((j) => [j.from, j.to]), 50, W - 50, 76));
+	const xs = $derived(
+		layoutPoints(
+			jumps.flatMap((j) => [j.from, j.to]),
+			50,
+			W - 50,
+			76
+		)
+	);
 	const forward = (j: Jump) => j.to > j.from;
 	const below = $derived(jumps.map((j, i) => i > 0 && forward(j) !== forward(jumps[i - 1])));
 	const H = $derived(below.some(Boolean) ? Y + 58 + DOWN + 30 : Y + 50);
@@ -44,11 +46,7 @@
 		const [a, b] = [head(0.45), head(-0.45)];
 		const opts = { seed: 20 + i, stroke: 'var(--ink)', strokeWidth: 2.5 };
 		return {
-			paths: [
-				...sketchPath(`M ${x0} ${y} Q ${cx} ${cy} ${x1} ${y}`, opts),
-				...sketchLine(x1, y, a[0], a[1], opts),
-				...sketchLine(x1, y, b[0], b[1], opts)
-			],
+			paths: [...sketchPath(`M ${x0} ${y} Q ${cx} ${cy} ${x1} ${y}`, opts), ...sketchLine(x1, y, a[0], a[1], opts), ...sketchLine(x1, y, b[0], b[1], opts)],
 			lx: cx,
 			ly: down ? y + h + 26 : y - h - 8
 		};

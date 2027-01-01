@@ -63,8 +63,7 @@ export type LengthMistake = (typeof LENGTH_MISTAKES)[number];
 export const thingName = (t: LongThing) => LONG[t];
 
 /** The index of the child with the bigger (or smaller) palmo. */
-const palmoIndex = (p: Extract<LengthProblem, { type: 'palmos' }>) =>
-	(p.widths[0] > p.widths[1]) === (p.ask === 'more') ? 0 : 1;
+const palmoIndex = (p: Extract<LengthProblem, { type: 'palmos' }>) => (p.widths[0] > p.widths[1] === (p.ask === 'more') ? 0 : 1);
 
 export function answerOfLength(p: LengthProblem): number {
 	switch (p.type) {
@@ -170,7 +169,10 @@ export function generateUnitChoice(seed: number): Extract<LengthProblem, { type:
 export function generateCombine(seed: number, ask: 'sum' | 'diff'): Extract<LengthProblem, { type: 'combine' }> {
 	const r = rng(seed);
 	const a = pick(r, RULED);
-	const b = pick(r, RULED.filter((t) => t !== a));
+	const b = pick(
+		r,
+		RULED.filter((t) => t !== a)
+	);
 	for (;;) {
 		const lengths: [number, number] = [between(r, 3, 12), between(r, 3, 12)];
 		if (Math.abs(lengths[0] - lengths[1]) >= 2 && lengths[0] + lengths[1] <= 20) return { type: 'combine', things: [a, b], lengths, ask };

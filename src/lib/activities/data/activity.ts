@@ -191,11 +191,14 @@ export const data: Activity<DataOrChartProblem, DataDemo, null> = {
 	refuerzo(p) {
 		if (isChartProblem(p)) return refuerzoChart(p);
 		if (p.type === 'tally-read')
-			return { kind: 'explore', text: 'Toca «Otro palote». Cada quinto palote cruza a los otros cuatro: así se ven los grupos de 5.', widget: { type: 'tally', total: p.count } };
+			return {
+				kind: 'explore',
+				text: 'Toca «Otro palote». Cada quinto palote cruza a los otros cuatro: así se ven los grupos de 5.',
+				widget: { type: 'tally', total: p.count }
+			};
 		const survey = p.type === 'sort-count' ? p.survey : p.table.survey;
 		const items = p.type === 'sort-count' ? p.items : itemsOf(p.table);
 		return { kind: 'explore', text: 'Toca «Otro» y pon cada cosa en su fila con un palote.', widget: { type: 'build', survey, items } };
 	},
 	checkInText: 'Mira bien y responde.'
 };
-

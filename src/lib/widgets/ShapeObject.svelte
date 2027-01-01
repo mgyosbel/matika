@@ -14,13 +14,41 @@
 		switch (object) {
 			case 'ceda':
 				return [
-					...sketchPolygon([[-100, -80], [100, -80], [0, 95]], { ...solid('#e8443a', 1) }),
-					...sketchPolygon([[-62, -58], [62, -58], [0, 50]], { ...solid('white', 2), strokeWidth: 1 })
+					...sketchPolygon(
+						[
+							[-100, -80],
+							[100, -80],
+							[0, 95]
+						],
+						{ ...solid('#e8443a', 1) }
+					),
+					...sketchPolygon(
+						[
+							[-62, -58],
+							[62, -58],
+							[0, 50]
+						],
+						{ ...solid('white', 2), strokeWidth: 1 }
+					)
 				];
 			case 'peligro':
 				return [
-					...sketchPolygon([[0, -95], [100, 80], [-100, 80]], { ...solid('#e8443a', 3) }),
-					...sketchPolygon([[0, -50], [62, 58], [-62, 58]], { ...solid('white', 4), strokeWidth: 1 }),
+					...sketchPolygon(
+						[
+							[0, -95],
+							[100, 80],
+							[-100, 80]
+						],
+						{ ...solid('#e8443a', 3) }
+					),
+					...sketchPolygon(
+						[
+							[0, -50],
+							[62, 58],
+							[-62, 58]
+						],
+						{ ...solid('white', 4), strokeWidth: 1 }
+					),
 					...sketchLine(0, -15, 0, 25, { ...ink, strokeWidth: 8, seed: 5 }),
 					...sketchCircle(0, 42, 8, solid('var(--ink)', 6))
 				];
@@ -30,7 +58,13 @@
 				return [
 					...sketchCircle(0, 0, 190, solid('#f2b35a', 9)),
 					...sketchCircle(0, 0, 160, { ...solid('#f6d26b', 10), strokeWidth: 1 }),
-					...[[-40, -30], [35, -45], [10, 20], [-35, 45], [50, 30]].flatMap(([x, y], i) => sketchCircle(x, y, 26, solid('#c0392b', 11 + i)))
+					...[
+						[-40, -30],
+						[35, -45],
+						[10, 20],
+						[-35, 45],
+						[50, 30]
+					].flatMap(([x, y], i) => sketchCircle(x, y, 26, solid('#c0392b', 11 + i)))
 				];
 			case 'huevo':
 				return sketchEllipse(0, 0, 130, 190, solid('#fbf3df', 17));
@@ -56,18 +90,41 @@
 				];
 			case 'cometa':
 				return [
-					...sketchPolygon([[0, -100], [65, -15], [0, 75], [-65, -15]], solid('#f5d04a', 29)),
+					...sketchPolygon(
+						[
+							[0, -100],
+							[65, -15],
+							[0, 75],
+							[-65, -15]
+						],
+						solid('#f5d04a', 29)
+					),
 					...sketchLine(0, -100, 0, 75, { ...ink, seed: 30 }),
 					...sketchLine(-65, -15, 65, -15, { ...ink, seed: 31 }),
 					...sketchLine(0, 75, 30, 120, { ...ink, strokeWidth: 2, seed: 32 })
 				];
 			case 'casita':
 				return [
-					...sketchPolygon([[0, -100], [85, -25], [85, 95], [-85, 95], [-85, -25]], solid('#f7c59f', 33)),
+					...sketchPolygon(
+						[
+							[0, -100],
+							[85, -25],
+							[85, 95],
+							[-85, 95],
+							[-85, -25]
+						],
+						solid('#f7c59f', 33)
+					),
 					...sketchRect(-20, 35, 40, 60, solid('#b07a4a', 34))
 				];
 			case 'panal':
-				return [...sketchPolygon(hex, solid('#f5c542', 35)), ...sketchPolygon(hex.map(([x, y]) => [x * 0.55, y * 0.55]), { ...ink, strokeWidth: 1.5, seed: 36 })];
+				return [
+					...sketchPolygon(hex, solid('#f5c542', 35)),
+					...sketchPolygon(
+						hex.map(([x, y]) => [x * 0.55, y * 0.55]),
+						{ ...ink, strokeWidth: 1.5, seed: 36 }
+					)
+				];
 		}
 	});
 </script>

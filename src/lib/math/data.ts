@@ -202,7 +202,12 @@ function distinctCounts(r: () => number, size: number, lo: number, hi: number): 
 }
 
 export function makeTable(r: () => number, survey: SurveyId, size: number, lo: number, hi: number): DataTable {
-	const cats = shuffle(r, SURVEYS[survey].categories.map((_, i) => i)).slice(0, size).sort((a, b) => a - b);
+	const cats = shuffle(
+		r,
+		SURVEYS[survey].categories.map((_, i) => i)
+	)
+		.slice(0, size)
+		.sort((a, b) => a - b);
 	const cs = distinctCounts(r, size, lo, hi);
 	return { survey, rows: cats.map((category, i) => ({ category, count: cs[i] })) };
 }
@@ -236,7 +241,9 @@ export function generateCompare(seed: number, survey: SurveyId, type: 'most' | '
 export function generateDifference(seed: number, survey: SurveyId): Extract<DataProblem, { type: 'difference' }> {
 	const r = rng(seed);
 	const t = makeTable(r, survey, 3, 1, 11);
-	const [b, a] = shuffle(r, [0, 1, 2]).slice(0, 2).sort((x, y) => t.rows[x].count - t.rows[y].count);
+	const [b, a] = shuffle(r, [0, 1, 2])
+		.slice(0, 2)
+		.sort((x, y) => t.rows[x].count - t.rows[y].count);
 	return { type: 'difference', table: t, a, b };
 }
 

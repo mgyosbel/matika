@@ -154,7 +154,7 @@ export function generateEqual(seed: number, equal: boolean): GroupsProblem {
 /** A total to find. Pictures to count stay small (groups of at most 5, arrays of at most 6 columns). */
 export function generateTotal(seed: number, ask: TotalAsk): GroupsProblem {
 	const r = rng(seed);
-	const it = (ask === 'array' ? 'silla' : ask === 'draw' ? 'circulo' : pick(r, GROUPED));
+	const it = ask === 'array' ? 'silla' : ask === 'draw' ? 'circulo' : pick(r, GROUPED);
 	const maxSize = ask === 'count' || ask === 'sum' || ask === 'draw' ? 5 : ask === 'array' ? 6 : MAX_SIZE;
 	const [groups, size] = factors(r, ask === 'draw' ? 4 : MAX_GROUPS, maxSize);
 	return { type: 'total', groups, size, item: it, ask };

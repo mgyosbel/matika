@@ -4,8 +4,21 @@ import { generateBuildBar, generateBuildPictogram, generateChartQuestion, type C
 import { DATA_MISTAKES, SURVEY_IDS, type DataTable } from '$lib/math/data';
 import { data, question } from './activity';
 
-const fruit: DataTable = { survey: 'fruta', rows: [{ category: 0, count: 7 }, { category: 1, count: 4 }, { category: 2, count: 10 }] };
-const days: DataTable = { survey: 'tiempo', rows: [{ category: 0, count: 1 }, { category: 2, count: 5 }] };
+const fruit: DataTable = {
+	survey: 'fruta',
+	rows: [
+		{ category: 0, count: 7 },
+		{ category: 1, count: 4 },
+		{ category: 2, count: 10 }
+	]
+};
+const days: DataTable = {
+	survey: 'tiempo',
+	rows: [
+		{ category: 0, count: 1 },
+		{ category: 2, count: 5 }
+	]
+};
 const pict1: Chart = { kind: 'pictogram', scale: 1 };
 const pict2: Chart = { kind: 'pictogram', scale: 2 };
 const bars: Chart = { kind: 'bars', labels: 1 };
@@ -29,9 +42,9 @@ describe('data Activity on charts', () => {
 		expect(data.worked({ type: 'chart', chart: pict2, question: { type: 'how-many', table: fruit, row: 2 } })).toBe(
 			'En la fila de naranjas hay 5 dibujos enteros. Cada dibujo vale 2: 2, 4, 6, 8 y 10. Hay 10 naranjas.'
 		);
-		expect(data.worked({ type: 'chart', chart: pict2, question: { type: 'how-many', table: { survey: 'granja', rows: [{ category: 0, count: 2 }] }, row: 0 } })).toBe(
-			'En la fila de vacas hay 1 dibujo entero. Cada dibujo vale 2. Hay 2 vacas.'
-		);
+		expect(
+			data.worked({ type: 'chart', chart: pict2, question: { type: 'how-many', table: { survey: 'granja', rows: [{ category: 0, count: 2 }] }, row: 0 } })
+		).toBe('En la fila de vacas hay 1 dibujo entero. Cada dibujo vale 2. Hay 2 vacas.');
 		expect(data.worked({ type: 'chart', chart: pict1, question: { type: 'how-many', table: days, row: 0 } })).toBe(
 			'En la fila de días de sol hay 1 dibujo. Cada dibujo es 1. Hubo 1 día de sol.'
 		);

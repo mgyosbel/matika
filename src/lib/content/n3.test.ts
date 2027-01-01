@@ -40,8 +40,7 @@ describe('unitN3', () => {
 	});
 
 	it('tells the Learner which way to order', () => {
-		for (const s of practice)
-			if (s.problem.type === 'order') expect(s.text).toContain(s.problem.dir === 'up' ? 'de menor a mayor' : 'de mayor a menor');
+		for (const s of practice) if (s.problem.type === 'order') expect(s.text).toContain(s.problem.dir === 'up' ? 'de menor a mayor' : 'de mayor a menor');
 	});
 
 	it('keeps number answers within 0–99', () => {

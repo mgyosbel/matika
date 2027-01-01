@@ -20,8 +20,7 @@ function wrongAnswers(p: CombinedProblem): { answer: number; work: number | null
 	if (p.task === 'pick') return ops.filter((i) => i !== answerOf(p)).map((answer) => ({ answer, work: null }));
 	const out: { answer: number; work: number | null }[] = [];
 	for (let n = 0; n <= 150; n++) if (n !== answerOf(p)) out.push({ answer: n, work: p.task === 'step' ? firstOp(p.expr) : null });
-	if (p.task === 'step')
-		for (const o of opsOf(p.expr)) if (o.id !== firstOp(p.expr)) out.push({ answer: o.value ?? 0, work: o.id });
+	if (p.task === 'step') for (const o of opsOf(p.expr)) if (o.id !== firstOp(p.expr)) out.push({ answer: o.value ?? 0, work: o.id });
 	return out;
 }
 
@@ -71,8 +70,12 @@ describe('unitX15', () => {
 		for (let seed = 0; seed < 100; seed++)
 			for (const p of problems(seed))
 				if (p.task !== 'story') {
-					const right = stepsOf(p.expr).map((s) => s.op).join();
-					const faulty = (['brackets-ignored', 'left-to-right', 'right-to-left'] as const).map((o) => simulate(p.expr, o)).filter((s) => s.order.join() !== right);
+					const right = stepsOf(p.expr)
+						.map((s) => s.op)
+						.join();
+					const faulty = (['brackets-ignored', 'left-to-right', 'right-to-left'] as const)
+						.map((o) => simulate(p.expr, o))
+						.filter((s) => s.order.join() !== right);
 					expect(faulty.length).toBeGreaterThan(0);
 					for (const s of faulty) expect(s.value).not.toBe(evaluate(p.expr));
 				}

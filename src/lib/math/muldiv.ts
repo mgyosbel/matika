@@ -181,23 +181,56 @@ const repeat = (n: number, s: Seg) => Array.from({ length: n }, () => ({ ...s })
 export function stepModel(kind: MulDivType | 'join' | 'separate', x: Seg, y: Seg, r: Seg, names: [string, string] = ['', '']): MulDivModel {
 	switch (kind) {
 		case 'join':
-			return { rows: [{ name: '', segs: [r] }, { name: '', segs: [x, y] }] };
+			return {
+				rows: [
+					{ name: '', segs: [r] },
+					{ name: '', segs: [x, y] }
+				]
+			};
 		case 'separate':
-			return { rows: [{ name: '', segs: [x] }, { name: '', segs: [y, r] }] };
+			return {
+				rows: [
+					{ name: '', segs: [x] },
+					{ name: '', segs: [y, r] }
+				]
+			};
 		case 'groups':
-			return { rows: [{ name: '', segs: [r] }, { name: '', segs: repeat(x.value, y) }] };
+			return {
+				rows: [
+					{ name: '', segs: [r] },
+					{ name: '', segs: repeat(x.value, y) }
+				]
+			};
 		case 'share':
-			return { rows: [{ name: '', segs: [x] }, { name: '', segs: repeat(y.value, r) }] };
+			return {
+				rows: [
+					{ name: '', segs: [x] },
+					{ name: '', segs: repeat(y.value, r) }
+				]
+			};
 		case 'group':
 			return {
-				rows: [{ name: '', segs: [x] }, { name: '', segs: [y, { value: x.value - y.value, show: 'none', dashed: true }] }],
+				rows: [
+					{ name: '', segs: [x] },
+					{ name: '', segs: [y, { value: x.value - y.value, show: 'none', dashed: true }] }
+				],
 				count: { of: y.value, seg: r }
 			};
 		case 'times':
 			// x: the times (b), y: the smaller bar (a).
-			return { rows: [{ name: names[0], segs: repeat(x.value, y), total: r }, { name: names[1], segs: [y] }] };
+			return {
+				rows: [
+					{ name: names[0], segs: repeat(x.value, y), total: r },
+					{ name: names[1], segs: [y] }
+				]
+			};
 		case 'half':
-			return { rows: [{ name: names[0], segs: repeat(2, { value: r.value, show: 'none' }), total: x }, { name: names[1], segs: [r] }] };
+			return {
+				rows: [
+					{ name: names[0], segs: repeat(2, { value: r.value, show: 'none' }), total: x },
+					{ name: names[1], segs: [r] }
+				]
+			};
 	}
 }
 
@@ -211,7 +244,13 @@ export const rowSum = (r: Row) => r.segs.reduce((t, s) => t + s.value, 0);
 
 /** Every value the model asks for (its ?), once each: a reparto's parts are all the same ?. */
 export function unknowns(m: MulDivModel): number[] {
-	return [...new Set([...m.rows.flatMap((r) => [...r.segs, ...(r.total ? [r.total] : [])]), ...(m.count ? [m.count.seg] : [])].filter((s) => s.show === 'q').map((s) => s.value))];
+	return [
+		...new Set(
+			[...m.rows.flatMap((r) => [...r.segs, ...(r.total ? [r.total] : [])]), ...(m.count ? [m.count.seg] : [])]
+				.filter((s) => s.show === 'q')
+				.map((s) => s.value)
+		)
+	];
 }
 
 export const MULDIV_SOLVE_MISTAKES = [
@@ -327,7 +366,8 @@ export const TWO_STORIES: Record<TwoType, TwoContext> = {
 		why: [(s) => `Son ${s.a} cajas iguales de ${s.b}, así que multiplicamos`, (s) => `Se rompen ${s.c}: quedan menos, así que restamos`]
 	},
 	'join-share': {
-		statement: (a, b, c) => `Pablo tiene ${a} canicas y su abuela le regala ${b} canicas más. Luego las reparte todas entre sus ${c} amigos, las mismas a cada uno.`,
+		statement: (a, b, c) =>
+			`Pablo tiene ${a} canicas y su abuela le regala ${b} canicas más. Luego las reparte todas entre sus ${c} amigos, las mismas a cada uno.`,
 		question: '¿Cuántas canicas le da a cada amigo?',
 		hidden: '¿Cuántas canicas tiene Pablo después del regalo?',
 		midFrame: ['Después del regalo tiene', 'canicas.'],

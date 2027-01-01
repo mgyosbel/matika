@@ -138,7 +138,11 @@ export function generateToDecimal(seed: number, minor: DecimalPairUnit, major: D
 
 	const { options, correct } = finalizeOptions(r, right, [
 		{ label: `${formatScaled(wrongShift, scale)}\u00a0${major}`, spoken: spokenScaled(wrongShift, scale, major), mistake: 'decimal-measure:wrong-place' },
-		{ label: `${formatScaled(wrongMissingZero, scale)}\u00a0${major}`, spoken: spokenScaled(wrongMissingZero, scale, major), mistake: 'decimal-measure:missing-zero' },
+		{
+			label: `${formatScaled(wrongMissingZero, scale)}\u00a0${major}`,
+			spoken: spokenScaled(wrongMissingZero, scale, major),
+			mistake: 'decimal-measure:missing-zero'
+		},
 		{ label: `${formatScaled(wrongSmall, scale)}\u00a0${major}`, spoken: spokenScaled(wrongSmall, scale, major), mistake: 'decimal-measure:wrong-place' },
 		{ label: `${formatNumber(wrongDir)}\u00a0${major}`, spoken: qtySpoken(wrongDir, major), mistake: 'decimal-measure:wrong-direction' },
 		{ label: `${formatScaled(wrongPlus, scale)}\u00a0${major}`, spoken: spokenScaled(wrongPlus, scale, major), mistake: 'decimal-measure:unknown' }

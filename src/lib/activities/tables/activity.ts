@@ -213,8 +213,7 @@ function tableMistake(n: number, t: number, mistake: TablesMistake): string | nu
 /** ×7, ×8 and ×9 are worked out with their strategy, or turned when the turned fact is from an earlier table. */
 function x4Hint(p: TablesProblem & { type: 'product' }, mistake: TablesMistake): string {
 	const { n, t } = p;
-	const how =
-		p.ask === 'known' ? `Dale la vuelta: ${n} × ${t} da lo mismo que ${t} × ${n}, de la tabla del ${n}.` : PLAN_TEXT[X4_PLAN[t]].rule(n);
+	const how = p.ask === 'known' ? `Dale la vuelta: ${n} × ${t} da lo mismo que ${t} × ${n}, de la tabla del ${n}.` : PLAN_TEXT[X4_PLAN[t]].rule(n);
 	const own = tableMistake(n, t, mistake);
 	if (own) return own;
 	switch (mistake) {
@@ -307,5 +306,3 @@ export const tables: Activity<TablesProblem, TablesDemo, null> = {
 	refuerzo: refuerzoFor,
 	checkInText: 'Cuenta de tantos en tantos.'
 };
-
-

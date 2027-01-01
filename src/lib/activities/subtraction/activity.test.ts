@@ -86,15 +86,7 @@ describe('hints for 3–4 digits', () => {
 describe('subtraction Activity', () => {
 	it('reports every Diagnosed mistake it can give, including those logged before Activities', () => {
 		expect([...subtraction.mistakes].sort()).toEqual(
-			[
-				'forgot-to-reduce',
-				'smaller-from-larger',
-				'unknown',
-				'wrong-column',
-				'wrong-reduced',
-				'subtraction:skipped-hundred',
-				'subtraction:ten-not-nine'
-			].sort()
+			['forgot-to-reduce', 'smaller-from-larger', 'unknown', 'wrong-column', 'wrong-reduced', 'subtraction:skipped-hundred', 'subtraction:ten-not-nine'].sort()
 		);
 	});
 
@@ -145,7 +137,10 @@ describe('Chained regrouping (S7b)', () => {
 	});
 
 	it('the skipped-hundred hint fits 4 digits too: break the first digit that is not 0', () => {
-		for (const [m, s, answer] of [[403, 158, 345], [5004, 1386, 4618]]) {
+		for (const [m, s, answer] of [
+			[403, 158, 345],
+			[5004, 1386, 4618]
+		]) {
 			const f = feedbackFor(subtraction, { minuend: m, subtrahend: s }, { answer, attempt: 1, support: 'independent', work: none });
 			expect(f).toMatchObject({ kind: 'hint', mistake: 'subtraction:skipped-hundred' });
 			expect(f.kind === 'hint' && f.text).toContain('la primera cifra que no sea 0');

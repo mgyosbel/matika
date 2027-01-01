@@ -378,13 +378,7 @@ export function generateMoney(seed: number, spec: MoneySpec): MoneyProblem {
 			const pieces = handful(r, spec.pieces, spec.count, spec.max, spec.exact);
 			const t = total(pieces);
 			const n = pieces.length;
-			const wrongs = [
-				asEuros(pieces) !== t ? asEuros(pieces) : t * 100,
-				...pieces.map((v) => t - v),
-				t < 100 ? n : n * 100,
-				t + 10,
-				t - 10
-			];
+			const wrongs = [asEuros(pieces) !== t ? asEuros(pieces) : t * 100, ...pieces.map((v) => t - v), t < 100 ? n : n * 100, t + 10, t - 10];
 			return { type: 'count', pieces, options: pickOptions(r, t, wrongs) };
 		}
 		case 'compare': {

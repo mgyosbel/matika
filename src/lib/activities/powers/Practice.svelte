@@ -33,7 +33,9 @@
 			<Equation><Power b={p.b} e={p.e} /> = <span class="q">{hole}</span></Equation>
 		{:else if p.type === 'exponent'}
 			<p class="product">
-				{#each Array.from({ length: p.n - 1 }, (_, i) => i) as i (i)}<span>{p.b} ×</span>{' '}{/each}<span>{p.b} = <Power b={p.b} e={reveal ? p.n : null} /></span>
+				{#each Array.from({ length: p.n - 1 }, (_, i) => i) as i (i)}<span>{p.b} ×</span>{' '}{/each}<span>
+					{p.b} = <Power b={p.b} e={reveal ? p.n : null} />
+				</span>
 			</p>
 		{:else}
 			<p class="ask">¿Cómo se lee?</p>

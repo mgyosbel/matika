@@ -1,22 +1,13 @@
 import { placeValue, type PlaceDemo, type PlaceStep } from '$lib/activities/place-value/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateCompose3,
-	generateCount3,
-	generateName3,
-	generatePlace3,
-	generateSplit3,
-	generateWord3,
-	type PlaceProblem
-} from '$lib/math/place-value';
+import { generateCompose3, generateCount3, generateName3, generatePlace3, generateSplit3, generateWord3, type PlaceProblem } from '$lib/math/place-value';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: PlaceProblem): PlaceStep => ({ kind: 'practice', text, support, problem });
 const explore = (text: string, widget?: PlaceDemo): PlaceStep => ({ kind: 'explore', text, widget });
 
-const PAPER =
-	'Dibuja en tu cuaderno las centenas como cuadrados, las decenas como palitos y las unidades como puntos. Luego escribe el número.';
+const PAPER = 'Dibuja en tu cuaderno las centenas como cuadrados, las decenas como palitos y las unidades como puntos. Luego escribe el número.';
 const BLOCKS = 'Cuenta las placas de 100 en 100, las barras de 10 en 10 y luego los cubos. ¿Qué número es?';
 
 /** Unit N4 · Centenas. Make a hundred from 10 tens, read blocks, write and say numbers to 999, decompose them. */

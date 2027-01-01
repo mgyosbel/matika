@@ -107,28 +107,21 @@ async function expectLesson(page) {
 	check(page.url().endsWith(LESSON), `Lesson URL kept: ${page.url()}`);
 	const prompt = page.locator('.prompt');
 	await prompt.waitFor();
-	check(
-		(await prompt.innerText()).includes('Tenemos 42 '),
-		'"Lecciones" back button and first Step shown'
-	);
+	check((await prompt.innerText()).includes('Tenemos 42 '), '"Lecciones" back button and first Step shown');
 }
 
 async function deploy(page) {
 	await page.evaluate(async () => {
 		const registration = await navigator.serviceWorker.ready;
 		const before = navigator.serviceWorker.controller;
-		const changed = new Promise((r) =>
-			navigator.serviceWorker.addEventListener('controllerchange', r)
-		);
+		const changed = new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r));
 		await registration.update();
 		if (navigator.serviceWorker.controller === before) await changed;
 		// Controlled tabs switch as soon as the worker activates, before its activate
 		// handler has pruned the stale caches.
 		const worker = navigator.serviceWorker.controller;
 		if (worker.state !== 'activated') {
-			await new Promise((r) =>
-				worker.addEventListener('statechange', () => worker.state === 'activated' && r())
-			);
+			await new Promise((r) => worker.addEventListener('statechange', () => worker.state === 'activated' && r()));
 		}
 		window.__oldTab = true;
 	});
@@ -151,12 +144,7 @@ try {
 	await page.goto(`${origin}${BASE}/`);
 	const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope);
 	check(scope === `${origin}${BASE}/`, `service worker active with scope ${scope}`);
-	check(
-		(await page.locator('link[rel=manifest]').getAttribute('href')).includes(
-			'manifest.webmanifest'
-		),
-		'page links the manifest'
-	);
+	check((await page.locator('link[rel=manifest]').getAttribute('href')).includes('manifest.webmanifest'), 'page links the manifest');
 	await createLearner(page);
 
 	await context.setOffline(true);
@@ -178,19 +166,13 @@ try {
 	root = buildB;
 	await deploy(old);
 	await openLessonInPlace(old);
-	check(
-		await old.evaluate(() => window.__oldTab === true),
-		'old tab lazy-loaded the Lesson after a deploy without reloading'
-	);
+	check(await old.evaluate(() => window.__oldTab === true), 'old tab lazy-loaded the Lesson after a deploy without reloading');
 
 	// Second deploy: a tab on build B stays open while build C takes over.
 	const onB = await updated.newPage();
 	await onB.goto(`${origin}${BASE}/`);
 	await onB.getByLabel('cambiar de jugador').waitFor();
-	check(
-		await onB.evaluate(() => document.documentElement.outerHTML.includes('/_app_b/')),
-		'second tab runs build B'
-	);
+	check(await onB.evaluate(() => document.documentElement.outerHTML.includes('/_app_b/')), 'second tab runs build B');
 	root = buildC;
 	await deploy(onB);
 	const cached = await onB.evaluate(async () => {
@@ -212,10 +194,7 @@ try {
 		"build C's chunks cached"
 	);
 	await openLessonInPlace(onB);
-	check(
-		await onB.evaluate(() => window.__oldTab === true),
-		'tab on B lazy-loaded the Lesson after the second deploy without reloading'
-	);
+	check(await onB.evaluate(() => window.__oldTab === true), 'tab on B lazy-loaded the Lesson after the second deploy without reloading');
 } finally {
 	await browser.close();
 	server.close();

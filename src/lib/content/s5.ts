@@ -37,8 +37,7 @@ const STORY_TEXT: Record<Support, string> = {
 export function unitS5(seed = Date.now()): Unit<ColumnProblem, ColumnDemo> {
 	const blocks = (s: number, support: Support) => step(BLOCKS_TEXT[support], support, generateCarryBlocks(seed + s));
 	const col = (s: number, digits: 1 | 2, support: Support) => step(CARRY_TEXT[support], support, generateCarryColumn(seed + s, digits));
-	const maybe = (s: number, carry: boolean, support: Support) =>
-		step(MAYBE_TEXT[support], support, generateCarryColumn(seed + s, 2, carry));
+	const maybe = (s: number, carry: boolean, support: Support) => step(MAYBE_TEXT[support], support, generateCarryColumn(seed + s, 2, carry));
 	const split = (s: number, support: Support) => step(SPLIT_TEXT[support], support, generateCarrySplit(seed + s));
 	const story = (s: number, support: Support) => step(STORY_TEXT[support], support, generateCarryStory(seed + s));
 

@@ -34,9 +34,7 @@
 	});
 	const rest = $derived({ tens: moved('decenas') ? 0 : bt, units: moved('unidades') ? 0 : bu });
 	const verb = $derived(op === '+' ? 'Juntar' : 'Quitar');
-	const taken = $derived(
-		[rest.tens && placeCount(rest.tens, 1), rest.units && placeCount(rest.units, 0)].filter((x) => x).join(' y ')
-	);
+	const taken = $derived([rest.tens && placeCount(rest.tens, 1), rest.units && placeCount(rest.units, 0)].filter((x) => x).join(' y '));
 
 	function next() {
 		phase += 1;
@@ -55,7 +53,9 @@
 		{/key}
 		{#if labels}
 			<p class="label">
-				{#if g.tens}<b class="tens">{placeCount(g.tens, 1)}</b>{/if}{#if g.tens && g.units}{' y '}{/if}{#if g.units}<b class="units">{placeCount(g.units, 0)}</b>{/if}
+				{#if g.tens}<b class="tens">{placeCount(g.tens, 1)}</b>{/if}{#if g.tens && g.units}{' y '}{/if}{#if g.units}<b class="units">
+						{placeCount(g.units, 0)}
+					</b>{/if}
 			</p>
 		{/if}
 	</div>

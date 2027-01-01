@@ -46,8 +46,7 @@ describe('unitS2', () => {
 	});
 
 	it('matches the gender of the things in take-away Steps', () => {
-		for (const s of practice)
-			if (s.problem.type === 'take') expect(s.text).toContain(s.problem.thing === 'canica' ? 'Cuántas' : 'Cuántos');
+		for (const s of practice) if (s.problem.type === 'take') expect(s.text).toContain(s.problem.thing === 'canica' ? 'Cuántas' : 'Cuántos');
 	});
 
 	it('names the right numbers in guided what-is-missing Steps', () => {

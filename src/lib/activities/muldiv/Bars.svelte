@@ -62,7 +62,9 @@
 	);
 	const ariaLabel = $derived(
 		[
-			...rows.map((r) => `${r.name ? r.name + ': ' : ''}${r.cells.map((c) => c.label || 'trozo').join(', ')}${r.total !== undefined ? `, en total ${r.total}` : ''}`),
+			...rows.map(
+				(r) => `${r.name ? r.name + ': ' : ''}${r.cells.map((c) => c.label || 'trozo').join(', ')}${r.total !== undefined ? `, en total ${r.total}` : ''}`
+			),
 			footer
 		]
 			.filter(Boolean)

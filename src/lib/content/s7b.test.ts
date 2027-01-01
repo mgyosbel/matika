@@ -27,9 +27,7 @@ describe('unitS7b', () => {
 	});
 
 	it('every problem crosses a zero, one zero first and then two', () => {
-		const [l1, l2] = unit.lessons.map((l) =>
-			l.steps.map((s) => (s.kind === 'practice' ? s.problem : s.widget!)).filter(Boolean)
-		);
+		const [l1, l2] = unit.lessons.map((l) => l.steps.map((s) => (s.kind === 'practice' ? s.problem : s.widget!)).filter(Boolean));
 		for (const p of [...l1, ...l2]) expect(crossesZero(p.minuend, p.subtrahend)).toBe(true);
 		for (const p of l1) expect(p.minuend).toBeLessThan(1000);
 		for (const p of l2) expect(p.minuend).toBeGreaterThanOrEqual(1000);

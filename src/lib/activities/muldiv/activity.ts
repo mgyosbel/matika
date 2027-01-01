@@ -33,10 +33,7 @@ import {
  * two-step story in one entry.
  */
 export type MulDivProblem =
-	| { task: 'op'; story: MulDivStory }
-	| { task: 'solve'; story: MulDivStory }
-	| { task: 'steps'; story: TwoMulDiv }
-	| { task: 'whole'; story: TwoMulDiv };
+	{ task: 'op'; story: MulDivStory } | { task: 'solve'; story: MulDivStory } | { task: 'steps'; story: TwoMulDiv } | { task: 'whole'; story: TwoMulDiv };
 
 /** Demo Widget: a story and its bars, or a two-step story and both; `reveal` fills in the ?. */
 export type MulDivDemo = { story: MulDivStory; reveal?: boolean } | { two: TwoMulDiv; reveal?: boolean };
@@ -147,9 +144,7 @@ function solveHint(s: MulDivStory, mistake: MulDivMistake): string {
 		case 'muldiv:veces-plus':
 			return `«${cap(timesWord(s.b))}» no es sumar ${s.b}. ${w}`;
 		case 'muldiv:swapped-op':
-			return opOfType(s.type) === '×'
-				? `Al juntar grupos iguales sale más que cada grupo. ${w}`
-				: `Al repartir o hacer grupos sale menos que ${s.a}. ${w}`;
+			return opOfType(s.type) === '×' ? `Al juntar grupos iguales sale más que cada grupo. ${w}` : `Al repartir o hacer grupos sale menos que ${s.a}. ${w}`;
 		case 'muldiv:added':
 			return `Sumar los números no sirve aquí. ${w}`;
 		case 'muldiv:subtracted':
@@ -218,7 +213,8 @@ export const muldiv: Activity<MulDivProblem, MulDivDemo, number | null> = {
 	id: 'muldiv',
 	mistakes: MULDIV_MISTAKES,
 	initialWork: () => null,
-	key: (p) => (isTwo(p) ? `${p.task}:${p.story.type}:${p.story.a}:${p.story.b}:${p.story.c}` : `${p.task}:${p.story.type}:${p.story.ctx}:${p.story.a}:${p.story.b}`),
+	key: (p) =>
+		isTwo(p) ? `${p.task}:${p.story.type}:${p.story.a}:${p.story.b}:${p.story.c}` : `${p.task}:${p.story.type}:${p.story.ctx}:${p.story.a}:${p.story.b}`,
 	isCorrect: (p, answer) => answer === answerOf(p),
 	diagnose: (p, { answer, work }) => {
 		switch (p.task) {

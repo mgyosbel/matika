@@ -13,8 +13,7 @@ export const DEFAULT_PASS_MARK = 0.8;
 export const MIN_PASS_MARK = 0.5;
 export const MAX_PASS_MARK = 1;
 
-export const isValidPassMark = (v: unknown): v is number =>
-	typeof v === 'number' && v >= MIN_PASS_MARK && v <= MAX_PASS_MARK;
+export const isValidPassMark = (v: unknown): v is number => typeof v === 'number' && v >= MIN_PASS_MARK && v <= MAX_PASS_MARK;
 
 /** A stored Pass mark brought into range; missing or non-numeric values get the default. */
 export function passMarkOf(v: unknown): number {
@@ -79,8 +78,7 @@ export function continueTarget(
 	const ready = units.find((u) => mastery[u.id]?.checkInReady);
 	if (ready) return { kind: 'check-in', unitId: ready.id };
 	for (const u of units.filter((u) => playable(u.id)))
-		for (const l of u.lessons)
-			if (bookmarked.some((b) => b.unitId === u.id && b.lessonId === l.id)) return { kind: 'lesson', unitId: u.id, lessonId: l.id };
+		for (const l of u.lessons) if (bookmarked.some((b) => b.unitId === u.id && b.lessonId === l.id)) return { kind: 'lesson', unitId: u.id, lessonId: l.id };
 	const nextLesson = (u: UnitLike) => u.lessons.find((l) => !completions.some((c) => c.unitId === u.id && c.lessonId === l.id));
 	const open = units.filter((u) => {
 		const s = mastery[u.id]?.status;

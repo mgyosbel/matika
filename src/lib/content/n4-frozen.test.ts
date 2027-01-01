@@ -28,7 +28,13 @@ describe('N4 stays unchanged', () => {
 		expect(Array.from({ length: 1000 }, (_, n) => numberWord(n))).toMatchSnapshot();
 		expect(Array.from({ length: 900 }, (_, i) => nameChoices(i + 100))).toMatchSnapshot();
 		expect([305, 472, 100, 999].map((n) => placesFull(n))).toMatchSnapshot();
-		expect([[2, 0, 4], [0, 0, 1], [5, 1, 3]].map(placesText)).toMatchSnapshot();
+		expect(
+			[
+				[2, 0, 4],
+				[0, 0, 1],
+				[5, 1, 3]
+			].map(placesText)
+		).toMatchSnapshot();
 	});
 
 	it('keeps the same diagnosis, hints, worked examples and Refuerzos', () => {
@@ -37,10 +43,12 @@ describe('N4 stays unchanged', () => {
 			return {
 				p,
 				key: placeValue.key(p),
-				diagnose: answers.flatMap((a) => {
-					const m = diagnosePlace(p, a);
-					return m === 'place:unknown' ? [] : [`${a}:${m}`];
-				}).join(','),
+				diagnose: answers
+					.flatMap((a) => {
+						const m = diagnosePlace(p, a);
+						return m === 'place:unknown' ? [] : [`${a}:${m}`];
+					})
+					.join(','),
 				hints: N4_MISTAKES.map((m) => supports.map((s) => placeValue.hint(p, m, s))),
 				pictures: supports.map((s) => hasPicture(p, s)),
 				worked: placeValue.worked(p),

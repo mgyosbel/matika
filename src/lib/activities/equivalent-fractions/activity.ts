@@ -56,8 +56,7 @@ export function verdictOf(p: EquivalentFractionProblem): string {
 }
 
 function hintFor(p: EquivalentFractionProblem, mistake: EquivalentFractionMistake, support: Support): string {
-	const barsNote =
-		support === 'guided' && p.type === 'visual-pick' ? ' Fíjate en el largo pintado de la barra.' : '';
+	const barsNote = support === 'guided' && p.type === 'visual-pick' ? ' Fíjate en el largo pintado de la barra.' : '';
 	switch (mistake) {
 		case 'equivalent-fractions:added-instead':
 			return `No sumes ni restes el mismo número arriba y abajo: para que la fracción sea equivalente hay que multiplicar o dividir por el mismo número.${barsNote}`;

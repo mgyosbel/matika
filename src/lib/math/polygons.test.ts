@@ -29,10 +29,30 @@ import {
 } from './polygons';
 import { rng } from './random';
 
-const SQUARE: Pt[] = [[0, 0], [60, 0], [60, 60], [0, 60]];
-const RECT: Pt[] = [[0, 0], [100, 0], [100, 50], [0, 50]];
-const RHOMBUS: Pt[] = [[0, 0], [60, 0], [90, 52], [30, 52]];
-const DART: Pt[] = [[0, 0], [80, 40], [0, 80], [30, 40]];
+const SQUARE: Pt[] = [
+	[0, 0],
+	[60, 0],
+	[60, 60],
+	[0, 60]
+];
+const RECT: Pt[] = [
+	[0, 0],
+	[100, 0],
+	[100, 50],
+	[0, 50]
+];
+const RHOMBUS: Pt[] = [
+	[0, 0],
+	[60, 0],
+	[90, 52],
+	[30, 52]
+];
+const DART: Pt[] = [
+	[0, 0],
+	[80, 40],
+	[0, 80],
+	[30, 40]
+];
 
 describe('facts from vertices', () => {
 	it('measures inside angles, reflex at a dent', () => {
@@ -54,7 +74,16 @@ describe('facts from vertices', () => {
 		expect(isPolygon({ pts: SQUARE })).toBe(true);
 		expect(isPolygon({ pts: SQUARE, open: true })).toBe(false);
 		expect(isPolygon({ pts: SQUARE, curved: 1 })).toBe(false);
-		expect(isPolygon({ pts: [[0, 0], [60, 60], [60, 0], [0, 60]] })).toBe(false);
+		expect(
+			isPolygon({
+				pts: [
+					[0, 0],
+					[60, 60],
+					[60, 0],
+					[0, 60]
+				]
+			})
+		).toBe(false);
 	});
 
 	it('classes quadrilaterals inclusively for the square, like G2', () => {
@@ -62,8 +91,22 @@ describe('facts from vertices', () => {
 		expect(quadNames(SQUARE)).toEqual(['cuadrado', 'rectangulo', 'rombo']);
 		expect(quadOf(RECT)).toBe('rectangulo');
 		expect(quadOf(RHOMBUS)).toBe('rombo');
-		expect(quadOf([[0, 0], [100, 0], [130, 50], [30, 50]])).toBe('romboide');
-		expect(quadOf([[0, 0], [100, 0], [70, 50], [20, 50]])).toBe('trapecio');
+		expect(
+			quadOf([
+				[0, 0],
+				[100, 0],
+				[130, 50],
+				[30, 50]
+			])
+		).toBe('romboide');
+		expect(
+			quadOf([
+				[0, 0],
+				[100, 0],
+				[70, 50],
+				[20, 50]
+			])
+		).toBe('trapecio');
 		expect(quadOf(DART)).toBe('trapezoide');
 	});
 

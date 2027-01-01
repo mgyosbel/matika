@@ -140,10 +140,7 @@ export function isLongDivCorrect(problem: LongDivProblem, raw: string | null): b
 	return parsed.q === trueQ && parsed.r === trueR;
 }
 
-export function diagnoseLongDiv(
-	problem: LongDivProblem,
-	answer: LongDivParsedAnswer
-): LongDivMistake {
+export function diagnoseLongDiv(problem: LongDivProblem, answer: LongDivParsedAnswer): LongDivMistake {
 	const trueQ = Math.floor(problem.dividend / problem.divisor);
 	const trueR = problem.dividend % problem.divisor;
 
@@ -258,13 +255,7 @@ export function generateX9Story(seed: number): LongDivProblem {
 const MULT10_DIVISORS = [20, 30, 40, 50, 60, 70, 80, 90];
 const EASY_2DIGIT_DIVISORS = [11, 12, 21, 22, 31, 32, 41, 42];
 
-function makeTwoDigitProblem(
-	rng: () => number,
-	divisor: number,
-	exactOnly: boolean | undefined,
-	minDividend = 100,
-	maxDividend = 9999
-): LongDivProblem {
+function makeTwoDigitProblem(rng: () => number, divisor: number, exactOnly: boolean | undefined, minDividend = 100, maxDividend = 9999): LongDivProblem {
 	const exact = exactOnly !== undefined ? exactOnly : rng() < 0.5;
 	const minQ = Math.max(11, Math.ceil(minDividend / divisor));
 	const maxQ = Math.min(399, Math.floor((maxDividend - (exact ? 0 : divisor - 1)) / divisor));
@@ -310,23 +301,19 @@ const X10_STORIES: {
 	unit: string;
 }[] = [
 	{
-		text: (t, d) =>
-			`En una excursión van ${t}\u00a0estudiantes en autobuses de ${d}\u00a0plazas. ¿Cuántos autobuses se llenan?`,
+		text: (t, d) => `En una excursión van ${t}\u00a0estudiantes en autobuses de ${d}\u00a0plazas. ¿Cuántos autobuses se llenan?`,
 		unit: 'autobuses'
 	},
 	{
-		text: (t, d) =>
-			`Una editorial empaqueta ${t}\u00a0libros en cajas de ${d}\u00a0ejemplares. ¿Cuántas cajas completas prepara?`,
+		text: (t, d) => `Una editorial empaqueta ${t}\u00a0libros en cajas de ${d}\u00a0ejemplares. ¿Cuántas cajas completas prepara?`,
 		unit: 'cajas'
 	},
 	{
-		text: (t, d) =>
-			`Se reparten ${t}\u00a0canicas en partes iguales entre ${d}\u00a0bolsas. ¿Cuántas canicas van en cada bolsa?`,
+		text: (t, d) => `Se reparten ${t}\u00a0canicas en partes iguales entre ${d}\u00a0bolsas. ¿Cuántas canicas van en cada bolsa?`,
 		unit: 'canicas'
 	},
 	{
-		text: (t, d) =>
-			`Un teatro tiene ${t}\u00a0entradas para repartir en filas de ${d}\u00a0butacas. ¿Cuántas filas completas se ocupan?`,
+		text: (t, d) => `Un teatro tiene ${t}\u00a0entradas para repartir en filas de ${d}\u00a0butacas. ¿Cuántas filas completas se ocupan?`,
 		unit: 'filas'
 	}
 ];

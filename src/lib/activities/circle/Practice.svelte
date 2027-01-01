@@ -50,8 +50,9 @@
 					aria-checked={answer === o.value}
 					disabled={locked}
 					onclick={() => (answer = o.value)}
-					>{o.label}{#if answer === o.value || (reveal && isCorrectCircle(p, o.value))}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
 				>
+					{o.label}{#if answer === o.value || (reveal && isCorrectCircle(p, o.value))}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+				</button>
 			{/each}
 		</div>
 	</div>

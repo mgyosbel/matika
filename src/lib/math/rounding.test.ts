@@ -1,14 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	answerOf,
-	diagnoseRound,
-	estimateAlternatives,
-	generateEstimate,
-	generateRound,
-	neighbours,
-	roundTo,
-	roundOptions
-} from './rounding';
+import { answerOf, diagnoseRound, estimateAlternatives, generateEstimate, generateRound, neighbours, roundTo, roundOptions } from './rounding';
 
 describe('roundTo', () => {
 	it('rounds to the nearest ten, 5 going up', () => {
@@ -90,7 +81,7 @@ describe('generators', () => {
 			const p = generateRound(s, 100, 'trap');
 			const units = p.n % 10;
 			const tens = Math.floor(p.n / 10) % 10;
-			expect((units >= 5) !== (tens >= 5)).toBe(true);
+			expect(units >= 5 !== tens >= 5).toBe(true);
 		}
 	});
 	it('estimates: the exact result differs, everything stays within 0–999', () => {

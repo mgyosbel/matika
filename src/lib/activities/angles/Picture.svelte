@@ -44,7 +44,14 @@
 	}
 
 	const pts = $derived(angle ? anglePoints(angle) : null);
-	const sides = $derived(pts ? [...sketchLine(...pts.v, ...pts.a, { seed, stroke: INK, strokeWidth: 4, roughness: 0.7 }), ...sketchLine(...pts.v, ...pts.b, { seed: seed + 1, stroke: INK, strokeWidth: 4, roughness: 0.7 })] : []);
+	const sides = $derived(
+		pts
+			? [
+					...sketchLine(...pts.v, ...pts.a, { seed, stroke: INK, strokeWidth: 4, roughness: 0.7 }),
+					...sketchLine(...pts.v, ...pts.b, { seed: seed + 1, stroke: INK, strokeWidth: 4, roughness: 0.7 })
+				]
+			: []
+	);
 
 	const corners = $derived(shape ? cornersOf(shape) : []);
 	const shapePaths = $derived(shape ? sketchPolygon(corners, { seed, stroke: INK, strokeWidth: 3, fill: '#e8eef8', fillStyle: 'solid', roughness: 0.8 }) : []);

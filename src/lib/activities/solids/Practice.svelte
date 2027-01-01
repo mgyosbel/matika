@@ -63,7 +63,7 @@
 	{:else}
 		<div class="picture">
 			{#if p.type === 'object'}
-				<Icon id={p.object} size={compact ? 'min(clamp(6rem, 28cqi, 9rem), 26cqb)' : 'min(clamp(7rem, 32cqi, 11rem), 30cqb)'} seed={seed} />
+				<Icon id={p.object} size={compact ? 'min(clamp(6rem, 28cqi, 9rem), 26cqb)' : 'min(clamp(7rem, 32cqi, 11rem), 30cqb)'} {seed} />
 				<p class="ask">{SOLID_OBJECTS[p.object].name}</p>
 			{:else}
 				<Solid solid={p.solid} {seed} {size} face={p.type === 'face'} />

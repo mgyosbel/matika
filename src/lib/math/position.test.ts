@@ -103,10 +103,31 @@ describe('the character facing us', () => {
 });
 
 describe('routes', () => {
-	const r: Route = { w: 5, h: 5, start: [0, 4], facing: 'arriba', moves: [{ kind: 'avanza', n: 3 }, { kind: 'gira', side: 'derecha' }, { kind: 'avanza', n: 2 }] };
+	const r: Route = {
+		w: 5,
+		h: 5,
+		start: [0, 4],
+		facing: 'arriba',
+		moves: [
+			{ kind: 'avanza', n: 3 },
+			{ kind: 'gira', side: 'derecha' },
+			{ kind: 'avanza', n: 2 }
+		]
+	};
 
 	it('simulates the moves', () => {
-		expect(simulate(r)).toEqual({ cell: [2, 1], facing: 'derecha', path: [[0, 4], [0, 3], [0, 2], [0, 1], [1, 1], [2, 1]] });
+		expect(simulate(r)).toEqual({
+			cell: [2, 1],
+			facing: 'derecha',
+			path: [
+				[0, 4],
+				[0, 3],
+				[0, 2],
+				[0, 1],
+				[1, 1],
+				[2, 1]
+			]
+		});
 		expect(turnRight('abajo')).toBe('izquierda');
 	});
 
@@ -129,7 +150,10 @@ describe('routes', () => {
 	it('diagnoses a wrong turn and counting the start square', () => {
 		const p = generateRoute(5, { turns: true });
 		if (p.type !== 'route') throw new Error();
-		const flipped = simulate({ ...p.route, moves: p.route.moves.map((m) => (m.kind === 'gira' ? { ...m, side: m.side === 'derecha' ? ('izquierda' as const) : ('derecha' as const) } : m)) }).cell;
+		const flipped = simulate({
+			...p.route,
+			moves: p.route.moves.map((m) => (m.kind === 'gira' ? { ...m, side: m.side === 'derecha' ? ('izquierda' as const) : ('derecha' as const) } : m))
+		}).cell;
 		const i = p.options.findIndex((c) => c.join() === flipped.join());
 		if (i >= 0 && i !== answerOf(p)) expect(diagnosePosition(p, i)).toBe('position:wrong-turn');
 		const counted = simulate({ ...p.route, moves: p.route.moves.map((m) => (m.kind === 'avanza' ? { ...m, n: m.n - 1 } : m)) }).cell;

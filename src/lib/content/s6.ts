@@ -63,10 +63,7 @@ export function unitS6(seed = Date.now()): Unit<SubtractionProblem, SubtractionD
 export const CHECK_IN_SIZE = 8;
 
 /** Fresh problems for the S6 Unit Check-in (UI: Reto): answer only, no repeats while enough distinct problems exist. */
-export function checkInS6(
-	seed = Date.now(),
-	generate: (seed: number) => SubtractionProblem = generateRegroupingSubtraction
-): SubtractionProblem[] {
+export function checkInS6(seed = Date.now(), generate: (seed: number) => SubtractionProblem = generateRegroupingSubtraction): SubtractionProblem[] {
 	return checkInProblems(subtraction, generate, seed, CHECK_IN_SIZE);
 }
 

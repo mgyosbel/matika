@@ -34,8 +34,20 @@ describe('unitE2', () => {
 	it('only uses charts, and covers reading and building both kinds and every question', () => {
 		const ps = practice.map((s) => s.problem);
 		for (const p of ps) expect(isChartProblem(p)).toBe(true);
-		const kinds = new Set(ps.map((p) => (p.type === 'chart' ? `${p.chart.kind}:${p.question.type}` : p.type === 'build-pictogram' ? `build:${p.scale}` : p.type)));
-		for (const k of ['pictogram:how-many', 'bars:how-many', 'build:1', 'build:2', 'build-bar', 'pictogram:total', 'bars:difference', 'bars:most', 'pictogram:least'])
+		const kinds = new Set(
+			ps.map((p) => (p.type === 'chart' ? `${p.chart.kind}:${p.question.type}` : p.type === 'build-pictogram' ? `build:${p.scale}` : p.type))
+		);
+		for (const k of [
+			'pictogram:how-many',
+			'bars:how-many',
+			'build:1',
+			'build:2',
+			'build-bar',
+			'pictogram:total',
+			'bars:difference',
+			'bars:most',
+			'pictogram:least'
+		])
 			expect(kinds).toContain(k);
 		expect(ps.some((p) => p.type === 'chart' && p.chart.kind === 'pictogram' && p.chart.scale === 2)).toBe(true);
 		expect(ps.some((p) => p.type === 'chart' && p.chart.kind === 'bars' && p.chart.labels === 2)).toBe(true);

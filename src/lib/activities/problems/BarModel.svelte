@@ -52,10 +52,7 @@
 
 	const rows = $derived.by((): BarRow[] => {
 		if (model.kind === 'ppw') {
-			return [
-				{ cells: [toCell(model.whole)] },
-				{ cells: [toCell(model.parts[0]), toCell(model.parts[1])] }
-			];
+			return [{ cells: [toCell(model.whole)] }, { cells: [toCell(model.parts[0]), toCell(model.parts[1])] }];
 		}
 		return [
 			{ name: model.rows[0].name, cells: [toCell(model.rows[0].cell)] },
@@ -63,11 +60,7 @@
 		];
 	});
 
-	const ariaLabel = $derived(
-		rows
-			.flatMap((r) => r.cells.map((c) => c.label ?? 'hueco'))
-			.join(', ')
-	);
+	const ariaLabel = $derived(rows.flatMap((r) => r.cells.map((c) => c.label ?? 'hueco')).join(', '));
 </script>
 
 <BarModel {rows} {ariaLabel} {seed} {width} {row} nameWidth={92} minCellWidth={70} />

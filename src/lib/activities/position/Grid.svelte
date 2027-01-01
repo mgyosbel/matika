@@ -19,11 +19,26 @@
 		return p;
 	});
 	const sofar = $derived(done < 0 ? null : simulate({ ...route, moves: route.moves.slice(0, done) }));
-	const start = $derived(sketchRect(route.start[0] * S + 2, route.start[1] * S + 2, S - 4, S - 4, { seed: 5, stroke: 'none', fill: '#9fd4a8', fillStyle: 'solid' }));
-	const trail = $derived(
-		sofar ? sofar.path.slice(1).flatMap(([x, y], i) => sketchRect(x * S + 4, y * S + 4, S - 8, S - 8, { seed: 9 + i, stroke: 'none', fill: '#f5c542', fillStyle: 'solid' })) : []
+	const start = $derived(
+		sketchRect(route.start[0] * S + 2, route.start[1] * S + 2, S - 4, S - 4, { seed: 5, stroke: 'none', fill: '#9fd4a8', fillStyle: 'solid' })
 	);
-	const arrow = (seed: number) => sketchPolygon([[0, -7], [6, 5], [0, 2], [-6, 5]], { seed, stroke: 'var(--ink)', strokeWidth: 1.5, fill: 'var(--ink)', fillStyle: 'solid' });
+	const trail = $derived(
+		sofar
+			? sofar.path
+					.slice(1)
+					.flatMap(([x, y], i) => sketchRect(x * S + 4, y * S + 4, S - 8, S - 8, { seed: 9 + i, stroke: 'none', fill: '#f5c542', fillStyle: 'solid' }))
+			: []
+	);
+	const arrow = (seed: number) =>
+		sketchPolygon(
+			[
+				[0, -7],
+				[6, 5],
+				[0, 2],
+				[-6, 5]
+			],
+			{ seed, stroke: 'var(--ink)', strokeWidth: 1.5, fill: 'var(--ink)', fillStyle: 'solid' }
+		);
 	const walker = $derived(sofar ?? { cell: route.start, facing: route.facing });
 </script>
 

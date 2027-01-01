@@ -39,9 +39,17 @@ describe('the kitchen scale', () => {
 
 	it('has marks every 100 g, labelled every 500 g, and every half kilo, labelled every kilo', () => {
 		expect(dialMarks('g').map((m) => m.value)).toEqual([0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]);
-		expect(dialMarks('g').filter((m) => m.major).map((m) => m.value)).toEqual([0, 500, 1000]);
+		expect(
+			dialMarks('g')
+				.filter((m) => m.major)
+				.map((m) => m.value)
+		).toEqual([0, 500, 1000]);
 		expect(dialMarks('kg').map((m) => m.value)).toEqual([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]);
-		expect(dialMarks('kg').filter((m) => m.major).map((m) => m.value)).toEqual([0, 1, 2, 3, 4, 5]);
+		expect(
+			dialMarks('kg')
+				.filter((m) => m.major)
+				.map((m) => m.value)
+		).toEqual([0, 1, 2, 3, 4, 5]);
 	});
 
 	it('puts the needle of a generated problem on the mark of its answer', () => {

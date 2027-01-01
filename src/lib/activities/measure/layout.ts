@@ -13,8 +13,7 @@ const CUBITO = 22;
 /** Units laid end to end from 0, `n` of them. */
 const endToEnd = (n: number, w: number) => Array.from({ length: n }, (_, i) => i * w);
 /** `n` units spread evenly so the last ends at `length`: with gaps when they don't fill it, overlapping when too many. */
-export const spread = (n: number, w: number, length: number) =>
-	n === 1 ? [0] : Array.from({ length: n }, (_, i) => (i * (length - w)) / (n - 1));
+export const spread = (n: number, w: number, length: number) => (n === 1 ? [0] : Array.from({ length: n }, (_, i) => (i * (length - w)) / (n - 1)));
 
 /** A thing measured with `size` units laid end to end, optionally numbered. */
 export function measured(thing: LongThing, unit: MeasuringUnit, size: number, shown = size, numbers = false): LengthLayout {

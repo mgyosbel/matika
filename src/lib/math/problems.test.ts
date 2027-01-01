@@ -1,20 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { needsRegrouping } from './column';
-import {
-	answerOfStory,
-	barModel,
-	diagnoseSolve,
-	generateStory,
-	isTrue,
-	opOf,
-	solveModel,
-	STORY_TYPES,
-	storyParts,
-	type BarModel
-} from './problems';
+import { answerOfStory, barModel, diagnoseSolve, generateStory, isTrue, opOf, solveModel, STORY_TYPES, storyParts, type BarModel } from './problems';
 
-const stories = () =>
-	STORY_TYPES.flatMap((type) => Array.from({ length: 150 }, (_, seed) => generateStory(seed, type)));
+const stories = () => STORY_TYPES.flatMap((type) => Array.from({ length: 150 }, (_, seed) => generateStory(seed, type)));
 
 describe('generateStory', () => {
 	it('keeps every number and answer from 2 to 99, without Regrouping (S4)', () => {
@@ -91,7 +79,11 @@ describe('stories', () => {
 	});
 
 	it('set «más» in the question of a subtraction as the keyword trap', () => {
-		const trapped = new Set(stories().filter((s) => storyParts(s).trap).map((s) => s.type));
+		const trapped = new Set(
+			stories()
+				.filter((s) => storyParts(s).trap)
+				.map((s) => s.type)
+		);
 		expect(trapped).toEqual(new Set(['compare', 'part']));
 		for (const s of stories()) if (storyParts(s).trap) expect(storyParts(s).question).toMatch(/\bmás\b/);
 	});

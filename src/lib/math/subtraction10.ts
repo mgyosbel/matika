@@ -102,8 +102,7 @@ const verb = (k: number, one: string, many: string) => (k === 1 ? one : many);
 
 /** Taking-away word problems set in Spain. a is always 2 or more. No money. */
 export const TAKE_STORIES: ((a: number, b: number) => string)[] = [
-	(a, b) =>
-		`En el patio hay ${a} niños jugando al pilla-pilla. ${verb(b, 'Se va', 'Se van')} ${n(b, 'niño', 'niños')} a clase. ¿Cuántos niños quedan jugando?`,
+	(a, b) => `En el patio hay ${a} niños jugando al pilla-pilla. ${verb(b, 'Se va', 'Se van')} ${n(b, 'niño', 'niños')} a clase. ¿Cuántos niños quedan jugando?`,
 	(a, b) => `Carmen tiene ${a} croquetas en el plato. Se come ${n(b, 'croqueta', 'croquetas')}. ¿Cuántas croquetas le quedan?`,
 	(a, b) =>
 		`En el árbol de la plaza hay ${a} gorriones. ${verb(b, 'Sale volando', 'Salen volando')} ${n(b, 'gorrión', 'gorriones')}. ¿Cuántos gorriones quedan en el árbol?`,
@@ -113,8 +112,7 @@ export const TAKE_STORIES: ((a: number, b: number) => string)[] = [
 /** Comparing word problems: the first has a, the second b; how many more has the first? */
 export const COMPARE_STORIES: ((a: number, b: number) => string)[] = [
 	(a, b) => `Lucía tiene ${a} canicas y Hugo tiene ${n(b, 'canica', 'canicas')}. ¿Cuántas canicas más tiene Lucía que Hugo?`,
-	(a, b) =>
-		`En la clase de Sara hay ${a} ventanas y en la de Pablo hay ${n(b, 'ventana', 'ventanas')}. ¿Cuántas ventanas más hay en la clase de Sara?`,
+	(a, b) => `En la clase de Sara hay ${a} ventanas y en la de Pablo hay ${n(b, 'ventana', 'ventanas')}. ¿Cuántas ventanas más hay en la clase de Sara?`,
 	(a, b) => `Martina ha leído ${a} cuentos y su hermano ha leído ${n(b, 'cuento', 'cuentos')}. ¿Cuántos cuentos más ha leído Martina?`
 ];
 
@@ -130,8 +128,7 @@ export function feminine(p: SubProblem): boolean {
 	return false;
 }
 
-export const storyText = (p: Extract<SubProblem, { type: 'story' | 'compare' }>) =>
-	(p.type === 'story' ? TAKE_STORIES : COMPARE_STORIES)[p.story](p.a, p.b);
+export const storyText = (p: Extract<SubProblem, { type: 'story' | 'compare' }>) => (p.type === 'story' ? TAKE_STORIES : COMPARE_STORIES)[p.story](p.a, p.b);
 
 export function generateStory(seed: number, max = 10): Extract<SubProblem, { type: 'story' }> {
 	const r = rng(seed);

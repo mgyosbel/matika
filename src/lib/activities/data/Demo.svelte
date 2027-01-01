@@ -12,7 +12,13 @@
 
 	let shown = $state(0);
 	const total = $derived(
-		widget.type === 'build' ? widget.items.length : widget.type === 'tally' ? widget.total : widget.byRow ? widget.table.rows.length : widget.table.rows.reduce((a, r) => a + r.count, 0)
+		widget.type === 'build'
+			? widget.items.length
+			: widget.type === 'tally'
+				? widget.total
+				: widget.byRow
+					? widget.table.rows.length
+					: widget.table.rows.reduce((a, r) => a + r.count, 0)
 	);
 	/** A chart demo fills its rows in order, one thing at a time. */
 	const partial = $derived.by((): DataTable | null => {

@@ -209,19 +209,28 @@ function times(r: () => number, kind: DurationKind): [ClockTime, ClockTime] {
 			const k = between(r, 1, 3);
 			const h = between(r, 1, 11 - k);
 			const m = five(r, 0, 55);
-			return [{ h, m }, { h: h + k, m }];
+			return [
+				{ h, m },
+				{ h: h + k, m }
+			];
 		}
 		case 'within': {
 			const h = between(r, 1, 11);
 			const a = five(r, 0, 40);
-			return [{ h, m: a }, { h, m: five(r, a + 10, 55) }];
+			return [
+				{ h, m: a },
+				{ h, m: five(r, a + 10, 55) }
+			];
 		}
 		case 'cross':
 		case 'long': {
 			const k = kind === 'cross' ? 1 : 2;
 			const h = between(r, 1, 11 - k);
 			const a = five(r, 30, 55);
-			return [{ h, m: a }, { h: h + k, m: five(r, 5, a - 5) }];
+			return [
+				{ h, m: a },
+				{ h: h + k, m: five(r, 5, a - 5) }
+			];
 		}
 		case 'quarter': {
 			const k = between(r, 1, 2);
@@ -230,7 +239,10 @@ function times(r: () => number, kind: DurationKind): [ClockTime, ClockTime] {
 			const a = q();
 			let b = q();
 			if (k === 1 && b === a) b = (a + 15) % 60;
-			return [{ h, m: a }, { h: h + k, m: b }];
+			return [
+				{ h, m: a },
+				{ h: h + k, m: b }
+			];
 		}
 	}
 }

@@ -120,12 +120,11 @@ describe('generateClock in 5-minute steps', () => {
 					expect(hands.filter((x) => isCorrectClock(p, x))).toHaveLength(1);
 					for (const x of hands) if (!isCorrectClock(p, x)) expect(CLOCK_MISTAKES).toContain(diagnoseClock(p, x));
 					// Apart from the hands swapped, a wrong face never shows a time a child can't tell from 5 minutes.
-					if (p.type === 'pick')
-						for (const x of p.options) if (diagnoseClock(p, x) !== 'clock:swapped-hands') expect(timeOf(x).m % 5).toBe(0);
+					if (p.type === 'pick') for (const x of p.options) if (diagnoseClock(p, x) !== 'clock:swapped-hands') expect(timeOf(x).m % 5).toBe(0);
 				}
 	});
 	it('offers «menos» against «y» past y media', () => {
 		const ps = Array.from({ length: 40 }, (_, s) => generateClock(s, { type: 'read', minutes: [50], fives: true }));
-		for (const p of ps) if (p.type === 'read') expect(p.options).toContainEqual(t(((p.time.h) % 12) + 1, 10));
+		for (const p of ps) if (p.type === 'read') expect(p.options).toContainEqual(t((p.time.h % 12) + 1, 10));
 	});
 });

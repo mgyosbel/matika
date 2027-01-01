@@ -10,7 +10,9 @@
 	let { widget, ondone }: { widget: DurationDemo; ondone: () => void } = $props();
 
 	let shown = $state(0);
-	const stops = $derived(widget.fives ? Array.from({ length: (widget.to - widget.from) / 5 + 1 }, (_, i) => widget.from + i * 5) : hops(widget.from, widget.to));
+	const stops = $derived(
+		widget.fives ? Array.from({ length: (widget.to - widget.from) / 5 + 1 }, (_, i) => widget.from + i * 5) : hops(widget.from, widget.to)
+	);
 	const total = $derived(stops.length - 1);
 	const done = $derived(shown >= total);
 	const now = $derived(stops[shown]);

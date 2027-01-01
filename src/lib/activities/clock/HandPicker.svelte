@@ -8,7 +8,14 @@
 		<svg viewBox="0 0 60 20" aria-hidden="true"><line x1="6" y1="10" x2="34" y2="10" stroke="currentColor" stroke-width="8" stroke-linecap="round" /></svg>
 		Aguja corta{#if which === 'hour'}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
 	</button>
-	<button class="btn hand" class:picked={which === 'minute'} role="radio" aria-checked={which === 'minute'} disabled={locked} onclick={() => (which = 'minute')}>
+	<button
+		class="btn hand"
+		class:picked={which === 'minute'}
+		role="radio"
+		aria-checked={which === 'minute'}
+		disabled={locked}
+		onclick={() => (which = 'minute')}
+	>
 		<svg viewBox="0 0 60 20" aria-hidden="true"><line x1="4" y1="10" x2="56" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
 		Aguja larga{#if which === 'minute'}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
 	</button>

@@ -25,7 +25,16 @@
 		mark === 'line'
 			? sketchCircle(0, 0, 2 * R, { seed, stroke: MARK, strokeWidth: 9, roughness: 0.6 })
 			: mark === 'region'
-				? sketchCircle(0, 0, 2 * R, { seed, stroke: INK, strokeWidth: 3, roughness: 0.6, fill: '#7aa7e8', fillStyle: 'hachure', hachureGap: 7, fillWeight: 2.5 })
+				? sketchCircle(0, 0, 2 * R, {
+						seed,
+						stroke: INK,
+						strokeWidth: 3,
+						roughness: 0.6,
+						fill: '#7aa7e8',
+						fillStyle: 'hachure',
+						hachureGap: 7,
+						fillWeight: 2.5
+					})
 				: sketchCircle(0, 0, 2 * R, { seed, stroke: INK, strokeWidth: 3, roughness: 0.6 })
 	);
 	const line = $derived(seg ? sketchLine(...seg[0], ...seg[1], { seed: seed + 1, stroke: MARK, strokeWidth: 7, roughness: 0.4 }) : []);

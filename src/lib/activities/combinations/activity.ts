@@ -105,9 +105,7 @@ export function hintCombinations(p: CombinationsProblem, mistake: CombinationMis
 	const { first, second } = problemItems(p);
 	const a = first.length;
 	const b = second.length;
-	const secondAll = s.orderedSameSet
-		? 'todos los sabores de arriba'
-		: `${allWord(s.secondFem)} ${artMany(s.secondFem)} ${s.secondMany}`;
+	const secondAll = s.orderedSameSet ? 'todos los sabores de arriba' : `${allWord(s.secondFem)} ${artMany(s.secondFem)} ${s.secondMany}`;
 	const rowWord = a === 1 ? 'grupo' : 'grupos';
 	const repeatedSum = Array.from({ length: a }, () => b).join(' + ');
 

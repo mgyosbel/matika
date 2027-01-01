@@ -1,15 +1,7 @@
 import { powers, sayQuestion, type PowerDemo, type PowerStep } from '$lib/activities/powers/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateCube,
-	generateExponent,
-	generateHigher,
-	generateRead,
-	generateSquare,
-	generateTen,
-	type PowerProblem
-} from '$lib/math/powers';
+import { generateCube, generateExponent, generateHigher, generateRead, generateSquare, generateTen, type PowerProblem } from '$lib/math/powers';
 import { defineUnit } from './unit';
 
 const SUPPORT_TEXT: Record<PowerProblem['type'], Record<Support, string>> = {
@@ -62,12 +54,28 @@ export function unitX14(seed = Date.now()): Unit<PowerProblem, PowerDemo> {
 		}
 		throw new Error(`X14: no fresh power for Step ${s}`);
 	};
-	const square = (s: number, support: Support, lo?: number, hi?: number) => step(support, fresh((x) => generateSquare(x, lo, hi), s));
+	const square = (s: number, support: Support, lo?: number, hi?: number) =>
+		step(
+			support,
+			fresh((x) => generateSquare(x, lo, hi), s)
+		);
 	const cube = (s: number, support: Support) => step(support, fresh(generateCube, s));
 	const higher = (s: number, support: Support) => step(support, fresh(generateHigher, s));
-	const ten = (s: number, support: Support, e?: number) => step(support, fresh((x) => generateTen(x, e), s));
-	const exponent = (s: number, support: Support, b?: number) => step(support, fresh((x) => generateExponent(x, b), s));
-	const read = (s: number, support: Support, e?: number | number[], b?: number) => step(support, fresh((x) => generateRead(x, e, b), s));
+	const ten = (s: number, support: Support, e?: number) =>
+		step(
+			support,
+			fresh((x) => generateTen(x, e), s)
+		);
+	const exponent = (s: number, support: Support, b?: number) =>
+		step(
+			support,
+			fresh((x) => generateExponent(x, b), s)
+		);
+	const read = (s: number, support: Support, e?: number | number[], b?: number) =>
+		step(
+			support,
+			fresh((x) => generateRead(x, e, b), s)
+		);
 
 	return {
 		id: 'x14',

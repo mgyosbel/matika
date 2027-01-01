@@ -45,17 +45,31 @@
 			<div class="pick" role="radiogroup" aria-label="Letra de la columna">
 				<span class="what">Columna</span>
 				{#each LETTERS as l (l)}
-					<button class={['btn key', { on: letter === l }]} role="radio" aria-checked={letter === l} aria-label="Columna {l}" disabled={locked} onclick={() => choose(l, number)}
-						>{l}{#if letter === l}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
+					<button
+						class={['btn key', { on: letter === l }]}
+						role="radio"
+						aria-checked={letter === l}
+						aria-label="Columna {l}"
+						disabled={locked}
+						onclick={() => choose(l, number)}
 					>
+						{l}{#if letter === l}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+					</button>
 				{/each}
 			</div>
 			<div class="pick" role="radiogroup" aria-label="Número de la fila">
 				<span class="what">Fila</span>
 				{#each NUMBERS as n (n)}
-					<button class={['btn key', { on: number === n }]} role="radio" aria-checked={number === n} aria-label="Fila {n}" disabled={locked} onclick={() => choose(letter, n)}
-						>{n}{#if number === n}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
+					<button
+						class={['btn key', { on: number === n }]}
+						role="radio"
+						aria-checked={number === n}
+						aria-label="Fila {n}"
+						disabled={locked}
+						onclick={() => choose(letter, n)}
 					>
+						{n}{#if number === n}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+					</button>
 				{/each}
 			</div>
 			<p class="said" aria-live="polite">Casilla: <b>{letter ?? '_'}{number ?? '_'}</b></p>
@@ -67,7 +81,9 @@
 			</ol>
 			{#if answer}<p class="said" aria-live="polite">Has tocado la <b>{answer}</b></p>{/if}
 		{:else}
-			<p class="said" aria-live="polite">Casilla <b>{cellName(p.at)}</b>{#if answer}: has tocado la <b>{answer}</b>{/if}</p>
+			<p class="said" aria-live="polite">
+				Casilla <b>{cellName(p.at)}</b>{#if answer}: has tocado la <b>{answer}</b>{/if}
+			</p>
 		{/if}
 	</div>
 </div>

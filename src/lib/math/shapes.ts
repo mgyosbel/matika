@@ -80,11 +80,25 @@ export function corners(d: ShapeDraw): [number, number][] {
 	const s = Math.SQRT1_2;
 	const base: number[][] =
 		d.kind === 'triangulo'
-			? [[(d.skew ?? 0) * w, -h], [w, h], [-w, h]]
+			? [
+					[(d.skew ?? 0) * w, -h],
+					[w, h],
+					[-w, h]
+				]
 			: d.kind === 'cuadrado' || d.kind === 'rectangulo'
-				? [[-w * s, -h * s], [w * s, -h * s], [w * s, h * s], [-w * s, h * s]]
+				? [
+						[-w * s, -h * s],
+						[w * s, -h * s],
+						[w * s, h * s],
+						[-w * s, h * s]
+					]
 				: d.kind === 'rombo'
-					? [[0, -h], [w, 0], [0, h], [-w, 0]]
+					? [
+							[0, -h],
+							[w, 0],
+							[0, h],
+							[-w, 0]
+						]
 					: d.kind === 'pentagono' || d.kind === 'hexagono'
 						? regular(sidesOf(d.kind)).map(([x, y]) => [x * w, y * h])
 						: [];

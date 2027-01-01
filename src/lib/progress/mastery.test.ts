@@ -108,7 +108,10 @@ describe('continueTarget', () => {
 		expect(continueTarget(units, { a: m('in-progress'), b: m('mastered', true) }, [])).toEqual({ kind: 'check-in', unitId: 'b' });
 	});
 	it('otherwise picks the next unfinished Lesson in path order', () => {
-		const completions = [{ unitId: 'a', lessonId: 'a1' }, { unitId: 'b', lessonId: 'b1' }];
+		const completions = [
+			{ unitId: 'a', lessonId: 'a1' },
+			{ unitId: 'b', lessonId: 'b1' }
+		];
 		expect(continueTarget(units, { a: m('completed'), b: m('in-progress') }, completions)).toEqual({
 			kind: 'lesson',
 			unitId: 'b',

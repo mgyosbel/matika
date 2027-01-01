@@ -72,8 +72,10 @@
 					<button
 						class={['cell', 'carried', PLACE[p], { cursor: !locked && cursor === carryCell(active, p) }]}
 						aria-label="lo que te llevas a las {NAME[p]} {ROW[active]}"
-						onclick={() => go(carryCell(active, p))}>{typed[carryCell(active, p)]}</button
+						onclick={() => go(carryCell(active, p))}
 					>
+						{typed[carryCell(active, p)]}
+					</button>
 				</span>
 			{:else if old}
 				<span class="carry-slot"><span class="old-carry" aria-hidden="true">{old}</span></span>
@@ -95,8 +97,10 @@
 					<button
 						class={['cell', 'digit', 'answer', { under: r === 1, cursor: !locked && cursor === cell(r, p) }]}
 						aria-label="{NAME[p]} {ROW[r]}"
-						onclick={() => go(cell(r, p))}>{typed[cell(r, p)]}</button
+						onclick={() => go(cell(r, p))}
 					>
+						{typed[cell(r, p)]}
+					</button>
 				{:else}
 					<span class={['cell', { under: r === 1 }]}></span>
 				{/if}

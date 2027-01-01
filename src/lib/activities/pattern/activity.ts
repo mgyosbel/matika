@@ -29,7 +29,6 @@ export const tilesName = (t: Tile) => `${SHAPE_INFO[t.shape].plural} ${COLOUR_PL
 /** "1 círculo rojo", "2 círculos rojos". */
 export const tilesCount = (n: number, t: Tile) => (n === 1 ? `1 ${tileName(t)}` : `${n} ${tilesName(t)}`);
 
-
 export const ORDINAL = ['', 'primero', 'segundo', 'tercero', 'cuarto', 'quinto'];
 
 /** "sube de 2 en 2", "baja de 1 en 1". */
@@ -57,8 +56,7 @@ function hintFor(p: PatternProblem, mistake: PatternMistake): string {
 			return 'Mira cuánto cambia de un número al siguiente. Cuenta desde uno hasta el otro.';
 		default:
 			if (p.type === 'shape-next' || p.type === 'shape-missing') return 'Busca el trozo que se repite entero y dilo en voz alta desde el principio.';
-			if (p.type === 'shape-count')
-				return `Dibuja las ${p.length} figuras repitiendo el trozo y luego cuenta solo los ${tilesName(p.target)}.`;
+			if (p.type === 'shape-count') return `Dibuja las ${p.length} figuras repitiendo el trozo y luego cuenta solo los ${tilesName(p.target)}.`;
 			return '¿De cuánto en cuánto va la serie? Mira cuánto cambia de un número al siguiente.';
 	}
 }

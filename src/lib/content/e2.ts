@@ -22,7 +22,9 @@ function readText(chart: Chart, support: Support): string {
 	if (chart.kind === 'pictogram') {
 		if (support === 'paper') return PAPER_READ.pictogram;
 		if (chart.scale === 1) return support === 'guided' ? 'Debajo de cada dibujo ves cuántos llevas.' : 'Cuenta los dibujos de la fila.';
-		return support === 'guided' ? 'Cada dibujo vale 2 y medio dibujo vale 1. Debajo de cada dibujo ves cuántos llevas.' : 'Mira la clave: cada dibujo vale 2 y medio dibujo vale 1.';
+		return support === 'guided'
+			? 'Cada dibujo vale 2 y medio dibujo vale 1. Debajo de cada dibujo ves cuántos llevas.'
+			: 'Mira la clave: cada dibujo vale 2 y medio dibujo vale 1.';
 	}
 	if (support === 'paper') return PAPER_READ.bars;
 	if (support === 'guided') return 'Sigue la línea de puntos desde arriba de la barra hasta los números.';
@@ -61,7 +63,8 @@ const BUILD_PICT: Record<1 | 2, Record<Support, string>> = {
 		paper: 'Dibuja el pictograma en tu cuaderno: cada dibujo vale 2.'
 	}
 };
-const buildPict = (seed: number, support: Support, survey: SurveyId, scale: 1 | 2) => step(BUILD_PICT[scale][support], support, generateBuildPictogram(seed, survey, scale));
+const buildPict = (seed: number, support: Support, survey: SurveyId, scale: 1 | 2) =>
+	step(BUILD_PICT[scale][support], support, generateBuildPictogram(seed, survey, scale));
 
 const BUILD_BAR: Record<Support, string> = {
 	guided: 'Cuenta los palotes de la fila. Toca + hasta que la barra llegue a la línea de ese número.',
@@ -83,7 +86,14 @@ export function unitE2(seed = Date.now()): Unit<DataOrChartProblem, DataDemo> {
 					explore('Un pictograma cuenta con dibujos. Toca «Otro»: por cada fruta de la tabla ponemos un dibujo en su fila.', {
 						type: 'chart',
 						chart: PICT1,
-						table: { survey: 'fruta', rows: [{ category: 0, count: 3 }, { category: 1, count: 5 }, { category: 3, count: 2 }] }
+						table: {
+							survey: 'fruta',
+							rows: [
+								{ category: 0, count: 3 },
+								{ category: 1, count: 5 },
+								{ category: 3, count: 2 }
+							]
+						}
 					}),
 					ask(seed + 1, 'guided', 'fruta', PICT1, 'how-many'),
 					ask(seed + 2, 'guided', 'granja', PICT1, 'how-many'),
@@ -103,7 +113,14 @@ export function unitE2(seed = Date.now()): Unit<DataOrChartProblem, DataDemo> {
 					explore('En este pictograma cada dibujo vale 2. Toca «Otro»: con 1 sale medio dibujo, y con 2, el dibujo entero.', {
 						type: 'chart',
 						chart: PICT2,
-						table: { survey: 'granja', rows: [{ category: 0, count: 6 }, { category: 1, count: 3 }, { category: 3, count: 8 }] }
+						table: {
+							survey: 'granja',
+							rows: [
+								{ category: 0, count: 6 },
+								{ category: 1, count: 3 },
+								{ category: 3, count: 8 }
+							]
+						}
 					}),
 					ask(seed + 10, 'guided', 'granja', PICT2, 'how-many'),
 					ask(seed + 11, 'guided', 'fruta', PICT2, 'how-many'),
@@ -123,7 +140,14 @@ export function unitE2(seed = Date.now()): Unit<DataOrChartProblem, DataDemo> {
 					explore('En un gráfico de barras, cada barra sube desde el 0. Toca «Otro» y mira cómo sube cada barra, línea a línea.', {
 						type: 'chart',
 						chart: BARS1,
-						table: { survey: 'tiempo', rows: [{ category: 0, count: 7 }, { category: 1, count: 3 }, { category: 2, count: 5 }] }
+						table: {
+							survey: 'tiempo',
+							rows: [
+								{ category: 0, count: 7 },
+								{ category: 1, count: 3 },
+								{ category: 2, count: 5 }
+							]
+						}
 					}),
 					ask(seed + 20, 'guided', 'tiempo', BARS1, 'how-many'),
 					ask(seed + 21, 'guided', 'fruta', BARS1, 'how-many'),
@@ -144,7 +168,14 @@ export function unitE2(seed = Date.now()): Unit<DataOrChartProblem, DataDemo> {
 					explore('Un gráfico responde a muchas preguntas: ¿de cuál hay más?, ¿cuántos más?, ¿cuántos en total? Toca «Otro» y llena el gráfico.', {
 						type: 'chart',
 						chart: BARS1,
-						table: { survey: 'granja', rows: [{ category: 0, count: 2 }, { category: 2, count: 6 }, { category: 3, count: 4 }] }
+						table: {
+							survey: 'granja',
+							rows: [
+								{ category: 0, count: 2 },
+								{ category: 2, count: 6 },
+								{ category: 3, count: 4 }
+							]
+						}
 					}),
 					ask(seed + 30, 'guided', 'fruta', BARS1, 'most'),
 					ask(seed + 31, 'guided', 'granja', BARS1, 'difference'),

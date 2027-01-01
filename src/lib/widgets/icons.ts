@@ -126,10 +126,7 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M50 32 L54 10' },
 		{ d: 'M54 18 C62 6 78 8 80 12 C72 20 62 22 54 18 Z', fill: '#2e9e48' }
 	],
-	platano: [
-		{ d: 'M20 26 C20 70 50 92 88 76 C92 72 90 66 84 66 C54 74 34 56 32 26 C30 18 20 18 20 26 Z', fill: '#f5b301' },
-		{ d: 'M24 22 L22 12' }
-	],
+	platano: [{ d: 'M20 26 C20 70 50 92 88 76 C92 72 90 66 84 66 C54 74 34 56 32 26 C30 18 20 18 20 26 Z', fill: '#f5b301' }, { d: 'M24 22 L22 12' }],
 	naranja: [
 		{ d: oval(50, 56, 36, 36), fill: '#f08a24' },
 		{ d: 'M50 20 C56 8 72 8 74 12 C66 18 58 22 50 20 Z', fill: '#2e9e48' },
@@ -192,11 +189,7 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: `${dot(24, 92, 3)} ${dot(44, 96, 3)} ${dot(64, 92, 3)}`, fill: '#1f5fd6', solid: true }
 	],
 	viento: [{ d: 'M8 34 L60 34 C74 34 74 14 60 16 C54 18 54 24 56 26 M8 52 L78 52 C94 52 92 76 78 74 C72 72 70 66 72 64 M8 70 L42 70' }],
-	globo: [
-		{ d: oval(50, 38, 28, 34), fill: '#d62828' },
-		{ d: 'M46 72 L54 72 L50 78 Z', fill: '#d62828', solid: true },
-		{ d: 'M50 78 C42 86 58 90 50 98' }
-	],
+	globo: [{ d: oval(50, 38, 28, 34), fill: '#d62828' }, { d: 'M46 72 L54 72 L50 78 Z', fill: '#d62828', solid: true }, { d: 'M50 78 C42 86 58 90 50 98' }],
 	pelota: [
 		{ d: oval(50, 50, 42, 42), fill: '#fff' },
 		{ d: 'M50 8 C30 28 30 72 50 92 C38 72 38 28 50 8 Z', fill: '#1f5fd6' },
@@ -237,11 +230,7 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: 'M18 24 L74 24 L74 92 L26 92 L26 34 Z', fill: '#fff' },
 		{ d: 'M26 48 L74 48 L74 92 L26 92 Z', fill: '#7fb3f0' }
 	],
-	cubo: [
-		{ d: 'M8 46 C8 8 92 8 92 46' },
-		{ d: 'M6 46 L94 46 L82 94 L18 94 Z', fill: '#f5c542' },
-		{ d: 'M6 46 C30 54 70 54 94 46' }
-	],
+	cubo: [{ d: 'M8 46 C8 8 92 8 92 46' }, { d: 'M6 46 L94 46 L82 94 L18 94 Z', fill: '#f5c542' }, { d: 'M6 46 C30 54 70 54 94 46' }],
 	cuchara: [
 		{ d: oval(50, 26, 13, 22), fill: '#c8ccd4' },
 		{ d: 'M47 47 L53 47 L56 92 C56 97 44 97 44 92 Z', fill: '#c8ccd4' }
@@ -329,12 +318,13 @@ export const ICONS: Record<IconId, IconPart[]> = {
 	],
 	cebra: [
 		{ d: 'M2 20 L98 20 L98 80 L2 80 Z', fill: '#888', solid: true },
-		{ d: 'M8 76 L24 24 L34 24 L18 76 Z M30 76 L46 24 L56 24 L40 76 Z M52 76 L68 24 L78 24 L62 76 Z M74 76 L90 24 L96 24 L96 30 L84 76 Z', fill: '#fff', solid: true }
+		{
+			d: 'M8 76 L24 24 L34 24 L18 76 Z M30 76 L46 24 L56 24 L40 76 Z M52 76 L68 24 L78 24 L62 76 Z M74 76 L90 24 L96 24 L96 30 L84 76 Z',
+			fill: '#fff',
+			solid: true
+		}
 	],
-	escalera: [
-		{ d: 'M14 96 L40 4 M50 96 L76 4' },
-		{ d: 'M20 76 L56 76 M26 54 L62 54 M32 32 L68 32 M37 12 L73 12', fill: '#c45a24' }
-	],
+	escalera: [{ d: 'M14 96 L40 4 M50 96 L76 4' }, { d: 'M20 76 L56 76 M26 54 L62 54 M32 32 L68 32 M37 12 L73 12', fill: '#c45a24' }],
 	tijeras: [
 		{ d: 'M30 58 L96 18 L34 66 Z', fill: '#bbb', solid: true },
 		{ d: 'M30 42 L96 80 L34 34 Z', fill: '#bbb', solid: true },
@@ -347,17 +337,8 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		...both('M48 24 C44 14 40 10 34 8'),
 		{ d: ell(50, 54, 5, 30), fill: '#5a3a1a', solid: true }
 	],
-	hoja: [
-		{ d: 'M50 8 C78 24 82 62 50 84 C18 62 22 24 50 8 Z', fill: '#2e9e48' },
-		{ d: 'M50 14 L50 96' },
-		...both('M50 40 L34 28'),
-		...both('M50 60 L32 48')
-	],
-	cara: [
-		{ d: ell(50, 50, 42, 42), fill: '#f5c99b', solid: true },
-		...both(ell(35, 40, 5, 5), 'var(--ink)', true),
-		{ d: 'M30 62 C40 76 60 76 70 62' }
-	],
+	hoja: [{ d: 'M50 8 C78 24 82 62 50 84 C18 62 22 24 50 8 Z', fill: '#2e9e48' }, { d: 'M50 14 L50 96' }, ...both('M50 40 L34 28'), ...both('M50 60 L32 48')],
+	cara: [{ d: ell(50, 50, 42, 42), fill: '#f5c99b', solid: true }, ...both(ell(35, 40, 5, 5), 'var(--ink)', true), { d: 'M30 62 C40 76 60 76 70 62' }],
 	'letra-a': [
 		{ d: 'M50 6 L84 94 L66 94 L58 72 L42 72 L34 94 L16 94 Z', fill: '#4a7bd0', solid: true },
 		{ d: 'M50 34 L56 56 L44 56 Z', fill: '#fff', solid: true }
@@ -400,10 +381,7 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: `${dot(36, 36, 5)} ${dot(62, 40, 5)} ${dot(44, 64, 5)} ${dot(66, 62, 4)}`, fill: '#5a3a1a', solid: true }
 	],
 	huevo: [{ d: 'M50 6 C20 6 8 52 10 66 C12 88 32 96 50 96 C68 96 88 88 90 66 C92 52 80 6 50 6 Z', fill: '#d9a35b' }],
-	piedra: [
-		{ d: 'M14 80 C6 64 18 38 40 32 C62 26 88 40 92 62 C96 82 74 90 50 90 C30 90 18 88 14 80 Z', fill: '#8d8f96' },
-		{ d: 'M36 50 L46 56 M62 46 L70 52' }
-	],
+	piedra: [{ d: 'M14 80 C6 64 18 38 40 32 C62 26 88 40 92 62 C96 82 74 90 50 90 C30 90 18 88 14 80 Z', fill: '#8d8f96' }, { d: 'M36 50 L46 56 M62 46 L70 52' }],
 	silla: [
 		{ d: 'M28 8 L36 8 L36 54 L28 54 Z', fill: '#b5651d', solid: true },
 		{ d: 'M28 50 L76 50 L76 60 L28 60 Z', fill: '#b5651d' },
@@ -419,11 +397,7 @@ export const ICONS: Record<IconId, IconPart[]> = {
 		{ d: ell(50, 50, 46, 46), fill: '#f4f4f4', solid: true },
 		{ d: ell(50, 50, 30, 30), fill: '#cfe3f5' }
 	],
-	moneda: [
-		{ d: ell(50, 50, 40, 40), fill: '#e0b23a', solid: true },
-		{ d: ell(50, 50, 32, 32) },
-		{ d: 'M44 42 L52 36 L52 64 M44 64 L60 64' }
-	],
+	moneda: [{ d: ell(50, 50, 40, 40), fill: '#e0b23a', solid: true }, { d: ell(50, 50, 32, 32) }, { d: 'M44 42 L52 36 L52 64 M44 64 L60 64' }],
 	cromo: [
 		{ d: 'M18 10 L82 10 L82 90 L18 90 Z', fill: '#fffdf7', solid: true },
 		{ d: 'M26 20 L74 20 L74 66 L26 66 Z', fill: '#cfe3ff' },

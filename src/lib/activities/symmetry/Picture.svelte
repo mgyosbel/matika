@@ -19,19 +19,35 @@
 
 	const centre: Pt = $derived(figure.kind === 'shape' ? centreOf(figure.id) : [0, 0]);
 	const shapePaths = $derived(
-		figure.kind === 'shape' ? sketchPolygon(polygonOf(figure.id), { seed, stroke: 'var(--ink)', strokeWidth: 3, fill: '#e8eef8', fillStyle: 'solid', roughness: 0.8 }) : []
+		figure.kind === 'shape'
+			? sketchPolygon(polygonOf(figure.id), { seed, stroke: 'var(--ink)', strokeWidth: 3, fill: '#e8eef8', fillStyle: 'solid', roughness: 0.8 })
+			: []
 	);
 	const iconPaths = $derived(
 		figure.kind === 'icon'
 			? ICONS[figure.id].flatMap((part, i) =>
-					sketchPath(part.d, { seed: seed + i, stroke: 'var(--ink)', strokeWidth: 1.5, fill: part.fill, fillStyle: part.solid ? 'solid' : 'hachure', hachureGap: 4, fillWeight: 1, roughness: 0.6 })
+					sketchPath(part.d, {
+						seed: seed + i,
+						stroke: 'var(--ink)',
+						strokeWidth: 1.5,
+						fill: part.fill,
+						fillStyle: part.solid ? 'solid' : 'hachure',
+						hachureGap: 4,
+						fillWeight: 1,
+						roughness: 0.6
+					})
 				)
 			: []
 	);
 	const axisLines = $derived(
 		axes.flatMap((deg, i) => {
 			const [ux, uy] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
-			return sketchLine(centre[0] - 105 * ux, centre[1] - 105 * uy, centre[0] + 105 * ux, centre[1] + 105 * uy, { seed: seed + 9 + i, stroke: '#d0402b', strokeWidth: 3, roughness: 0.3 });
+			return sketchLine(centre[0] - 105 * ux, centre[1] - 105 * uy, centre[0] + 105 * ux, centre[1] + 105 * uy, {
+				seed: seed + 9 + i,
+				stroke: '#d0402b',
+				strokeWidth: 3,
+				roughness: 0.3
+			});
 		})
 	);
 	/** The figure reflected across the first axis, as one outline. */

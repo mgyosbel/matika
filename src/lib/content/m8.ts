@@ -21,7 +21,8 @@ const HEAVIER_TEXT: Record<Support, string> = {
 	independent: 'Mira la balanza.',
 	paper: 'Escribe en tu cuaderno qué pesa más y qué pesa menos. Luego responde.'
 };
-const heavier = (seed: number, support: Support, ask: 'heavy' | 'light', trap = false) => step(HEAVIER_TEXT[support], support, generateHeavier(seed, ask, trap));
+const heavier = (seed: number, support: Support, ask: 'heavy' | 'light', trap = false) =>
+	step(HEAVIER_TEXT[support], support, generateHeavier(seed, ask, trap));
 
 const SCALE_TEXT: Record<'g' | 'kg', Record<Support, string>> = {
 	g: {

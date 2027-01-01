@@ -26,9 +26,8 @@ export function unitStatuses(
 	return Object.fromEntries(
 		UNITS.map((u) => {
 			if (!built.has(u.id)) return [u.id, 'coming-soon'];
-			const unlocked = unlockedByParent.has(u.id) || u.prerequisites.every(
-				(p) => !built.has(p.unit) || (p.mastered ? MET_MASTERED : MET_COMPLETED).includes(status(p.unit))
-			);
+			const unlocked =
+				unlockedByParent.has(u.id) || u.prerequisites.every((p) => !built.has(p.unit) || (p.mastered ? MET_MASTERED : MET_COMPLETED).includes(status(p.unit)));
 			const s = status(u.id);
 			// A Unit already started (or tested out with its Reto) stays open even when its Prerequisites are not met,
 			// for example when a Unit before it is built later.

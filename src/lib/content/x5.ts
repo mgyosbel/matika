@@ -50,8 +50,14 @@ export function unitX5(seed = Date.now()): Unit<ShareProblem, ShareDemo> {
 				id: 'x5-l1',
 				title: 'Repartir a partes iguales',
 				steps: [
-					explore('Repartir a partes iguales es dar a cada uno lo mismo. Repartimos 6 galletas entre 2 niños: una para ti, una para ti, y otra vez, hasta que no quede ninguna.', shared(2, 3)),
-					explore('A cada niño le tocan 3 galletas. Esto es un reparto: sabemos cuántos niños hay y buscamos cuánto le toca a cada uno.', shared(2, 3, '3 y 3')),
+					explore(
+						'Repartir a partes iguales es dar a cada uno lo mismo. Repartimos 6 galletas entre 2 niños: una para ti, una para ti, y otra vez, hasta que no quede ninguna.',
+						shared(2, 3)
+					),
+					explore(
+						'A cada niño le tocan 3 galletas. Esto es un reparto: sabemos cuántos niños hay y buscamos cuánto le toca a cada uno.',
+						shared(2, 3, '3 y 3')
+					),
 					things(1, 'guided', 'share', 'act', 2),
 					things(2, 'guided', 'share', 'act', 5),
 					things(3, 'guided', 'share', 'act'),
@@ -83,8 +89,13 @@ export function unitX5(seed = Date.now()): Unit<ShareProblem, ShareDemo> {
 				id: 'x5-l3',
 				title: 'El signo de dividir',
 				steps: [
-					explore('Repartir y hacer grupos es dividir. Dividir se escribe con dos puntos: 10 : 2 = 5 se lee «10 entre 2 es igual a 5».', bags(5, 2, '10 : 2 = 5')),
-					explore('Las tablas ayudan a dividir. 15 : 5: ¿cuántas veces cabe el 5 en el 15? 5, 10, 15: 3 veces. 3 × 5 = 15, así que 15 : 5 = 3.', { caption: '15 : 5 = 3, porque 3 × 5 = 15' }),
+					explore(
+						'Repartir y hacer grupos es dividir. Dividir se escribe con dos puntos: 10 : 2 = 5 se lee «10 entre 2 es igual a 5».',
+						bags(5, 2, '10 : 2 = 5')
+					),
+					explore('Las tablas ayudan a dividir. 15 : 5: ¿cuántas veces cabe el 5 en el 15? 5, 10, 15: 3 veces. 3 × 5 = 15, así que 15 : 5 = 3.', {
+						caption: '15 : 5 = 3, porque 3 × 5 = 15'
+					}),
 					bare(21, 'guided', 'link', 2),
 					bare(22, 'guided', 'link', 5),
 					bare(23, 'guided', 'link', 10),

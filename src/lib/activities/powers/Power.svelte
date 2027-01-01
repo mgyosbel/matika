@@ -8,9 +8,7 @@
 	const label = $derived(e === null ? `${numberWord(b)} elevado a cuánto` : readPower(b, e));
 </script>
 
-<span class="power" role="img" aria-label={label}
-	><span aria-hidden="true">{b}<sup class={{ q: e === null }}>{e ?? '?'}</sup></span></span
->
+<span class="power" role="img" aria-label={label}><span aria-hidden="true">{b}<sup class={{ q: e === null }}>{e ?? '?'}</sup></span></span>
 
 <style>
 	.power {

@@ -12,7 +12,9 @@ const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const wrongs = (p: MassProblem) => {
 	const o = options(p);
 	const c = answerOfMass(p);
-	return o ? o.map((_, i) => i).filter((i) => i !== c) : [c - 1, c + 1, c - 100, c + 100, c / 100, c / 1000, c * 2, 1, 250, 500].filter((n) => n >= 0 && n !== c);
+	return o
+		? o.map((_, i) => i).filter((i) => i !== c)
+		: [c - 1, c + 1, c - 100, c + 100, c / 100, c / 1000, c * 2, 1, 250, 500].filter((n) => n >= 0 && n !== c);
 };
 
 /** Every problem the Unit or its Reto can show, for many seeds. */
@@ -53,7 +55,7 @@ describe('unitM8', () => {
 			const p = s.problem;
 			if (p.type !== 'heavier') return false;
 			const [a, b] = p.things.map((t) => MASS_THINGS[t]);
-			return (a.grams > b.grams) !== (a.look > b.look) && a.look !== b.look;
+			return a.grams > b.grams !== a.look > b.look && a.look !== b.look;
 		});
 		expect(traps.length).toBeGreaterThanOrEqual(3);
 	});

@@ -43,10 +43,7 @@ export type ProblemsProblem =
  * the hidden question, 1 the story's question, 2 one it already answers). steps: answer step 1 (the work) and
  * then step 2 (the answer). whole: answer the whole story in one entry.
  */
-export type TwoStepProblem =
-	| { task: 'hidden'; story: TwoStep; order: number[] }
-	| { task: 'steps'; story: TwoStep }
-	| { task: 'whole'; story: TwoStep };
+export type TwoStepProblem = { task: 'hidden'; story: TwoStep; order: number[] } | { task: 'steps'; story: TwoStep } | { task: 'whole'; story: TwoStep };
 
 export type AnyProblemsProblem = ProblemsProblem | TwoStepProblem;
 
@@ -191,9 +188,7 @@ function hintFor(p: ProblemsProblem, mistake: ProblemsMistake): string {
 		case 'model':
 			return `Esas barras no cuentan este problema. ${modelSay(s)}`;
 		case 'label':
-			return mistake === 'problems:wrong-label'
-				? `Ese número va en otro sitio de las barras. ${labelSay(s, p.blank)}`
-				: labelSay(s, p.blank);
+			return mistake === 'problems:wrong-label' ? `Ese número va en otro sitio de las barras. ${labelSay(s, p.blank)}` : labelSay(s, p.blank);
 		case 'solve':
 			break;
 	}
@@ -254,9 +249,7 @@ function twoStepHint(p: TwoStepProblem, mistake: ProblemsMistake): string {
 		case 'problems:wrong-number':
 			return `En el segundo paso no se usan los números del principio, sino el resultado del primero. ${step1}`;
 		case 'problems:keyword-trap':
-			return t.trap === 1
-				? `Cuidado: «menos» no siempre es restar. ${t.why[0]}.`
-				: `Cuidado: «más» no siempre es sumar. ${t.why[1]}.`;
+			return t.trap === 1 ? `Cuidado: «menos» no siempre es restar. ${t.why[0]}.` : `Cuidado: «más» no siempre es sumar. ${t.why[1]}.`;
 		case 'problems:wrong-op-step':
 			return `Uno de los pasos va al revés: piensa en cada uno si el resultado es más o menos. ${t.why[0]}. ${t.why[1]}.`;
 		case 'problems:answered-part':
@@ -270,8 +263,7 @@ function twoStepHint(p: TwoStepProblem, mistake: ProblemsMistake): string {
 function twoStepWorked(p: TwoStepProblem): string {
 	const s = p.story;
 	const t = twoStepParts(s);
-	if (p.task === 'hidden')
-		return `Antes de contestar «${t.question}» hay que saber otra cosa: «${t.hidden}». Esa es la pregunta escondida.`;
+	if (p.task === 'hidden') return `Antes de contestar «${t.question}» hay que saber otra cosa: «${t.hidden}». Esa es la pregunta escondida.`;
 	return `Paso 1: ${t.why[0]}: ${stepSum(s, 1)}. ${midSentence(s)} Paso 2: ${t.why[1]}: ${stepSum(s, 2)}. ${twoStepSentence(s)}`;
 }
 
@@ -330,8 +322,8 @@ export const problems: Activity<AnyProblemsProblem, AnyProblemsDemo, number | nu
 				? null
 				: { kind: 'explore', text: `Vamos a verlo con barras. ${twoStepModelSay(p.story)}`, widget: { two: p.story, bars: true } }
 			: p.task === 'solve'
-			? { kind: 'explore', text: `Vamos a verlo con barras. ${modelSay(p.story)}`, widget: { story: p.story, bars: true } }
-			: null,
+				? { kind: 'explore', text: `Vamos a verlo con barras. ${modelSay(p.story)}`, widget: { story: p.story, bars: true } }
+				: null,
 	checkInText: 'Lee el problema y contesta.'
 };
 

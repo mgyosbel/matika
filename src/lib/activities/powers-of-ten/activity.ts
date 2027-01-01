@@ -28,8 +28,7 @@ const sign = (op: Op) => (op === 'times' ? '×' : ':');
 const side = (op: Op) => (op === 'times' ? 'izquierda' : 'derecha');
 const verb = (op: Op, k: number) => (op === 'times' ? `multiplicar por ${pow(k)}` : `dividir entre ${pow(k)}`);
 /** The place the units reach (× 10^k), or that reaches the units (: 10^k). */
-const moved = (op: Op, k: number) =>
-	op === 'times' ? `las unidades pasan a ser ${PLACE_NAMES[k]}` : `las ${PLACE_NAMES[k]} pasan a ser unidades`;
+const moved = (op: Op, k: number) => (op === 'times' ? `las unidades pasan a ser ${PLACE_NAMES[k]}` : `las ${PLACE_NAMES[k]} pasan a ser unidades`);
 /** What fills the places the digits leave empty on × 10^k. */
 const zerosBelow = (k: number) => (k === 1 ? 'el hueco de las unidades se llena con un 0' : 'los huecos que quedan a la derecha se llenan con ceros');
 
@@ -49,8 +48,7 @@ export function questionOf(p: PowersProblem): string {
 }
 
 /** The answer as said: a number, or for a shift its option. */
-export const answerLabel = (p: PowersProblem) =>
-	p.type === 'shift' ? SHIFT_OPTIONS.find((o) => o.value === answerOf(p))!.label : f(answerOf(p));
+export const answerLabel = (p: PowersProblem) => (p.type === 'shift' ? SHIFT_OPTIONS.find((o) => o.value === answerOf(p))!.label : f(answerOf(p)));
 
 /** The method for n × 10^k or n : 10^k, true for any such problem. */
 const shiftHint = (op: Op, k: number) => `Al ${verb(op, k)}, cada cifra pasa ${places(k)} a la ${side(op)}: ${moved(op, k)}.`;

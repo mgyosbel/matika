@@ -8,14 +8,7 @@ import { checkInS2, unitS2 } from './s2';
  * to 20, so any change to S2's Steps, diagnosis, hints, worked examples or Refuerzos fails here.
  */
 // S2's mistake ids when S3 was added.
-const S2_MISTAKES = [
-	'sub10:counted-start',
-	'sub10:off-by-one',
-	'sub10:added',
-	'sub10:swapped',
-	'sub10:compare-larger',
-	'sub10:unknown'
-];
+const S2_MISTAKES = ['sub10:counted-start', 'sub10:off-by-one', 'sub10:added', 'sub10:swapped', 'sub10:compare-larger', 'sub10:unknown'];
 
 describe('S2 stays unchanged', () => {
 	const seeds = [0, 1, 42, 1234, 99999];

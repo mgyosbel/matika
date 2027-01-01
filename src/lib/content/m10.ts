@@ -58,8 +58,15 @@ export function unitM10(seed = Date.now()): Unit<DurationProblem, DurationDemo> 
 				id: 'm10-l1',
 				title: 'Horas, minutos y segundos',
 				steps: [
-					explore('Toca «Siguiente» y cuenta de 5 en 5: la aguja larga da una vuelta entera en 1 hora. 1 hora son 60 minutos.', { type: 'count', from: 180, to: 240, fives: true }),
-					explore('Cuenta despacio hasta 60: eso es 1 minuto. 1 minuto son 60 segundos. Una palmada dura 1 segundo, lavarte los dientes unos minutos y un día de cole unas horas.'),
+					explore('Toca «Siguiente» y cuenta de 5 en 5: la aguja larga da una vuelta entera en 1 hora. 1 hora son 60 minutos.', {
+						type: 'count',
+						from: 180,
+						to: 240,
+						fives: true
+					}),
+					explore(
+						'Cuenta despacio hasta 60: eso es 1 minuto. 1 minuto son 60 segundos. Una palmada dura 1 segundo, lavarte los dientes unos minutos y un día de cole unas horas.'
+					),
 					make('unit')(s(1), 'guided'),
 					make('convert', { what: 'h-min' })(s(2), 'guided'),
 					make('unit')(s(3), 'independent'),
@@ -73,7 +80,11 @@ export function unitM10(seed = Date.now()): Unit<DurationProblem, DurationDemo> 
 				id: 'm10-l2',
 				title: '¿Cuánto tiempo pasa?',
 				steps: [
-					explore('Para saber cuánto tiempo pasa, contamos en una línea del tiempo: primero las horas enteras, luego de 5 en 5 minutos. Toca «Siguiente».', { type: 'count', from: 585, to: 680 }),
+					explore('Para saber cuánto tiempo pasa, contamos en una línea del tiempo: primero las horas enteras, luego de 5 en 5 minutos. Toca «Siguiente».', {
+						type: 'count',
+						from: 585,
+						to: 680
+					}),
 					make('elapsed', { kind: 'hours' })(s(11), 'guided'),
 					make('elapsed', { kind: 'within' })(s(12), 'guided'),
 					make('elapsed', { kind: 'cross' })(s(13), 'guided'),
@@ -88,7 +99,11 @@ export function unitM10(seed = Date.now()): Unit<DurationProblem, DurationDemo> 
 				id: 'm10-l3',
 				title: '¿A qué hora termina?',
 				steps: [
-					explore('Empieza a las 10:45 y dura 35 minutos. Toca «Siguiente» y cuenta: al llegar a las 11:00, cambia la hora.', { type: 'count', from: 645, to: 680 }),
+					explore('Empieza a las 10:45 y dura 35 minutos. Toca «Siguiente» y cuenta: al llegar a las 11:00, cambia la hora.', {
+						type: 'count',
+						from: 645,
+						to: 680
+					}),
 					make('end', { kind: 'cross' })(s(21), 'guided'),
 					make('start', { kind: 'cross' })(s(22), 'guided'),
 					make('end', { kind: 'long' })(s(23), 'independent'),

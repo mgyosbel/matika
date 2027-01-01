@@ -29,7 +29,8 @@ export type LongMulProblem =
 
 /** The X8 problems: a two-digit b. */
 export type LongMulX8Problem = Extract<LongMulProblem, { type: 'partials' | 'long' | 'long-estimate' | 'long-story' }>;
-export const isX8 = (p: LongMulProblem): p is LongMulX8Problem => p.type === 'partials' || p.type === 'long' || p.type === 'long-estimate' || p.type === 'long-story';
+export const isX8 = (p: LongMulProblem): p is LongMulX8Problem =>
+	p.type === 'partials' || p.type === 'long' || p.type === 'long-estimate' || p.type === 'long-story';
 
 export const LONG_MUL_MISTAKES = [
 	/** A carry never added to the next column; the last column written whole (3 × 27 → 61). */
@@ -68,7 +69,10 @@ const X8_MISTAKES = LONG_MUL_MISTAKES.slice(LONG_MUL_MISTAKES.indexOf('long-mult
  * When an answer fits two faulty algorithms, the first one here names it: X8's slips with the two rows first (they
  * never apply to X7's one-digit problems, so X7's diagnosis is unchanged), then the carry before a table fact.
  */
-export const PRECEDENCE: Known[] = [...X8_MISTAKES, ...(LONG_MUL_MISTAKES.filter((m) => m !== 'long-multiplication:unknown' && !X8_MISTAKES.includes(m as Known)) as Known[])];
+export const PRECEDENCE: Known[] = [
+	...X8_MISTAKES,
+	...(LONG_MUL_MISTAKES.filter((m) => m !== 'long-multiplication:unknown' && !X8_MISTAKES.includes(m as Known)) as Known[])
+];
 
 export const TABLE_FACT: LongMulMistake[] = [
 	'long-multiplication:table-fact-units',
@@ -162,7 +166,9 @@ function faultyX8(p: LongMulX8Problem): Record<Known, number[]> {
 	const carriesIn = columnSteps(a, units).map((s) => s.carryIn);
 	out['long-multiplication:not-shifted'] = wrongOnly([first + second]);
 	out['long-multiplication:units-twice'] = wrongOnly([first + 10 * first]);
-	out['long-multiplication:carries-reused'] = wrongOnly(carriesIn.some((c) => c > 0) ? [first + 10 * runColumns(ds, (d, c, i) => d * tens + c + carriesIn[i])] : []);
+	out['long-multiplication:carries-reused'] = wrongOnly(
+		carriesIn.some((c) => c > 0) ? [first + 10 * runColumns(ds, (d, c, i) => d * tens + c + carriesIn[i])] : []
+	);
 	out['long-multiplication:partials-added-wrong'] = wrongOnly([addWithoutCarry(first, 10 * second)]);
 	const perRow = PRECEDENCE.filter((m) => !X8_MISTAKES.includes(m) && m !== 'long-multiplication:wrong-op' && m !== 'long-multiplication:lost-zeros');
 	const rowUnits = faultyProducts({ type: 'column', a, b: units });
@@ -191,7 +197,14 @@ export function faultyProducts(p: LongMulProblem): Record<Known, number[]> {
 	return {
 		'long-multiplication:forgot-carry': wrongOnly([runColumns(ds, (d) => d * b)]),
 		'long-multiplication:carry-before-multiply': wrongOnly([runColumns(ds, (d, c) => (d + c) * b)]),
-		'long-multiplication:carry-written': wrongOnly([Number(ds.map((d) => d * b).reverse().join(''))]),
+		'long-multiplication:carry-written': wrongOnly([
+			Number(
+				ds
+					.map((d) => d * b)
+					.reverse()
+					.join('')
+			)
+		]),
 		'long-multiplication:units-only': wrongOnly([runColumns(ds, (d, c, i) => (i === 0 ? d * b : d + c)), ds[0] * b]),
 		'long-multiplication:lost-zeros': wrongOnly(p.type === 'tens' || p.type === 'estimate' ? zeros : []),
 		'long-multiplication:table-fact-units': wrongOnly(tableFact(0)),
@@ -325,7 +338,15 @@ export function generateLongMulEstimate(seed: number): Extract<LongMulProblem, {
 /** A word problem with a two- or three-digit a. */
 export function generateLongMulStory(seed: number, digits: 2 | 3): Extract<LongMulProblem, { type: 'story' }> {
 	const { a, b } = generateLongMulColumn(seed, digits);
-	return { type: 'story', a, b, story: pick(rng(seed + 7), STORIES.map((_, i) => i)) };
+	return {
+		type: 'story',
+		a,
+		b,
+		story: pick(
+			rng(seed + 7),
+			STORIES.map((_, i) => i)
+		)
+	};
 }
 
 /** A two-digit b whose units, 2 to 9, carry with a's units. */
@@ -366,5 +387,13 @@ export function generateLongMulLongEstimate(seed: number): Extract<LongMulProble
 /** X8: a word problem, b of two digits and a of `digits`. */
 export function generateLongMulLongStory(seed: number, digits: 2 | 3): Extract<LongMulProblem, { type: 'long-story' }> {
 	const { a, b } = generateLongMulLong(seed, digits);
-	return { type: 'long-story', a, b, story: pick(rng(seed + 7), STORIES.map((_, i) => i)) };
+	return {
+		type: 'long-story',
+		a,
+		b,
+		story: pick(
+			rng(seed + 7),
+			STORIES.map((_, i) => i)
+		)
+	};
 }

@@ -3,8 +3,7 @@ import { feedbackFor } from '$lib/engine/feedback';
 import type { PlaceProblem } from '$lib/math/place-value';
 import { placeValue } from './activity';
 
-const at = (p: PlaceProblem, answer: number, attempt = 1) =>
-	feedbackFor(placeValue, p, { answer, attempt, support: 'independent', work: null });
+const at = (p: PlaceProblem, answer: number, attempt = 1) => feedbackFor(placeValue, p, { answer, attempt, support: 'independent', work: null });
 
 const ALL: PlaceProblem[] = [
 	{ type: 'count', n: 34, show: 'loose' },

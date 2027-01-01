@@ -80,7 +80,13 @@ export type GridMistake = (typeof GRID_MISTAKES)[number];
 /** Every way of changing some (at least one) of the moves. */
 function variants(start: Cell, legs: Leg[], change: (l: Leg) => Leg): Cell[] {
 	const out: Cell[] = [];
-	for (let mask = 1; mask < 1 << legs.length; mask++) out.push(follow(start, legs.map((l, i) => (mask & (1 << i) ? change(l) : l))));
+	for (let mask = 1; mask < 1 << legs.length; mask++)
+		out.push(
+			follow(
+				start,
+				legs.map((l, i) => (mask & (1 << i) ? change(l) : l))
+			)
+		);
 	return out;
 }
 

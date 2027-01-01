@@ -1,15 +1,7 @@
 import { counting, type CountDemo, type CountStep } from '$lib/activities/counting/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateChart,
-	generateNeighbour,
-	generateObjects,
-	generateParity,
-	generateSkip,
-	type CountProblem,
-	type SkipStep
-} from '$lib/math/counting';
+import { generateChart, generateNeighbour, generateObjects, generateParity, generateSkip, type CountProblem, type SkipStep } from '$lib/math/counting';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: CountProblem): CountStep => ({ kind: 'practice', text, support, problem });
@@ -20,8 +12,7 @@ const COUNT_TEXT: Record<Support, string> = {
 	independent: '¿Cuántos hay? Cuenta primero los grupos de diez.',
 	paper: '¿Cuántos hay?'
 };
-const count = (seed: number, support: Support, min: number, max: number) =>
-	step(COUNT_TEXT[support], support, generateObjects(seed, min, max));
+const count = (seed: number, support: Support, min: number, max: number) => step(COUNT_TEXT[support], support, generateObjects(seed, min, max));
 
 const SKIP_TEXT: Record<Support, string> = {
 	guided: 'Mira los saltos. ¿Qué número falta?',
@@ -71,10 +62,9 @@ export function unitN1(seed = Date.now()): Unit<CountProblem, CountDemo> {
 				id: 'n1-l2',
 				title: 'La tabla del 100',
 				steps: [
-					explore(
-						'Esta es la tabla del 100. Cada fila es una decena. Las decenas van en rojo y las unidades en azul. Toca los números para oírlos.',
-						{ type: 'chart' }
-					),
+					explore('Esta es la tabla del 100. Cada fila es una decena. Las decenas van en rojo y las unidades en azul. Toca los números para oírlos.', {
+						type: 'chart'
+					}),
 					step('¿Qué número se ha escondido en la tabla?', 'guided', { type: 'chart', target: 27 }),
 					step('¿Qué número se ha escondido? Mira el número de su izquierda.', 'guided', generateChart(seed + 10, true)),
 					step('¿Qué número se ha escondido?', 'guided', generateChart(seed + 11)),
@@ -112,10 +102,10 @@ export function unitN1(seed = Date.now()): Unit<CountProblem, CountDemo> {
 				steps: [
 					explore('En el recreo hacemos parejas. Tenemos 6 canicas. ¿Sobra alguna?', { type: 'pairs', n: 6 }),
 					explore('Ahora tenemos 7 canicas. Haz parejas.', { type: 'pairs', n: 7 }),
-					explore(
-						'Si no sobra ninguna, el número es par. Si sobra una, es impar. Los pares acaban en 0, 2, 4, 6 u 8. Mira la tabla.',
-						{ type: 'chart', step: 2 }
-					),
+					explore('Si no sobra ninguna, el número es par. Si sobra una, es impar. Los pares acaban en 0, 2, 4, 6 u 8. Mira la tabla.', {
+						type: 'chart',
+						step: 2
+					}),
 					step(PARITY_TEXT.guided, 'guided', { type: 'parity', n: 9 }),
 					parity(seed + 30, 'guided', 20),
 					parity(seed + 31, 'guided', 20),

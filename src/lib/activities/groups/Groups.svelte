@@ -65,7 +65,8 @@
 			const gy = Math.floor(g / perRow) * (gh + GAP);
 			const shape = item.container.shape;
 			if (shape === 'box') holders.push(sketchRect(gx + 4, gy + 4, gw - 8, gh - 8, { ...opts(30 + g), fill: '#f3e6cf', fillStyle: 'solid' }));
-			else if (shape === 'plate') holders.push(sketchEllipse(gx + gw / 2, gy + gh / 2, gw + 8, gh + 4, { ...opts(30 + g), fill: '#e8eef6', fillStyle: 'solid' }));
+			else if (shape === 'plate')
+				holders.push(sketchEllipse(gx + gw / 2, gy + gh / 2, gw + 8, gh + 4, { ...opts(30 + g), fill: '#e8eef6', fillStyle: 'solid' }));
 			else holders.push(sketchEllipse(gx + gw / 2, gy + gh / 2, gw + 8, gh + 4, opts(30 + g)));
 			const c = Math.min(n, cols);
 			const r = Math.ceil(n / c);

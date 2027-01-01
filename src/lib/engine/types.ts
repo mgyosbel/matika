@@ -2,9 +2,7 @@
 export type Support = 'guided' | 'independent' | 'paper';
 
 /** P is the Activity's problem, D its demo Widget data. An Explore Step without a widget shows only its text. */
-export type Step<P = unknown, D = unknown> =
-	| { kind: 'explore'; text: string; widget?: D }
-	| { kind: 'practice'; text: string; problem: P; support: Support };
+export type Step<P = unknown, D = unknown> = { kind: 'explore'; text: string; widget?: D } | { kind: 'practice'; text: string; problem: P; support: Support };
 
 export type Lesson<P = unknown, D = unknown> = { id: string; title: string; steps: Step<P, D>[] };
 

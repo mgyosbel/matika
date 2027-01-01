@@ -22,7 +22,9 @@ describe('clock Activity', () => {
 	it('works examples out from the two hands', () => {
 		expect(clock.worked(read(2, 30))).toBe('Son las dos y media (2:30): la aguja larga, en el 6; la aguja corta, justo entre el 2 y el 3.');
 		expect(clock.worked(read(12, 45))).toBe('Es la una menos cuarto (12:45): la aguja larga, en el 9; la aguja corta, casi en el 1.');
-		expect(clock.worked({ type: 'set', time: { h: 1, m: 0 }, show: 'phrase' })).toBe('La una en punto (1:00): la aguja larga, en el 12; la aguja corta, en el 1.');
+		expect(clock.worked({ type: 'set', time: { h: 1, m: 0 }, show: 'phrase' })).toBe(
+			'La una en punto (1:00): la aguja larga, en el 12; la aguja corta, en el 1.'
+		);
 	});
 
 	it('hints at the mistake made', () => {

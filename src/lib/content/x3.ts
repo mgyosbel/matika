@@ -20,7 +20,8 @@ import { defineUnit } from './unit';
 export function unitX3(seed = Date.now()): Unit<TablesProblem, TablesDemo> {
 	const product = (s: number, support: Support, ask: ProductAsk, t?: Table) =>
 		step(PRODUCT_TEXT[ask][support], support, generateProduct(seed + s, ask, t, X3_TABLES));
-	const strategy = (s: number, support: Support, t: 4 | 6, how: Strategy) => step(STRATEGY_TEXT[planOf({ t, how })][support], support, generateStrategy(seed + s, t, how));
+	const strategy = (s: number, support: Support, t: 4 | 6, how: Strategy) =>
+		step(STRATEGY_TEXT[planOf({ t, how })][support], support, generateStrategy(seed + s, t, how));
 	const turn = (s: number, support: Support) => step(TURN_TEXT[support], support, generateTurn(seed + s, undefined, X3_TABLES));
 	const missing = (s: number, support: Support) => step(MISSING_TEXT[support], support, generateMissing(seed + s, undefined, X3_TABLES));
 
@@ -108,7 +109,13 @@ const MIX: ((seed: number) => TablesProblem)[] = [
 	(s) => generateProduct(s, 'times', 4),
 	(s) => generateProduct(s, 'times', 6),
 	(s) => {
-		const [t, how] = ([[4, 'double'], [6, 'double'], [6, 'five']] as const)[Math.abs(s) % 3];
+		const [t, how] = (
+			[
+				[4, 'double'],
+				[6, 'double'],
+				[6, 'five']
+			] as const
+		)[Math.abs(s) % 3];
 		return generateStrategy(s, t, how);
 	},
 	(s) => generateTurn(s, undefined, X3_TABLES),

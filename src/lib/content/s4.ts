@@ -1,15 +1,7 @@
 import { column, type ColumnDemo, type ColumnStep } from '$lib/activities/column/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateBlocks,
-	generateColumn,
-	generateSplit,
-	generateStory,
-	generateTens,
-	type ColumnOp,
-	type ColumnProblem
-} from '$lib/math/column';
+import { generateBlocks, generateColumn, generateSplit, generateStory, generateTens, type ColumnOp, type ColumnProblem } from '$lib/math/column';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: ColumnProblem): ColumnStep => ({ kind: 'practice', text, support, problem });
@@ -45,8 +37,7 @@ const STORY_TEXT: Record<Support, string> = {
 export function unitS4(seed = Date.now()): Unit<ColumnProblem, ColumnDemo> {
 	const blocks = (s: number, op: ColumnOp, support: Support) => step(BLOCKS_TEXT[support], support, generateBlocks(seed + s, op));
 	const tens = (s: number, op: ColumnOp, support: Support) => step(TENS_TEXT[support], support, generateTens(seed + s, op));
-	const col = (s: number, op: ColumnOp, digits: 1 | 2, support: Support) =>
-		step(COLUMN_TEXT[support], support, generateColumn(seed + s, op, digits));
+	const col = (s: number, op: ColumnOp, digits: 1 | 2, support: Support) => step(COLUMN_TEXT[support], support, generateColumn(seed + s, op, digits));
 	const split = (s: number, op: ColumnOp, support: Support) => step(SPLIT_TEXT[support], support, generateSplit(seed + s, op));
 	const story = (s: number, op: ColumnOp, support: Support) => step(STORY_TEXT[support], support, generateStory(seed + s, op));
 
@@ -163,9 +154,7 @@ export function unitS4(seed = Date.now()): Unit<ColumnProblem, ColumnDemo> {
 				id: 's4-l5',
 				title: 'De cabeza y problemas',
 				steps: [
-					explore(
-						'También se puede sumar de cabeza separando en decenas y unidades. 34 + 25: 30 + 20 = 50 y 4 + 5 = 9. Juntamos 50 y 9: ¡son 59!'
-					),
+					explore('También se puede sumar de cabeza separando en decenas y unidades. 34 + 25: 30 + 20 = 50 y 4 + 5 = 9. Juntamos 50 y 9: ¡son 59!'),
 					explore('En un problema, piensa qué pasa. Si algo se junta o llega, sumamos. Si algo se va, se pierde o se come, restamos.'),
 					split(40, '+', 'guided'),
 					split(41, '-', 'guided'),

@@ -4,11 +4,7 @@ import type { Activity, Answer, Support } from './types';
 /** The Widgets of one Activity, matched to it by id: the browser half of an Activity. */
 export type ActivityView<P, D, W, A extends Answer = number> = {
 	/** The answer Widget on a Practice Step, Paper Steps included. */
-	Practice: Component<
-		{ problem: P; support: Support; answer?: A | null; work?: W; reveal: boolean; locked: boolean },
-		object,
-		'answer' | 'work'
-	>;
+	Practice: Component<{ problem: P; support: Support; answer?: A | null; work?: W; reveal: boolean; locked: boolean }, object, 'answer' | 'work'>;
 	/** The demo Widget on an Explore Step; calls ondone once played through. */
 	Demo: Component<{ widget: D; ondone: () => void }>;
 	/** The answer-only Widget on a Check-in. */

@@ -78,10 +78,7 @@ export const TWO_STEP_STORIES: Record<TwoStepType, Context> = {
 		known: '¿Cuántos niños iban al principio?',
 		midFrame: ['Después de la primera parada van', 'niños.'],
 		frame: ['Al final van', 'niños en el autobús.'],
-		why: [
-			(a, b) => `Bajan ${b}: van menos de ${a}, así que restamos`,
-			(m, c) => `Suben ${c}: van más de ${m}, así que sumamos`
-		]
+		why: [(a, b) => `Bajan ${b}: van menos de ${a}, así que restamos`, (m, c) => `Suben ${c}: van más de ${m}, así que sumamos`]
 	},
 	'separate-separate': {
 		statement: (a, b, c) => `Hugo tiene ${a} canicas. Pierde ${b} canicas en el recreo y le regala ${c} canicas a su hermana.`,
@@ -90,10 +87,7 @@ export const TWO_STEP_STORIES: Record<TwoStepType, Context> = {
 		known: '¿Cuántas canicas tenía Hugo al principio?',
 		midFrame: ['Después del recreo, Hugo tiene', 'canicas.'],
 		frame: ['A Hugo le quedan', 'canicas.'],
-		why: [
-			(a, b) => `Pierde ${b}: le quedan menos de ${a}, así que restamos`,
-			(m, c) => `Regala ${c}: le quedan menos de ${m}, así que restamos`
-		]
+		why: [(a, b) => `Pierde ${b}: le quedan menos de ${a}, así que restamos`, (m, c) => `Regala ${c}: le quedan menos de ${m}, así que restamos`]
 	},
 	'join-compare': {
 		statement: (a, b, c) => `Pablo marca ${a} goles en el primer partido y ${b} goles en el segundo. Sara marca ${c} goles en los dos partidos.`,
@@ -141,10 +135,7 @@ export const TWO_STEP_STORIES: Record<TwoStepType, Context> = {
 		known: '¿Cuántas pegatinas tiene Leo?',
 		midFrame: ['Antes del regalo, Carla tiene', 'pegatinas.'],
 		frame: ['Al final, Carla tiene', 'pegatinas.'],
-		why: [
-			(a, b) => `Carla tiene ${b} más que Leo: más de ${a}, así que sumamos`,
-			(m, c) => `Su tía le regala ${c}: Carla tiene más de ${m}, así que sumamos`
-		],
+		why: [(a, b) => `Carla tiene ${b} más que Leo: más de ${a}, así que sumamos`, (m, c) => `Su tía le regala ${c}: Carla tiene más de ${m}, así que sumamos`],
 		names: ['Carla', 'Leo']
 	}
 };
@@ -236,11 +227,25 @@ function stepModel(kind: 'join' | 'separate' | 'compare' | 'less' | 'more', l: C
 		case 'separate':
 			return { kind: 'ppw', whole: l, parts: [r, res] };
 		case 'compare':
-			return { kind: 'compare', rows: [{ name: names[0], cell: l }, { name: names[1], cell: r }], diff: res };
+			return {
+				kind: 'compare',
+				rows: [
+					{ name: names[0], cell: l },
+					{ name: names[1], cell: r }
+				],
+				diff: res
+			};
 		case 'less':
 		case 'more':
 			// The other has r more than l: the longer bar is the result.
-			return { kind: 'compare', rows: [{ name: names[0], cell: res }, { name: names[1], cell: l }], diff: r };
+			return {
+				kind: 'compare',
+				rows: [
+					{ name: names[0], cell: res },
+					{ name: names[1], cell: l }
+				],
+				diff: r
+			};
 	}
 }
 
@@ -252,10 +257,7 @@ export function twoStepModels(s: TwoStep): [BarModel, BarModel] {
 	const [k1, k2] = s.type.split('-') as ['join' | 'separate' | 'less' | 'more', 'join' | 'separate' | 'compare'];
 	const names = TWO_STEP_STORIES[s.type].names ?? ['', ''];
 	const m = midOf(s);
-	return [
-		stepModel(k1, cell('x', s.a), cell('y', s.b), cell('m', m), names),
-		stepModel(k2, cell('m', m), cell('z', s.c), cell('q', twoStepAnswer(s)), names)
-	];
+	return [stepModel(k1, cell('x', s.a), cell('y', s.b), cell('m', m), names), stepModel(k2, cell('m', m), cell('z', s.c), cell('q', twoStepAnswer(s)), names)];
 }
 
 /** A wrong answer to a two-step story. */

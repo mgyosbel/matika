@@ -100,7 +100,11 @@ export function quadCaption(f: Figure): string {
 /** A demo figure's caption, computed from its vertices. */
 export function caption(f: Figure, say: Say): string {
 	if (say === 'polygon')
-		return isPolygon(f) ? `Polígono${isConvex(f.pts) ? '' : ', con un pico hacia dentro'}` : f.open ? 'No es un polígono: está abierta' : 'No es un polígono: tiene un lado curvo';
+		return isPolygon(f)
+			? `Polígono${isConvex(f.pts) ? '' : ', con un pico hacia dentro'}`
+			: f.open
+				? 'No es un polígono: está abierta'
+				: 'No es un polígono: tiene un lado curvo';
 	const n = sidesOf(f);
 	if (say === 'name') return `${cap(nameOfSides(n))}: ${countOf('lados', n)}`;
 	if (say === 'parts') return cap(partsOf(n));

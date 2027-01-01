@@ -40,12 +40,7 @@
 
 		{#if p.type === 'count-on'}
 			{#if support !== 'paper'}
-				<NumberTrack
-					from={big}
-					to={to20 ? 20 : 10}
-					hops={support === 'guided' || reveal ? small : 0}
-					hidden={reveal || support !== 'guided' ? undefined : c}
-				/>
+				<NumberTrack from={big} to={to20 ? 20 : 10} hops={support === 'guided' || reveal ? small : 0} hidden={reveal || support !== 'guided' ? undefined : c} />
 			{/if}
 		{:else if p.type === 'bond'}
 			{#if support !== 'paper'}<TenFrame a={p.part} b={reveal ? c : 0} />{/if}

@@ -69,7 +69,8 @@ export function evaluate(src: string | Node): number {
 	return 'num' in n ? n.num : apply(n.op, evaluate(n.left), evaluate(n.right));
 }
 
-const show = (n: Node): string => ('num' in n ? String(n.num) : `${n.paren ? '(' : ''}${show(n.left)} ${COMB_SIGN[n.op]} ${show(n.right)}${n.paren ? ')' : ''}`);
+const show = (n: Node): string =>
+	'num' in n ? String(n.num) : `${n.paren ? '(' : ''}${show(n.left)} ${COMB_SIGN[n.op]} ${show(n.right)}${n.paren ? ')' : ''}`;
 const bare = (n: Node): string => ('num' in n ? String(n.num) : show({ ...n, paren: false }));
 
 /** Every operation in order from the left, its whole operation as written and, if both sides are numbers, its value. */
@@ -147,8 +148,7 @@ function run(src: string, order: Order): Run {
 		out.order.push(o.id);
 		if (!Number.isInteger(v) || v < 0) return out;
 		toks = [...toks.slice(0, j - 1), { num: v }, ...toks.slice(j + 2)];
-		for (let k = 1; k < toks.length - 1; k++)
-			if (toks[k - 1] === '(' && toks[k + 1] === ')') toks = [...toks.slice(0, k - 1), toks[k], ...toks.slice(k + 2)];
+		for (let k = 1; k < toks.length - 1; k++) if (toks[k - 1] === '(' && toks[k + 1] === ')') toks = [...toks.slice(0, k - 1), toks[k], ...toks.slice(k + 2)];
 		out.steps.push({ op: o.id, calc: `${a.num} ${COMB_SIGN[o.op]} ${b.num}`, value: v, after: flat(toks) });
 	}
 	out.value = (toks[0] as { num: number }).num;

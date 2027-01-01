@@ -80,7 +80,8 @@ describe('diagnoseShapes', () => {
 	});
 
 	it('accepts a name that is also true: a square is a rectangle and a rombo', () => {
-		for (const k of ['cuadrado', 'rectangulo', 'rombo'] as const) expect(isCorrectShapes({ type: 'name', shape: sq(45), options: [] }, shapeCode(k))).toBe(true);
+		for (const k of ['cuadrado', 'rectangulo', 'rombo'] as const)
+			expect(isCorrectShapes({ type: 'name', shape: sq(45), options: [] }, shapeCode(k))).toBe(true);
 		expect(isCorrectShapes({ type: 'name', shape: rect, options: [] }, shapeCode('cuadrado'))).toBe(false);
 	});
 

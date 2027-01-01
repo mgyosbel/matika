@@ -39,8 +39,7 @@ describe('addends', () => {
 });
 
 describe('diagnoseAdd', () => {
-	const p = (type: 'join' | 'count-on' | 'sum', a: number, b: number): AddProblem =>
-		type === 'join' ? { type, a, b, thing: 'canica' } : { type, a, b };
+	const p = (type: 'join' | 'count-on' | 'sum', a: number, b: number): AddProblem => (type === 'join' ? { type, a, b, thing: 'canica' } : { type, a, b });
 
 	it('spots counting all one off', () => {
 		expect(diagnoseAdd(p('join', 4, 3), 6)).toBe('add:off-by-one');
