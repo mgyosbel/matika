@@ -124,6 +124,12 @@ describe('column Activity', () => {
 		for (const p of problems) expect(column.worked(p)).toContain(`¡Son ${answerOf(p)}!`);
 	});
 
+	it('avoids «Juntamos 0 y …» when tens cancel in a split subtraction', () => {
+		const w = column.worked({ type: 'split', op: '-', a: 57, b: 53 });
+		expect(w).toBe('57 − 53. Separamos en decenas y unidades: 50 − 50 = 0 y 7 − 3 = 4. No quedan decenas, solo 4. ¡Son 4!');
+		expect(w).not.toContain('Juntamos 0');
+	});
+
 	it('uses true singulars, no emoji and no misconception in any text', () => {
 		const texts = problems.flatMap((p) => [
 			column.worked(p),
