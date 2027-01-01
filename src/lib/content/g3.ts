@@ -2,6 +2,7 @@ import { solids, type SolidDemo, type SolidStep } from '$lib/activities/solids/a
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import {
+	FACE_COLOR_NAME,
 	generateFace,
 	generateName,
 	generateObject,
@@ -50,9 +51,9 @@ const surfaces = (seed: number, support: Support) => step(SURF_TEXT[support], su
 
 const FACE_KINDS: SolidKind[] = ['cubo', 'prisma', 'piramide', 'cilindro', 'cono'];
 const FACE_TEXT: Record<Support, string> = {
-	guided: 'Imagina que apoyas la cara amarilla en el papel y dibujas su borde. ¿Qué figura sale?',
-	independent: '¿Qué figura plana es la cara amarilla?',
-	paper: 'En tu cuaderno, dibuja la cara amarilla como si la apoyaras en el papel. ¿Qué figura es?'
+	guided: `Imagina que apoyas la cara ${FACE_COLOR_NAME} en el papel y dibujas su borde. ¿Qué figura sale?`,
+	independent: `¿Qué figura plana es la cara ${FACE_COLOR_NAME}?`,
+	paper: `En tu cuaderno, dibuja la cara ${FACE_COLOR_NAME} como si la apoyaras en el papel. ¿Qué figura es?`
 };
 const face = (seed: number, support: Support, kinds = FACE_KINDS) => step(FACE_TEXT[support], support, generateFace(seed, kinds));
 
@@ -106,7 +107,8 @@ export function unitG3(seed = Date.now()): Unit<SolidProblem, SolidDemo> {
 					explore('Empuja cada cuerpo. ¿Cuál rueda?', { type: 'roll', solids: [level('cubo'), level('cilindro', { lying: true }), level('esfera')] }),
 					explore('Y estos, ¿ruedan?', { type: 'roll', solids: [level('piramide'), level('cono'), level('prisma')] }),
 					explore(
-						'Las partes planas de un cuerpo se llaman caras. El cubo solo tiene caras planas. El cilindro tiene 2 caras planas y una superficie curva: por eso rueda. La esfera solo tiene una superficie curva.'
+						'Las partes planas de un cuerpo se llaman caras. El cubo solo tiene caras planas. El cilindro tiene 2 caras planas y una superficie curva: por eso rueda. La esfera solo tiene una superficie curva.',
+						{ type: 'show', solids: [level('cubo'), level('cilindro', { lying: true }), level('esfera')] }
 					),
 					roll(seed + 10, 'guided'),
 					surfaces(seed + 11, 'guided'),
