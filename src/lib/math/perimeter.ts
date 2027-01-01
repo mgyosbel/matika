@@ -42,7 +42,8 @@ export const PERIMETER_MISTAKES = [
 	'perimeter:side-twice',
 	'perimeter:missing-sum',
 	'perimeter:missing-total',
-	'perimeter:unknown'
+	'perimeter:unknown',
+	'perimeter:half-and-mixed-units'
 ] as const;
 export type PerimeterMistake = (typeof PERIMETER_MISTAKES)[number];
 
@@ -139,7 +140,22 @@ export const unitOf = (p: PerimeterProblem): LengthUnit => (p.type === 'ruler' |
 export const wordValue = (n: number, u: LengthUnit) => 2 * n + UNITS.indexOf(u);
 export const wordOf = (v: number): { n: number; unit: LengthUnit } => ({ n: Math.floor(v / 2), unit: UNITS[v % 2] });
 
-const isRect = (pts: Pt[]) => pts.length === 4;
+export const isRect = (pts: Pt[]) => pts.length === 4;
+
+export const isSquare = (pts: Pt[]) => {
+	const s = sides(pts);
+	return s.length === 4 && s.every((x) => x === s[0]);
+};
+
+/** Deterministic positive seed from a shape's vertices, so distinct shapes get distinct wobbles. */
+export function shapeSeed(pts: Pt[]): number {
+	let h = 2166136261;
+	for (const [x, y] of pts) {
+		h = Math.imul(h ^ x, 16777619);
+		h = Math.imul(h ^ y, 16777619);
+	}
+	return (h >>> 0) || 1;
+}
 
 export function answerOf(p: PerimeterProblem): number {
 	const pts = shapeOf(p);
@@ -185,6 +201,7 @@ export function diagnosePerimeter(p: PerimeterProblem, answer: number): Perimete
 	if (p.type === 'word') {
 		const w = wordOf(answer);
 		if (w.n === perimeter(p.pts)) return 'perimeter:mixed-units';
+		if (w.unit !== p.unit && w.n === halfOf(p.pts)) return 'perimeter:half-and-mixed-units';
 		n = w.n;
 	}
 	const m = matchesOf(p, n);

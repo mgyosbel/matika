@@ -2,6 +2,7 @@
 	import { cellsOf, sides, type LengthUnit, type Pt } from '$lib/math/perimeter';
 	import { sketchLine, sketchPolygon } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
+	import { MARK } from './activity';
 
 	/**
 	 * One hand-drawn shape, every unit `C` px wide. `labels` writes each side's length (from the
@@ -39,7 +40,6 @@
 	} = $props();
 
 	const INK = 'var(--ink)';
-	const MARK = '#d0402b';
 
 	const W = $derived(Math.max(...pts.map((p) => p[0])));
 	const H = $derived(Math.max(...pts.map((p) => p[1])));
@@ -119,6 +119,7 @@
 <svg
 	viewBox="{-PX} {-PAD} {vw} {vh}"
 	style:width="min({size}, ({tall}) * {vw / vh})"
+	style:--mark={MARK}
 	role="img"
 	aria-label="figura"
 >
@@ -188,7 +189,7 @@
 		font-weight: 700;
 	}
 	.ask {
-		fill: #d0402b;
+		fill: var(--mark);
 		font-size: 22px;
 	}
 	.tick {

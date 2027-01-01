@@ -9,6 +9,8 @@ import {
 	generateRuler,
 	generateWalk,
 	generateWord,
+	isRect,
+	isSquare,
 	lShape,
 	offered,
 	PERIMETER_MISTAKES,
@@ -16,6 +18,7 @@ import {
 	perimeter,
 	rect,
 	ringOf,
+	shapeSeed,
 	sides,
 	unitEdges,
 	wordValue,
@@ -95,11 +98,24 @@ describe('diagnosis', () => {
 		expect(diagnosePerimeter(p, 20)).toBe('perimeter:missing-total');
 	});
 
-	it('finds mixed units in a word problem', () => {
+	it('finds mixed units and half-and-mixed-units in a word problem', () => {
 		const p: PerimeterProblem = { type: 'word', story: 'valla', pts: rect(6, 4), unit: 'm' };
 		expect(answerOf(p)).toBe(wordValue(20, 'm'));
 		expect(diagnosePerimeter(p, wordValue(20, 'cm'))).toBe('perimeter:mixed-units');
 		expect(diagnosePerimeter(p, wordValue(10, 'm'))).toBe('perimeter:half');
+		expect(diagnosePerimeter(p, wordValue(10, 'cm'))).toBe('perimeter:half-and-mixed-units');
+	});
+
+	it('provides shape checks and deterministic seeds from vertices', () => {
+		expect(isRect(rect(5, 3))).toBe(true);
+		expect(isSquare(rect(5, 3))).toBe(false);
+		expect(isSquare(rect(4, 4))).toBe(true);
+		expect(isRect(lShape(6, 4, 2, 1))).toBe(false);
+		expect(isSquare(lShape(6, 4, 2, 1))).toBe(false);
+
+		expect(shapeSeed(rect(5, 3))).toBe(shapeSeed(rect(5, 3)));
+		expect(shapeSeed(rect(5, 3))).not.toBe(shapeSeed(rect(6, 3)));
+		expect(shapeSeed(rect(5, 3))).not.toBe(shapeSeed(rect(3, 5)));
 	});
 });
 
