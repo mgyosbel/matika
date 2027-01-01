@@ -16,7 +16,14 @@ import {
 	type DataTable
 } from './data';
 
-const table: DataTable = { survey: 'fruta', rows: [{ category: 0, count: 9 }, { category: 1, count: 4 }, { category: 2, count: 6 }] };
+const table: DataTable = {
+	survey: 'fruta',
+	rows: [
+		{ category: 0, count: 9 },
+		{ category: 1, count: 4 },
+		{ category: 2, count: 6 }
+	]
+};
 
 describe('tallyGroups', () => {
 	it('splits a count into full groups of 5 and loose marks', () => {

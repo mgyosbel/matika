@@ -59,8 +59,7 @@ const SURFACES_TEXT = {
 	curva: 'solo tiene una superficie curva'
 };
 
-const kindOf = (p: SolidProblem): SolidKind | null =>
-	p.type === 'object' ? SOLID_OBJECTS[p.object].solid : p.type === 'odd' ? null : p.solid.kind;
+const kindOf = (p: SolidProblem): SolidKind | null => (p.type === 'object' ? SOLID_OBJECTS[p.object].solid : p.type === 'odd' ? null : p.solid.kind);
 
 function hintFor(p: SolidProblem, mistake: SolidsMistake): string {
 	switch (mistake) {
@@ -113,7 +112,12 @@ export function workedSolids(p: SolidProblem): string {
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-const LEVEL = (kind: SolidKind): SolidDraw => ({ kind, size: 0.85, ratio: kind === 'cubo' || kind === 'esfera' ? 1 : kind === 'cono' ? 1.4 : 1.2, mirror: false });
+const LEVEL = (kind: SolidKind): SolidDraw => ({
+	kind,
+	size: 0.85,
+	ratio: kind === 'cubo' || kind === 'esfera' ? 1 : kind === 'cono' ? 1.4 : 1.2,
+	mirror: false
+});
 
 /** Solids (G3). Answers are option codes, yes/no, surfaces, shape codes or positions. No written work. */
 export const solids: Activity<SolidProblem, SolidDemo, null> = {
@@ -129,13 +133,22 @@ export const solids: Activity<SolidProblem, SolidDemo, null> = {
 	refuerzo(p) {
 		if (p.type === 'odd') {
 			const kinds = [...new Set(p.solids.map((d) => d.kind))];
-			return { kind: 'explore', text: 'Toca cada cuerpo y escucha su nombre. ¿En qué se parecen y en qué no?', widget: { type: 'meet', solids: kinds.map(LEVEL) } };
+			return {
+				kind: 'explore',
+				text: 'Toca cada cuerpo y escucha su nombre. ¿En qué se parecen y en qué no?',
+				widget: { type: 'meet', solids: kinds.map(LEVEL) }
+			};
 		}
 		const k = kindOf(p)!;
 		if (p.type === 'rolls' || p.type === 'surfaces')
 			return { kind: 'explore', text: 'Empuja cada cuerpo. ¿Cuál rueda?', widget: { type: 'roll', solids: [LEVEL(k), LEVEL(rolls(k) ? 'cubo' : 'cilindro')] } };
-		if (p.type === 'face') return { kind: 'explore', text: 'Mira la cara de color y la figura plana que sale al dibujar su borde.', widget: { type: 'face', solid: p.solid } };
-		return { kind: 'explore', text: `Una figura plana es como un dibujo; un cuerpo se puede coger. Mira ${aSolid(k)}.`, widget: { type: 'twin', solid: LEVEL(k) } };
+		if (p.type === 'face')
+			return { kind: 'explore', text: 'Mira la cara de color y la figura plana que sale al dibujar su borde.', widget: { type: 'face', solid: p.solid } };
+		return {
+			kind: 'explore',
+			text: `Una figura plana es como un dibujo; un cuerpo se puede coger. Mira ${aSolid(k)}.`,
+			widget: { type: 'twin', solid: LEVEL(k) }
+		};
 	},
 	checkInText: 'Mira bien el cuerpo y responde.'
 };

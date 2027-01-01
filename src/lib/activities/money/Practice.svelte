@@ -74,7 +74,9 @@
 					{#each shown as v, i (i)}<Piece value={v} />{/each}
 				{:else}
 					{#each shown as v, i (i)}
-						<button class={['btn', 'coin', { note: !isCoin(v) }]} disabled={locked} aria-label="quitar {pieceName(v)}" onclick={() => remove(i)}><Piece value={v} /></button>
+						<button class={['btn', 'coin', { note: !isCoin(v) }]} disabled={locked} aria-label="quitar {pieceName(v)}" onclick={() => remove(i)}>
+							<Piece value={v} />
+						</button>
 					{:else}
 						<span class="empty">{p.type === 'make' ? 'Toca las monedas para ponerlas aquí.' : 'Toca el dinero para ponerlo aquí.'}</span>
 					{/each}
@@ -88,7 +90,9 @@
 		{#if taps}
 			<div class={['tray', { wide: p.type !== 'make' }]} role="group" aria-label="monedas y billetes">
 				{#each tray as v (v)}
-					<button class={['btn', 'coin', { note: !isCoin(v) }]} disabled={locked} aria-label="poner {pieceName(v)}" onclick={() => add(v)}><Piece value={v} /></button>
+					<button class={['btn', 'coin', { note: !isCoin(v) }]} disabled={locked} aria-label="poner {pieceName(v)}" onclick={() => add(v)}>
+						<Piece value={v} />
+					</button>
 				{/each}
 			</div>
 		{:else if choices}

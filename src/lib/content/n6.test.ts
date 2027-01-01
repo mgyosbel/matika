@@ -34,8 +34,7 @@ describe('unitN6', () => {
 	it('says that a 5 rounds up, and practises it at both places', () => {
 		const text = unit.lessons.flatMap((l) => l.steps.map((s) => s.text)).join(' ');
 		expect(text).toMatch(/justo en medio.*hacia arriba/);
-		for (const to of [10, 100])
-			expect(practice.some((s) => s.problem.type === 'round' && s.problem.to === to && decider(s.problem.n, to) === 5)).toBe(true);
+		for (const to of [10, 100]) expect(practice.some((s) => s.problem.type === 'round' && s.problem.to === to && decider(s.problem.n, to) === 5)).toBe(true);
 	});
 
 	it('covers rounding to tens and hundreds, and estimating sums and differences', () => {

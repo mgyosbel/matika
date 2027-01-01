@@ -24,11 +24,7 @@ import type { Activity, Step, Support } from '$lib/engine/types';
  * Demo Widgets: loose cubes to group into tens, a number shown as blocks with its digits and word,
  * a number whose tens can be broken into 10 units, loose tens to group into hundreds.
  */
-export type PlaceDemo =
-	| { type: 'group'; n: number }
-	| { type: 'blocks'; n: number }
-	| { type: 'break'; n: number }
-	| { type: 'bundle'; n: number };
+export type PlaceDemo = { type: 'group'; n: number } | { type: 'blocks'; n: number } | { type: 'break'; n: number } | { type: 'bundle'; n: number };
 
 export type PlaceStep = Step<PlaceProblem, PlaceDemo>;
 
@@ -39,7 +35,12 @@ const aPlace = (i: number) => `una ${PLACE_NAME[i]}`;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** "las centenas, luego las decenas y al final las unidades". */
 export const order = (k: number) =>
-	[thePlace(k - 1), ...placesDown(k).slice(1, -1).map((q) => `luego ${thePlace(q)}`)].join(', ') + ' y al final las unidades';
+	[
+		thePlace(k - 1),
+		...placesDown(k)
+			.slice(1, -1)
+			.map((q) => `luego ${thePlace(q)}`)
+	].join(', ') + ' y al final las unidades';
 
 /** How each place sounds in a number word. */
 const SOUNDS = ['', '', ' (ciento, doscientos…)', ' (mil, dos mil…)'];
@@ -82,8 +83,7 @@ function bigHint(p: PlaceProblem, mistake: PlaceMistake, support: Support, k: nu
 				? `Esa palabra es de otro número, con las mismas cifras en otro orden. Mira qué cifra hay ${listY(down.map((q) => `en ${thePlace(q)}`))}.`
 				: `Has cambiado las cifras de sitio. Primero se escriben ${order(k)}.`;
 		case 'place:tens-as-units': {
-			if (!hasPicture(p, support))
-				return `Cuidado: ${listY(down.slice(0, -1).map((q) => `${aPlace(q)} vale ${10 ** q}`))}. Mira qué cifra está en cada lugar.`;
+			if (!hasPicture(p, support)) return `Cuidado: ${listY(down.slice(0, -1).map((q) => `${aPlace(q)} vale ${10 ** q}`))}. Mira qué cifra está en cada lugar.`;
 			const q = k - 2;
 			if (p.type === 'count' && p.show === 'loose')
 				return `Cada ${BLOCKS[q].piece} es ${aPlace(q)}: vale ${10 ** q}, no 1. Con 10 ${BLOCKS[q].pieces} se hace ${BLOCKS[k - 1].made}, que vale ${10 ** (k - 1)}.`;
@@ -225,7 +225,8 @@ export function workedPlace(p: PlaceProblem): string {
 		case 'name':
 			return `${numberWord(c)} es ${c}: ${placesText(tensUnits(c))}.`;
 		case 'split': {
-			if (p.form === 'places') return `Rompemos una decena de ${p.n}: ${p.parts[1] === 1 ? 'queda' : 'quedan'} ${placeCount(p.parts[1] ?? 0, 1)} y ${p.n % 10} + 10 = ${c} unidades.`;
+			if (p.form === 'places')
+				return `Rompemos una decena de ${p.n}: ${p.parts[1] === 1 ? 'queda' : 'quedan'} ${placeCount(p.parts[1] ?? 0, 1)} y ${p.n % 10} + 10 = ${c} unidades.`;
 			const [u, t] = tensUnits(p.n);
 			return `${p.n} tiene ${placesText([u, t])}: ${p.n} = ${t * 10} + ${u}. Falta el ${c}.`;
 		}

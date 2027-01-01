@@ -16,9 +16,7 @@ for (const [src, out, size] of outputs) {
 	const page = await browser.newPage({
 		viewport: { width: size, height: size }
 	});
-	await page.setContent(
-		`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`
-	);
+	await page.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`);
 	await page.screenshot({
 		path: new URL(out, dir).pathname,
 		omitBackground: true

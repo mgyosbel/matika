@@ -88,13 +88,7 @@
 <div class="practice long-div">
 	{#if showGalera}
 		<div class="board">
-			<GaleraBoard
-				dividend={problem.dividend}
-				divisor={problem.divisor}
-				{showArc}
-				reveal={false}
-				{revealedSteps}
-			/>
+			<GaleraBoard dividend={problem.dividend} divisor={problem.divisor} {showArc} reveal={false} {revealedSteps} />
 		</div>
 	{:else}
 		<div class="notebook-expr">
@@ -107,23 +101,13 @@
 
 	<div class="controls">
 		<div class="fields">
-			<button
-				type="button"
-				class={['field-btn', field === 'q' && 'active']}
-				aria-pressed={field === 'q'}
-				onclick={() => (field = 'q')}
-			>
+			<button type="button" class={['field-btn', field === 'q' && 'active']} aria-pressed={field === 'q'} onclick={() => (field = 'q')}>
 				<span class="label">Cociente</span>
 				<span class="value">{qText || '—'}</span>
 			</button>
 
 			{#if !askExactOnly}
-				<button
-					type="button"
-					class={['field-btn', field === 'r' && 'active']}
-					aria-pressed={field === 'r'}
-					onclick={() => (field = 'r')}
-				>
+				<button type="button" class={['field-btn', field === 'r' && 'active']} aria-pressed={field === 'r'} onclick={() => (field = 'r')}>
 					<span class="label">Resto</span>
 					<span class="value">{rText || '—'}</span>
 				</button>

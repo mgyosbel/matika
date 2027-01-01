@@ -193,7 +193,12 @@ describe('diagnoseSubtraction with 3–4 digits', () => {
 describe('expectedReduced with two Regroupings', () => {
 	it('a column that lends and receives expects only its single reduced digit', () => {
 		// 432 - 178: tens 3 → 2 (the received ten is implied); hundreds 4 → 3
-		expect(expectedReduced(432, 178)).toEqual(new Map([[1, 2], [2, 3]]));
+		expect(expectedReduced(432, 178)).toEqual(
+			new Map([
+				[1, 2],
+				[2, 3]
+			])
+		);
 	});
 
 	it('accepts single reduced digits and rejects writing 12', () => {
@@ -215,9 +220,26 @@ describe('formatNumber', () => {
 
 describe('Chained regrouping across zeros', () => {
 	it('a 0 that lends becomes 9 and the digit past it is reduced', () => {
-		expect(expectedReduced(403, 158)).toEqual(new Map([[1, 9], [2, 3]]));
-		expect(expectedReduced(1000, 267)).toEqual(new Map([[1, 9], [2, 9], [3, 0]]));
-		expect(expectedReduced(5004, 1386)).toEqual(new Map([[1, 9], [2, 9], [3, 4]]));
+		expect(expectedReduced(403, 158)).toEqual(
+			new Map([
+				[1, 9],
+				[2, 3]
+			])
+		);
+		expect(expectedReduced(1000, 267)).toEqual(
+			new Map([
+				[1, 9],
+				[2, 9],
+				[3, 0]
+			])
+		);
+		expect(expectedReduced(5004, 1386)).toEqual(
+			new Map([
+				[1, 9],
+				[2, 9],
+				[3, 4]
+			])
+		);
 		expect(checkMarks(403, 158, { crossed: [1, 2], reduced: { 1: 9, 2: 3 } })).toBe('ok');
 		expect(checkMarks(403, 158, { crossed: [1], reduced: { 1: 9 } })).toBe('missing-cross');
 	});

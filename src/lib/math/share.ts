@@ -58,14 +58,7 @@ export type ShareProblem =
 	/** The largest resto when dividing by `divisor`; `total` is unused (0). */
 	| { type: 'largest'; total: number; divisor: number };
 
-export const SHARE_MISTAKES = [
-	'share:divisor',
-	'share:total',
-	'share:multiplied',
-	'share:off-by-one',
-	'share:meaning-swapped',
-	'share:other'
-] as const;
+export const SHARE_MISTAKES = ['share:divisor', 'share:total', 'share:multiplied', 'share:off-by-one', 'share:meaning-swapped', 'share:other'] as const;
 /** X6's mistakes, appended after X5's. */
 export const SHARE_X6_MISTAKES = ['share:swapped', 'share:remainder-ignored', 'share:remainder-too-big', 'share:off-by-group'] as const;
 export type ShareMistake = (typeof SHARE_MISTAKES)[number] | (typeof SHARE_X6_MISTAKES)[number];
@@ -162,7 +155,6 @@ function diagnoseRemainder(p: ShareProblem, a: number): ShareMistake {
 	if (a === d) return 'share:divisor';
 	return a === T ? 'share:total' : 'share:other';
 }
-
 
 /** A divisor from `divisors` and a quotient from 2 so the dividend stays within `max`. */
 function division(r: () => number, divisors: readonly number[], max: number): { total: number; divisor: number } {

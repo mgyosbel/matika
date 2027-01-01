@@ -3,8 +3,7 @@ import { feedbackFor } from '$lib/engine/feedback';
 import type { AddProblem } from '$lib/math/addition';
 import { addition } from './activity';
 
-const at = (p: AddProblem, answer: number, attempt = 1) =>
-	feedbackFor(addition, p, { answer, attempt, support: 'independent', work: null });
+const at = (p: AddProblem, answer: number, attempt = 1) => feedbackFor(addition, p, { answer, attempt, support: 'independent', work: null });
 
 describe('addition Activity', () => {
 	it('prefixes every Diagnosed mistake id', () => {
@@ -44,8 +43,7 @@ describe('addition Activity', () => {
 			{ type: 'bond', part: 4, whole: 10 }
 		];
 		for (const p of ps)
-			for (const m of addition.mistakes)
-				for (const s of ['guided', 'independent', 'paper'] as const) expect(addition.hint(p, m, s).length).toBeGreaterThan(10);
+			for (const m of addition.mistakes) for (const s of ['guided', 'independent', 'paper'] as const) expect(addition.hint(p, m, s).length).toBeGreaterThan(10);
 	});
 
 	it('explains the answer after two wrong tries', () => {
@@ -87,9 +85,7 @@ describe('addition to 20 (S3)', () => {
 	});
 
 	it('works the example through the ten: 8 + 5 = 8 + 2 + 3', () => {
-		expect(addition.worked({ type: 'make-ten', a: 5, b: 8 })).toBe(
-			'Completamos la decena: 8 + 2 = 10. Del 5 quedan 3: 10 + 3 = 13. Así que 5 + 8 = 13.'
-		);
+		expect(addition.worked({ type: 'make-ten', a: 5, b: 8 })).toBe('Completamos la decena: 8 + 2 = 10. Del 5 quedan 3: 10 + 3 = 13. Así que 5 + 8 = 13.');
 	});
 
 	it('works doubles and near-doubles from the smaller double', () => {
@@ -108,8 +104,7 @@ describe('addition to 20 (S3)', () => {
 	it('never gives a hint about pictures or tapping to an independent or paper sum to 20', () => {
 		const ps: AddProblem[] = [...crossing, { type: 'double', a: 6, b: 7, near: true }, { type: 'double', a: 4, b: 4, near: false }];
 		for (const p of ps)
-			for (const s of ['independent', 'paper'] as const)
-				for (const m of addition.mistakes) expect(addition.hint(p, m, s)).not.toMatch(/Toca|Mira/);
+			for (const s of ['independent', 'paper'] as const) for (const m of addition.mistakes) expect(addition.hint(p, m, s)).not.toMatch(/Toca|Mira/);
 	});
 
 	it('uses no emoji in S3 text', () => {

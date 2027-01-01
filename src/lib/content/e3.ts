@@ -4,14 +4,7 @@ import { rng } from '$lib/math/random';
 import { makeDataset, pickStatsContext, type StatMeasure, type StatsSummaryProblem } from '$lib/math/stats-summary';
 import { defineUnit } from './unit';
 
-function makeProblem(
-	r: () => number,
-	kind: StatMeasure,
-	count: number,
-	min: number,
-	max: number,
-	sorted = false
-): StatsSummaryProblem {
+function makeProblem(r: () => number, kind: StatMeasure, count: number, min: number, max: number, sorted = false): StatsSummaryProblem {
 	const ctx = pickStatsContext(r);
 	return {
 		kind,
@@ -22,11 +15,7 @@ function makeProblem(
 	};
 }
 
-function practice(
-	support: 'guided' | 'independent' | 'paper',
-	problem: StatsSummaryProblem,
-	text: string
-): StatsSummaryStep {
+function practice(support: 'guided' | 'independent' | 'paper', problem: StatsSummaryProblem, text: string): StatsSummaryStep {
 	return {
 		kind: 'practice',
 		support,
@@ -61,22 +50,10 @@ export function unitE3(seed = 1): Unit<StatsSummaryProblem, StatsSummaryDemo> {
 						}
 					},
 					practice('guided', makeProblem(r, 'mode', 4, 1, 8, true), 'Busca el valor que más veces se repite.'),
-					practice(
-						'guided',
-						makeProblem(r, 'mode', 5, 1, 9, true),
-						'Observa las barras marcadas y escribe la moda.'
-					),
+					practice('guided', makeProblem(r, 'mode', 5, 1, 9, true), 'Observa las barras marcadas y escribe la moda.'),
 					practice('independent', makeProblem(r, 'mode', 5, 1, 10, false), '¿Cuál es la moda de estos datos?'),
-					practice(
-						'independent',
-						makeProblem(r, 'mode', 6, 1, 12, false),
-						'Cuenta cuántas veces sale cada dato y halla la moda.'
-					),
-					practice(
-						'paper',
-						makeProblem(r, 'mode', 7, 1, 12, false),
-						'Ordena los datos en tu cuaderno y encuentra la moda.'
-					)
+					practice('independent', makeProblem(r, 'mode', 6, 1, 12, false), 'Cuenta cuántas veces sale cada dato y halla la moda.'),
+					practice('paper', makeProblem(r, 'mode', 7, 1, 12, false), 'Ordena los datos en tu cuaderno y encuentra la moda.')
 				]
 			},
 			{
@@ -95,18 +72,10 @@ export function unitE3(seed = 1): Unit<StatsSummaryProblem, StatsSummaryDemo> {
 						}
 					},
 					practice('guided', makeProblem(r, 'range', 4, 1, 10, true), 'Resta el dato menor al dato mayor.'),
-					practice(
-						'guided',
-						makeProblem(r, 'range', 5, 2, 12, true),
-						'Fíjate en la barra más alta y en la más baja.'
-					),
+					practice('guided', makeProblem(r, 'range', 5, 2, 12, true), 'Fíjate en la barra más alta y en la más baja.'),
 					practice('independent', makeProblem(r, 'range', 5, 1, 12, false), 'Calcula el rango: máximo \u2212 mínimo.'),
 					practice('independent', makeProblem(r, 'range', 6, 2, 15, false), '¿Cuál es el rango de estos datos?'),
-					practice(
-						'paper',
-						makeProblem(r, 'range', 7, 2, 18, false),
-						'Anota el máximo y el mínimo en tu cuaderno y calcula el rango.'
-					)
+					practice('paper', makeProblem(r, 'range', 7, 2, 18, false), 'Anota el máximo y el mínimo en tu cuaderno y calcula el rango.')
 				]
 			},
 			{
@@ -128,11 +97,7 @@ export function unitE3(seed = 1): Unit<StatsSummaryProblem, StatsSummaryDemo> {
 					practice('guided', makeProblem(r, 'mean', 5, 1, 10, false), 'Suma todos los datos y divide entre 5.'),
 					practice('independent', makeProblem(r, 'mean', 4, 2, 12, false), '¿Cuál es la media de estos datos?'),
 					practice('independent', makeProblem(r, 'mean', 5, 2, 12, false), 'Calcula la media de este conjunto.'),
-					practice(
-						'paper',
-						makeProblem(r, 'mean', 6, 2, 14, false),
-						'Suma los datos en tu cuaderno y divide entre 6 para hallar la media.'
-					)
+					practice('paper', makeProblem(r, 'mean', 6, 2, 14, false), 'Suma los datos en tu cuaderno y divide entre 6 para hallar la media.')
 				]
 			}
 		]

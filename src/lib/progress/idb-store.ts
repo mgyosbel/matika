@@ -64,7 +64,6 @@ function open(name: string, factory: IDBFactory): Promise<IDBDatabase> {
 	return req(r);
 }
 
-
 /** ProgressStore over IndexedDB (ADR 0002: local-only storage). */
 export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): ProgressStore {
 	const db = open(name, factory);
@@ -88,12 +87,10 @@ export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): Prog
 					for (const key of await req(index.getAllKeys(id))) tx.objectStore(s).delete(key);
 				}
 				const bookmarks = tx.objectStore('bookmarks');
-				for (const key of await req(bookmarks.getAllKeys()))
-					if (String(key).startsWith(`${id}/`)) bookmarks.delete(key);
+				for (const key of await req(bookmarks.getAllKeys())) if (String(key).startsWith(`${id}/`)) bookmarks.delete(key);
 			}),
 		recordAttempt: (a) => run(['attempts'], 'readwrite', (tx) => void tx.objectStore('attempts').add(a)),
-		completions: (id) =>
-			run(['completions'], 'readonly', (tx) => req(tx.objectStore('completions').index('learnerId').getAll(id))),
+		completions: (id) => run(['completions'], 'readonly', (tx) => req(tx.objectStore('completions').index('learnerId').getAll(id))),
 		completeLesson: (c) =>
 			run(['completions', 'bookmarks'], 'readwrite', (tx) => {
 				tx.objectStore('completions').add(c);
@@ -126,7 +123,6 @@ export function idbStore(name = 'matika', factory: IDBFactory = indexedDB): Prog
 				for (const s of data.stickers) tx.objectStore('stickers').put(s, stickerKey(s));
 			}),
 		pin: () => run([SETTINGS], 'readonly', (tx) => req(tx.objectStore(SETTINGS).get('pin')) as Promise<StoredPin | undefined>),
-		savePin: (p) =>
-			run([SETTINGS], 'readwrite', (tx) => void (p ? tx.objectStore(SETTINGS).put(p, 'pin') : tx.objectStore(SETTINGS).delete('pin')))
+		savePin: (p) => run([SETTINGS], 'readwrite', (tx) => void (p ? tx.objectStore(SETTINGS).put(p, 'pin') : tx.objectStore(SETTINGS).delete('pin')))
 	};
 }

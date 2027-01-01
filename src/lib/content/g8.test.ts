@@ -3,7 +3,20 @@ import { caption, countOf, polygons, theTriangle, workedPolygons, type PolygonsD
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import type { UnitMastery } from '$lib/progress/mastery';
-import { isClearFigure, offered, POLYGONS_MISTAKES, quadOf, QUAD_NAME, QUADS, TRI_ANGLES, TRI_SIDES, YES, type Figure, type PolygonsProblem, type Pt } from '$lib/math/polygons';
+import {
+	isClearFigure,
+	offered,
+	POLYGONS_MISTAKES,
+	quadOf,
+	QUAD_NAME,
+	QUADS,
+	TRI_ANGLES,
+	TRI_SIDES,
+	YES,
+	type Figure,
+	type PolygonsProblem,
+	type Pt
+} from '$lib/math/polygons';
 import { BUILT } from './built';
 import { checkInG8, CHECK_IN_SIZE, unitG8 } from './g8';
 
@@ -91,7 +104,11 @@ describe('unitG8', () => {
 	const unit = unitG8(42);
 	const steps = unit.lessons.flatMap((l) => l.steps);
 	const practice = steps.flatMap((s) => (s.kind === 'practice' ? [s] : []));
-	const problems = [...practice.map((s) => s.problem), ...[1, 7, 100, 555, 9001].flatMap(checkInG8), ...[3, 4, 5].flatMap((s) => unitG8(s).lessons.flatMap((l) => l.steps.flatMap((x) => (x.kind === 'practice' ? [x.problem] : []))))];
+	const problems = [
+		...practice.map((s) => s.problem),
+		...[1, 7, 100, 555, 9001].flatMap(checkInG8),
+		...[3, 4, 5].flatMap((s) => unitG8(s).lessons.flatMap((l) => l.steps.flatMap((x) => (x.kind === 'practice' ? [x.problem] : []))))
+	];
 	const demos = steps.flatMap((s) => (s.kind === 'explore' && s.widget ? [s.widget] : []));
 	const refuerzos = problems.flatMap((p) => {
 		const r = polygons.refuerzo?.(p);
@@ -123,7 +140,17 @@ describe('unitG8', () => {
 	it('defines in L4’s explore texts every quadrilateral name L4 asks about', () => {
 		const l4 = unit.lessons[3].steps;
 		const told = l4.flatMap((s) => (s.kind === 'explore' ? [s.text] : [])).join(' ');
-		const asked = new Set(l4.flatMap((s) => (s.kind !== 'practice' ? [] : s.problem.type === 'quad' ? s.problem.options : s.problem.type === 'also' ? [s.problem.name, quadOf(s.problem.fig.pts)] : [])));
+		const asked = new Set(
+			l4.flatMap((s) =>
+				s.kind !== 'practice'
+					? []
+					: s.problem.type === 'quad'
+						? s.problem.options
+						: s.problem.type === 'also'
+							? [s.problem.name, quadOf(s.problem.fig.pts)]
+							: []
+			)
+		);
 		expect(asked.size).toBeGreaterThan(3);
 		for (const k of asked) expect(told).toMatch(new RegExp(`El ${QUAD_NAME[k]} (no )?tiene`));
 	});
@@ -169,7 +196,8 @@ describe('unitG8', () => {
 
 	it('diagnoses the issue’s mistakes', () => {
 		const seen = new Set<string>();
-		for (const p of problems) for (const a of offered(p)) if (!polygons.isCorrect(p, a)) seen.add(polygons.diagnose(p, { answer: a, support: 'independent', work: null }));
+		for (const p of problems)
+			for (const a of offered(p)) if (!polygons.isCorrect(p, a)) seen.add(polygons.diagnose(p, { answer: a, support: 'independent', work: null }));
 		for (const m of ['polygons:concave-count', 'polygons:regular-sides', 'polygons:square-also', 'polygons:equi-iso']) expect(seen).toContain(m);
 	});
 
@@ -197,7 +225,12 @@ describe('unitG8', () => {
 	});
 
 	it('never uses emoji in Step texts, captions, worked explanations or Refuerzos', () => {
-		const texts = [...steps.map((s) => s.text), ...problems.map(workedPolygons), ...refuerzos.map((r) => r.text), ...[...demos, ...refuerzos.map((r) => r.widget)].flatMap((w) => w.figs.map((f) => caption(f, w.say)))];
+		const texts = [
+			...steps.map((s) => s.text),
+			...problems.map(workedPolygons),
+			...refuerzos.map((r) => r.text),
+			...[...demos, ...refuerzos.map((r) => r.widget)].flatMap((w) => w.figs.map((f) => caption(f, w.say)))
+		];
 		expect(texts.join('\n')).not.toMatch(EMOJI);
 	});
 
@@ -211,8 +244,18 @@ describe('unitG8', () => {
 		expect(theTriangle('equilátero', 2)).toBe('los triángulos equiláteros');
 		expect(countOf('lados', 1)).toBe('un lado');
 		expect(countOf('vertices', 5)).toBe('cinco vértices');
-		const texts = [...steps.map((s) => s.text), ...problems.map(workedPolygons), ...problems.flatMap((p) => offered(p).filter((a) => !polygons.isCorrect(p, a)).map((a) => polygons.hint(p, polygons.diagnose(p, { answer: a, support: 'guided', work: null }), 'guided')))].join('\n');
-		expect(texts).not.toMatch(/\b(un|el|una|la) (lados|vértices|ángulos)\b|\b(dos|tres|cuatro|cinco|seis|siete|ocho|los) (lado|vértice|ángulo)\b|\bun ángulos|\blas lados|\bla ángulo|ángulos (recto|agudo|obtuso)\b|lados (igual)\b/);
+		const texts = [
+			...steps.map((s) => s.text),
+			...problems.map(workedPolygons),
+			...problems.flatMap((p) =>
+				offered(p)
+					.filter((a) => !polygons.isCorrect(p, a))
+					.map((a) => polygons.hint(p, polygons.diagnose(p, { answer: a, support: 'guided', work: null }), 'guided'))
+			)
+		].join('\n');
+		expect(texts).not.toMatch(
+			/\b(un|el|una|la) (lados|vértices|ángulos)\b|\b(dos|tres|cuatro|cinco|seis|siete|ocho|los) (lado|vértice|ángulo)\b|\bun ángulos|\blas lados|\bla ángulo|ángulos (recto|agudo|obtuso)\b|lados (igual)\b/
+		);
 	});
 });
 

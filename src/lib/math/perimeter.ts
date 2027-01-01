@@ -70,10 +70,11 @@ export const lShape = (w: number, h: number, bw: number, bh: number): Pt[] => [
 ];
 
 /** Each side's length, from vertex i to vertex i + 1. */
-export const sides = (pts: Pt[]): number[] => pts.map((a, i) => {
-	const b = pts[(i + 1) % pts.length];
-	return Math.hypot(b[0] - a[0], b[1] - a[1]);
-});
+export const sides = (pts: Pt[]): number[] =>
+	pts.map((a, i) => {
+		const b = pts[(i + 1) % pts.length];
+		return Math.hypot(b[0] - a[0], b[1] - a[1]);
+	});
 
 export const perimeter = (pts: Pt[]) => sides(pts).reduce((a, b) => a + b, 0);
 
@@ -109,7 +110,13 @@ export function unitEdges(pts: Pt[]): number {
 	let n = 0;
 	for (const c of s) {
 		const [x, y] = c.split(',').map(Number);
-		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!s.has(`${x + dx},${y + dy}`)) n++;
+		for (const [dx, dy] of [
+			[1, 0],
+			[-1, 0],
+			[0, 1],
+			[0, -1]
+		])
+			if (!s.has(`${x + dx},${y + dy}`)) n++;
 	}
 	return n;
 }
@@ -154,7 +161,7 @@ export function shapeSeed(pts: Pt[]): number {
 		h = Math.imul(h ^ x, 16777619);
 		h = Math.imul(h ^ y, 16777619);
 	}
-	return (h >>> 0) || 1;
+	return h >>> 0 || 1;
 }
 
 export function answerOf(p: PerimeterProblem): number {

@@ -2,14 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { combinations, questionOf } from '$lib/activities/combinations/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
-import {
-	answerOf,
-	COMBINATION_MISTAKES,
-	countCombinations,
-	itemsOf,
-	MAX_TOTAL,
-	type CombinationsProblem
-} from '$lib/math/combinations';
+import { answerOf, COMBINATION_MISTAKES, countCombinations, itemsOf, MAX_TOTAL, type CombinationsProblem } from '$lib/math/combinations';
 import { expectNoMatch } from '$lib/testing/texts';
 import { BUILT } from './built';
 import { checkInE7, CHECK_IN_SIZE, unitE7 } from './e7';

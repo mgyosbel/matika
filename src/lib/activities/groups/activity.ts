@@ -20,9 +20,7 @@ import {
 } from '$lib/math/groups';
 
 /** What a groups picture shows: groups in plates, boxes or loops, or an array of rows. */
-export type GroupsPicture =
-	| { kind: 'groups'; sizes: number[]; item: GroupsItem }
-	| { kind: 'array'; rows: number; cols: number; item: GroupsItem };
+export type GroupsPicture = { kind: 'groups'; sizes: number[]; item: GroupsItem } | { kind: 'array'; rows: number; cols: number; item: GroupsItem };
 
 /** Demo Widget: a picture with an optional line written under it. */
 export type GroupsDemo = { picture: GroupsPicture; caption?: string };
@@ -103,8 +101,7 @@ export function verdictOf(p: GroupsProblem): string {
 function hintFor(p: GroupsProblem, mistake: GroupsMistake, support: Support): string {
 	const items = ITEMS[p.item];
 	const c = items.container;
-	if (p.type === 'equal')
-		return `Cuenta ${article(items)} ${items.many} de cada ${c.one}. Son grupos iguales solo si hay ${sameNumber(p.item)}.`;
+	if (p.type === 'equal') return `Cuenta ${article(items)} ${items.many} de cada ${c.one}. Son grupos iguales solo si hay ${sameNumber(p.item)}.`;
 	const { groups: g, size: s } = p;
 	if (p.type === 'expression') {
 		if (mistake === 'groups:added') return `Con + solo juntas ${g} y ${s}. Busca la operación de ${g} veces ${s}.`;
@@ -147,7 +144,12 @@ export function workedGroups(p: GroupsProblem): string {
 
 function refuerzoFor(p: GroupsProblem): GroupsStep {
 	const picture = refuerzoPicture(p);
-	if (p.type === 'equal') return { kind: 'explore', text: `Cuenta ${article(ITEMS[p.item])} ${ITEMS[p.item].many} de cada ${ITEMS[p.item].container.one}. ${workedGroups(p)}`, widget: { picture } };
+	if (p.type === 'equal')
+		return {
+			kind: 'explore',
+			text: `Cuenta ${article(ITEMS[p.item])} ${ITEMS[p.item].many} de cada ${ITEMS[p.item].container.one}. ${workedGroups(p)}`,
+			widget: { picture }
+		};
 	const { groups: g, size: s } = p;
 	const c = ITEMS[p.item].container;
 	return {

@@ -1,16 +1,7 @@
 import { shapes, type ShapeDemo, type ShapeStep } from '$lib/activities/shapes/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateCount,
-	generateName,
-	generateObject,
-	generateOdd,
-	SHAPES,
-	type CountWhat,
-	type ShapeKind,
-	type ShapeProblem
-} from '$lib/math/shapes';
+import { generateCount, generateName, generateObject, generateOdd, SHAPES, type CountWhat, type ShapeKind, type ShapeProblem } from '$lib/math/shapes';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: ShapeProblem): ShapeStep => ({ kind: 'practice', text, support, problem });
@@ -24,8 +15,7 @@ const NAME_TEXT: Record<Support, string> = {
 	independent: '¿Cómo se llama esta figura?',
 	paper: '¿Cómo se llama esta figura?'
 };
-const name = (seed: number, support: Support, kinds: ShapeKind[], tilt = false) =>
-	step(NAME_TEXT[support], support, generateName(seed, kinds, { tilt }));
+const name = (seed: number, support: Support, kinds: ShapeKind[], tilt = false) => step(NAME_TEXT[support], support, generateName(seed, kinds, { tilt }));
 
 const COUNT_TEXT: Record<CountWhat, Record<Support, string>> = {
 	lados: {

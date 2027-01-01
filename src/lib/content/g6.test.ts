@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { askOf, caption, len, lados, optionLabels, perimeterActivity as act, sideLabel, workedPerimeter, type PerimeterDemo } from '$lib/activities/perimeter/activity';
+import {
+	askOf,
+	caption,
+	len,
+	lados,
+	optionLabels,
+	perimeterActivity as act,
+	sideLabel,
+	workedPerimeter,
+	type PerimeterDemo
+} from '$lib/activities/perimeter/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import type { UnitMastery } from '$lib/progress/mastery';
@@ -124,7 +134,8 @@ describe('unitG6', () => {
 					if (m === 'perimeter:side-missed') expect(ls.some((l) => n === total - l)).toBe(true);
 					if (m === 'perimeter:side-twice') expect(ls.some((l) => n === total + l)).toBe(true);
 					if (m === 'perimeter:half') expect(ls.length === 4 && n === ls[0] + ls[1]).toBe(true);
-					if (m === 'perimeter:half-and-mixed-units') expect(p.type === 'word' && ls.length === 4 && n === ls[0] + ls[1] && wordOf(a).unit !== p.unit).toBe(true);
+					if (m === 'perimeter:half-and-mixed-units')
+						expect(p.type === 'word' && ls.length === 4 && n === ls[0] + ls[1] && wordOf(a).unit !== p.unit).toBe(true);
 					if (m === 'perimeter:one-side') expect(ls).toContain(n);
 					if (m === 'perimeter:mixed-units') expect(p.type === 'word' && n === total && wordOf(a).unit !== p.unit).toBe(true);
 					if (m === 'perimeter:missing-sum') expect(p.type === 'missing' && n === total - ls[p.hide]).toBe(true);
@@ -184,7 +195,11 @@ describe('G6 in the curriculum', () => {
 	const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 
 	it('needs G2, M2 and S4 Completed', () => {
-		expect(prerequisites('g6').map((p) => p.unit).sort()).toEqual(['g2', 'm2', 's4']);
+		expect(
+			prerequisites('g6')
+				.map((p) => p.unit)
+				.sort()
+		).toEqual(['g2', 'm2', 's4']);
 		const built = new Set(['g2', 'm2', 's4', 'g6']);
 		expect(unitStatuses(built, { g2: m('completed'), m2: m('completed'), s4: m('in-progress') }).g6).toBe('locked');
 		expect(unitStatuses(built, { g2: m('completed'), m2: m('completed'), s4: m('completed') }).g6).toBe('available');

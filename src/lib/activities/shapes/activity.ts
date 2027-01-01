@@ -64,7 +64,10 @@ function hintFor(p: ShapeProblem, mistake: ShapesMistake, support: Support): str
 				: 'Casi. Pon el dedo en un vértice y cuenta los lados dando la vuelta, sin repetir ninguno.';
 		default: {
 			if (p.type === 'odd') return 'Fíjate en cuántos lados tiene cada figura. Tres son iguales y una es distinta.';
-			if (p.type === 'count') return p.what === 'lados' ? 'Los lados son las rayas rectas del borde. Cuéntalas.' : 'Los vértices son los picos, donde se juntan dos lados. Cuéntalos.';
+			if (p.type === 'count')
+				return p.what === 'lados'
+					? 'Los lados son las rayas rectas del borde. Cuéntalas.'
+					: 'Los vértices son los picos, donde se juntan dos lados. Cuéntalos.';
 			const k = kindOf(p)!;
 			return sidesOf(k) ? 'Cuenta sus lados y piensa: ¿qué figura tiene esos lados?' : '¿Tiene lados rectos o es redonda?';
 		}
@@ -108,12 +111,17 @@ export const shapes: Activity<ShapeProblem, ShapeDemo, null> = {
 	refuerzo(p) {
 		if (p.type === 'odd') {
 			const kinds = [...new Set(p.shapes.map((d) => d.kind))];
-			return { kind: 'explore', text: 'Toca cada figura y escucha su nombre. ¿En qué se parecen y en qué no?', widget: { type: 'meet', shapes: kinds.map(LEVEL) } };
+			return {
+				kind: 'explore',
+				text: 'Toca cada figura y escucha su nombre. ¿En qué se parecen y en qué no?',
+				widget: { type: 'meet', shapes: kinds.map(LEVEL) }
+			};
 		}
 		const k = kindOf(p)!;
 		if (p.type === 'name' && isTilted(p.shape))
 			return { kind: 'explore', text: 'Gira el cuadrado. ¿Deja de ser un cuadrado?', widget: { type: 'turn', shape: LEVEL('cuadrado') } };
-		if (sidesOf(k)) return { kind: 'explore', text: `Vamos a contar los lados de ${aShape(k)}. Toca cada lado.`, widget: { type: 'count', shape: LEVEL(k), what: 'lados' } };
+		if (sidesOf(k))
+			return { kind: 'explore', text: `Vamos a contar los lados de ${aShape(k)}. Toca cada lado.`, widget: { type: 'count', shape: LEVEL(k), what: 'lados' } };
 		return { kind: 'explore', text: 'Toca cada figura y escucha su nombre.', widget: { type: 'meet', shapes: [LEVEL('circulo'), LEVEL('ovalo')] } };
 	},
 	checkInText: 'Mira bien la figura y responde.'

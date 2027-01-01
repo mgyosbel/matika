@@ -36,7 +36,9 @@
 	let cursor: { row: 'reduced' | 'answer'; i: number } = $state({ row: 'answer', i: width - 1 });
 	let showLent = $state(false);
 
-	const correct = String(minuend - subtrahend).padStart(width, ' ').split('');
+	const correct = String(minuend - subtrahend)
+		.padStart(width, ' ')
+		.split('');
 
 	$effect(() => {
 		if (!reveal) return;

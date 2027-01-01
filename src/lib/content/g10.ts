@@ -91,13 +91,16 @@ export function unitG10(seed = Date.now()): Unit<GridProblem, GridDemo> {
 				id: 'g10-l3',
 				title: 'Sigue las pistas',
 				steps: [
-					explore('Una pista dice cuántas casillas y hacia dónde: a la derecha, a la izquierda, arriba o abajo. La casilla de salida no cuenta. Pulsa «Siguiente pista».', {
-						type: 'walk',
-						item: first.item,
-						start: first.start,
-						legs: first.legs,
-						marks: []
-					}),
+					explore(
+						'Una pista dice cuántas casillas y hacia dónde: a la derecha, a la izquierda, arriba o abajo. La casilla de salida no cuenta. Pulsa «Siguiente pista».',
+						{
+							type: 'walk',
+							item: first.item,
+							start: first.start,
+							legs: first.legs,
+							marks: []
+						}
+					),
 					move(seed + 20, 'guided', 1),
 					move(seed + 21, 'guided', 1),
 					move(seed + 22, 'guided', 2),

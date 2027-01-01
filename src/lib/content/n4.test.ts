@@ -52,8 +52,7 @@ describe('unitN4', () => {
 
 	it('never names a colour alone, and only points at blocks the Step shows', () => {
 		for (const s of steps) expect(s.text).not.toMatch(/roj|verde|azul/);
-		for (const s of practice)
-			if (!hasPicture(s.problem, s.support)) expect(s.text, s.text).not.toMatch(/placa|barra|cubo|dibujo/);
+		for (const s of practice) if (!hasPicture(s.problem, s.support)) expect(s.text, s.text).not.toMatch(/placa|barra|cubo|dibujo/);
 	});
 
 	it('keeps singular and plural right', () => {

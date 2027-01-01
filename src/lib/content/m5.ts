@@ -49,9 +49,8 @@ const TODAY: Texts = {
 	paper: 'Escribe en tu cuaderno los días de la semana y rodea hoy. Luego responde.'
 };
 const near = by(TODAY, (s) => generateWeekday(s, { shifts: [1, -1, 2, -2], today: true }));
-const ahead = by(
-	{ ...TODAY, guided: 'Hoy está marcado. Cuenta desde mañana, sin contar hoy.' },
-	(s) => generateWeekday(s, { shifts: [3, 4, 5, 6], today: true })
+const ahead = by({ ...TODAY, guided: 'Hoy está marcado. Cuenta desde mañana, sin contar hoy.' }, (s) =>
+	generateWeekday(s, { shifts: [3, 4, 5, 6], today: true })
 );
 
 const MONTH: Texts = {

@@ -62,7 +62,15 @@ describe('diagnoseGroups', () => {
 		expect(diagnoseGroups(p, 11)).toBe('groups:miscount');
 		expect(diagnoseGroups(p, 3)).toBe('groups:counted-one-group');
 		expect(diagnoseGroups(p, 30)).toBe('groups:other');
-		for (const m of ['groups:added', 'groups:counted-groups', 'groups:counted-one-group', 'groups:group-off', 'groups:size-off', 'groups:miscount', 'groups:other'])
+		for (const m of [
+			'groups:added',
+			'groups:counted-groups',
+			'groups:counted-one-group',
+			'groups:group-off',
+			'groups:size-off',
+			'groups:miscount',
+			'groups:other'
+		])
 			expect(GROUPS_MISTAKES).toContain(m);
 	});
 

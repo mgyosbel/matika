@@ -65,7 +65,11 @@
 			{@const u = row.units}
 			<g transform="translate({LABEL} 0)">
 				{#each u.xs as x, i (i)}
-					<Parts parts={unitPart(u.u, x, y + (u.xs.length > 1 && u.xs[1] - u.xs[0] < u.w - 0.5 ? (i % 2 ? 4 : -4) : 0), u.w, H)} seed={r * 31 + i * 3 + 1} width={1.6} />
+					<Parts
+						parts={unitPart(u.u, x, y + (u.xs.length > 1 && u.xs[1] - u.xs[0] < u.w - 0.5 ? (i % 2 ? 4 : -4) : 0), u.w, H)}
+						seed={r * 31 + i * 3 + 1}
+						width={1.6}
+					/>
 					{#if u.numbers}
 						<text x={x + u.w / 2} y={y + H + 16} text-anchor="middle" class="num">{i + 1}</text>
 					{/if}

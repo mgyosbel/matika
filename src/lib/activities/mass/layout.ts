@@ -32,7 +32,10 @@ export function vesselShape(kind: VesselKind): { outline: string; handle: string
 	const { BOTTOM } = VESSEL;
 	return kind === 'jug'
 		? { outline: `M${l} 20 L${r + 14} 20 L${r} 40 L${r} ${BOTTOM} L${l} ${BOTTOM} Z`, handle: `M${l} 60 C${l - 40} 60 ${l - 40} 150 ${l} 150` }
-		: { outline: `M${l - 6} 24 L${r + 6} 24 M${l} 24 L${r} 24 L${r} ${BOTTOM} L${l} ${BOTTOM} Z`, handle: `M${l - 6} 24 C${l - 6} -20 ${r + 6} -20 ${r + 6} 24` };
+		: {
+				outline: `M${l - 6} 24 L${r + 6} 24 M${l} 24 L${r} 24 L${r} ${BOTTOM} L${l} ${BOTTOM} Z`,
+				handle: `M${l - 6} 24 C${l - 6} -20 ${r + 6} -20 ${r + 6} 24`
+			};
 }
 
 /** The water up to mark `filled`: the same box as the walls, inset by `inset` so it fills them. */

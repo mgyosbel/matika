@@ -9,7 +9,15 @@
 
 	const icon = (id: IconId, s: number): SketchPath[] =>
 		ICONS[id].flatMap((part, i) =>
-			sketchPath(part.d, { seed: s + i, stroke: 'var(--ink)', strokeWidth: 3, fill: part.fill, fillStyle: part.solid ? 'solid' : 'hachure', hachureGap: 6, fillWeight: 1.5 })
+			sketchPath(part.d, {
+				seed: s + i,
+				stroke: 'var(--ink)',
+				strokeWidth: 3,
+				fill: part.fill,
+				fillStyle: part.solid ? 'solid' : 'hachure',
+				hachureGap: 6,
+				fillWeight: 1.5
+			})
 		);
 	const kid = icon('nino', 21);
 	const thing = $derived(icon(item, 31));

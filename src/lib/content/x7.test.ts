@@ -64,7 +64,11 @@ describe('unitX7', () => {
 	it('is tracked, registered and locked behind X4, S5 and N4', () => {
 		expect(BUILT.x7.checkIn).toBeDefined();
 		expect(checkInX7(1)).toHaveLength(CHECK_IN_SIZE);
-		expect(prerequisites('x7').map((p) => `${p.unit}${p.mastered ? '★' : ''}`).sort()).toEqual(['n4', 's5', 'x4★']);
+		expect(
+			prerequisites('x7')
+				.map((p) => `${p.unit}${p.mastered ? '★' : ''}`)
+				.sort()
+		).toEqual(['n4', 's5', 'x4★']);
 		const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 		const built = new Set(['x4', 's5', 'n4', 'x7']);
 		expect(unitStatuses(built, { x4: m('completed'), s5: m('completed'), n4: m('completed') }).x7).toBe('locked');
@@ -86,7 +90,8 @@ describe('unitX7', () => {
 			for (const p of problems(seed)) {
 				const a = String(answerOf(p));
 				const hints = new Set<string>();
-				for (const w of wrongAnswers(p)) for (const sup of SUPPORTS) hints.add(longMultiplication.hint(p, longMultiplication.diagnose(p, { support: sup, work: null, answer: w }), sup));
+				for (const w of wrongAnswers(p))
+					for (const sup of SUPPORTS) hints.add(longMultiplication.hint(p, longMultiplication.diagnose(p, { support: sup, work: null, answer: w }), sup));
 				for (const h of hints) {
 					expect(h).toContain(String(p.b));
 					expect(h).not.toMatch(new RegExp(`(^|[^\\d])${a}([^\\d]|$)`));
@@ -104,7 +109,9 @@ describe('unitX7', () => {
 				for (const w of wrongAnswers(p)) seen.add(longMultiplication.diagnose(p, { support: 'independent', work: null, answer: w }));
 		for (const m of X7_MISTAKES) expect(seen).toContain(m);
 		const p: LongMulProblem = { type: 'column', a: 27, b: 3 };
-		const hints = X7_MISTAKES.filter((m) => m !== 'long-multiplication:lost-zeros' && m !== 'long-multiplication:table-fact-hundreds').map((m) => hintFor(p, m));
+		const hints = X7_MISTAKES.filter((m) => m !== 'long-multiplication:lost-zeros' && m !== 'long-multiplication:table-fact-hundreds').map((m) =>
+			hintFor(p, m)
+		);
 		expect(new Set(hints).size).toBe(hints.length);
 	});
 

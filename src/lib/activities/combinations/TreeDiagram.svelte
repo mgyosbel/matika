@@ -102,12 +102,7 @@
 	);
 </script>
 
-<svg
-	class="tree"
-	viewBox="0 0 {W} {H}"
-	role="img"
-	aria-label="Diagrama de árbol con {a} ramas de {s.firstMany} y {b} opciones de {s.secondMany} en cada rama."
->
+<svg class="tree" viewBox="0 0 {W} {H}" role="img" aria-label="Diagrama de árbol con {a} ramas de {s.firstMany} y {b} opciones de {s.secondMany} en cada rama.">
 	<Sketch paths={lines} />
 	<Sketch paths={rootBox} />
 	<text x={rootX} y={rootY} text-anchor="middle" dominant-baseline="central" class="root-label">Inicio</text>
@@ -119,16 +114,7 @@
 			{br.item.letter} · {br.item.short}
 		</text>
 		{#each br.leaves as lf (lf.item.id)}
-			<rect
-				x={leafX - 38}
-				y={lf.y - 11}
-				width="92"
-				height="22"
-				rx="5"
-				fill="#fffdf6"
-				stroke="var(--ink)"
-				stroke-width="1.6"
-			/>
+			<rect x={leafX - 38} y={lf.y - 11} width="92" height="22" rx="5" fill="#fffdf6" stroke="var(--ink)" stroke-width="1.6" />
 			<text x={leafX + 8} y={lf.y} text-anchor="middle" dominant-baseline="central" class="leaf-label">
 				{lf.item.letter} · {lf.item.short}
 			</text>

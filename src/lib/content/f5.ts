@@ -1,8 +1,4 @@
-import {
-	equivalentFractionsActivity,
-	type EquivalentFractionDemo,
-	type EquivalentFractionStep
-} from '$lib/activities/equivalent-fractions/activity';
+import { equivalentFractionsActivity, type EquivalentFractionDemo, type EquivalentFractionStep } from '$lib/activities/equivalent-fractions/activity';
 import type { Lesson, Unit } from '$lib/engine/types';
 import { missingTermProblem, simplifyProblem, visualPickProblem, type EquivalentFractionProblem } from '$lib/math/equivalent-fractions';
 import { checkInProblems } from '$lib/engine/check-in';

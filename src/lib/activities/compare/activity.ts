@@ -38,8 +38,7 @@ export const signed = (a: number, b: number, sign: number) => `${a} ${SIGNS[sign
 /** Why a ? b: compare the tens first, then the units. */
 function reason(a: number, b: number): string {
 	if (a === b) return 'Tienen las mismas decenas y las mismas unidades.';
-	if (tens(a) !== tens(b))
-		return `El ${a} tiene ${placeCount(tens(a), 1)} y el ${b} tiene ${placeCount(tens(b), 1)}: es mayor el que tiene más decenas.`;
+	if (tens(a) !== tens(b)) return `El ${a} tiene ${placeCount(tens(a), 1)} y el ${b} tiene ${placeCount(tens(b), 1)}: es mayor el que tiene más decenas.`;
 	return `Los dos tienen ${placeCount(tens(a), 1)}, así que miramos las unidades: el ${a} tiene ${placeCount(a % 10, 0)} y el ${b} tiene ${placeCount(b % 10, 0)}.`;
 }
 
@@ -58,9 +57,7 @@ function hintFor(p: CompareProblem, mistake: CompareMistake, support: Support): 
 			return 'La parte abierta del signo mira siempre al número mayor: 7 > 3 y 3 < 7.';
 		case 'compare:order-reversed':
 			if (p.type === 'order')
-				return p.dir === 'up'
-					? 'Te pido de menor a mayor: empieza por el más pequeño.'
-					: 'Te pido de mayor a menor: empieza por el más grande.';
+				return p.dir === 'up' ? 'Te pido de menor a mayor: empieza por el más pequeño.' : 'Te pido de mayor a menor: empieza por el más grande.';
 			break;
 		case 'compare:one-tick-off':
 			if (p.type === 'line')

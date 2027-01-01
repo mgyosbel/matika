@@ -3,8 +3,22 @@ import { feedbackFor } from '$lib/engine/feedback';
 import { DATA_MISTAKES, generateCompare, generateHowMany, generateSortCount, SURVEY_IDS, type DataProblem, type DataTable } from '$lib/math/data';
 import { categoryCount, data, question } from './activity';
 
-const fruit: DataTable = { survey: 'fruta', rows: [{ category: 0, count: 9 }, { category: 1, count: 4 }, { category: 3, count: 6 }] };
-const weather: DataTable = { survey: 'tiempo', rows: [{ category: 0, count: 12 }, { category: 2, count: 1 }, { category: 3, count: 5 }] };
+const fruit: DataTable = {
+	survey: 'fruta',
+	rows: [
+		{ category: 0, count: 9 },
+		{ category: 1, count: 4 },
+		{ category: 3, count: 6 }
+	]
+};
+const weather: DataTable = {
+	survey: 'tiempo',
+	rows: [
+		{ category: 0, count: 12 },
+		{ category: 2, count: 1 },
+		{ category: 3, count: 5 }
+	]
+};
 const at = (p: DataProblem, answer: number) => feedbackFor(data, p, { answer, attempt: 1, support: 'independent', work: null });
 
 describe('data Activity', () => {
@@ -33,7 +47,9 @@ describe('data Activity', () => {
 	});
 
 	it('explains every question with the table', () => {
-		expect(data.worked({ type: 'how-many', table: fruit, row: 0 })).toBe('En la fila de manzanas hay 1 grupo de 5 y 4 palotes sueltos: 5, 6, 7, 8, 9. Hay 9 manzanas.');
+		expect(data.worked({ type: 'how-many', table: fruit, row: 0 })).toBe(
+			'En la fila de manzanas hay 1 grupo de 5 y 4 palotes sueltos: 5, 6, 7, 8, 9. Hay 9 manzanas.'
+		);
 		expect(data.worked({ type: 'most', table: fruit })).toBe('La fila de manzanas es la que tiene más palotes: 9. Hay más manzanas.');
 		expect(data.worked({ type: 'least', table: weather })).toBe('La fila de días de lluvia es la que tiene menos palotes: 1. Hubo menos días de lluvia.');
 		expect(data.worked({ type: 'difference', table: fruit, a: 0, b: 1 })).toBe(

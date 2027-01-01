@@ -4,9 +4,7 @@ import { lessonSlug, topicOf } from '$lib/curriculum/catalogue';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const entries: EntryGenerator = () =>
-	Object.entries(BUILT).flatMap(([unit, b]) =>
-		b.unit(0).lessons.map((l) => ({ topic: topicOf(unit)!.slug, unit, lesson: lessonSlug(unit, l.id) }))
-	);
+	Object.entries(BUILT).flatMap(([unit, b]) => b.unit(0).lessons.map((l) => ({ topic: topicOf(unit)!.slug, unit, lesson: lessonSlug(unit, l.id) })));
 
 export const load: PageLoad = ({ params }) => {
 	const built = BUILT[params.unit];

@@ -89,7 +89,13 @@ function range(chart: Chart): [number, number] {
 }
 
 /** A question about a table of `size` rows drawn as `chart`. Totals stay within 30; pictograms of 1 icon = 2 have a half icon. */
-export function generateChartQuestion(seed: number, survey: SurveyId, chart: Chart, type: TableQuestionType, size = 3): Extract<ChartProblem, { type: 'chart' }> {
+export function generateChartQuestion(
+	seed: number,
+	survey: SurveyId,
+	chart: Chart,
+	type: TableQuestionType,
+	size = 3
+): Extract<ChartProblem, { type: 'chart' }> {
 	const r = rng(seed);
 	let [lo, hi] = range(chart);
 	if (type === 'total') hi = Math.min(hi, Math.floor(30 / size));
@@ -99,7 +105,10 @@ export function generateChartQuestion(seed: number, survey: SurveyId, chart: Cha
 	let question: TableQuestion;
 	if (type === 'how-many') question = { type, table: t, row: pick() };
 	else if (type === 'difference') {
-		const [b, a] = shuffle(r, t.rows.map((_, i) => i))
+		const [b, a] = shuffle(
+			r,
+			t.rows.map((_, i) => i)
+		)
 			.slice(0, 2)
 			.sort((x, y) => t.rows[x].count - t.rows[y].count);
 		question = { type, table: t, a, b };

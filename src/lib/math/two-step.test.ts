@@ -1,17 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { apply } from './column';
 import { isTrue } from './problems';
-import {
-	diagnoseTwoStep,
-	generateTwoStep,
-	midOf,
-	TWO_STEP_TYPES,
-	twoStepAnswer,
-	twoStepModels,
-	twoStepOps,
-	twoStepParts,
-	type TwoStep
-} from './two-step';
+import { diagnoseTwoStep, generateTwoStep, midOf, TWO_STEP_TYPES, twoStepAnswer, twoStepModels, twoStepOps, twoStepParts, type TwoStep } from './two-step';
 
 const each = (n = 300) => TWO_STEP_TYPES.flatMap((type) => Array.from({ length: n }, (_, i) => generateTwoStep(i * 7 + 3, type)));
 const cellsOf = (m: ReturnType<typeof twoStepModels>[number]) => (m.kind === 'ppw' ? [m.whole, ...m.parts] : [m.rows[0].cell, m.rows[1].cell, m.diff]);
@@ -62,9 +52,21 @@ describe('twoStepModels', () => {
 			expect(mid1.map((c) => c.value)).toEqual([midOf(s)]);
 			expect(mid2.map((c) => c.value)).toEqual([midOf(s)]);
 			expect(cellsOf(m1).some((c) => c.role === 'q')).toBe(false);
-			expect(cellsOf(m2).filter((c) => c.role === 'q').map((c) => c.value)).toEqual([twoStepAnswer(s)]);
-			expect(cellsOf(m1).map((c) => c.role).sort()).toEqual(['m', 'x', 'y']);
-			expect(cellsOf(m2).map((c) => c.role).sort()).toEqual(['m', 'q', 'z']);
+			expect(
+				cellsOf(m2)
+					.filter((c) => c.role === 'q')
+					.map((c) => c.value)
+			).toEqual([twoStepAnswer(s)]);
+			expect(
+				cellsOf(m1)
+					.map((c) => c.role)
+					.sort()
+			).toEqual(['m', 'x', 'y']);
+			expect(
+				cellsOf(m2)
+					.map((c) => c.role)
+					.sort()
+			).toEqual(['m', 'q', 'z']);
 		}
 	});
 });
@@ -138,7 +140,13 @@ describe('diagnoseTwoStep', () => {
 				for (const n of [t.a, t.b, t.c]) add(n, 'answered-part');
 				for (const [n, whys] of readings) {
 					const d = diagnoseTwoStep(t, n);
-					const want = { 'step-one-only': ['problems:step-one-only'], 'wrong-number': ['problems:wrong-number'], flip1: ['problems:wrong-op-step', 'problems:keyword-trap'], flip2: ['problems:wrong-op-step', 'problems:keyword-trap'], 'answered-part': ['problems:answered-part'] }[whys[0]]!;
+					const want = {
+						'step-one-only': ['problems:step-one-only'],
+						'wrong-number': ['problems:wrong-number'],
+						flip1: ['problems:wrong-op-step', 'problems:keyword-trap'],
+						flip2: ['problems:wrong-op-step', 'problems:keyword-trap'],
+						'answered-part': ['problems:answered-part']
+					}[whys[0]]!;
 					if (whys.length !== 1 || n === twoStepAnswer(t) || !want.includes(d)) bad.push({ t, n, whys, d });
 				}
 			}

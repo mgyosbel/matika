@@ -2,15 +2,7 @@ import { placeValue, type PlaceDemo, type PlaceStep } from '$lib/activities/plac
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import { formatNumber } from '$lib/math/format';
-import {
-	generateCompose4,
-	generateCount4,
-	generateName4,
-	generatePlace4,
-	generateSplit4,
-	generateWord4,
-	type PlaceProblem
-} from '$lib/math/place-value';
+import { generateCompose4, generateCount4, generateName4, generatePlace4, generateSplit4, generateWord4, type PlaceProblem } from '$lib/math/place-value';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: PlaceProblem): PlaceStep => ({ kind: 'practice', text, support, problem });
@@ -35,7 +27,11 @@ export function unitN5(seed = Date.now()): Unit<PlaceProblem, PlaceDemo> {
 					explore('Haz todos los millares que puedas.', { type: 'bundle', n: 1324 }),
 					step('Haz millares con las placas. ¿Qué número es?', 'guided', { type: 'count', n: 1243, show: 'loose' }),
 					step('Haz millares con las placas. ¿Qué número es?', 'guided', generateCount4(seed + 1, 'loose', 1, 1)),
-					step('Cuenta las placas, las barras y los cubos. Junta los millares en tu cabeza: ¿qué número es?', 'independent', generateCount4(seed + 2, 'loose', 1, 1)),
+					step(
+						'Cuenta las placas, las barras y los cubos. Junta los millares en tu cabeza: ¿qué número es?',
+						'independent',
+						generateCount4(seed + 2, 'loose', 1, 1)
+					),
 					step(BLOCKS, 'independent', generateCount4(seed + 3, 'blocks', 1, 2)),
 					step(BLOCKS, 'independent', generateCount4(seed + 4, 'blocks', 2, 3)),
 					step(PAPER, 'paper', generateCount4(seed + 5, 'blocks', 1, 3))
@@ -64,7 +60,10 @@ export function unitN5(seed = Date.now()): Unit<PlaceProblem, PlaceDemo> {
 				id: 'n5-l3',
 				title: 'Escribir y leer hasta 9999',
 				steps: [
-					explore('3 unidades de millar, 7 centenas, 2 decenas y 5 unidades es el 3725. Se lee «tres mil setecientos veinticinco».', { type: 'blocks', n: 3725 }),
+					explore('3 unidades de millar, 7 centenas, 2 decenas y 5 unidades es el 3725. Se lee «tres mil setecientos veinticinco».', {
+						type: 'blocks',
+						n: 3725
+					}),
 					explore('El 1000 se lee «mil», nunca «un mil». El 1205 es «mil doscientos cinco».', { type: 'blocks', n: 1205 }),
 					explore('El 3040 no tiene centenas ni unidades: el 0 guarda su sitio. Se lee «tres mil cuarenta».', { type: 'blocks', n: 3040 }),
 					explore(

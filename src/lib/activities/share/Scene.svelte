@@ -11,19 +11,22 @@
 	 * on colour. With `ongive`, each child is a button that takes one from the pile.
 	 * `room` is how many each child or bag will hold, so the drawing keeps its size while it fills.
 	 */
-	let {
-		picture,
-		room,
-		ongive,
-		locked = false
-	}: { picture: SharePicture; room: number; ongive?: (child: number) => void; locked?: boolean } = $props();
+	let { picture, room, ongive, locked = false }: { picture: SharePicture; room: number; ongive?: (child: number) => void; locked?: boolean } = $props();
 
 	const CELL = 40;
 	const it = $derived(SHARE_ITEMS[picture.item]);
 
 	const icon = (id: IconId, seed: number): SketchPath[] =>
 		ICONS[id].flatMap((part, i) =>
-			sketchPath(part.d, { seed: seed + i, stroke: 'var(--ink)', strokeWidth: 4, fill: part.fill, fillStyle: part.solid ? 'solid' : 'hachure', hachureGap: 8, fillWeight: 2 })
+			sketchPath(part.d, {
+				seed: seed + i,
+				stroke: 'var(--ink)',
+				strokeWidth: 4,
+				fill: part.fill,
+				fillStyle: part.solid ? 'solid' : 'hachure',
+				hachureGap: 8,
+				fillWeight: 2
+			})
 		);
 	const itemPaths = $derived(icon(it.icon, 7));
 	const childPaths = icon('nino', 21);
@@ -35,7 +38,9 @@
 	const at = (i: number) => ({ x: 4 + (i % cols) * CELL, y: 4 + Math.floor(i / cols) * CELL });
 
 	const childW = $derived(Math.max(boxW, 70));
-	const bagPaths = $derived(sketchEllipse(boxW / 2, boxH / 2, boxW + 10, boxH + 10, { seed: 3, stroke: 'var(--ink)', strokeWidth: 2.5, fill: '#f3e6cf', fillStyle: 'solid' }));
+	const bagPaths = $derived(
+		sketchEllipse(boxW / 2, boxH / 2, boxW + 10, boxH + 10, { seed: 3, stroke: 'var(--ink)', strokeWidth: 2.5, fill: '#f3e6cf', fillStyle: 'solid' })
+	);
 	const tray = $derived(sketchRect(1, 1, childW - 2, boxH - 2, { seed: 9, stroke: 'var(--pencil)', strokeWidth: 1.5 }));
 
 	const PILE_COLS = 10;

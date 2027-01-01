@@ -80,7 +80,11 @@
 						disabled={locked}
 						onclick={() => (answer = o.value)}
 					>
-						{o.label}{#if reveal && o.value === correctIndex}<span class="badge" aria-hidden="true">&#x2713;&#xFE0E;</span>{:else if reveal && answer === o.value && o.value !== correctIndex}<span class="badge wrong-badge" aria-hidden="true">&#x2717;&#xFE0E;</span>{:else if !reveal && answer === o.value}<span class="badge" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+						{o.label}{#if reveal && o.value === correctIndex}<span class="badge" aria-hidden="true">
+								&#x2713;&#xFE0E;
+							</span>{:else if reveal && answer === o.value && o.value !== correctIndex}<span class="badge wrong-badge" aria-hidden="true">
+								&#x2717;&#xFE0E;
+							</span>{:else if !reveal && answer === o.value}<span class="badge" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
 					</button>
 				{/each}
 			</div>

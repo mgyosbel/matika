@@ -21,7 +21,10 @@ import {
 } from './tables';
 
 const prod = (n: number, t: Table): TablesProblem => ({ type: 'product', n, t, ask: 'times', item: 'galleta' });
-const digitSum = (k: number) => String(k).split('').reduce((s, d) => s + Number(d), 0);
+const digitSum = (k: number) =>
+	String(k)
+		.split('')
+		.reduce((s, d) => s + Number(d), 0);
 
 describe('tables of 7, 8 and 9 (X4)', () => {
 	it('appends prefixed ids after the X2 and X3 ones', () => {

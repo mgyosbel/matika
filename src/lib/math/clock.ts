@@ -74,7 +74,38 @@ export function phrase({ h, m }: ClockTime): string {
 	return m < 30 ? `${theHour(h)} y ${minutesWord(m)}` : `${theHour(nextHour(h))} menos ${minutesWord(60 - m)}`;
 }
 
-const NUMBERS = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+const NUMBERS = [
+	'',
+	'un',
+	'dos',
+	'tres',
+	'cuatro',
+	'cinco',
+	'seis',
+	'siete',
+	'ocho',
+	'nueve',
+	'diez',
+	'once',
+	'doce',
+	'trece',
+	'catorce',
+	'quince',
+	'dieciséis',
+	'diecisiete',
+	'dieciocho',
+	'diecinueve',
+	'veinte',
+	'veintiún',
+	'veintidós',
+	'veintitrés',
+	'veinticuatro',
+	'veinticinco',
+	'veintiséis',
+	'veintisiete',
+	'veintiocho',
+	'veintinueve'
+];
 
 /** 1–29 minutes after «y» or «menos»: «diez», «veinticinco»; odd minutes as «un minuto», «tres minutos». */
 function minutesWord(n: number): string {
@@ -126,7 +157,6 @@ export function diagnoseClock(p: ClockProblem, answer: Hands): ClockMistake {
 	if (t.h === h && t.m !== m) return 'clock:minute-hand';
 	return 'clock:hour-hand';
 }
-
 
 /** M4's mistakes, checked after M3's swapped hands and menos cuarto hour. */
 function diagnoseFives({ h, m }: ClockTime, t: ClockTime): ClockMistake | null {

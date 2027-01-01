@@ -75,9 +75,7 @@
 		)
 	];
 	const label = (s: Side) => sideText(s, hole === null ? '?' : String(hole));
-	const aria = $derived(
-		`Balanza: a un lado ${label(left)}, al otro ${label(right)}. ${diff === 0 ? 'Está recta.' : 'Baja el lado que vale más.'}`
-	);
+	const aria = $derived(`Balanza: a un lado ${label(left)}, al otro ${label(right)}. ${diff === 0 ? 'Está recta.' : 'Baja el lado que vale más.'}`);
 </script>
 
 <svg class="balance" viewBox="0 30 {WIDTH} 300" role="img" aria-label={aria}>

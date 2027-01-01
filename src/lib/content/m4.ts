@@ -67,7 +67,10 @@ export function unitM4(seed = Date.now()): Unit<ClockProblem, ClockDemo> {
 				id: 'm4-l2',
 				title: 'Menos diez, menos cinco…',
 				steps: [
-					explore('Pasada la media se dice «menos»: los minutos que faltan para la hora siguiente. Toca «Siguiente».', walk(3, 30, 55).concat([{ h: 4, m: 0 }])),
+					explore(
+						'Pasada la media se dice «menos»: los minutos que faltan para la hora siguiente. Toca «Siguiente».',
+						walk(3, 30, 55).concat([{ h: 4, m: 0 }])
+					),
 					make('read', MENOS)(s(11), 'guided'),
 					make('pick', MENOS)(s(12), 'guided'),
 					make('set', MENOS)(s(13), 'guided'),
@@ -82,7 +85,10 @@ export function unitM4(seed = Date.now()): Unit<ClockProblem, ClockDemo> {
 				id: 'm4-l3',
 				title: 'El reloj digital',
 				steps: [
-					explore('El reloj digital escribe los minutos con números: 3:10, 3:50… Toca «Siguiente».', [10, 25, 40, 50].map((m) => ({ h: 3, m }))),
+					explore(
+						'El reloj digital escribe los minutos con números: 3:10, 3:50… Toca «Siguiente».',
+						[10, 25, 40, 50].map((m) => ({ h: 3, m }))
+					),
 					make('digital', FIVES)(s(21), 'guided'),
 					make('pick', FIVES, 'digital')(s(22), 'guided'),
 					make('digital', MENOS)(s(23), 'independent'),
@@ -123,7 +129,16 @@ const CHECK_IN_KINDS: { type: ClockType; show?: ClockShow }[] = [
 	{ type: 'set' }
 ];
 /** One «y» and one «menos» time for each kind, and one quarter hour. */
-const CHECK_IN_MINUTES = [[10, 20], [40, 50], [5, 25], [35, 55], [15, 45], [40, 55], [10, 25], [35, 50]] as const;
+const CHECK_IN_MINUTES = [
+	[10, 20],
+	[40, 50],
+	[5, 25],
+	[35, 55],
+	[15, 45],
+	[40, 55],
+	[10, 25],
+	[35, 50]
+] as const;
 
 /** The Reto: every kind of question, «y» and «menos», in 5-minute steps. */
 export const checkInM4 = (seed = Date.now()) =>

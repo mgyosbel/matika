@@ -113,7 +113,14 @@ describe('thousands diagnosis', () => {
 
 	it('never calls the right answer a mistake', () => {
 		for (const s of [1, 2, 3, 4, 5]) {
-			const ps: PlaceProblem[] = [generateCount4(s, 'blocks', 1, 3), generatePlace4(s, 'digits'), generateCompose4(s, 1), generateWord4(s, 'zero'), generateName4(s), generateSplit4(s, 'sum')];
+			const ps: PlaceProblem[] = [
+				generateCount4(s, 'blocks', 1, 3),
+				generatePlace4(s, 'digits'),
+				generateCompose4(s, 1),
+				generateWord4(s, 'zero'),
+				generateName4(s),
+				generateSplit4(s, 'sum')
+			];
 			for (const p of ps) expect(d(p, answerOf(p))).toBe('place:unknown');
 		}
 	});

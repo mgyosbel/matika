@@ -106,8 +106,7 @@ describe('diagnoseLongMul', () => {
 	});
 
 	it('never diagnoses an answer equal to the product as a faulty one, as no faulty list includes it', () => {
-		for (let a = 12; a <= 999; a += 13)
-			for (let b = 2; b <= 9; b++) for (const xs of Object.values(faultyProducts(col(b, a)))) expect(xs).not.toContain(a * b);
+		for (let a = 12; a <= 999; a += 13) for (let b = 2; b <= 9; b++) for (const xs of Object.values(faultyProducts(col(b, a)))) expect(xs).not.toContain(a * b);
 	});
 });
 

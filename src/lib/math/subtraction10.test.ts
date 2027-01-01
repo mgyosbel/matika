@@ -89,10 +89,8 @@ describe('stories', () => {
 		expect(storyText({ type: 'story', a: 5, b: 3, story: 2 })).toContain('Salen volando 3 gorriones');
 		expect(storyText({ type: 'story', a: 5, b: 1, story: 1 })).toContain('1 croqueta.');
 		expect(storyText({ type: 'compare', a: 5, b: 1, story: 0 })).toContain('Hugo tiene 1 canica');
-		for (let s = 0; s < TAKE_STORIES.length; s++)
-			for (const b of [1, 2]) expect(storyText({ type: 'story', a: 4, b, story: s })).not.toMatch(/\b1 \w+s\b/);
-		for (let s = 0; s < COMPARE_STORIES.length; s++)
-			expect(storyText({ type: 'compare', a: 4, b: 1, story: s })).not.toMatch(/\b1 \w+s\b/);
+		for (let s = 0; s < TAKE_STORIES.length; s++) for (const b of [1, 2]) expect(storyText({ type: 'story', a: 4, b, story: s })).not.toMatch(/\b1 \w+s\b/);
+		for (let s = 0; s < COMPARE_STORIES.length; s++) expect(storyText({ type: 'compare', a: 4, b: 1, story: s })).not.toMatch(/\b1 \w+s\b/);
 	});
 });
 

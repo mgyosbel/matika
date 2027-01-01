@@ -1,17 +1,6 @@
 import type { Activity, Step } from '$lib/engine/types';
 import { formatNumber } from '$lib/math/format';
-import {
-	answerOf,
-	diagnose,
-	isCorrect,
-	POWER_MISTAKES,
-	powerOf,
-	READING,
-	readPower,
-	sayPower,
-	type PowerMistake,
-	type PowerProblem
-} from '$lib/math/powers';
+import { answerOf, diagnose, isCorrect, POWER_MISTAKES, powerOf, READING, readPower, sayPower, type PowerMistake, type PowerProblem } from '$lib/math/powers';
 
 /**
  * Demo Widgets: a square of b × b dots, a stack of b layers of b × b cubes, or bᵉ written out as its factors and

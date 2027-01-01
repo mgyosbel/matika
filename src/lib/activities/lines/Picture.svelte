@@ -67,7 +67,9 @@
 	const pts = $derived(shape ? sidesOf(shape) : []);
 	const sideSeg = (i: number): Seg => [...pts[i % 4], ...pts[(i + 1) % 4]] as Seg;
 	const shapePaths = $derived(shape ? sketchPolygon(pts, { seed, stroke: INK, strokeWidth: 2.5, fill: '#e8eef8', fillStyle: 'solid', roughness: 0.8 }) : []);
-	const markedPaths = $derived(sides ? sides.flatMap((i, k) => sketchLine(...sideSeg(i), { seed: seed + 5 + k, stroke: MARK, strokeWidth: 7, roughness: 0.6 })) : []);
+	const markedPaths = $derived(
+		sides ? sides.flatMap((i, k) => sketchLine(...sideSeg(i), { seed: seed + 5 + k, stroke: MARK, strokeWidth: 7, roughness: 0.6 })) : []
+	);
 	/** Where a side's letter goes: just outside its middle. */
 	const labelAt = (i: number): Pt => {
 		const s = sideSeg(i);

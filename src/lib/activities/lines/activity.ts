@@ -72,7 +72,8 @@ function hintFor(p: LinesProblem, mistake: LinesMistake): string {
 }
 
 function explainRel(rel: Relation, masc: boolean, apart: boolean): string {
-	if (rel === 'paralelas') return `Son ${relWord(rel, masc)}: van siempre a la misma distancia y nunca se juntan, por mucho que ${masc ? 'los' : 'las'} alargues.`;
+	if (rel === 'paralelas')
+		return `Son ${relWord(rel, masc)}: van siempre a la misma distancia y nunca se juntan, por mucho que ${masc ? 'los' : 'las'} alargues.`;
 	if (rel === 'perpendiculares') return `Son perpendiculares: se cortan formando ${SQUARE}.`;
 	return `${apart ? 'Si las alargas, se cortan' : 'Se cortan'}, pero sin formar una esquina cuadrada: son secantes, no son ${relWord(rel, masc)}.`;
 }
@@ -135,16 +136,30 @@ export const lines: Activity<LinesProblem, LinesDemo, null> = {
 			return {
 				kind: 'explore',
 				text: 'La abierta tiene dos puntas sueltas. La cerrada vuelve al principio y encierra un trozo.',
-				widget: { type: 'closure', lines: [{ ...p.line, closed: false }, { ...p.line, closed: true }] }
+				widget: {
+					type: 'closure',
+					lines: [
+						{ ...p.line, closed: false },
+						{ ...p.line, closed: true }
+					]
+				}
 			};
-		if (p.type === 'draw') return { kind: 'explore', text: 'Las paralelas van siempre a la misma distancia. En papel de cuadros, se ve contando los cuadritos que hay entre ellas.' };
+		if (p.type === 'draw')
+			return {
+				kind: 'explore',
+				text: 'Las paralelas van siempre a la misma distancia. En papel de cuadros, se ve contando los cuadritos que hay entre ellas.'
+			};
 		if (p.type === 'shape')
-			return { kind: 'explore', text: 'En un rectángulo, los lados de enfrente son paralelos y los de al lado son perpendiculares.', widget: { type: 'shape', shape: { kind: 'rectangulo', rot: p.shape.rot } } };
-		if (p.type === 'object') return { kind: 'explore', text: `Mira ${LINE_OBJECTS[p.object].name} y sus líneas.`, widget: { type: 'object', object: p.object } };
+			return {
+				kind: 'explore',
+				text: 'En un rectángulo, los lados de enfrente son paralelos y los de al lado son perpendiculares.',
+				widget: { type: 'shape', shape: { kind: 'rectangulo', rot: p.shape.rot } }
+			};
+		if (p.type === 'object')
+			return { kind: 'explore', text: `Mira ${LINE_OBJECTS[p.object].name} y sus líneas.`, widget: { type: 'object', object: p.object } };
 		const rel = p.type === 'pick' ? p.target : p.pair.rel;
 		const pair = p.type === 'pair' ? p.pair : randomPair(rng(JSON.stringify(p).length), rel);
 		return { kind: 'explore', text: explainRel(rel, false, !segmentsMeet(pair.a, pair.b)), widget: { type: 'pair', pair } };
 	},
 	checkInText: 'Mira bien las líneas y responde.'
 };
-

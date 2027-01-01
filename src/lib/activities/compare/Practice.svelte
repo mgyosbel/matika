@@ -33,7 +33,9 @@
 </script>
 
 {#snippet num(n: number)}
-	<span>{#if guided}<span class="tens">{tu(n)[0]}</span><span class="units">{tu(n)[1]}</span>{:else}{n}{/if}</span>
+	<span>
+		{#if guided}<span class="tens">{tu(n)[0]}</span><span class="units">{tu(n)[1]}</span>{:else}{n}{/if}
+	</span>
 {/snippet}
 
 <div class={['practice', { compact }]}>
@@ -42,7 +44,11 @@
 			<div class={['pair', { blocks: p.show === 'blocks' }]}>
 				{#each [p.a, p.b] as n, i (i)}
 					{#if i === 1}
-						{#if p.signs}<span class={['box', { picked: answer !== null }]}>{reveal ? SIGNS[c] : answer === null ? '?' : SIGNS[answer]}</span>{:else}<span class="vs">y</span>{/if}
+						{#if p.signs}<span class={['box', { picked: answer !== null }]}>{reveal ? SIGNS[c] : answer === null ? '?' : SIGNS[answer]}</span>{:else}<span
+								class="vs"
+							>
+								y
+							</span>{/if}
 					{/if}
 					<div class="side">
 						{#if p.show === 'blocks'}
@@ -67,7 +73,14 @@
 				<p class="ask">¿Qué número va en el <b class="q">?</b></p>
 			{:else if p.type === 'neighbour'}
 				{#if guided}
-					<NumberLine from={lineStart(Math.min(p.n, c), Math.max(p.n, c))} step={1} labels="ends" hole={c - lineStart(Math.min(p.n, c), Math.max(p.n, c))} {reveal} marks={[p.n]} />
+					<NumberLine
+						from={lineStart(Math.min(p.n, c), Math.max(p.n, c))}
+						step={1}
+						labels="ends"
+						hole={c - lineStart(Math.min(p.n, c), Math.max(p.n, c))}
+						{reveal}
+						marks={[p.n]}
+					/>
 				{:else}
 					<div class="tiles"><NumberTiles items={p.dir === 'after' ? [p.n, hole] : [hole, p.n]} /></div>
 				{/if}

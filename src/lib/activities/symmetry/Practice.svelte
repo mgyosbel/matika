@@ -1,6 +1,17 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { answerOf, cellsOf, completeOptions, COUNT_OPTIONS, GRID, maskOf, motionCells, moveWords, symmetryAxes, type SymmetryProblem } from '$lib/math/symmetry';
+	import {
+		answerOf,
+		cellsOf,
+		completeOptions,
+		COUNT_OPTIONS,
+		GRID,
+		maskOf,
+		motionCells,
+		moveWords,
+		symmetryAxes,
+		type SymmetryProblem
+	} from '$lib/math/symmetry';
 	import MultipleChoice from '$lib/widgets/MultipleChoice.svelte';
 	import { cap, figureName } from './activity';
 	import Paper from './Paper.svelte';

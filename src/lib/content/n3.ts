@@ -1,14 +1,7 @@
 import { compare, type CompareDemo, type CompareStep } from '$lib/activities/compare/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateBetween,
-	generateCompare,
-	generateLine,
-	generateNeighbour,
-	generateOrder,
-	type CompareProblem
-} from '$lib/math/compare';
+import { generateBetween, generateCompare, generateLine, generateNeighbour, generateOrder, type CompareProblem } from '$lib/math/compare';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: CompareProblem): CompareStep => ({ kind: 'practice', text, support, problem });

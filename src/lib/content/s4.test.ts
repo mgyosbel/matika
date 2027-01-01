@@ -74,12 +74,7 @@ describe('unitS4', () => {
 					if (s.problem.type === 'story') texts.push(storyText(s.problem));
 					for (const m of COLUMN_MISTAKES) for (const sup of SUPPORTS) texts.push(column.hint(s.problem, m, sup));
 				}
-		expectNoMatch(
-			texts,
-			/\p{Extended_Pictographic}/u,
-			/=\s*(dice|da) cuánto|después del =/,
-			/\b1 (?!es\b)[a-záéíóúñ]+s\b/,
-		);
+		expectNoMatch(texts, /\p{Extended_Pictographic}/u, /=\s*(dice|da) cuánto|después del =/, /\b1 (?!es\b)[a-záéíóúñ]+s\b/);
 	});
 
 	it('only mentions blocks where the Step shows them', () => {

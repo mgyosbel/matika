@@ -97,8 +97,7 @@ describe('unitX5', () => {
 		for (let seed = 0; seed < 20; seed++)
 			for (const p of problems(seed)) {
 				const hints = new Set<string>();
-				for (const a of wrongAnswers(p))
-					for (const sup of SUPPORTS) hints.add(share.hint(p, share.diagnose(p, { support: sup, work: null, answer: a }), sup));
+				for (const a of wrongAnswers(p)) for (const sup of SUPPORTS) hints.add(share.hint(p, share.diagnose(p, { support: sup, work: null, answer: a }), sup));
 				for (const h of hints) {
 					if (p.type === 'meaning') {
 						expect(h).toContain('reparto');
@@ -116,7 +115,8 @@ describe('unitX5', () => {
 	it('only says «no da d» when d is not the answer', () => {
 		for (let seed = 0; seed < 100; seed++)
 			for (const p of problems(seed))
-				if (p.type !== 'meaning' && !share.isCorrect(p, p.divisor)) expect(share.diagnose(p, { support: 'guided', work: null, answer: p.divisor })).toBe('share:divisor');
+				if (p.type !== 'meaning' && !share.isCorrect(p, p.divisor))
+					expect(share.diagnose(p, { support: 'guided', work: null, answer: p.divisor })).toBe('share:divisor');
 	});
 
 	it('gives a Worked explanation that ends at the answer', () => {

@@ -28,7 +28,8 @@ const classify = (seed: number, support: Support, kinds?: readonly AngleKind[]) 
 const PICK_TEXT: Record<Support, string> = {
 	guided: 'Mira los tres ángulos. Compáralos con una esquina cuadrada, estén como estén girados.',
 	independent: 'Busca el ángulo que te piden.',
-	paper: 'Dobla una hoja por la mitad y otra vez por la mitad: la esquina del doblez es un medidor de ángulos rectos. Con él, dibuja en tu cuaderno un ángulo recto y busca otros en tu mesa. Luego acércalo a la pantalla, sin tocarla: ¿qué ángulo es igual que tu esquina?'
+	paper:
+		'Dobla una hoja por la mitad y otra vez por la mitad: la esquina del doblez es un medidor de ángulos rectos. Con él, dibuja en tu cuaderno un ángulo recto y busca otros en tu mesa. Luego acércalo a la pantalla, sin tocarla: ¿qué ángulo es igual que tu esquina?'
 };
 const pick = (seed: number, support: Support, target?: AngleKind) => step(PICK_TEXT[support], support, generatePick(seed, target));
 
@@ -79,7 +80,10 @@ export function unitG7(seed = Date.now()): Unit<AnglesProblem, AnglesDemo> {
 						angle: ACUTE,
 						caption: 'El punto gordo es el vértice'
 					}),
-					explore('Imagina una puerta que se abre: cuanto más gira, mayor es el ángulo. El tamaño del ángulo es lo que se abren sus lados.', { type: 'object', object: 'puerta' }),
+					explore('Imagina una puerta que se abre: cuanto más gira, mayor es el ángulo. El tamaño del ángulo es lo que se abren sus lados.', {
+						type: 'object',
+						object: 'puerta'
+					}),
 					explore('Estos dos ángulos son iguales: se abren lo mismo. Unos lados más largos no hacen más grande el ángulo.', { type: 'same', angles: SAME }),
 					step(COMPARE_TEXT.guided, 'guided', {
 						type: 'compare',
@@ -97,7 +101,10 @@ export function unitG7(seed = Date.now()): Unit<AnglesProblem, AnglesDemo> {
 				id: 'g7-l2',
 				title: 'Recto, agudo y obtuso',
 				steps: [
-					explore('Este es un ángulo recto: forma una esquina cuadrada, como la de una hoja. El cuadradito marca el ángulo recto.', { type: 'angle', angle: RIGHT }),
+					explore('Este es un ángulo recto: forma una esquina cuadrada, como la de una hoja. El cuadradito marca el ángulo recto.', {
+						type: 'angle',
+						angle: RIGHT
+					}),
 					explore('Un ángulo recto puede estar girado: lo que cuenta es la esquina cuadrada, no que un lado esté tumbado o de pie.'),
 					explore('Si es más cerrado que el recto, es un ángulo agudo.', {
 						type: 'angle',
@@ -121,7 +128,10 @@ export function unitG7(seed = Date.now()): Unit<AnglesProblem, AnglesDemo> {
 				id: 'g7-l3',
 				title: 'El ángulo llano',
 				steps: [
-					explore('Si abres tanto que los dos lados forman una línea recta, es un ángulo llano. Es como dos ángulos rectos juntos.', { type: 'angle', angle: STRAIGHT }),
+					explore('Si abres tanto que los dos lados forman una línea recta, es un ángulo llano. Es como dos ángulos rectos juntos.', {
+						type: 'angle',
+						angle: STRAIGHT
+					}),
 					explore('Ya conoces cuatro ángulos. Toca cada uno para oír su nombre.', { type: 'kinds', angles: KINDS }),
 					classify(seed + 20, 'guided'),
 					classify(seed + 21, 'guided'),
@@ -137,7 +147,10 @@ export function unitG7(seed = Date.now()): Unit<AnglesProblem, AnglesDemo> {
 				id: 'g7-l4',
 				title: 'Ángulos en las figuras y a nuestro alrededor',
 				steps: [
-					explore('Las esquinas de las figuras son ángulos. Este rectángulo tiene cuatro ángulos rectos.', { type: 'shape', shape: { kind: 'rectangulo', rot: 25 } }),
+					explore('Las esquinas de las figuras son ángulos. Este rectángulo tiene cuatro ángulos rectos.', {
+						type: 'shape',
+						shape: { kind: 'rectangulo', rot: 25 }
+					}),
 					explore('Este rombo no tiene ángulos rectos: tiene dos ángulos agudos y dos ángulos obtusos.', { type: 'shape', shape: { kind: 'rombo', rot: 160 } }),
 					explore('Hay ángulos por todas partes. Las hojas de unas tijeras abiertas forman un ángulo agudo.', { type: 'object', object: 'tijeras' }),
 					shape(seed + 30, 'guided'),

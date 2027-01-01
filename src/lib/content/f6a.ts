@@ -93,12 +93,7 @@ export function checkInF6a(seed = 6600): AddSameProblem[] {
 		(s) => generateAddSame(s, { op: 'add', dens: [6, 8, 9, 10], visual: 'bar' }),
 		(s) => generateAddSame(s, { op: 'sub', dens: [6, 8, 9, 10], visual: 'circle' })
 	];
-	return checkInProblems(
-		fractionAddSame,
-		(s, i) => generators[i % generators.length](s),
-		seed,
-		8
-	);
+	return checkInProblems(fractionAddSame, (s, i) => generators[i % generators.length](s), seed, 8);
 }
 
 export const f6a = defineUnit({

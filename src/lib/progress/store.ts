@@ -28,8 +28,7 @@ export interface ProgressStore {
 	savePin(pin: StoredPin | undefined): Promise<void>;
 }
 
-export const bookmarkKey = (b: LessonRef) =>
-	`${b.learnerId}/${b.unitId}/${b.lessonId}`;
+export const bookmarkKey = (b: LessonRef) => `${b.learnerId}/${b.unitId}/${b.lessonId}`;
 
 export const stickerKey = (s: { learnerId: string; unitId: string }) => `${s.learnerId}/${s.unitId}`;
 

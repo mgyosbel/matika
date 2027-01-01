@@ -1,15 +1,6 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import {
-		answerOf,
-		buildDuplicateList,
-		itemsOf,
-		pairKey,
-		plural,
-		SCENARIOS,
-		type CombinationsProblem,
-		type CombinationsWork
-	} from '$lib/math/combinations';
+	import { answerOf, buildDuplicateList, itemsOf, pairKey, plural, SCENARIOS, type CombinationsProblem, type CombinationsWork } from '$lib/math/combinations';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
 	import { entryLabel, groupsCaption, questionOf } from './activity';
 	import ComboTable from './ComboTable.svelte';
@@ -39,9 +30,7 @@
 	const second = $derived(itemsOf(p.scenario, 'second', p.b));
 	const total = $derived(answerOf(p));
 	const note = $derived(support === 'paper' ? 'En tu cuaderno' : undefined);
-	const dupList = $derived(
-		p.type === 'count-list' ? buildDuplicateList(first, second, p.dupIndex, p.seed) : null
-	);
+	const dupList = $derived(p.type === 'count-list' ? buildDuplicateList(first, second, p.dupIndex, p.seed) : null);
 	const dupKey = $derived(dupList ? pairKey(dupList.duplicate) : null);
 	const artSize = $derived(p.b >= 5 ? '1.55rem' : '1.9rem');
 </script>
@@ -67,23 +56,12 @@
 					{/each}
 				</div>
 			{:else if p.type === 'table'}
-				<ComboTable
-					scenario={p.scenario}
-					a={p.a}
-					b={p.b}
-					showRowTotals={support === 'guided' || reveal}
-				/>
+				<ComboTable scenario={p.scenario} a={p.a} b={p.b} showRowTotals={support === 'guided' || reveal} />
 				{#if support === 'guided'}
 					<p class="hint-line">{groupsCaption(p)}</p>
 				{/if}
 			{:else if p.type === 'tree'}
-				<TreeDiagram
-					scenario={p.scenario}
-					a={p.a}
-					b={p.b}
-					showCounts={support === 'guided'}
-					{reveal}
-				/>
+				<TreeDiagram scenario={p.scenario} a={p.a} b={p.b} showCounts={support === 'guided'} {reveal} />
 				{#if support === 'guided'}
 					<p class="hint-line">{groupsCaption(p)}</p>
 				{/if}

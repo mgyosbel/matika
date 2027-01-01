@@ -31,7 +31,8 @@ const POLYGON_TEXT: Record<Support, string> = {
 	independent: '¿Es un polígono?',
 	paper: '¿Es un polígono?'
 };
-const polygon = (seed: number, support: Support, kind?: 'open' | 'curved' | 'convex' | 'concave') => step(POLYGON_TEXT[support], support, generatePolygonQ(seed, kind));
+const polygon = (seed: number, support: Support, kind?: 'open' | 'curved' | 'convex' | 'concave') =>
+	step(POLYGON_TEXT[support], support, generatePolygonQ(seed, kind));
 
 const NAME_TEXT: Record<Support, string> = {
 	guided: 'Los puntos marcan los vértices. Cuenta sus lados. ¿Cómo se llama?',
@@ -57,7 +58,8 @@ const COUNT_TEXT: Record<CountWhat, Record<Support, string>> = {
 		paper: '¿Cuántos ángulos tiene?'
 	}
 };
-const count = (seed: number, support: Support, what: CountWhat, concave = false) => step(COUNT_TEXT[what][support], support, generateCount(seed, what, concave));
+const count = (seed: number, support: Support, what: CountWhat, concave = false) =>
+	step(COUNT_TEXT[what][support], support, generateCount(seed, what, concave));
 
 const REGULAR_TEXT: Record<Support, string> = {
 	guided: 'Las rayitas marcan los lados iguales y el cuadradito, los ángulos rectos. ¿Son iguales todos sus lados? ¿Y todos sus ángulos?',
@@ -90,7 +92,8 @@ const quad = (seed: number, support: Support, kinds?: QuadKind[]) => step(QUAD_T
 const ALSO_TEXT: Record<Support, string> = {
 	guided: 'Las rayitas marcan los lados iguales y el cuadradito, los ángulos rectos. ¿Cumple lo que pide ese nombre?',
 	independent: 'Piensa en lo que tiene que cumplir ese nombre.',
-	paper: 'En papel cuadriculado, dibuja con regla un cuadrado y un rectángulo siguiendo las líneas de los cuadros. Marca sus ángulos rectos y repasa los lados iguales. Luego responde sobre la figura de la pantalla.'
+	paper:
+		'En papel cuadriculado, dibuja con regla un cuadrado y un rectángulo siguiendo las líneas de los cuadros. Marca sus ángulos rectos y repasa los lados iguales. Luego responde sobre la figura de la pantalla.'
 };
 const also = (seed: number, support: Support, pair?: [QuadKind, QuadKind]) => step(ALSO_TEXT[support], support, generateAlso(seed, pair));
 
@@ -114,7 +117,11 @@ export function unitG8(seed = Date.now()): Unit<PolygonsProblem, PolygonsDemo> {
 						say: 'polygon',
 						figs: [poly(1, 5, 'irregular'), randomNonPolygon(rng(2), 'open'), randomNonPolygon(rng(3), 'curved')]
 					}),
-					explore('Un polígono puede tener un pico hacia dentro. Sigue siendo cerrado y con lados rectos.', { type: 'figures', say: 'polygon', figs: [poly(4, 6, 'concave')] }),
+					explore('Un polígono puede tener un pico hacia dentro. Sigue siendo cerrado y con lados rectos.', {
+						type: 'figures',
+						say: 'polygon',
+						figs: [poly(4, 6, 'concave')]
+					}),
 					polygon(seed + 1, 'guided', 'open'),
 					polygon(seed + 2, 'guided', 'concave'),
 					polygon(seed + 3, 'guided', 'curved'),
@@ -128,7 +135,12 @@ export function unitG8(seed = Date.now()): Unit<PolygonsProblem, PolygonsDemo> {
 				id: 'g8-l2',
 				title: 'Lados, vértices y ángulos',
 				steps: [
-					explore('Un polígono tiene tantos vértices y ángulos como lados. Los puntos marcan los vértices.', { type: 'figures', say: 'parts', marks: true, figs: [poly(5, 5, 'irregular')] }),
+					explore('Un polígono tiene tantos vértices y ángulos como lados. Los puntos marcan los vértices.', {
+						type: 'figures',
+						say: 'parts',
+						marks: true,
+						figs: [poly(5, 5, 'irregular')]
+					}),
 					explore('Los polígonos se llaman por su número de lados.', {
 						type: 'figures',
 						say: 'name',
@@ -189,12 +201,14 @@ export function unitG8(seed = Date.now()): Unit<PolygonsProblem, PolygonsDemo> {
 				title: 'Cuadriláteros',
 				steps: [
 					explore(
-						'Los cuadriláteros con dos pares de lados paralelos son paralelogramos. El rectángulo tiene los cuatro ángulos rectos. El rombo tiene los cuatro lados iguales. El romboide tiene dos pares de lados paralelos, pero no tiene ángulos rectos ni todos los lados iguales.', {
-						type: 'figures',
-						say: 'quad',
-						marks: true,
-						figs: [q(22, 'rectangulo'), q(23, 'rombo'), q(24, 'romboide')]
-					}),
+						'Los cuadriláteros con dos pares de lados paralelos son paralelogramos. El rectángulo tiene los cuatro ángulos rectos. El rombo tiene los cuatro lados iguales. El romboide tiene dos pares de lados paralelos, pero no tiene ángulos rectos ni todos los lados iguales.',
+						{
+							type: 'figures',
+							say: 'quad',
+							marks: true,
+							figs: [q(22, 'rectangulo'), q(23, 'rombo'), q(24, 'romboide')]
+						}
+					),
 					explore('El trapecio tiene un solo par de lados paralelos. El trapezoide no tiene ninguno.', {
 						type: 'figures',
 						say: 'quad',

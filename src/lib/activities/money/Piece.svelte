@@ -12,7 +12,20 @@
 	let { value, unit = 'var(--coin, 3.4rem)' }: { value: number; unit?: string } = $props();
 
 	/** Diameters in mm, and note lengths in mm. */
-	const SIZE: Record<number, number> = { 1: 16.25, 2: 18.75, 5: 21.25, 10: 19.75, 20: 22.25, 50: 24.25, 100: 23.25, 200: 25.75, 500: 120, 1000: 127, 2000: 133, 5000: 140 };
+	const SIZE: Record<number, number> = {
+		1: 16.25,
+		2: 18.75,
+		5: 21.25,
+		10: 19.75,
+		20: 22.25,
+		50: 24.25,
+		100: 23.25,
+		200: 25.75,
+		500: 120,
+		1000: 127,
+		2000: 133,
+		5000: 140
+	};
 	const NOTE: Record<number, string> = { 500: '#d7d9dc', 1000: '#f2b8b0', 2000: '#b9cff2', 5000: '#f6c98d' };
 	const COPPER = '#e2a274';
 	const GOLD = '#f0d27a';
@@ -20,7 +33,7 @@
 	const ink = 'var(--ink, #222)';
 
 	const coin = $derived(isCoin(value));
-	const width = $derived(coin ? `calc(${unit} * ${(SIZE[value] / 25.75).toFixed(3)})` : `calc(${unit} * ${(2.3 * SIZE[value] / 140).toFixed(3)})`);
+	const width = $derived(coin ? `calc(${unit} * ${(SIZE[value] / 25.75).toFixed(3)})` : `calc(${unit} * ${((2.3 * SIZE[value]) / 140).toFixed(3)})`);
 	const big = $derived(value >= 100 ? String(value / 100) : String(value));
 	const small = $derived(value >= 100 ? '€' : 'cts');
 
@@ -44,7 +57,12 @@
 				value === 20
 					? Array.from({ length: 7 }, (_, i) => {
 							const a = (i * 2 * Math.PI) / 7;
-							return sketchLine(44 * Math.sin(a), -44 * Math.cos(a), 49 * Math.sin(a), -49 * Math.cos(a), { seed: 30 + i, stroke: ink, strokeWidth: 4, roughness: 0.3 });
+							return sketchLine(44 * Math.sin(a), -44 * Math.cos(a), 49 * Math.sin(a), -49 * Math.cos(a), {
+								seed: 30 + i,
+								stroke: ink,
+								strokeWidth: 4,
+								roughness: 0.3
+							});
 						}).flat()
 					: [];
 			return [
@@ -57,14 +75,7 @@
 	});
 </script>
 
-<svg
-	class="piece"
-	class:note={!coin}
-	viewBox={coin ? '-50 -50 100 100' : `0 0 ${SIZE[value]} 70`}
-	style:width
-	role="img"
-	aria-label={pieceName(value)}
->
+<svg class="piece" class:note={!coin} viewBox={coin ? '-50 -50 100 100' : `0 0 ${SIZE[value]} 70`} style:width role="img" aria-label={pieceName(value)}>
 	<title>{moneyWords(value)}</title>
 	<Sketch {paths} />
 	{#if coin}

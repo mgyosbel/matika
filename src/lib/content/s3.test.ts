@@ -12,8 +12,7 @@ const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 
 describe('unitS3', () => {
 	const unit = unitS3(42);
-	const practice = (seed: number) =>
-		unitS3(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
+	const practice = (seed: number) => unitS3(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
 
 	it('has 5 Lessons of 8–15 Steps', () => {
 		expect(unit.lessons).toHaveLength(5);
@@ -44,9 +43,7 @@ describe('unitS3', () => {
 	});
 
 	it('goes to 20 → making ten → doubles → crossing back → fact families and word problems', () => {
-		const kinds = unit.lessons.map(
-			(l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' ? [`${s.problem.op}:${s.problem.problem.type}`] : [])))
-		);
+		const kinds = unit.lessons.map((l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' ? [`${s.problem.op}:${s.problem.problem.type}`] : []))));
 		expect(kinds[0]).toEqual(new Set(['add:sum', 'add:count-on']));
 		expect(kinds[1]).toEqual(new Set(['add:make-ten']));
 		expect(kinds[2]).toEqual(new Set(['add:double']));
@@ -85,7 +82,7 @@ describe('unitS3', () => {
 			/\p{Extended_Pictographic}/u,
 			/=\s*(dice|da) cuánto|después del =/,
 			/\b1 (saltos|canicas|cromos|niños|palomas|churros|goles|croquetas|gorriones)\b/,
-			/quedan 1\b/,
+			/quedan 1\b/
 		);
 	});
 });

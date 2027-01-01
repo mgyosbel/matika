@@ -68,15 +68,13 @@ describe('unitX14', () => {
 	});
 
 	it('keeps every power in scope (squares to 10², cubes to 5³, powers of 10 to 10⁴)', () => {
-		for (let seed = 0; seed < 100; seed++)
-			for (const p of problems(seed)) expect(inScope(p.b, p.type === 'exponent' ? p.n : p.e)).toBe(true);
+		for (let seed = 0; seed < 100; seed++) for (const p of problems(seed)) expect(inScope(p.b, p.type === 'exponent' ? p.n : p.e)).toBe(true);
 	});
 
 	it('offers the same four readings whatever the answer, each a different exponent', () => {
 		for (const r of READINGS) expect(READING[r.value]).toBe(r.label);
 		for (let seed = 0; seed < 20; seed++)
-			for (const p of problems(seed))
-				if (p.type === 'read') expect(READINGS.filter((o) => isCorrect(p, o.value))).toHaveLength(1);
+			for (const p of problems(seed)) if (p.type === 'read') expect(READINGS.filter((o) => isCorrect(p, o.value))).toHaveLength(1);
 	});
 
 	it('gives a hint for every wrong answer that never states the answer, at every support level, and a Refuerzo for every problem', () => {
@@ -139,7 +137,9 @@ describe('unitX14', () => {
 
 	it('gives a Worked explanation that ends at the answer', () => {
 		expect(workedPower({ type: 'value', b: 4, e: 2 })).toBe('4 al cuadrado es 4 × 4 = 16. ¡4 al cuadrado es 16!');
-		expect(workedPower({ type: 'value', b: 3, e: 4 })).toBe('3 a la cuarta es 3 × 3 × 3 × 3. Multiplica de dos en dos: 3 × 3 = 9, 9 × 3 = 27, 27 × 3 = 81. ¡3 a la cuarta es 81!');
+		expect(workedPower({ type: 'value', b: 3, e: 4 })).toBe(
+			'3 a la cuarta es 3 × 3 × 3 × 3. Multiplica de dos en dos: 3 × 3 = 9, 9 × 3 = 27, 27 × 3 = 81. ¡3 a la cuarta es 81!'
+		);
 		expect(workedPower({ type: 'value', b: 10, e: 4 })).toContain('1000 × 10 = 10\u202f000. Es un 1 seguido de 4 ceros.');
 		expect(workedPower({ type: 'exponent', b: 5, n: 3 })).toBe('El 5 se multiplica 3 veces, así que 5 × 5 × 5 es 5 al cubo. ¡El exponente es 3!');
 		expect(workedPower({ type: 'read', b: 3, e: 4 })).toBe('El exponente es 4, así que se lee «tres a la cuarta». ¡A la cuarta!');

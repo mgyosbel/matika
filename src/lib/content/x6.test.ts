@@ -183,7 +183,11 @@ describe('X6 unlocking', () => {
 	const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 
 	it('needs X5 and X4 Completed, and is built and tracked with a Reto', () => {
-		expect(prerequisites('x6').map((p) => p.unit).sort()).toEqual(['x4', 'x5']);
+		expect(
+			prerequisites('x6')
+				.map((p) => p.unit)
+				.sort()
+		).toEqual(['x4', 'x5']);
 		const built = new Set(['x4', 'x5', 'x6']);
 		expect(unitStatuses(built, { x4: m('completed'), x5: m('in-progress') }).x6).toBe('locked');
 		expect(unitStatuses(built, { x4: m('in-progress'), x5: m('completed') }).x6).toBe('locked');

@@ -53,7 +53,9 @@ export const encodeOrder = (positions: number[]) => Number(positions.map((i) => 
 
 /** The positions an order answer taps, or null when it is not a full order of `size` items. */
 export function decodeOrder(answer: number, size: number): number[] | null {
-	const digits = String(answer).split('').map((d) => Number(d) - 1);
+	const digits = String(answer)
+		.split('')
+		.map((d) => Number(d) - 1);
 	if (digits.length !== size || new Set(digits).size !== size || digits.some((i) => i < 0 || i >= size)) return null;
 	return digits;
 }
@@ -90,7 +92,16 @@ export function diagnoseCompare(p: CompareProblem, answer: number): CompareMista
 		}
 		case 'order': {
 			if (answer === encodeOrder(sorted(p.items, p.dir === 'up' ? 'down' : 'up'))) return 'compare:order-reversed';
-			if (answer === encodeOrder(sorted(p.items.map((x) => x % 10), p.dir))) return 'compare:units-first';
+			if (
+				answer ===
+				encodeOrder(
+					sorted(
+						p.items.map((x) => x % 10),
+						p.dir
+					)
+				)
+			)
+				return 'compare:units-first';
 			return 'compare:unknown';
 		}
 		case 'line':
@@ -154,7 +165,12 @@ export function generateOrder(seed: number, size: number, dir: Dir): Extract<Com
 		}
 		const order = sorted(items, dir);
 		const inPlace = order.every((i, k) => i === k) || order.every((i, k) => i === size - 1 - k);
-		const byUnits = encodeOrder(sorted(items.map((x) => x % 10), dir));
+		const byUnits = encodeOrder(
+			sorted(
+				items.map((x) => x % 10),
+				dir
+			)
+		);
 		if (!inPlace && byUnits !== encodeOrder(order) && byUnits !== encodeOrder([...order].reverse())) return { type: 'order', items, dir };
 	}
 }

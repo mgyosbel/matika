@@ -85,7 +85,10 @@ export function unitG4(seed = Date.now()): Unit<LinesProblem, LinesDemo> {
 				id: 'g4-l1',
 				title: 'Rectas, curvas y poligonales',
 				steps: [
-					explore('Hay líneas de tres tipos. Toca cada una para oír su nombre.', { type: 'kinds', lines: [{ kind: 'recta', closed: false, rot: 150, n: 1, amp: 0 }, CURVE, POLY] }),
+					explore('Hay líneas de tres tipos. Toca cada una para oír su nombre.', {
+						type: 'kinds',
+						lines: [{ kind: 'recta', closed: false, rot: 150, n: 1, amp: 0 }, CURVE, POLY]
+					}),
 					explore('La recta no se tuerce nunca. La curva se dobla poco a poco, sin esquinas. La poligonal está hecha de trozos rectos y tiene esquinas.'),
 					explore('Una línea abierta tiene dos puntas sueltas. Una cerrada vuelve al principio y encierra un trozo.', {
 						type: 'closure',
@@ -132,7 +135,10 @@ export function unitG4(seed = Date.now()): Unit<LinesProblem, LinesDemo> {
 				id: 'g4-l3',
 				title: 'Ni paralelas ni perpendiculares',
 				steps: [
-					explore('Estas rectas se cortan, pero sin formar una esquina cuadrada. Se llaman secantes: no son ni paralelas ni perpendiculares.', { type: 'pair', pair: SECANT }),
+					explore('Estas rectas se cortan, pero sin formar una esquina cuadrada. Se llaman secantes: no son ni paralelas ni perpendiculares.', {
+						type: 'pair',
+						pair: SECANT
+					}),
 					explore('Estas no se tocan… todavía. Si las alargas, acaban cortándose. Por eso no son paralelas: las paralelas nunca se juntan.', {
 						type: 'pair',
 						pair: SECANT_APART
@@ -156,7 +162,10 @@ export function unitG4(seed = Date.now()): Unit<LinesProblem, LinesDemo> {
 						type: 'shape',
 						shape: { kind: 'rectangulo', rot: 25 }
 					}),
-					explore('En un rombo, los lados de enfrente también son paralelos, pero los de al lado no forman esquinas cuadradas.', { type: 'shape', shape: { kind: 'rombo', rot: 160 } }),
+					explore('En un rombo, los lados de enfrente también son paralelos, pero los de al lado no forman esquinas cuadradas.', {
+						type: 'shape',
+						shape: { kind: 'rombo', rot: 160 }
+					}),
 					explore('Hay líneas por todas partes. Los raíles de las vías del tren son paralelos.', { type: 'object', object: 'vias' }),
 					shape(seed + 30, 'guided'),
 					object(seed + 31, 'guided'),

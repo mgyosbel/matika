@@ -63,9 +63,7 @@ function workedEq(p: EqProblem): string {
 	const [l, r] = sides(p);
 	if (p.type === 'true-false') {
 		const head = `A un lado del = hay ${described(l)}; al otro, ${described(r)}.`;
-		return sideValue(l) === sideValue(r)
-			? `${head} Valen lo mismo, así que ${equationText(p)} es verdadera.`
-			: `${head} No valen lo mismo, así que es falsa.`;
+		return sideValue(l) === sideValue(r) ? `${head} Valen lo mismo, así que ${equationText(p)} es verdadera.` : `${head} No valen lo mismo, así que es falsa.`;
 	}
 	const x = answerOf(p);
 	const { other, kind, known } = blankPart(p);

@@ -2,11 +2,7 @@
 	import { sketchLine, sketchRect } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
 
-	let {
-		minuend,
-		subtrahend,
-		ondone
-	}: { minuend: number; subtrahend: number; ondone: () => void } = $props();
+	let { minuend, subtrahend, ondone }: { minuend: number; subtrahend: number; ondone: () => void } = $props();
 
 	const U = 22;
 	const H = 10; // a hundred is a 10 × 10 flat of small squares
@@ -15,8 +11,7 @@
 	type Piece = { id: number; removed: boolean; fresh: boolean };
 
 	let nextId = 0;
-	const make = (n: number, fresh = false): Piece[] =>
-		Array.from({ length: n }, () => ({ id: nextId++, removed: false, fresh }));
+	const make = (n: number, fresh = false): Piece[] => Array.from({ length: n }, () => ({ id: nextId++, removed: false, fresh }));
 	// pieces[place], 0 = units, 1 = tens, 2 = hundreds
 	let pieces: Piece[][] = $state([minuend % 10, Math.floor(minuend / 10) % 10, Math.floor(minuend / 100)].map((n) => make(n)));
 

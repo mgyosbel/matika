@@ -62,8 +62,24 @@
 	const bigCube = (i: number) => {
 		const [x, y, S, o] = [2, 2, F - 2, { stroke: 'var(--thousands)', fillStyle: 'solid' }];
 		return [
-			...sketchPolygon([[x, y + D], [x + D, y], [x + D + S, y], [x + S, y + D]], { ...o, seed: i * 13 + 501, fill: '#efe3f8' }),
-			...sketchPolygon([[x + S, y + D], [x + S + D, y], [x + S + D, y + S], [x + S, y + D + S]], { ...o, seed: i * 13 + 502, fill: '#c7a9e0' }),
+			...sketchPolygon(
+				[
+					[x, y + D],
+					[x + D, y],
+					[x + D + S, y],
+					[x + S, y + D]
+				],
+				{ ...o, seed: i * 13 + 501, fill: '#efe3f8' }
+			),
+			...sketchPolygon(
+				[
+					[x + S, y + D],
+					[x + S + D, y],
+					[x + S + D, y + S],
+					[x + S, y + D + S]
+				],
+				{ ...o, seed: i * 13 + 502, fill: '#c7a9e0' }
+			),
 			...sketchRect(x, y + D, S, S, { ...o, seed: i * 13 + 503, fill: '#dccaef' }),
 			...Array.from({ length: 9 }, (_, j) => [
 				...sketchRect(x, y + D + (j + 1) * U, S, 0.1, { seed: i * 13 + j + 504, stroke: 'var(--thousands)', strokeWidth: 1 }),

@@ -34,7 +34,8 @@ const TEXTS: Record<M6Type, Texts> = {
 	}
 };
 
-const practiceOf = (spec: Extract<MoneySpec, { type: M6Type }>) => (seed: number, support: Support) => step(TEXTS[spec.type][support], support, generateMoney(seed, spec));
+const practiceOf = (spec: Extract<MoneySpec, { type: M6Type }>) => (seed: number, support: Support) =>
+	step(TEXTS[spec.type][support], support, generateMoney(seed, spec));
 
 const BIG_PIECES = [100, 200, ...NOTES];
 const SMALL = { type: 'name', values: CENTS } as const;
@@ -60,7 +61,10 @@ export function unitM6(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				title: 'Monedas y billetes',
 				steps: [
 					explore('Estas son las monedas de céntimos. Cada una lleva escrito cuánto vale. Toca «Siguiente».', { type: 'pieces', values: CENTS }),
-					explore('Y estas son las de euros, y los billetes. Fíjate: en el centro y el borde son distintas. Toca «Siguiente».', { type: 'pieces', values: BIG_PIECES }),
+					explore('Y estas son las de euros, y los billetes. Fíjate: en el centro y el borde son distintas. Toca «Siguiente».', {
+						type: 'pieces',
+						values: BIG_PIECES
+					}),
 					practiceOf(SMALL)(s(1), 'guided'),
 					practiceOf(BIG)(s(2), 'guided'),
 					practiceOf(SMALL)(s(3), 'independent'),

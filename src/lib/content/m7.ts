@@ -101,7 +101,10 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l2',
 				title: 'Contar la vuelta',
 				steps: [
-					explore('Cuesta 3,40 € y pagas con 5 €. Si el precio tiene céntimos y pagas con un billete, cuenta desde el precio: es más fácil que restar. Para dar la vuelta, cuenta desde 3,40 € hasta 5 €. Toca «Siguiente».', { type: 'count-up', price: 340, paid: 500 }),
+					explore(
+						'Cuesta 3,40 € y pagas con 5 €. Si el precio tiene céntimos y pagas con un billete, cuenta desde el precio: es más fácil que restar. Para dar la vuelta, cuenta desde 3,40 € hasta 5 €. Toca «Siguiente».',
+						{ type: 'count-up', price: 340, paid: 500 }
+					),
 					explore('Ahora con 5 céntimos: cuesta 7,45 € y pagas con 10 €. Toca «Siguiente».', { type: 'count-up', price: 745, paid: 1000 }),
 					practiceOf(COUNT_UP_SMALL)(s(11), 'guided'),
 					practiceOf(COUNT_UP)(s(12), 'guided'),
@@ -115,7 +118,10 @@ export function unitM7(seed = Date.now()): Unit<MoneyProblem, MoneyDemo> {
 				id: 'm7-l3',
 				title: 'La vuelta con una resta',
 				steps: [
-					explore('Restamos en columna cuando el precio son euros justos, o cuando lo que pagas también tiene céntimos. Si todo son euros justos, resta los euros: 50 € − 23 €. Toca «Siguiente».', { type: 'column', price: 2300, paid: 5000 }),
+					explore(
+						'Restamos en columna cuando el precio son euros justos, o cuando lo que pagas también tiene céntimos. Si todo son euros justos, resta los euros: 50 € − 23 €. Toca «Siguiente».',
+						{ type: 'column', price: 2300, paid: 5000 }
+					),
 					explore('Si hay céntimos, escríbelos detrás de la coma, con la coma debajo de la coma: 8,75 € − 3,40 €. Toca «Siguiente».', {
 						type: 'column',
 						price: 340,
@@ -155,6 +161,7 @@ export const CHECK_IN_SIZE = 8;
 const CHECK_IN_SPECS: MoneySpec[] = [ENOUGH, PAY, COUNT_UP, COLUMN_EUROS, PAY_FEWEST, COLUMN_CENTS, STORY, ENOUGH_STORY];
 
 /** The Reto: is there enough, paying, counting up the change, the change in columns and shopping stories. */
-export const checkInM7 = (seed = Date.now()) => checkInProblems(money, (s, i) => generateMoney(s, CHECK_IN_SPECS[i % CHECK_IN_SPECS.length]), seed, CHECK_IN_SIZE);
+export const checkInM7 = (seed = Date.now()) =>
+	checkInProblems(money, (s, i) => generateMoney(s, CHECK_IN_SPECS[i % CHECK_IN_SPECS.length]), seed, CHECK_IN_SIZE);
 
 export const m7 = defineUnit({ activity: money, unit: unitM7, checkIn: checkInM7 });

@@ -37,7 +37,12 @@
 			{#each clocks as c (c.label)}
 				<figure>
 					<figcaption>{c.label}</figcaption>
-					<ClockFace hands={handsOf(c.time)} {guided} size={two ? 'var(--clock2, min(12rem, 22cqi, 50cqb))' : 'var(--clock1, min(15rem, 32cqi, 60cqb))'} label="reloj: {digital(c.time)}" />
+					<ClockFace
+						hands={handsOf(c.time)}
+						{guided}
+						size={two ? 'var(--clock2, min(12rem, 22cqi, 50cqb))' : 'var(--clock1, min(15rem, 32cqi, 60cqb))'}
+						label="reloj: {digital(c.time)}"
+					/>
 					<span class="lcd" aria-label="reloj digital">{digital(c.time)}</span>
 				</figure>
 			{/each}

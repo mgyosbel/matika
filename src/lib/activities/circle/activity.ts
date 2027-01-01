@@ -81,7 +81,9 @@ export function givenOf(p: Extract<CircleProblem, { type: 'measure' }>): string 
 function partFacts(p: Extract<CircleProblem, { type: 'part' }>): string {
 	if (p.thing) {
 		const t = THING_NAME[p.thing];
-		return p.part === 'circunferencia' ? `El borde ${t.of} es una línea curva: es una circunferencia.` : `El borde ${t.of} y todo lo de dentro forman una superficie plana: es un círculo.`;
+		return p.part === 'circunferencia'
+			? `El borde ${t.of} es una línea curva: es una circunferencia.`
+			: `El borde ${t.of} y todo lo de dentro forman una superficie plana: es un círculo.`;
 	}
 	return p.part === 'circunferencia' ? 'Está marcada solo la línea: es la circunferencia.' : 'Está pintado todo lo de dentro: es el círculo.';
 }
@@ -100,7 +102,9 @@ function hintFor(p: CircleProblem, mistake: CircleMistake): string {
 		case 'circle:chord-off-centre':
 			return `${DIAMETRO} Mira si el segmento pasa por el punto del centro.`;
 		case 'circle:plus-two':
-			return p.type === 'measure' ? `${TWICE} ${p.dir === 'r2d' ? 'No se suman dos: se suma el radio dos veces' : 'No se restan dos: se reparte el diámetro en dos partes iguales'}. ${givenOf(p)}` : TWICE;
+			return p.type === 'measure'
+				? `${TWICE} ${p.dir === 'r2d' ? 'No se suman dos: se suma el radio dos veces' : 'No se restan dos: se reparte el diámetro en dos partes iguales'}. ${givenOf(p)}`
+				: TWICE;
 		default:
 			switch (p.type) {
 				case 'part':
@@ -198,7 +202,9 @@ export function askOf(p: CircleProblem): string {
 		case 'part':
 			if (p.thing) {
 				const t = THING_NAME[p.thing];
-				return p.part === 'circunferencia' ? `El borde ${t.of}, ¿es una circunferencia o un círculo?` : `El borde ${t.of} y todo lo de dentro, ¿forman una circunferencia o un círculo?`;
+				return p.part === 'circunferencia'
+					? `El borde ${t.of}, ¿es una circunferencia o un círculo?`
+					: `El borde ${t.of} y todo lo de dentro, ¿forman una circunferencia o un círculo?`;
 			}
 			return '¿Qué está marcado?';
 		case 'segment':

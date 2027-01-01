@@ -86,9 +86,7 @@ function measure({ kind, phone, tablet }) {
 		return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
 	};
 	const label = (el) =>
-		(el.getAttribute('aria-label') || el.textContent?.trim() || el.getAttribute('class') || el.tagName.toLowerCase())
-			.replace(/\s+/g, ' ')
-			.slice(0, 30);
+		(el.getAttribute('aria-label') || el.textContent?.trim() || el.getAttribute('class') || el.tagName.toLowerCase()).replace(/\s+/g, ' ').slice(0, 30);
 	const els =
 		kind === 'lesson'
 			? document.querySelectorAll('.prompt, .fit, .fit *, .footer .btn.primary')
@@ -186,8 +184,7 @@ async function bookmark(page, learnerId, unitId, lessonId, step) {
 	);
 }
 
-const progress = (page) =>
-	page.locator('.progress span').evaluate((s) => parseFloat(s.style.width) / 100);
+const progress = (page) => page.locator('.progress span').evaluate((s) => parseFloat(s.style.width) / 100);
 
 async function shot(page, size, name) {
 	if (!SHOTS) return;
@@ -277,14 +274,16 @@ async function walk(browser, [w, h], at) {
 					break;
 				}
 				const before = await count.textContent();
-				if (!(await next.click({ timeout: 10000 }).then(() => true, () => false))) {
+				if (
+					!(await next.click({ timeout: 10000 }).then(
+						() => true,
+						() => false
+					))
+				) {
 					results.push({ size, unit: unit.id, where: `Reto ${n}`, problems: ['Siguiente covered'] });
 					break;
 				}
-				await page.waitForFunction(
-					(b) => document.querySelector('main .question > .count')?.textContent !== b,
-					before
-				);
+				await page.waitForFunction((b) => document.querySelector('main .question > .count')?.textContent !== b, before);
 			}
 		}
 	}
@@ -304,7 +303,11 @@ async function answerReto(page, next) {
 		const c = candidates.nth(i);
 		if ((await c.textContent())?.includes('Siguiente') || !(await c.isEnabled().catch(() => false))) continue;
 		await c.click({ timeout: 2000 }).catch(() => {});
-		if ((await c.textContent())?.trim() === '?' && (await one.count())) await one.first().click({ timeout: 2000 }).catch(() => {});
+		if ((await c.textContent())?.trim() === '?' && (await one.count()))
+			await one
+				.first()
+				.click({ timeout: 2000 })
+				.catch(() => {});
 	}
 	return enabled();
 }
@@ -340,15 +343,7 @@ try {
 	// The one waiver: N1 L1's 30–50 objects to count by tapping, beside the Keypad, can't fit a phone at
 	// 44 px. Only the stage may scroll (with its cue); everything else must still pass.
 	const allowed = all.filter(
-		(r) =>
-			r.stage.length &&
-			!r.problems.length &&
-			r.unit === 'n1' &&
-			r.lesson === 'l1' &&
-			isPhone(r.size) &&
-			r.objects >= 30 &&
-			r.objects <= 50 &&
-			r.cue
+		(r) => r.stage.length && !r.problems.length && r.unit === 'n1' && r.lesson === 'l1' && isPhone(r.size) && r.objects >= 30 && r.objects <= 50 && r.cue
 	);
 	failures = all.filter((r) => (r.problems.length || r.stage.length) && !allowed.includes(r));
 	console.log(`\n${all.length} screens checked in ${Math.round((Date.now() - started) / 1000)} s\n`);

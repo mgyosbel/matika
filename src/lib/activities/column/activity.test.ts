@@ -40,9 +40,7 @@ problems.push(...carried);
 
 /** Evaluates «3 + 2 + 1» or «8 − 3». */
 const evaluate = (e: string) =>
-	e
-		.split(' ')
-		.reduce((acc, t, i, xs) => (i === 0 ? Number(t) : t === '+' || t === '−' ? acc : xs[i - 1] === '+' ? acc + Number(t) : acc - Number(t)), 0);
+	e.split(' ').reduce((acc, t, i, xs) => (i === 0 ? Number(t) : t === '+' || t === '−' ? acc : xs[i - 1] === '+' ? acc + Number(t) : acc - Number(t)), 0);
 const EXPR = /\d+(?: [+−] \d+)+/;
 
 describe('column Activity', () => {
@@ -142,7 +140,7 @@ describe('column Activity', () => {
 			/\p{Extended_Pictographic}/u,
 			/\b1 (decenas|unidades|cubos|barras)\b/,
 			/\b(0|[2-9]|\d\d) (decena|unidad)\b(?!es)/,
-			/=\s*(dice|da) cuánto|después del =/,
+			/=\s*(dice|da) cuánto|después del =/
 		);
 	});
 

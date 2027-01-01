@@ -141,11 +141,7 @@ export function unitS8(seed = Date.now()): Unit<MentalProblem, MentalDemo> {
 					step('Calcula de cabeza: cuenta hacia delante desde el número pequeño.', 'independent', g('difference', 45)),
 					step('Calcula de cabeza: primero las decenas, luego las unidades.', 'independent', g('split-', 46)),
 					step('Calcula de cabeza: cuenta hacia delante desde el número pequeño.', 'independent', g('difference', 47)),
-					step(
-						'En tu cuaderno: explica con saltos en una recta vacía cómo lo calculas. Escribe aquí el resultado.',
-						'paper',
-						g('split+', 48)
-					)
+					step('En tu cuaderno: explica con saltos en una recta vacía cómo lo calculas. Escribe aquí el resultado.', 'paper', g('split+', 48))
 				]
 			}
 		]

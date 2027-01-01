@@ -11,7 +11,15 @@
 
 	let shown = $state(0);
 	/** Taps to play it through: one weighing, one per scale step (100 g or 1 kg), one per cuarto de litro. */
-	const total = $derived(widget.type === 'balance' ? 1 : widget.type === 'scale' ? widget.value / (widget.dial === 'g' ? DIALS.g.step : 1) : widget.type === 'jug' ? widget.quarters : widget.litres);
+	const total = $derived(
+		widget.type === 'balance'
+			? 1
+			: widget.type === 'scale'
+				? widget.value / (widget.dial === 'g' ? DIALS.g.step : 1)
+				: widget.type === 'jug'
+					? widget.quarters
+					: widget.litres
+	);
 	const done = $derived(shown >= total);
 	const value = $derived(widget.type === 'scale' ? shown * (widget.dial === 'g' ? DIALS.g.step : 1) : 0);
 	const JUG_SAY = ['un cuarto de litro', 'medio litro', 'tres cuartos de litro', '1 litro'];

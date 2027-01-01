@@ -8,8 +8,7 @@ import { lessonsPlayable } from './status';
 const DAY = 24 * 60 * 60 * 1000;
 
 async function completeUnits(store: ReturnType<typeof memoryStore>, ids: string[]) {
-	for (const id of ids)
-		for (const l of BUILT[id].unit(0).lessons) await store.completeLesson({ learnerId: 'a', unitId: id, lessonId: l.id, at: 1000 });
+	for (const id of ids) for (const l of BUILT[id].unit(0).lessons) await store.completeLesson({ learnerId: 'a', unitId: id, lessonId: l.id, at: 1000 });
 }
 
 describe('skillTree', () => {
@@ -22,7 +21,7 @@ describe('skillTree', () => {
 		expect(map.next).toEqual({ kind: 'lesson', unitId: 's6', lessonId: 's6-l1' });
 	});
 
-	it("opens S7a when the Parent unlocks it by hand, for that Learner only", async () => {
+	it('opens S7a when the Parent unlocks it by hand, for that Learner only', async () => {
 		const store = memoryStore();
 		await store.addLearner(learnerOf({ id: 'a', name: 'Lucía', avatar: '🦊', createdAt: 1, unlocked: ['s7a'] }));
 		await store.addLearner(learnerOf({ id: 'b', name: 'Pablo', avatar: '🐼', createdAt: 1 }));
@@ -43,7 +42,35 @@ describe('skillTree', () => {
 
 	it('returns nothing to play, with the next Reto time, when only locked Lessons are left', async () => {
 		const store = memoryStore();
-		await completeUnits(store, ['n1', 'n2', 'n3', 's1', 's2', 's6', 'g1', 'g2', 'g3', 'g4', 'g5', 'g7', 'g8', 'g9', 'g10', 'p1', 'p4', 'e1', 'e2', 'e3', 'e4', 'e6', 'm1', 'm2', 'm3', 'm5', 'm8']);
+		await completeUnits(store, [
+			'n1',
+			'n2',
+			'n3',
+			's1',
+			's2',
+			's6',
+			'g1',
+			'g2',
+			'g3',
+			'g4',
+			'g5',
+			'g7',
+			'g8',
+			'g9',
+			'g10',
+			'p1',
+			'p4',
+			'e1',
+			'e2',
+			'e3',
+			'e4',
+			'e6',
+			'm1',
+			'm2',
+			'm3',
+			'm5',
+			'm8'
+		]);
 		const map = await skillTree(store, 'a', 2000);
 		expect(map.next).toBeNull();
 		expect(map.nextCheckInAt).toBe(1000 + DAY);

@@ -22,13 +22,9 @@
 		{ label: 'Posible', value: POSIBLE },
 		{ label: 'Imposible', value: IMPOSIBLE }
 	];
-	const options = $derived(
-		p.type === 'compare' ? p.pair.map((col) => ({ label: `Bola ${col}`, value: COLOURS.indexOf(col) })) : CLASSES
-	);
+	const options = $derived(p.type === 'compare' ? p.pair.map((col) => ({ label: `Bola ${col}`, value: COLOURS.indexOf(col) })) : CLASSES);
 	const icon = $derived(p.type === 'event' ? EVENTS[p.event].icon : undefined);
-	const verdict = $derived(
-		p.type === 'compare' ? `Bola ${COLOURS[c]}.` : p.type === 'design' ? '' : `Es ${CLASS_WORDS[c]}.`
-	);
+	const verdict = $derived(p.type === 'compare' ? `Bola ${COLOURS[c]}.` : p.type === 'design' ? '' : `Es ${CLASS_WORDS[c]}.`);
 </script>
 
 <div class="practice">

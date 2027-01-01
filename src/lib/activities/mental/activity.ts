@@ -87,8 +87,7 @@ function mistakeText(p: MentalProblem, m: MentalMistake): string {
 				const ten = p.op === '+' ? tenAbove(p.a) : tenBelow(p.a);
 				return `Cuenta bien: del ${p.a} al ${ten} van ${first}, así que del ${p.b} te ${queda(p.b - first)} por ${p.op === '+' ? 'sumar' : 'quitar'}.`;
 			}
-			if (p.type === 'difference')
-				return `Cuenta los saltos, no los números: empieza a contar después del ${p.b}. ${strategy(p)}`;
+			if (p.type === 'difference') return `Cuenta los saltos, no los números: empieza a contar después del ${p.b}. ${strategy(p)}`;
 			break;
 		case 'mental:lost-ten':
 			if (p.type === 'double' || p.type === 'half' || p.type === 'difference') break;

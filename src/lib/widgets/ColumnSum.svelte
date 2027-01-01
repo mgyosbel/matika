@@ -34,7 +34,9 @@
 	// svelte-ignore state_referenced_locally
 	const bottom = String(b).padStart(WIDTH, ' ').split('');
 	// svelte-ignore state_referenced_locally
-	const correct = String(op === '+' ? a + b : a - b).padStart(WIDTH, ' ').split('');
+	const correct = String(op === '+' ? a + b : a - b)
+		.padStart(WIDTH, ' ')
+		.split('');
 	const PLACE = ['tens', 'units'];
 	const LETTER = ['D', 'U'];
 	const NAME = ['decenas', 'unidades'];

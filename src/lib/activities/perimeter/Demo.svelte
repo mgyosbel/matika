@@ -11,7 +11,17 @@
 <div class="row" style:--count={count}>
 	{#each widget.panels as p, i (i)}
 		<figure>
-			<Picture pts={p.pts} unit={p.unit} labels={p.show === 'sides' ? 'all' : 'none'} grid={p.show !== 'sides'} edges={p.show === 'grid'} cells={p.show === 'cells'} seed={i + 3} {size} tall="100cqb - 5rem" />
+			<Picture
+				pts={p.pts}
+				unit={p.unit}
+				labels={p.show === 'sides' ? 'all' : 'none'}
+				grid={p.show !== 'sides'}
+				edges={p.show === 'grid'}
+				cells={p.show === 'cells'}
+				seed={i + 3}
+				{size}
+				tall="100cqb - 5rem"
+			/>
 			<figcaption>{caption(p)}</figcaption>
 		</figure>
 	{/each}

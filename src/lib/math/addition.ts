@@ -68,8 +68,7 @@ export function diagnoseAdd(p: AddProblem, answer: number): AddMistake {
 		const s = Math.min(p.a, p.b);
 		if (p.near ? answer === 2 * s || answer === 2 * s + 2 : answer === p.a) return 'add:double-mix';
 	}
-	if (p.type === 'bond')
-		return answer === p.part || Math.abs(answer - c) === 1 ? 'add:bond-mix' : 'add:unknown';
+	if (p.type === 'bond') return answer === p.part || Math.abs(answer - c) === 1 ? 'add:bond-mix' : 'add:unknown';
 	if (p.type === 'count-on' && answer === c - 1) return 'add:recount-first';
 	if (Math.abs(answer - c) === 1) return 'add:off-by-one';
 	if (p.a !== p.b && answer === Math.abs(p.a - p.b)) return 'add:subtracted';
@@ -99,12 +98,7 @@ export function generateTurn(seed: number, max = 10): Extract<AddProblem, { type
 }
 
 /** A bigger number (`min` or more, 4 by default) plus 1, 2 or 3, written either way round unless `order` is given. */
-export function generateCountOn(
-	seed: number,
-	order?: 'big-first' | 'small-first',
-	max = 10,
-	min = 4
-): Extract<AddProblem, { type: 'count-on' }> {
+export function generateCountOn(seed: number, order?: 'big-first' | 'small-first', max = 10, min = 4): Extract<AddProblem, { type: 'count-on' }> {
 	const r = rng(seed);
 	const small = between(r, 1, 3);
 	const big = between(r, min, max - small);
@@ -151,8 +145,7 @@ export const STORIES: ((a: number, b: number) => string)[] = [
 	(a, b) =>
 		`En el autobús del cole ${a === 1 ? 'va' : 'van'} ${n(a, 'niño', 'niños')}. En la parada ${b === 1 ? 'sube' : 'suben'} ${n(b, 'niño', 'niños')} más. ¿Cuántos niños van ahora?`,
 	(a, b) => `Pablo marca ${n(a, 'gol', 'goles')} en el primer partido y ${n(b, 'gol', 'goles')} en el segundo. ¿Cuántos goles marca en total?`,
-	(a, b) =>
-		`En la merienda, Martina se come ${n(a, 'churro', 'churros')} y su abuelo ${n(b, 'churro', 'churros')}. ¿Cuántos churros se comen entre los dos?`
+	(a, b) => `En la merienda, Martina se come ${n(a, 'churro', 'churros')} y su abuelo ${n(b, 'churro', 'churros')}. ¿Cuántos churros se comen entre los dos?`
 ];
 
 export const storyText = (p: Extract<AddProblem, { type: 'story' }>) => STORIES[p.story](p.a, p.b);

@@ -43,7 +43,9 @@ describe('measure Activity', () => {
 		expect(shorter).toMatch(/^El lápiz es más largo\. Te preguntan qué es más corto\. No empiezan/);
 		expect(shorter).not.toContain('misma raya');
 		expect(hint({ type: 'count', thing: 'lapiz', unit: 'clip', size: 4 }, 5)).toMatch(/^Casi\. Señala cada clip/);
-		expect(hint({ type: 'which-right', thing: 'lapiz', unit: 'clip', size: 5, wrong: 'gaps', off: 1, right: 0 }, 1)).toMatch(/^Hugo deja huecos entre los clips/);
+		expect(hint({ type: 'which-right', thing: 'lapiz', unit: 'clip', size: 5, wrong: 'gaps', off: 1, right: 0 }, 1)).toMatch(
+			/^Hugo deja huecos entre los clips/
+		);
 		expect(hint({ type: 'unit-size', thing: 'cinta', cubitos: 8, units: ['clip', 'cubito'], ask: 'more' }, 0)).toMatch(/más cubitos que clips/);
 		expect(hint({ type: 'weigh', things: ['globo', 'goma'], ask: 'more' }, 0)).toMatch(/^Ser más grande no es pesar más/);
 		expect(hint({ type: 'weigh', things: ['goma', 'mochila'], ask: 'more' }, 0)).toMatch(/^Mira la balanza/);

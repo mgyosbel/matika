@@ -1,15 +1,7 @@
 import { placeValue, type PlaceDemo, type PlaceStep } from '$lib/activities/place-value/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateCompose,
-	generateCount,
-	generateName,
-	generatePlace,
-	generateSplit,
-	generateWord,
-	type PlaceProblem
-} from '$lib/math/place-value';
+import { generateCompose, generateCount, generateName, generatePlace, generateSplit, generateWord, type PlaceProblem } from '$lib/math/place-value';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: PlaceProblem): PlaceStep => ({ kind: 'practice', text, support, problem });

@@ -170,7 +170,13 @@ export function generateWeekday(seed: number, o: { shifts: number[]; today: bool
 	const shift = pick(r, o.shifts);
 	const sign = Math.sign(shift);
 	const c = wrap7(from + shift);
-	return { type: 'weekday', from, shift, today: o.today, options: choices(r, c, [wrap7(c - sign), Math.abs(shift) <= 2 ? wrap7(from - shift) : wrap7(c + sign), wrap7(c + sign)], DAYS) };
+	return {
+		type: 'weekday',
+		from,
+		shift,
+		today: o.today,
+		options: choices(r, c, [wrap7(c - sign), Math.abs(shift) <= 2 ? wrap7(from - shift) : wrap7(c + sign), wrap7(c + sign)], DAYS)
+	};
 }
 
 export function generateWeekFirst(seed: number): Extract<CalendarProblem, { type: 'week-first' }> {

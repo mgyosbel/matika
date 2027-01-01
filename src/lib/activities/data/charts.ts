@@ -24,7 +24,8 @@ function readRow(t: DataTable, row: number, chart: Chart): string {
 	const n = t.rows[row].count;
 	const many = cat(t, row).many;
 	if (chart.kind === 'bars') {
-		if (chart.labels === 2 && n % 2 === 1) return `La barra de ${many} sube desde el 0 hasta la línea sin número que hay entre el ${n - 1} y el ${n + 1}: es el ${n}.`;
+		if (chart.labels === 2 && n % 2 === 1)
+			return `La barra de ${many} sube desde el 0 hasta la línea sin número que hay entre el ${n - 1} y el ${n + 1}: es el ${n}.`;
 		return `La barra de ${many} sube desde el 0 hasta la línea del ${n}.`;
 	}
 	if (chart.scale === 1) return `En la fila de ${many} hay ${icons(n)}. Cada dibujo es 1.`;
@@ -86,7 +87,9 @@ export function hintChart(p: ChartProblem, mistake: DataMistake): string {
 			case 'data:wrong-row':
 				return `Ese es el número de otra fila. Busca ${row}.`;
 			case 'data:off-by-one':
-				return by2 ? `Casi. Cuenta los palotes de ${row} de 2 en 2: un dibujo por cada 2.` : `Casi. Cuenta otra vez los palotes de ${row}: un dibujo por cada palote.`;
+				return by2
+					? `Casi. Cuenta los palotes de ${row} de 2 en 2: un dibujo por cada 2.`
+					: `Casi. Cuenta otra vez los palotes de ${row}: un dibujo por cada palote.`;
 		}
 		return by2 ? `Cuenta los palotes de ${row} de 2 en 2: pon un dibujo por cada 2.` : `Cuenta los palotes de ${row}: pon un dibujo por cada palote.`;
 	}
@@ -105,7 +108,11 @@ export function hintChart(p: ChartProblem, mistake: DataMistake): string {
 	const fem = q.type === 'difference' && cat(t, q.a).feminine;
 	const more = fem ? 'cuántas más' : 'cuántos más';
 	const subtract = `lee las dos ${units} y resta: el número mayor menos el menor`;
-	const read = bars ? 'sigue la parte de arriba de la barra hasta los números de la izquierda' : by2 ? 'cuenta los dibujos de 2 en 2, y el medio dibujo vale 1' : 'cuenta sus dibujos: cada dibujo es 1';
+	const read = bars
+		? 'sigue la parte de arriba de la barra hasta los números de la izquierda'
+		: by2
+			? 'cuenta los dibujos de 2 en 2, y el medio dibujo vale 1'
+			: 'cuenta sus dibujos: cada dibujo es 1';
 	switch (mistake) {
 		case 'data:counted-icons':
 			if (by2) return 'Cada dibujo vale 2. Cuenta los dibujos enteros de 2 en 2, y cada medio dibujo vale 1.';
@@ -124,11 +131,15 @@ export function hintChart(p: ChartProblem, mistake: DataMistake): string {
 			break;
 		case 'data:wrong-row':
 			if (q.type === 'how-many')
-				return bars ? `Ese número es el de otra barra. Busca la barra de ${the(t, q.row)}: su nombre está debajo.` : `Ese número es el de otra fila. Busca la fila de ${the(t, q.row)}.`;
+				return bars
+					? `Ese número es el de otra barra. Busca la barra de ${the(t, q.row)}: su nombre está debajo.`
+					: `Ese número es el de otra fila. Busca la fila de ${the(t, q.row)}.`;
 			break;
 		case 'data:more-less-swapped':
-			if (q.type === 'most') return bars ? 'Esa es la barra más baja: es la que tiene menos. Busca la más alta.' : 'Esa es la fila que tiene menos. Busca la que tiene más.';
-			if (q.type === 'least') return bars ? 'Esa es la barra más alta: es la que tiene más. Busca la más baja.' : 'Esa es la fila que tiene más. Busca la que tiene menos.';
+			if (q.type === 'most')
+				return bars ? 'Esa es la barra más baja: es la que tiene menos. Busca la más alta.' : 'Esa es la fila que tiene menos. Busca la que tiene más.';
+			if (q.type === 'least')
+				return bars ? 'Esa es la barra más alta: es la que tiene más. Busca la más baja.' : 'Esa es la fila que tiene más. Busca la que tiene menos.';
 			break;
 		case 'data:total-not-difference':
 			return `Ese es el número de las dos ${units} juntas. Para saber ${more}, ${subtract}.`;
@@ -147,9 +158,17 @@ export function hintChart(p: ChartProblem, mistake: DataMistake): string {
 		case 'how-many':
 			return `Busca la ${unit} de ${the(t, q.row)} y ${read}.`;
 		case 'most':
-			return bars ? 'Busca la barra más alta.' : by2 ? 'Busca la fila que tiene más: cuenta los dibujos de 2 en 2, y el medio dibujo vale 1.' : 'Busca la fila que tiene más dibujos.';
+			return bars
+				? 'Busca la barra más alta.'
+				: by2
+					? 'Busca la fila que tiene más: cuenta los dibujos de 2 en 2, y el medio dibujo vale 1.'
+					: 'Busca la fila que tiene más dibujos.';
 		case 'least':
-			return bars ? 'Busca la barra más baja.' : by2 ? 'Busca la fila que tiene menos: cuenta los dibujos de 2 en 2, y el medio dibujo vale 1.' : 'Busca la fila que tiene menos dibujos.';
+			return bars
+				? 'Busca la barra más baja.'
+				: by2
+					? 'Busca la fila que tiene menos: cuenta los dibujos de 2 en 2, y el medio dibujo vale 1.'
+					: 'Busca la fila que tiene menos dibujos.';
 		case 'difference':
 			return `Para saber ${more}, ${subtract}.`;
 		case 'total':

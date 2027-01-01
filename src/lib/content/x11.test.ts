@@ -75,7 +75,11 @@ describe('unitX11', () => {
 	it('is tracked, registered and locked behind X7 and N5', () => {
 		expect(BUILT.x11.checkIn).toBeDefined();
 		expect(checkInX11(1)).toHaveLength(CHECK_IN_SIZE);
-		expect(prerequisites('x11').map((p) => `${p.unit}${p.mastered ? '★' : ''}`).sort()).toEqual(['n5', 'x7']);
+		expect(
+			prerequisites('x11')
+				.map((p) => `${p.unit}${p.mastered ? '★' : ''}`)
+				.sort()
+		).toEqual(['n5', 'x7']);
 		const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 		const built = new Set(['x7', 'n5', 'x11']);
 		expect(unitStatuses(built, { x7: m('completed'), n5: m('in-progress') }).x11).toBe('locked');
@@ -128,7 +132,8 @@ describe('unitX11', () => {
 
 	it('gives a Worked explanation that ends at the answer', () => {
 		for (let seed = 0; seed < 30; seed++)
-			for (const p of problems(seed)) expect(workedPowers(p).endsWith(p.type === 'shift' ? `¡${answerLabel(p)}!` : `¡Son ${formatNumber(answerOf(p))}!`)).toBe(true);
+			for (const p of problems(seed))
+				expect(workedPowers(p).endsWith(p.type === 'shift' ? `¡${answerLabel(p)}!` : `¡Son ${formatNumber(answerOf(p))}!`)).toBe(true);
 		expect(workedPowers({ type: 'divide', n: 3400, k: 2 })).toBe(
 			'3400 : 100: cada cifra pasa 2 lugares a la derecha, y las centenas pasan a ser unidades. Los 2 ceros del final se van. ¡Son 34!'
 		);

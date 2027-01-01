@@ -9,16 +9,19 @@
 	 * order that makes what is in front cover what is behind. "Tú" marks where the viewer stands;
 	 * `labels` writes izquierda and derecha under it.
 	 */
-	let {
-		scene,
-		labels = false,
-		size,
-		seed = 1
-	}: { scene: Scene; labels?: boolean; size: string; seed?: number } = $props();
+	let { scene, labels = false, size, seed = 1 }: { scene: Scene; labels?: boolean; size: string; seed?: number } = $props();
 
 	const icon = (id: keyof typeof ICONS, s: number): SketchPath[] =>
 		ICONS[id].flatMap((part, i) =>
-			sketchPath(part.d, { seed: s + i, stroke: 'var(--ink)', strokeWidth: 3, fill: part.fill, fillStyle: part.solid ? 'solid' : 'hachure', hachureGap: 6, fillWeight: 1.5 })
+			sketchPath(part.d, {
+				seed: s + i,
+				stroke: 'var(--ink)',
+				strokeWidth: 3,
+				fill: part.fill,
+				fillStyle: part.solid ? 'solid' : 'hachure',
+				hachureGap: 6,
+				fillWeight: 1.5
+			})
 		);
 
 	const a = $derived(scene.anchor);
@@ -42,7 +45,15 @@
 		}
 	});
 	const front = $derived(
-		a.kind === 'caja' ? sketchRect(box.left, box.top, box.right - box.left, FLOOR - box.top, { seed, stroke: 'var(--ink)', strokeWidth: 2, fill: '#e0a868', fillStyle: 'solid' }) : []
+		a.kind === 'caja'
+			? sketchRect(box.left, box.top, box.right - box.left, FLOOR - box.top, {
+					seed,
+					stroke: 'var(--ink)',
+					strokeWidth: 2,
+					fill: '#e0a868',
+					fillStyle: 'solid'
+				})
+			: []
 	);
 	const tree = $derived(a.kind === 'arbol' ? icon('arbol', seed + 40) : []);
 	/** Things drawn before the anchor's front: inside the box, or behind the tree. */
@@ -53,7 +64,13 @@
 </script>
 
 {#snippet thing(i: number)}
-	<svg x={scene.items[i].x - scene.items[i].size / 2} y={scene.items[i].bottom - scene.items[i].size} width={scene.items[i].size} height={scene.items[i].size} viewBox="-4 -4 108 108">
+	<svg
+		x={scene.items[i].x - scene.items[i].size / 2}
+		y={scene.items[i].bottom - scene.items[i].size}
+		width={scene.items[i].size}
+		height={scene.items[i].size}
+		viewBox="-4 -4 108 108"
+	>
 		<Sketch paths={art[i]} />
 	</svg>
 {/snippet}

@@ -46,8 +46,16 @@ export function unitN6(seed = Date.now()): Unit<RoundProblem, RoundDemo> {
 				title: 'Redondear a la centena',
 				steps: [
 					explore('El 372 está entre el 300 y el 400. Está más cerca del 400: redondeado a la centena, es 400.', { type: 'line', n: 372, to: 100 }),
-					explore('Para la centena miramos las decenas. El 349 tiene 4 decenas, menos de 5: se redondea al 300, aunque tenga 9 unidades.', { type: 'line', n: 349, to: 100 }),
-					explore('El 350 está justo en medio. Como con las decenas, cuando está justo en medio, redondeamos hacia arriba: al 400.', { type: 'line', n: 350, to: 100 }),
+					explore('Para la centena miramos las decenas. El 349 tiene 4 decenas, menos de 5: se redondea al 300, aunque tenga 9 unidades.', {
+						type: 'line',
+						n: 349,
+						to: 100
+					}),
+					explore('El 350 está justo en medio. Como con las decenas, cuando está justo en medio, redondeamos hacia arriba: al 400.', {
+						type: 'line',
+						n: 350,
+						to: 100
+					}),
 					step(HUNDRED_LINE, 'guided', { type: 'round', n: 628, to: 100 }),
 					step(HUNDRED_LINE, 'guided', generateRound(seed + 10, 100, 'trap')),
 					step(HUNDRED_LINE, 'guided', generateRound(seed + 11, 100, 'half')),
@@ -62,8 +70,20 @@ export function unitN6(seed = Date.now()): Unit<RoundProblem, RoundDemo> {
 				id: 'n6-l3',
 				title: 'Estimar con decenas',
 				steps: [
-					explore('Estimar es calcular más o menos. Redondeamos cada número a la decena y sumamos: 38 + 51 es más o menos 90.', { type: 'estimate', a: 38, b: 51, op: '+', to: 10 }),
-					explore('Con la resta, igual: 72 − 29 es más o menos 70 − 30 = 40. El signo ≈ se lee «más o menos».', { type: 'estimate', a: 72, b: 29, op: '-', to: 10 }),
+					explore('Estimar es calcular más o menos. Redondeamos cada número a la decena y sumamos: 38 + 51 es más o menos 90.', {
+						type: 'estimate',
+						a: 38,
+						b: 51,
+						op: '+',
+						to: 10
+					}),
+					explore('Con la resta, igual: 72 − 29 es más o menos 70 − 30 = 40. El signo ≈ se lee «más o menos».', {
+						type: 'estimate',
+						a: 72,
+						b: 29,
+						op: '-',
+						to: 10
+					}),
 					step(GUIDED_10, 'guided', { type: 'estimate', a: 47, b: 32, op: '+', to: 10 }),
 					step(GUIDED_10, 'guided', generateEstimate(seed + 20, '-', 10)),
 					step(GUIDED_10, 'guided', generateEstimate(seed + 21, '+', 10)),
@@ -78,8 +98,20 @@ export function unitN6(seed = Date.now()): Unit<RoundProblem, RoundDemo> {
 				id: 'n6-l4',
 				title: 'Estimar con centenas',
 				steps: [
-					explore('Con números grandes redondeamos a la centena: 312 + 489 es más o menos 300 + 500 = 800.', { type: 'estimate', a: 312, b: 489, op: '+', to: 100 }),
-					explore('Estimar sirve para comprobar: si te sale 731 − 284 = 147, algo falla, porque más o menos da 400.', { type: 'estimate', a: 731, b: 284, op: '-', to: 100 }),
+					explore('Con números grandes redondeamos a la centena: 312 + 489 es más o menos 300 + 500 = 800.', {
+						type: 'estimate',
+						a: 312,
+						b: 489,
+						op: '+',
+						to: 100
+					}),
+					explore('Estimar sirve para comprobar: si te sale 731 − 284 = 147, algo falla, porque más o menos da 400.', {
+						type: 'estimate',
+						a: 731,
+						b: 284,
+						op: '-',
+						to: 100
+					}),
 					step(GUIDED_100, 'guided', { type: 'estimate', a: 418, b: 273, op: '+', to: 100 }),
 					step(GUIDED_100, 'guided', generateEstimate(seed + 30, '-', 100)),
 					step(GUIDED_100, 'guided', generateEstimate(seed + 31, '+', 100)),

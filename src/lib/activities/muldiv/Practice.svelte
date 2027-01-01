@@ -68,8 +68,10 @@
 						aria-label="Hueco del paso 1"
 						aria-pressed={typed.active === 'mid'}
 						disabled={locked}
-						onclick={() => key('mid')}>{shownMid}</button
+						onclick={() => key('mid')}
 					>
+						{shownMid}
+					</button>
 					{tt.midFrame[1]}
 				</p>
 				<p class="frame">
@@ -80,8 +82,10 @@
 						aria-label="Hueco del paso 2"
 						aria-pressed={typed.active === 'ans'}
 						disabled={locked}
-						onclick={() => key('ans')}>{shownAns}</button
+						onclick={() => key('ans')}
 					>
+						{shownAns}
+					</button>
 					{t.frame[1]}
 				</p>
 			{:else}

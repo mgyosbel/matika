@@ -56,7 +56,8 @@
 				{#if showHintCard}
 					{#if problem.kind === 'power10'}
 						<p class="helper">
-							{problem.op === '×' ? '→' : '←'} {places === 1 ? '1 lugar' : `${places} lugares`} a la {problem.op === '×' ? 'derecha' : 'izquierda'}
+							{problem.op === '×' ? '→' : '←'}
+							{places === 1 ? '1 lugar' : `${places} lugares`} a la {problem.op === '×' ? 'derecha' : 'izquierda'}
 						</p>
 					{:else if problem.kind === 'div-dec'}
 						<p class="helper">

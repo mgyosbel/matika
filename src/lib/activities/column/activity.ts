@@ -7,9 +7,7 @@ import type { Activity, Step } from '$lib/engine/types';
  * Demo Widgets: a and b as blocks, joined (or b taken away) units first, then tens; and the sum worked in
  * columns, units first.
  */
-export type ColumnDemo =
-	| { type: 'blocks'; op: ColumnOp; a: number; b: number }
-	| { type: 'column'; op: ColumnOp; a: number; b: number; carryRow?: true };
+export type ColumnDemo = { type: 'blocks'; op: ColumnOp; a: number; b: number } | { type: 'column'; op: ColumnOp; a: number; b: number; carryRow?: true };
 
 export type ColumnStep = Step<ColumnProblem, ColumnDemo>;
 
@@ -62,8 +60,7 @@ function hintFor(p: ColumnProblem, mistake: ColumnMistake): string {
 				? 'No mezcles las columnas: suma unidades con unidades y decenas con decenas.'
 				: 'No mezcles las columnas: resta unidades de unidades y decenas de decenas.';
 		case 'column:smaller-from-larger':
-			if (op === '-')
-				return 'En cada columna se quita el número de abajo al de arriba, nunca al revés. Empieza por las unidades.';
+			if (op === '-') return 'En cada columna se quita el número de abajo al de arriba, nunca al revés. Empieza por las unidades.';
 			break;
 		case 'column:off-by-ten':
 			if (b < 10) return `Casi. Revisa las decenas: el ${b} no tiene decenas, así que las decenas del ${a} no cambian.`;
@@ -74,8 +71,7 @@ function hintFor(p: ColumnProblem, mistake: ColumnMistake): string {
 				: `El signo − significa quitar: el resultado es más pequeño que ${a}.`;
 	}
 	if (p.type === 'story') return `Piensa si se junta o se quita: es ${a} ${s} ${b}. Empieza por las unidades: ${au} ${s} ${bu}. ${tensStep}`;
-	if (bu === 0)
-		return `${op === '+' ? 'Sumamos' : 'Quitamos'} decenas enteras: solo cambian las decenas, ${at} ${s} ${bt}. Las unidades se quedan igual.`;
+	if (bu === 0) return `${op === '+' ? 'Sumamos' : 'Quitamos'} decenas enteras: solo cambian las decenas, ${at} ${s} ${bt}. Las unidades se quedan igual.`;
 	return `${b < 10 ? '' : `${join(op)} por columnas. `}Empieza por las unidades: ${au} ${s} ${bu}. ${tensStep}`;
 }
 
@@ -86,7 +82,10 @@ function workedCarry(p: ColumnProblem): string {
 	const [at, au, bt, bu] = [tensOf(a), unitsOf(a), tensOf(b), unitsOf(b)];
 	const head = `${a} + ${b}. `;
 	if (p.type === 'split')
-		return head + `Separamos en decenas y unidades: ${at * 10} + ${bt * 10} = ${(at + bt) * 10} y ${au} + ${bu} = ${au + bu}. Juntamos ${(at + bt) * 10} y ${au + bu}. ¡Son ${c}!`;
+		return (
+			head +
+			`Separamos en decenas y unidades: ${at * 10} + ${bt * 10} = ${(at + bt) * 10} y ${au} + ${bu} = ${au + bu}. Juntamos ${(at + bt) * 10} y ${au + bu}. ¡Son ${c}!`
+		);
 	const ru = unitsOf(c);
 	const ten = ru === 0 ? 'es 1 decena justa' : `son 1 decena y ${placeCount(ru, 0)}`;
 	const tens = carriedTens(a, b);
@@ -111,7 +110,10 @@ export function workedColumn(p: ColumnProblem): string {
 	if (b % 10 === 0)
 		return head + `Solo cambian las decenas: ${at} ${s} ${bt} = ${rt}. Las unidades se quedan igual. Ahora hay ${placesText([ru, rt])}. ¡Son ${c}!`;
 	const units = `En las unidades, ${au} ${s} ${bu} = ${ru}.`;
-	const tens = b < 10 ? `En las decenas no hay nada que ${op === '+' ? 'sumar' : 'quitar'}: se queda${at === 1 ? '' : 'n'} ${placeCount(at, 1)}.` : `En las decenas, ${at} ${s} ${bt} = ${rt}.`;
+	const tens =
+		b < 10
+			? `En las decenas no hay nada que ${op === '+' ? 'sumar' : 'quitar'}: se queda${at === 1 ? '' : 'n'} ${placeCount(at, 1)}.`
+			: `En las decenas, ${at} ${s} ${bt} = ${rt}.`;
 	return head + `${units} ${tens} ¡Son ${c}!`;
 }
 

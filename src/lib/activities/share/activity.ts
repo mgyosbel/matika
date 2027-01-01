@@ -48,13 +48,15 @@ const otra = (w: Noun) => `${w.fem ? 'otra' : 'otro'} ${w.one}`;
 const fullText = (n: number, w: Noun) => `${nounText(n, w)} ${w.fem ? 'llena' : 'lleno'}${n === 1 ? '' : 's'}`;
 /** «sobra 1 galleta, que no llega», «sobran 2 galletas, que no llegan». */
 const leftNot = (r: number, w: Noun) => `${leftText(r, w)}, que no llega${r === 1 ? '' : 'n'}`;
-const isRem = (p: ShareProblem): p is Remainder => p.type === 'rem' || p.type === 'rembare' || p.type === 'needed' || p.type === 'check' || p.type === 'largest';
+const isRem = (p: ShareProblem): p is Remainder =>
+	p.type === 'rem' || p.type === 'rembare' || p.type === 'needed' || p.type === 'check' || p.type === 'largest';
 
 /** True for a reparto (sharing among children); false for an agrupamiento or a bare division. */
 export const isReparto = (p: ShareProblem) => p.type === 'share' || ((p.type === 'meaning' || p.type === 'rem') && p.meaning === 'share');
 
 /** A problem tapped out, or null. */
-export const actOf = (p: ShareProblem): ActProblem | null => ((p.type === 'share' || p.type === 'group' || p.type === 'rem') && p.ask === 'act' ? (p as ActProblem) : null);
+export const actOf = (p: ShareProblem): ActProblem | null =>
+	(p.type === 'share' || p.type === 'group' || p.type === 'rem') && p.ask === 'act' ? (p as ActProblem) : null;
 
 /** The picture once the division is done: each child with its share, or the full bags; what is left over stays in the pile. */
 export function donePicture(p: WithItem): SharePicture {
@@ -100,7 +102,10 @@ function askOf(p: WithItem & { ask: 'act' | 'word' }, share: boolean): string {
 /** What the Learner is asked, shown in the Widget. */
 export function questionOf(p: ShareProblem): string {
 	if (isRem(p)) return remQuestion(p);
-	if (p.type === 'bare') return p.ask === 'link' ? `¿Cuánto es ${divText(p.total, p.divisor)}? Piensa: ? × ${p.divisor} = ${p.total}.` : `¿Cuánto es ${divText(p.total, p.divisor)}?`;
+	if (p.type === 'bare')
+		return p.ask === 'link'
+			? `¿Cuánto es ${divText(p.total, p.divisor)}? Piensa: ? × ${p.divisor} = ${p.total}.`
+			: `¿Cuánto es ${divText(p.total, p.divisor)}?`;
 	if (p.type === 'meaning') {
 		const s = p.meaning === 'share' ? `Repartimos ${situation(p, true)}.` : `Metemos ${situation(p, false)}.`;
 		return `${s} ¿Es un reparto o un agrupamiento?`;
@@ -175,9 +180,14 @@ export function guideCaption(p: ShareProblem): string {
 	const left = p.type === 'rem' ? ` Lo que no llega para ${otra(it.container)} sobra.` : '';
 	if (p.type === 'rem' && isReparto(p))
 		return `${p.ask === 'act' ? `Toca un ${CHILD.one} para darle ${una(it.fem)}.` : `Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.`} Lo que no llega para todos sobra.`;
-	if (isReparto(p)) return p.ask === 'act' ? `Toca un ${CHILD.one} para darle ${una(it.fem)}. Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.` : `Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.`;
+	if (isReparto(p))
+		return p.ask === 'act'
+			? `Toca un ${CHILD.one} para darle ${una(it.fem)}. Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.`
+			: `Da ${una(it.fem)} a cada ${CHILD.one}, por turnos.`;
 	if (p.ask === 'act') return `Toca el botón para llenar ${unText(it.container)}.` + left;
-	return p.type === 'rem' ? `Haz ${it.container.many} de ${d} hasta que no lleguen para ${otra(it.container)}. Lo que queda fuera sobra.` : `Haz ${it.container.many} de ${d} hasta usar ${art(it.fem)} ${T}.`;
+	return p.type === 'rem'
+		? `Haz ${it.container.many} de ${d} hasta que no lleguen para ${otra(it.container)}. Lo que queda fuera sobra.`
+		: `Haz ${it.container.many} de ${d} hasta usar ${art(it.fem)} ${T}.`;
 }
 
 /** The line shown with the answer once it is checked. */
@@ -209,7 +219,9 @@ function remVerdict(p: Remainder): string {
 		}
 		case 'rem': {
 			const it = SHARE_ITEMS[p.item];
-			return isReparto(p) ? `${rt}: ${nounText(q, it)} para cada ${CHILD.one} y ${leftText(r, it)}.` : `${rt}: ${fullText(q, it.container)} y ${leftText(r, it)}.`;
+			return isReparto(p)
+				? `${rt}: ${nounText(q, it)} para cada ${CHILD.one} y ${leftText(r, it)}.`
+				: `${rt}: ${fullText(q, it.container)} y ${leftText(r, it)}.`;
 		}
 	}
 }
@@ -319,7 +331,8 @@ export function workedShare(p: ShareProblem): string {
 	const { total: T, divisor: d } = p;
 	const q = T / d;
 	const div = `${divText(T, d)} = ${q}`;
-	if (p.type === 'bare') return `Contamos de ${d} en ${d} hasta ${T}: ${Array.from({ length: q }, (_, i) => (i + 1) * d).join(', ')}. El ${d} cabe ${q} veces: ${q} × ${d} = ${T}. Por eso ${div}.`;
+	if (p.type === 'bare')
+		return `Contamos de ${d} en ${d} hasta ${T}: ${Array.from({ length: q }, (_, i) => (i + 1) * d).join(', ')}. El ${d} cabe ${q} veces: ${q} × ${d} = ${T}. Por eso ${div}.`;
 	const it = SHARE_ITEMS[p.item];
 	const c = it.container;
 	if (p.type === 'meaning') {
@@ -381,7 +394,14 @@ function remRefuerzo(p: Remainder): ShareStep {
 			return {
 				kind: 'explore',
 				text: `${divText(T, d)}: ¿cuántos grupos de ${d} caben en ${T}? Señala cada grupo y cuenta: hay ${q}, ${q} × ${d} = ${d * q}. Fuera ${leftText(r)}, menos de ${d}: ${checkText(T, d)} = ${T}.`,
-				widget: { picture: groups('galleta', Array.from({ length: q }, () => d), r), caption }
+				widget: {
+					picture: groups(
+						'galleta',
+						Array.from({ length: q }, () => d),
+						r
+					),
+					caption
+				}
 			};
 		case 'needed': {
 			const it = SHARE_ITEMS[p.item];
@@ -441,4 +461,3 @@ export const share: Activity<ShareProblem, ShareDemo, null> = {
 	refuerzo: refuerzoFor,
 	checkInText: 'Reparte o haz grupos iguales.'
 };
-

@@ -43,13 +43,24 @@
 
 <div class={['practice', { compact, walking }]} style:--mark={MARK}>
 	<div class="side">
-		<Picture {pts} {unit} {labels} grid={p.type === 'grid'} edges={p.type === 'grid' && reveal} ruler={p.type === 'ruler'} ticked={walking ? ticked : []} {seed} size="var(--wide)" tall="var(--tall)" />
+		<Picture
+			{pts}
+			{unit}
+			{labels}
+			grid={p.type === 'grid'}
+			edges={p.type === 'grid' && reveal}
+			ruler={p.type === 'ruler'}
+			ticked={walking ? ticked : []}
+			{seed}
+			size="var(--wide)"
+			tall="var(--tall)"
+		/>
 		{#if walking}
 			<div class="sides" role="group" aria-label="Lados">
 				{#each ls as l, i (i)}
-					<button class={['btn side-btn', { on: ticked.includes(i) }]} aria-pressed={ticked.includes(i)} disabled={locked} onclick={() => tick(i)}
-						>{sideLabel(pts, i, unit)}{#if ticked.includes(i)}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
-					>
+					<button class={['btn side-btn', { on: ticked.includes(i) }]} aria-pressed={ticked.includes(i)} disabled={locked} onclick={() => tick(i)}>
+						{sideLabel(pts, i, unit)}{#if ticked.includes(i)}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+					</button>
 				{/each}
 			</div>
 			<p class="sum" aria-live="polite">{walkSum(p, ticked)}&nbsp;</p>
@@ -66,8 +77,9 @@
 					aria-checked={answer === o.value}
 					disabled={locked}
 					onclick={() => (answer = o.value)}
-					>{o.label}{#if answer === o.value || (reveal && isCorrectPerimeter(p, o.value))}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
 				>
+					{o.label}{#if answer === o.value || (reveal && isCorrectPerimeter(p, o.value))}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}
+				</button>
 			{/each}
 		</div>
 	{:else}

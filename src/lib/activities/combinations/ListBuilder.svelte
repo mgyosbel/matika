@@ -1,14 +1,5 @@
 <script lang="ts">
-	import {
-		checkPairList,
-		enumeratePairs,
-		itemsOf,
-		pairKey,
-		SCENARIOS,
-		type CombinationsWork,
-		type Pair,
-		type ScenarioId
-	} from '$lib/math/combinations';
+	import { checkPairList, enumeratePairs, itemsOf, pairKey, SCENARIOS, type CombinationsWork, type Pair, type ScenarioId } from '$lib/math/combinations';
 	import { describePair } from './activity';
 	import ItemArt from './ItemArt.svelte';
 	import PairBadge from './PairBadge.svelte';
@@ -87,14 +78,7 @@
 			<div class="items">
 				{#each first as item, i (item.id)}
 					{@const active = work.pickA === item.id}
-					<button
-						type="button"
-						class="btn pick"
-						class:active
-						aria-pressed={active}
-						disabled={locked}
-						onclick={() => pickFirst(item.id)}
-					>
+					<button type="button" class="btn pick" class:active aria-pressed={active} disabled={locked} onclick={() => pickFirst(item.id)}>
 						<ItemArt {scenario} role="first" {item} size="1.8rem" seed={3 + i} />
 						<span class="pick-label">{item.short}</span>
 					</button>
@@ -108,13 +92,7 @@
 				{#each second as item, i (item.id)}
 					{@const key = work.pickA ? pairKey([work.pickA, item.id]) : null}
 					{@const already = key !== null && builtKeys.has(key)}
-					<button
-						type="button"
-						class="btn pick"
-						class:already
-						disabled={locked || work.pickA === null}
-						onclick={() => pickSecond(item.id)}
-					>
+					<button type="button" class="btn pick" class:already disabled={locked || work.pickA === null} onclick={() => pickSecond(item.id)}>
 						<ItemArt {scenario} role="second" {item} size="1.8rem" seed={13 + i} />
 						<span class="pick-label">{item.short}{already ? ' ✓' : ''}</span>
 					</button>
@@ -126,7 +104,9 @@
 	<div class="made-area">
 		<div class="made-head">
 			<strong>{s.resultFem ? 'Hechas' : 'Hechos'}: {work.built.length}</strong>
-			{#if dupNotice}<span class="dup-note">{dupNotice}</span>{:else if reveal && status.missing.length > 0}<span class="miss-note">Faltaban {status.missing.length}</span>{/if}
+			{#if dupNotice}<span class="dup-note">{dupNotice}</span>{:else if reveal && status.missing.length > 0}<span class="miss-note">
+					Faltaban {status.missing.length}
+				</span>{/if}
 		</div>
 		<div class="made-grid">
 			{#each shownPairs as pair, i (pairKey(pair) + '-' + i)}
@@ -150,7 +130,11 @@
 				{/if}
 			{/each}
 			{#if shownPairs.length === 0}
-				<p class="empty">Elige {s.firstFem ? 'una' : 'un'} {s.firstOne} y {s.secondFem ? 'una' : 'un'} {s.secondOne} para añadir {s.resultFem ? 'la primera' : 'el primero'}.</p>
+				<p class="empty">
+					Elige {s.firstFem ? 'una' : 'un'}
+					{s.firstOne} y {s.secondFem ? 'una' : 'un'}
+					{s.secondOne} para añadir {s.resultFem ? 'la primera' : 'el primero'}.
+				</p>
 			{/if}
 		</div>
 	</div>

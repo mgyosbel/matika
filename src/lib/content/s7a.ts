@@ -84,7 +84,12 @@ export function unitS7a(seed = Date.now()): Unit<SubtractionProblem, Subtraction
 						text: 'Otra: 543 − 267. Primero las unidades, luego las decenas.',
 						widget: { type: 'column-demo', minuend: 543, subtrahend: 267 }
 					},
-					story('Ahora tú, paso a paso. Tacha cada cifra que rompas y escribe encima solo una cifra: la que queda. Si luego esa cifra recibe diez, no hace falta escribirlo.', 643, 275, 'guided'),
+					story(
+						'Ahora tú, paso a paso. Tacha cada cifra que rompas y escribe encima solo una cifra: la que queda. Si luego esa cifra recibe diez, no hace falta escribirlo.',
+						643,
+						275,
+						'guided'
+					),
 					practice('two-regroupings', seed + 11, 'guided'),
 					practice('two-regroupings', seed + 12, 'guided'),
 					story('Un álbum tiene 432 cromos y ya tienes 178. ¿Cuántos te faltan?', 432, 178, 'independent'),
@@ -112,12 +117,7 @@ export function unitS7a(seed = Date.now()): Unit<SubtractionProblem, Subtraction
 					story('Ahora tú, paso a paso. ¡Aquí hay que romper en tres columnas!', 4231, 1452, 'guided'),
 					practice('four-digits', seed + 21, 'guided'),
 					practice('four-digits', seed + 22, 'guided'),
-					story(
-						`En la biblioteca del cole hay ${f(3452)} libros y se prestan ${f(1278)}. ¿Cuántos quedan en las estanterías?`,
-						3452,
-						1278,
-						'independent'
-					),
+					story(`En la biblioteca del cole hay ${f(3452)} libros y se prestan ${f(1278)}. ¿Cuántos quedan en las estanterías?`, 3452, 1278, 'independent'),
 					practice('four-digits', seed + 23, 'independent'),
 					practice('four-digits', seed + 24, 'independent'),
 					practice('four-digits', seed + 25, 'paper'),
@@ -134,12 +134,7 @@ const CHECK_IN_TEMPLATES: SubtractionTemplate[] = ['one-regrouping', 'two-regrou
 
 /** Fresh problems for the S7a Unit Check-in (UI: Reto): answer only, cycling through the three S7a templates. */
 export function checkInS7a(seed = Date.now()): SubtractionProblem[] {
-	return checkInProblems(
-		subtraction,
-		(s) => generateSubtraction(CHECK_IN_TEMPLATES[(((s - seed) % 3) + 3) % 3], s),
-		seed,
-		CHECK_IN_SIZE
-	);
+	return checkInProblems(subtraction, (s) => generateSubtraction(CHECK_IN_TEMPLATES[(((s - seed) % 3) + 3) % 3], s), seed, CHECK_IN_SIZE);
 }
 
 export const s7a = defineUnit({ activity: subtraction, unit: unitS7a, checkIn: checkInS7a });

@@ -198,17 +198,52 @@ export function barModel(s: Story, which: 'right' | 'wrong'): BarModel {
 			return right ? { kind: 'ppw', whole: X(s), parts: [Y(s), Q(x - y)] } : { kind: 'ppw', whole: Q(x + y), parts: [X(s), Y(s)] };
 		case 'compare':
 			return right
-				? { kind: 'compare', rows: [{ name: a, cell: X(s) }, { name: b, cell: Y(s) }], diff: Q(x - y) }
+				? {
+						kind: 'compare',
+						rows: [
+							{ name: a, cell: X(s) },
+							{ name: b, cell: Y(s) }
+						],
+						diff: Q(x - y)
+					}
 				: { kind: 'ppw', whole: Q(x + y), parts: [X(s), Y(s)] };
 		case 'more':
 			// Right: b has y more than a. Wrong: b has y less than a.
 			return right
-				? { kind: 'compare', rows: [{ name: b, cell: Q(x + y) }, { name: a, cell: X(s) }], diff: Y(s) }
-				: { kind: 'compare', rows: [{ name: a, cell: X(s) }, { name: b, cell: Q(x - y) }], diff: Y(s) };
+				? {
+						kind: 'compare',
+						rows: [
+							{ name: b, cell: Q(x + y) },
+							{ name: a, cell: X(s) }
+						],
+						diff: Y(s)
+					}
+				: {
+						kind: 'compare',
+						rows: [
+							{ name: a, cell: X(s) },
+							{ name: b, cell: Q(x - y) }
+						],
+						diff: Y(s)
+					};
 		case 'less':
 			return right
-				? { kind: 'compare', rows: [{ name: a, cell: X(s) }, { name: b, cell: Q(x - y) }], diff: Y(s) }
-				: { kind: 'compare', rows: [{ name: b, cell: Q(x + y) }, { name: a, cell: X(s) }], diff: Y(s) };
+				? {
+						kind: 'compare',
+						rows: [
+							{ name: a, cell: X(s) },
+							{ name: b, cell: Q(x - y) }
+						],
+						diff: Y(s)
+					}
+				: {
+						kind: 'compare',
+						rows: [
+							{ name: b, cell: Q(x + y) },
+							{ name: a, cell: X(s) }
+						],
+						diff: Y(s)
+					};
 	}
 }
 

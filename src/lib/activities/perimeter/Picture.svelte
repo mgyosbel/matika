@@ -53,7 +53,9 @@
 	const ls = $derived(sides(pts));
 	const seg = (i: number): [Pt, Pt] => [at(pts[i]), at(pts[(i + 1) % n])];
 
-	const outline = $derived(sketchPolygon(pts.map(at), { seed, stroke: INK, strokeWidth: 3, roughness: 0.7, fill: cells || grid ? undefined : '#e8eef8', fillStyle: 'solid' }));
+	const outline = $derived(
+		sketchPolygon(pts.map(at), { seed, stroke: INK, strokeWidth: 3, roughness: 0.7, fill: cells || grid ? undefined : '#e8eef8', fillStyle: 'solid' })
+	);
 	const red = $derived(ticked.flatMap((i) => sketchLine(...seg(i)[0], ...seg(i)[1], { seed: seed + i, stroke: MARK, strokeWidth: 8, roughness: 0.4 })));
 	const shaded = $derived(cells ? cellsOf(pts) : []);
 
@@ -116,13 +118,7 @@
 	);
 </script>
 
-<svg
-	viewBox="{-PX} {-PAD} {vw} {vh}"
-	style:width="min({size}, ({tall}) * {vw / vh})"
-	style:--mark={MARK}
-	role="img"
-	aria-label="figura"
->
+<svg viewBox="{-PX} {-PAD} {vw} {vh}" style:width="min({size}, ({tall}) * {vw / vh})" style:--mark={MARK} role="img" aria-label="figura">
 	{#if grid}
 		{#each Array.from({ length: W + 3 }, (_, i) => i - 1) as x (x)}
 			<line x1={x * C} y1={-C} x2={x * C} y2={(H + 1) * C} class="paper" />

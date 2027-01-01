@@ -14,7 +14,10 @@ const EMOJI = /\p{Extended_Pictographic}/u;
 
 /** Every wrong answer worth trying: each other operation, and numbers near and around the story's. */
 function wrongAnswers(p: MulDivProblem): { answer: number; work: number | null }[] {
-	if (p.task === 'op') return OP_OPTIONS.map((_, i) => i).filter((i) => i !== answerOf(p)).map((answer) => ({ answer, work: null }));
+	if (p.task === 'op')
+		return OP_OPTIONS.map((_, i) => i)
+			.filter((i) => i !== answerOf(p))
+			.map((answer) => ({ answer, work: null }));
 	const out: { answer: number; work: number | null }[] = [];
 	for (let n = 0; n <= 120; n++) if (n !== answerOf(p)) out.push({ answer: n, work: null });
 	if (p.task === 'steps') {
@@ -51,7 +54,9 @@ describe('unitX12', () => {
 	});
 
 	it('goes equal groups and division → veces and la mitad → choosing the operation → two steps', () => {
-		const kinds = unit.lessons.map((l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' ? [isTwo(s.problem) ? s.problem.task : `${s.problem.task}:${s.problem.story.type}`] : []))));
+		const kinds = unit.lessons.map(
+			(l) => new Set(l.steps.flatMap((s) => (s.kind === 'practice' ? [isTwo(s.problem) ? s.problem.task : `${s.problem.task}:${s.problem.story.type}`] : [])))
+		);
 		expect(kinds[0]).toEqual(new Set(['solve:groups', 'solve:share', 'solve:group']));
 		expect(kinds[1]).toEqual(new Set(['solve:times', 'solve:half']));
 		expect([...kinds[2]].some((k) => k.startsWith('op:'))).toBe(true);

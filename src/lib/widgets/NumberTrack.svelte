@@ -6,13 +6,7 @@
 	 * A number track from 0 to `to`: `from` is circled, and `hops` arcs (+1 each, or −1 each with `back`) jump on from it.
 	 * `hidden` shows "?" in place of that number. Scales to its container.
 	 */
-	let {
-		from,
-		hops = 0,
-		hidden,
-		to = 10,
-		back = false
-	}: { from: number; hops?: number; hidden?: number; to?: number; back?: boolean } = $props();
+	let { from, hops = 0, hidden, to = 10, back = false }: { from: number; hops?: number; hidden?: number; to?: number; back?: boolean } = $props();
 
 	const C = 90;
 	const W = $derived(C * (to + 1) + 8);
@@ -33,8 +27,7 @@
 	const cx = (n: number) => 4 + n * C + C / 2;
 	const d = $derived(back ? -1 : 1);
 	const arc = (n: number) => `M ${cx(n)} ${TOP - 4} Q ${cx(n) + (d * C) / 2} ${TOP - 60} ${cx(n + d)} ${TOP - 4}`;
-	const head = (n: number) =>
-		sketchLine(cx(n + d) - d * 12, TOP - 18, cx(n + d), TOP - 4, { seed: n + 40, stroke: 'var(--good)', strokeWidth: 4 });
+	const head = (n: number) => sketchLine(cx(n + d) - d * 12, TOP - 18, cx(n + d), TOP - 4, { seed: n + 40, stroke: 'var(--good)', strokeWidth: 4 });
 </script>
 
 <svg class="track" viewBox="0 0 {W} {H}" role="img" aria-label="Recta del 0 al {to}">

@@ -1,18 +1,7 @@
-import {
-	longDivision,
-	type LongDivDemo,
-	type LongDivStep
-} from '$lib/activities/long-division/activity';
+import { longDivision, type LongDivDemo, type LongDivStep } from '$lib/activities/long-division/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
-import {
-	generateX9Exact2,
-	generateX9Exact3,
-	generateX9Remainder,
-	generateX9Story,
-	generateX9ZeroQuotient,
-	type LongDivProblem
-} from '$lib/math/long-division';
+import { generateX9Exact2, generateX9Exact3, generateX9Remainder, generateX9Story, generateX9ZeroQuotient, type LongDivProblem } from '$lib/math/long-division';
 import { defineUnit } from './unit';
 
 const step = (text: string, support: Support, problem: LongDivProblem): LongDivStep => ({
@@ -29,22 +18,19 @@ const explore = (text: string, widget?: LongDivDemo): LongDivStep => ({
 });
 
 const EXACT_TEXT: Record<Support, string> = {
-	guided:
-		'División exacta en galera: divide, multiplica, resta y baja la cifra siguiente. Escribe el cociente.',
+	guided: 'División exacta en galera: divide, multiplica, resta y baja la cifra siguiente. Escribe el cociente.',
 	independent: 'División exacta: resuelve y escribe el cociente.',
 	paper: 'Copia la galera en tu cuaderno, resuélvela con resta escrita y apunta el cociente.'
 };
 
 const REM_TEXT: Record<Support, string> = {
-	guided:
-		'Resuelve en galera y comprueba que el resto es menor que el divisor. Escribe cociente y resto.',
+	guided: 'Resuelve en galera y comprueba que el resto es menor que el divisor. Escribe cociente y resto.',
 	independent: 'Resuelve y escribe cociente y resto.',
 	paper: 'Copia la galera en tu cuaderno, resuélvela y apunta cociente y resto.'
 };
 
 const ZERO_TEXT: Record<Support, string> = {
-	guided:
-		'Si al bajar una cifra el número es menor que el divisor, escribe 0 al cociente y baja la siguiente cifra.',
+	guided: 'Si al bajar una cifra el número es menor que el divisor, escribe 0 al cociente y baja la siguiente cifra.',
 	independent: 'Ojo con los ceros al cociente. Resuelve.',
 	paper: 'Copia la galera en tu cuaderno (sin olvidar el 0 al cociente) y apunta el resultado.'
 };
@@ -57,12 +43,9 @@ const STORY_TEXT: Record<Support, string> = {
 
 /** Unit X9 · Dividir entre una cifra (ADR 0005: full galera layout with written subtraction). */
 export function unitX9(seed = Date.now()): Unit<LongDivProblem, LongDivDemo> {
-	const exact2 = (s: number, support: Support) =>
-		step(EXACT_TEXT[support], support, generateX9Exact2(seed + s));
-	const exact3 = (s: number, support: Support, requireArc = false) =>
-		step(EXACT_TEXT[support], support, generateX9Exact3(seed + s, requireArc));
-	const rem = (s: number, support: Support, digits: 2 | 3 = 3) =>
-		step(REM_TEXT[support], support, generateX9Remainder(seed + s, digits));
+	const exact2 = (s: number, support: Support) => step(EXACT_TEXT[support], support, generateX9Exact2(seed + s));
+	const exact3 = (s: number, support: Support, requireArc = false) => step(EXACT_TEXT[support], support, generateX9Exact3(seed + s, requireArc));
+	const rem = (s: number, support: Support, digits: 2 | 3 = 3) => step(REM_TEXT[support], support, generateX9Remainder(seed + s, digits));
 	const zero = (s: number, support: Support) => {
 		const p = generateX9ZeroQuotient(seed + s);
 		return step(p.askExactOnly ? ZERO_TEXT[support] : REM_TEXT[support], support, p);

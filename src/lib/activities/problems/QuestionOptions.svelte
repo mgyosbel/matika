@@ -17,8 +17,10 @@
 			role="radio"
 			aria-checked={answer === i}
 			disabled={locked}
-			onclick={() => (answer = i)}>{q}</button
+			onclick={() => (answer = i)}
 		>
+			{q}
+		</button>
 	{/each}
 </div>
 

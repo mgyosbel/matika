@@ -122,4 +122,3 @@ describe('placeValue with hundreds', () => {
 		expect(hasPicture({ type: 'count', n: 352, show: 'blocks' }, 'paper')).toBe(true);
 	});
 });
-

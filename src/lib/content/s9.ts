@@ -29,12 +29,9 @@ export function unitS9(seed = Date.now()): Unit<ProblemsProblem, ProblemsDemo> {
 	const step = (text: string, support: Support, problem: ProblemsProblem): ProblemsStep => ({ kind: 'practice', text, support, problem });
 	const question = (s: number, type: StoryType, support: 'guided' | 'independent') =>
 		step(QUESTION_TEXT[support], support, generateProblem(seed + s, 'question', type));
-	const model = (s: number, type: StoryType, support: 'guided' | 'independent') =>
-		step(MODEL_TEXT[support], support, generateProblem(seed + s, 'model', type));
-	const label = (s: number, type: StoryType, support: 'guided' | 'independent') =>
-		step(LABEL_TEXT[support], support, generateProblem(seed + s, 'label', type));
-	const solve = (s: number, type: StoryType, support: Support, text = SOLVE_TEXT[support]) =>
-		step(text, support, generateProblem(seed + s, 'solve', type));
+	const model = (s: number, type: StoryType, support: 'guided' | 'independent') => step(MODEL_TEXT[support], support, generateProblem(seed + s, 'model', type));
+	const label = (s: number, type: StoryType, support: 'guided' | 'independent') => step(LABEL_TEXT[support], support, generateProblem(seed + s, 'label', type));
+	const solve = (s: number, type: StoryType, support: Support, text = SOLVE_TEXT[support]) => step(text, support, generateProblem(seed + s, 'solve', type));
 
 	return {
 		id: 's9',
@@ -68,26 +65,31 @@ export function unitS9(seed = Date.now()): Unit<ProblemsProblem, ProblemsDemo> {
 				id: 's9-l2',
 				title: 'Modelos de barras',
 				steps: [
-					explore(
-						'Juntar: las dos partes van abajo y el total arriba, del mismo largo. El total es lo que no sabemos: lo marcamos con el signo ?',
-						{ type: 'join', ctx: 0, x: 23, y: 14 }
-					),
-					explore(
-						'Quitar: el total va arriba. Abajo van lo que se va y lo que queda. Lo que queda es lo que no sabemos: lo marcamos con el signo ?',
-						{ type: 'separate', ctx: 0, x: 38, y: 15 }
-					),
-					explore(
-						'Parte que falta: sabemos el total y una parte. La otra parte, la que falta, lleva el signo ?',
-						{ type: 'part', ctx: 0, x: 57, y: 34 }
-					),
-					explore(
-						'Comparar: una barra para cada uno, empezando a la vez. El trozo que una tiene de más que la otra es la diferencia.',
-						{ type: 'compare', ctx: 0, x: 26, y: 13 }
-					),
-					explore(
-						'También se compara cuando sabemos cuántas más tiene uno. Carla tiene 12 más que Leo: su barra es la de Leo y 12 más.',
-						{ type: 'more', ctx: 0, x: 25, y: 12 }
-					),
+					explore('Juntar: las dos partes van abajo y el total arriba, del mismo largo. El total es lo que no sabemos: lo marcamos con el signo ?', {
+						type: 'join',
+						ctx: 0,
+						x: 23,
+						y: 14
+					}),
+					explore('Quitar: el total va arriba. Abajo van lo que se va y lo que queda. Lo que queda es lo que no sabemos: lo marcamos con el signo ?', {
+						type: 'separate',
+						ctx: 0,
+						x: 38,
+						y: 15
+					}),
+					explore('Parte que falta: sabemos el total y una parte. La otra parte, la que falta, lleva el signo ?', { type: 'part', ctx: 0, x: 57, y: 34 }),
+					explore('Comparar: una barra para cada uno, empezando a la vez. El trozo que una tiene de más que la otra es la diferencia.', {
+						type: 'compare',
+						ctx: 0,
+						x: 26,
+						y: 13
+					}),
+					explore('También se compara cuando sabemos cuántas más tiene uno. Carla tiene 12 más que Leo: su barra es la de Leo y 12 más.', {
+						type: 'more',
+						ctx: 0,
+						x: 25,
+						y: 12
+					}),
 					model(10, 'join', 'guided'),
 					model(11, 'separate', 'guided'),
 					model(12, 'compare', 'guided'),
@@ -102,10 +104,7 @@ export function unitS9(seed = Date.now()): Unit<ProblemsProblem, ProblemsDemo> {
 				id: 's9-l3',
 				title: 'Completar las barras',
 				steps: [
-					explore(
-						'Cada número del problema va en su barra. El ? va donde está lo que no sabemos.',
-						{ type: 'part', ctx: 1, x: 45, y: 23 }
-					),
+					explore('Cada número del problema va en su barra. El ? va donde está lo que no sabemos.', { type: 'part', ctx: 1, x: 45, y: 23 }),
 					label(20, 'join', 'guided'),
 					label(21, 'part', 'guided'),
 					label(22, 'less', 'guided'),
@@ -120,14 +119,18 @@ export function unitS9(seed = Date.now()): Unit<ProblemsProblem, ProblemsDemo> {
 				id: 's9-l4',
 				title: 'Resolver y contestar',
 				steps: [
-					explore(
-						'Con las barras se ve la cuenta. Si el ? es la barra larga entera, sumamos. Si el ? es un trozo, restamos.',
-						{ type: 'separate', ctx: 1, x: 47, y: 25 }
-					),
-					explore(
-						'Cuidado: «más» no siempre es sumar. Para saber cuántos más, comparamos y restamos: la diferencia es un trozo.',
-						{ type: 'compare', ctx: 0, x: 26, y: 13 }
-					),
+					explore('Con las barras se ve la cuenta. Si el ? es la barra larga entera, sumamos. Si el ? es un trozo, restamos.', {
+						type: 'separate',
+						ctx: 1,
+						x: 47,
+						y: 25
+					}),
+					explore('Cuidado: «más» no siempre es sumar. Para saber cuántos más, comparamos y restamos: la diferencia es un trozo.', {
+						type: 'compare',
+						ctx: 0,
+						x: 26,
+						y: 13
+					}),
 					explore(
 						'Contestamos con una frase: el número y lo que cuenta. Pablo ha marcado 13 goles más que Sara.',
 						{ type: 'compare', ctx: 0, x: 26, y: 13 },

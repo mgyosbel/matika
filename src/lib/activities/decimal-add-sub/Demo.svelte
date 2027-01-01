@@ -4,9 +4,7 @@
 
 	let { widget }: { widget: DecimalAddSubDemo; ondone?: () => void } = $props();
 
-	const hasHundredths = $derived(
-		Boolean(widget.padZero) || widget.a100 % 10 !== 0 || widget.b100 % 10 !== 0 || resultOfDecimalAddSub(widget) % 10 !== 0
-	);
+	const hasHundredths = $derived(Boolean(widget.padZero) || widget.a100 % 10 !== 0 || widget.b100 % 10 !== 0 || resultOfDecimalAddSub(widget) % 10 !== 0);
 	const a = $derived(toColumnDigits(widget.a100, hasHundredths));
 	const b = $derived(toColumnDigits(widget.b100, hasHundredths));
 	const res = $derived(toColumnDigits(resultOfDecimalAddSub(widget), hasHundredths));

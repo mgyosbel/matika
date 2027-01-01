@@ -47,7 +47,16 @@ describe('answerOf', () => {
 describe('generators', () => {
 	const all: PowersProblem[] = [];
 	for (let s = 0; s < 300; s++)
-		all.push(generateTimes(s, 1), generateTimes(s, 3, true), generateDivide(s, 2), generateDivide(s, 3, true), generateMultiple(s, 1), generateMultiple(s, 2), generateShift(s), generateStory(s));
+		all.push(
+			generateTimes(s, 1),
+			generateTimes(s, 3, true),
+			generateDivide(s, 2),
+			generateDivide(s, 3, true),
+			generateMultiple(s, 1),
+			generateMultiple(s, 2),
+			generateShift(s),
+			generateStory(s)
+		);
 
 	it('stays within 999 999 and divides only whole numbers ending in enough zeros', () => {
 		for (const p of all) {

@@ -12,7 +12,14 @@ import {
 } from './charts';
 import { SURVEY_IDS, type DataTable } from './data';
 
-const fruit: DataTable = { survey: 'fruta', rows: [{ category: 0, count: 7 }, { category: 1, count: 4 }, { category: 2, count: 10 }] };
+const fruit: DataTable = {
+	survey: 'fruta',
+	rows: [
+		{ category: 0, count: 7 },
+		{ category: 1, count: 4 },
+		{ category: 2, count: 10 }
+	]
+};
 const pict2 = { kind: 'pictogram', scale: 2 } as const;
 const pict1 = { kind: 'pictogram', scale: 1 } as const;
 const bars = { kind: 'bars', labels: 1 } as const;
@@ -53,7 +60,13 @@ describe('answerOfChart', () => {
 		expect(answerOfChart({ type: 'chart', chart: bars, question: { type: 'least', table: fruit } })).toBe(1);
 	});
 	it('counts icons to draw when building a pictogram', () => {
-		const even: DataTable = { survey: 'fruta', rows: [{ category: 0, count: 6 }, { category: 1, count: 4 }] };
+		const even: DataTable = {
+			survey: 'fruta',
+			rows: [
+				{ category: 0, count: 6 },
+				{ category: 1, count: 4 }
+			]
+		};
 		expect(answerOfChart({ type: 'build-pictogram', scale: 2, table: even, row: 0 })).toBe(3);
 		expect(answerOfChart({ type: 'build-pictogram', scale: 1, table: even, row: 1 })).toBe(4);
 		expect(answerOfChart({ type: 'build-bar', table: fruit, row: 2 })).toBe(10);
@@ -88,10 +101,19 @@ describe('diagnoseChart', () => {
 		expect(diagnoseChart({ type: 'chart', chart: bars, question: { type: 'total', table: fruit } }, 6)).toBe('data:difference-not-total');
 	});
 	it('never reports tally mistakes on a chart', () => {
-		for (let a = 0; a < 40; a++) expect(diagnoseChart({ type: 'chart', chart: pict1, question: { type: 'how-many', table: { survey: 'fruta', rows: [{ category: 0, count: 8 }] }, row: 0 } }, a)).not.toBe('data:miscount-five');
+		for (let a = 0; a < 40; a++)
+			expect(
+				diagnoseChart({ type: 'chart', chart: pict1, question: { type: 'how-many', table: { survey: 'fruta', rows: [{ category: 0, count: 8 }] }, row: 0 } }, a)
+			).not.toBe('data:miscount-five');
 	});
 	it('spots one icon per thing when building with 1 icon = 2', () => {
-		const even: DataTable = { survey: 'fruta', rows: [{ category: 0, count: 6 }, { category: 1, count: 4 }] };
+		const even: DataTable = {
+			survey: 'fruta',
+			rows: [
+				{ category: 0, count: 6 },
+				{ category: 1, count: 4 }
+			]
+		};
 		expect(diagnoseChart({ type: 'build-pictogram', scale: 2, table: even, row: 0 }, 6)).toBe('data:one-icon-each');
 		expect(diagnoseChart({ type: 'build-pictogram', scale: 2, table: even, row: 0 }, 2)).toBe('data:wrong-row');
 	});
@@ -109,9 +131,7 @@ describe('generators', () => {
 						const ok =
 							new Set(cs).size === cs.length &&
 							cs.every((c) => c >= 1) &&
-							(chart.kind === 'pictogram'
-								? cs.every((c) => iconsOf(c, chart.scale).whole <= 7)
-								: Math.max(...cs) <= (chart.labels === 1 ? 10 : 16)) &&
+							(chart.kind === 'pictogram' ? cs.every((c) => iconsOf(c, chart.scale).whole <= 7) : Math.max(...cs) <= (chart.labels === 1 ? 10 : 16)) &&
 							(p.question.type !== 'difference' || answerOfChart(p) > 0) &&
 							(p.question.type !== 'total' || answerOfChart(p) <= 30);
 						if (!ok) bad.push({ seed, survey, chart, type, counts: cs });

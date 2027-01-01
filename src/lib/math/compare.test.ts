@@ -139,7 +139,12 @@ describe('generators', () => {
 				expect(sorted(p.items, p.dir)).not.toEqual(p.items.map((_, i) => i));
 				const byUnits = new Set(p.items.map((x) => x % 10));
 				expect(byUnits.size).toBe(n);
-				const units = encodeOrder(sorted(p.items.map((x) => x % 10), p.dir));
+				const units = encodeOrder(
+					sorted(
+						p.items.map((x) => x % 10),
+						p.dir
+					)
+				);
 				expect(units).not.toBe(answerOf(p));
 				expect(units).not.toBe(encodeOrder(sorted(p.items, p.dir === 'up' ? 'down' : 'up')));
 			}

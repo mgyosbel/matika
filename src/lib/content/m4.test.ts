@@ -52,7 +52,9 @@ describe('unitM4', () => {
 	});
 
 	it('covers every problem kind and every 5 minutes, «y» and «menos»', () => {
-		const ps = Array.from({ length: 10 }, (_, i) => i).flatMap(practiceOf).map((s) => s.problem);
+		const ps = Array.from({ length: 10 }, (_, i) => i)
+			.flatMap(practiceOf)
+			.map((s) => s.problem);
 		expect(new Set(ps.map((p) => p.type))).toEqual(new Set(['read', 'digital', 'set', 'pick']));
 		expect(new Set(ps.map((p) => p.time.m))).toEqual(new Set(FIVES));
 		expect(ps.some((p) => phrase(p.time).includes(' menos '))).toBe(true);
@@ -86,7 +88,8 @@ describe('unitM4', () => {
 	});
 
 	it('mentions the blue minutes only where they show: guided reading Steps', () => {
-		for (const s of practiceOf(3)) if (/azules/.test(s.text)) expect(s.support === 'guided' && (s.problem.type === 'read' || s.problem.type === 'digital')).toBe(true);
+		for (const s of practiceOf(3))
+			if (/azules/.test(s.text)) expect(s.support === 'guided' && (s.problem.type === 'read' || s.problem.type === 'digital')).toBe(true);
 	});
 
 	it('gives hints that fit each problem kind', () => {

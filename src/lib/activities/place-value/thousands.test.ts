@@ -63,7 +63,9 @@ describe('placeValue with thousands', () => {
 					if (!hasPicture(p, s)) expect(h, `${JSON.stringify(p)} ${m} ${s}`).not.toMatch(/placa|barra|cubo|dibujo/);
 				}
 		// Loose flats have no thousand cubes yet.
-		expect(hint({ type: 'count', n: 1234, show: 'loose' }, 10)).toBe('Cada placa es una centena: vale 100, no 1. Con 10 placas se hace un millar, que vale 1000.');
+		expect(hint({ type: 'count', n: 1234, show: 'loose' }, 10)).toBe(
+			'Cada placa es una centena: vale 100, no 1. Con 10 placas se hace un millar, que vale 1000.'
+		);
 		expect(hint({ type: 'count', n: 2314, show: 'blocks' }, 10)).toContain('Cada cubo grande es una unidad de millar y vale 1000');
 	});
 
@@ -102,9 +104,7 @@ describe('placeValue with thousands', () => {
 	});
 
 	it('explains the total from the problem itself', () => {
-		expect(hint({ type: 'split', n: 3507, parts: [null, 0, 0, 3], form: 'places' }, 7)).toContain(
-			'5 centenas son 500 unidades, y 500 + 7 = 507 unidades'
-		);
+		expect(hint({ type: 'split', n: 3507, parts: [null, 0, 0, 3], form: 'places' }, 7)).toContain('5 centenas son 500 unidades, y 500 + 7 = 507 unidades');
 		expect(hint({ type: 'split', n: 4725, parts: [5, 2, null], form: 'places' }, 7)).toContain('4 unidades de millar son 40 centenas, y 40 + 7 = 47 centenas');
 		expect(hint({ type: 'split', n: 3527, parts: [null, 0, 0, 3], form: 'places' }, 7)).toContain(
 			'5 centenas y 2 decenas son 520 unidades, y 520 + 7 = 527 unidades'
@@ -135,9 +135,7 @@ describe('placeValue with thousands', () => {
 	});
 
 	it('never works a count out as «1000 = 1000»', () => {
-		expect(placeValue.worked({ type: 'count', n: 1000, show: 'blocks' })).toBe(
-			'Hay 1 unidad de millar, 0 centenas, 0 decenas y 0 unidades. ¡Es el 1000, mil!'
-		);
+		expect(placeValue.worked({ type: 'count', n: 1000, show: 'blocks' })).toBe('Hay 1 unidad de millar, 0 centenas, 0 decenas y 0 unidades. ¡Es el 1000, mil!');
 	});
 
 	it('offers blocks in a Refuerzo only up to 3 thousands', () => {

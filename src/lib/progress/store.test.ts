@@ -70,8 +70,7 @@ function contract(make: () => ProgressStore) {
 		await s.deleteLearner('a');
 		const all = await s.exportAll();
 		expect(all.learners.map((l) => l.id)).toEqual(['b']);
-		for (const list of [all.attempts, all.completions, all.bookmarks, all.checkIns, all.stickers])
-			expect(list.map((x) => x.learnerId)).toEqual(['b']);
+		for (const list of [all.attempts, all.completions, all.bookmarks, all.checkIns, all.stickers]) expect(list.map((x) => x.learnerId)).toEqual(['b']);
 	});
 	it('keeps the PIN apart from progress: not exported, kept on import', async () => {
 		const s = make();

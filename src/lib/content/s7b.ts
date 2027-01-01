@@ -93,12 +93,7 @@ export const CHECK_IN_SIZE = 8;
 
 /** Fresh problems for the S7b Reto: half across one zero, half across two. */
 export function checkInS7b(seed = Date.now()): SubtractionProblem[] {
-	return checkInProblems(
-		subtraction,
-		(s) => generateZeroSubtraction(s % 2 ? 'two-zeros' : 'one-zero', s),
-		seed,
-		CHECK_IN_SIZE
-	);
+	return checkInProblems(subtraction, (s) => generateZeroSubtraction(s % 2 ? 'two-zeros' : 'one-zero', s), seed, CHECK_IN_SIZE);
 }
 
 export const s7b = defineUnit({ activity: subtraction, unit: unitS7b, checkIn: checkInS7b });

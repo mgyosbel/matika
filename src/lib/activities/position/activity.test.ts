@@ -61,7 +61,14 @@ describe('position Activity', () => {
 
 	it('never states the answer in a hint, and never names a wrong one as right', () => {
 		for (let s = 1; s < 80; s++) {
-			const ps = [generateWhere(s, 'mesa'), generateWhich(s, 'caja'), generateWhere(s, 'arbol'), generateWhich(s, 'cerca'), generateSide(s, 'which'), generateRoute(s, { turns: true })];
+			const ps = [
+				generateWhere(s, 'mesa'),
+				generateWhich(s, 'caja'),
+				generateWhere(s, 'arbol'),
+				generateWhich(s, 'cerca'),
+				generateSide(s, 'which'),
+				generateRoute(s, { turns: true })
+			];
 			for (const p of ps) {
 				const n = p.type === 'route' ? p.options.length : p.type === 'which' ? 3 : RELATIONS.length;
 				for (let a = 0; a < n; a++) {

@@ -27,9 +27,7 @@ body {
 	font-family: var(--hand);
 	font-size: 22px;
 	background-color: var(--paper);
-	background-image:
-		linear-gradient(var(--grid) 1px, transparent 1px),
-		linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+	background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
 	background-size: var(--cell) var(--cell);
 	-webkit-tap-highlight-color: transparent;
 	user-select: none;

@@ -40,9 +40,7 @@ describe('consistentAnswers', () => {
 
 describe('shape series', () => {
 	const shapeProblems: PatternProblem[] = SEEDS.flatMap((s) =>
-		CORES.flatMap((core) =>
-			(['shape', 'colour'] as const).flatMap((mode) => [generateShapeNext(s, core, mode), generateShapeMissing(s, core, mode)])
-		)
+		CORES.flatMap((core) => (['shape', 'colour'] as const).flatMap((mode) => [generateShapeNext(s, core, mode), generateShapeMissing(s, core, mode)]))
 	);
 
 	it('shows at least two full repeats, besides any hole', () => {

@@ -41,10 +41,15 @@ const GENERATED: CompareProblem[] = seeds.flatMap((s) => [
 /** Plausible wrong answers for a problem. */
 function wrongAnswers(p: CompareProblem): number[] {
 	const c = answerOf(p);
-	if (p.type === 'compare') return compareOptions(p).map((o) => o.value).filter((v) => v !== c);
+	if (p.type === 'compare')
+		return compareOptions(p)
+			.map((o) => o.value)
+			.filter((v) => v !== c);
 	if (p.type === 'order') {
 		const perms = (xs: number[]): number[][] => (xs.length ? xs.flatMap((x) => perms(xs.filter((y) => y !== x)).map((r) => [x, ...r])) : [[]]);
-		return perms(p.items.map((_, i) => i + 1)).map((r) => Number(r.join(''))).filter((v) => v !== c);
+		return perms(p.items.map((_, i) => i + 1))
+			.map((r) => Number(r.join('')))
+			.filter((v) => v !== c);
 	}
 	return [c - 10, c - 1, c + 1, c + 10, c + 2].filter((v) => v >= 0);
 }

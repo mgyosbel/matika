@@ -116,7 +116,12 @@ describe('generateExpr', () => {
 				let relevant = 0;
 				for (const o of ORDERS) {
 					const sim = simulate(e, o);
-					if (sim.order.join() !== stepsOf(e).map((s) => s.op).join()) {
+					if (
+						sim.order.join() !==
+						stepsOf(e)
+							.map((s) => s.op)
+							.join()
+					) {
 						relevant++;
 						expect(sim.value).not.toBe(right);
 					}
@@ -124,8 +129,7 @@ describe('generateExpr', () => {
 				expect(relevant).toBeGreaterThan(0);
 				// Picking another operation and working it out never gives the right first value.
 				const ops = opsOf(e);
-				for (const o of ops)
-					if (o.id !== firstOp(e) && o.value !== null) expect(o.value).not.toBe(steps[0].value);
+				for (const o of ops) if (o.id !== firstOp(e) && o.value !== null) expect(o.value).not.toBe(steps[0].value);
 			}
 	});
 });

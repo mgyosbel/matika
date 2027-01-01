@@ -26,15 +26,11 @@ describe('equality Activity', () => {
 		const h = equality.hint(blank({ a: 7, op: '+', b: null }, { a: 12 }), 'equality:answer-is', 'independent');
 		expect(h).toContain('igual a');
 		expect(h).toContain('¿Cuánto le falta a 7 para llegar a 12?');
-		expect(equality.hint(blank({ a: 5, op: '+', b: 3 }, { a: 4, op: '+', b: null }), 'equality:add-all', 'paper')).toContain(
-			'No sumes todos los números'
-		);
+		expect(equality.hint(blank({ a: 5, op: '+', b: 3 }, { a: 4, op: '+', b: null }), 'equality:add-all', 'paper')).toContain('No sumes todos los números');
 	});
 
 	it('works the answer out with true equalities, and never writes a false one', () => {
-		expect(equality.worked(blank({ a: 13, op: '-', b: null }, { a: 6 }))).toBe(
-			'13 − 6 = 7. El número que falta es el 7: 13 − 7 = 6, los dos lados valen 6.'
-		);
+		expect(equality.worked(blank({ a: 13, op: '-', b: null }, { a: 6 }))).toBe('13 − 6 = 7. El número que falta es el 7: 13 − 7 = 6, los dos lados valen 6.');
 		expect(equality.worked(tf({ a: 5, op: '+', b: 3 }, { a: 4, op: '+', b: 4 }))).toBe(
 			'A un lado del = hay 5 + 3, que vale 8; al otro, 4 + 4, que vale 8. Valen lo mismo, así que 5 + 3 = 4 + 4 es verdadera.'
 		);

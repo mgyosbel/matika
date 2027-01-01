@@ -40,9 +40,7 @@
 	const barW = $derived(Math.min(44, barSlot * 0.62));
 	const yFor = (v: number) => PAD_T + chartH - (v / maxVal) * chartH;
 
-	const ariaLabel = $derived(
-		`Gráfico de barras de ${title} con ${displayValues.length} datos: ${displayValues.join(', ')}.`
-	);
+	const ariaLabel = $derived(`Gráfico de barras de ${title} con ${displayValues.length} datos: ${displayValues.join(', ')}.`);
 
 	$effect(() => {
 		const g = layer;

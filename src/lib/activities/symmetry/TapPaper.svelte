@@ -15,7 +15,15 @@
 		reveal = null,
 		locked = false,
 		label
-	}: { given: number; open: (i: number) => boolean; axis?: boolean; answer?: number | null; reveal?: number | null; locked?: boolean; label: string } = $props();
+	}: {
+		given: number;
+		open: (i: number) => boolean;
+		axis?: boolean;
+		answer?: number | null;
+		reveal?: number | null;
+		locked?: boolean;
+		label: string;
+	} = $props();
 
 	const cells = Array.from({ length: GRID.cols * GRID.rows }, (_, i) => i);
 	const has = (m: number | null, i: number) => m !== null && (m & (1 << i)) !== 0;

@@ -38,7 +38,9 @@
 				Máximo: <strong>{max}</strong> · Mínimo: <strong>{min}</strong>
 			</p>
 			<p class="formula">
-				Rango: {max} {'\u2212'} {min} = <strong>{range} {widget.unit}</strong>
+				Rango: {max}
+				{'\u2212'}
+				{min} = <strong>{range} {widget.unit}</strong>
 			</p>
 		{/if}
 	</div>

@@ -20,12 +20,16 @@
 <div class="tiles" style:--n={items.length}>
 	{#each items as n, i (i)}
 		{#if i > 0}
-			<span class="gap">{#if hop}<span class="hop">{signed(hop)}</span>↷{:else},{/if}</span>
+			<span class="gap">
+				{#if hop}<span class="hop">{signed(hop)}</span>↷{:else},{/if}
+			</span>
 		{/if}
 		<span class="tile">
 			<svg viewBox="0 0 {T} {T}"><Sketch paths={tile(i, n === null)} /></svg>
 			<span class="num">
-				{#if n === null}<span class="q">?</span>{:else if n === 100}<span class="h">1</span><span class="t">0</span><span class="u">0</span>{:else}{#if n >= 10}<span class="t">{Math.floor(n / 10)}</span>{/if}<span class="u">{n % 10}</span>{/if}
+				{#if n === null}<span class="q">?</span>{:else if n === 100}<span class="h">1</span><span class="t">0</span><span class="u">
+						0
+					</span>{:else}{#if n >= 10}<span class="t">{Math.floor(n / 10)}</span>{/if}<span class="u">{n % 10}</span>{/if}
 			</span>
 		</span>
 	{/each}

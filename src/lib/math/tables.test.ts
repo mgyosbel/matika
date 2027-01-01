@@ -126,8 +126,7 @@ describe('tables maths', () => {
 			expect(right).toHaveLength(1);
 			expect(right[0]).toEqual({ op: '×', a: p.t, b: p.n });
 			p.options.forEach((o, i) => expect(isCorrectTables(p, i)).toBe(valueOf(o) === product));
-			for (let i = 0; i < p.options.length; i++)
-				if (!isCorrectTables(p, i)) expect(['tables:added', 'tables:row-off']).toContain(diagnoseTables(p, i));
+			for (let i = 0; i < p.options.length; i++) if (!isCorrectTables(p, i)) expect(['tables:added', 'tables:row-off']).toContain(diagnoseTables(p, i));
 		}
 	});
 });

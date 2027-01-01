@@ -54,7 +54,8 @@ describe('X8 faulty algorithms', () => {
 		for (let a = 12; a < 400; a += 7)
 			for (const b of [12, 26, 48, 73, 99]) for (const xs of Object.values(faultyProducts(long(b, a)))) expect(xs).not.toContain(a * b);
 		const one = faultyProducts({ type: 'column', a: 27, b: 3 });
-		for (const m of ['not-shifted', 'units-twice', 'carries-reused', 'partials-added-wrong']) expect(one[`long-multiplication:${m}` as keyof typeof one]).toEqual([]);
+		for (const m of ['not-shifted', 'units-twice', 'carries-reused', 'partials-added-wrong'])
+			expect(one[`long-multiplication:${m}` as keyof typeof one]).toEqual([]);
 	});
 	it('drops the zeros of an estimate', () => {
 		expect(faultyProducts({ type: 'long-estimate', a: 312, b: 26 })['long-multiplication:lost-zeros']).toEqual([900, 90]);
@@ -124,7 +125,13 @@ describe('longSheet', () => {
 describe('X8 generators', () => {
 	it('make two-digit b with units 2–9, products at most 98 901, a never ending in 0', () => {
 		for (let s = 0; s < 300; s++)
-			for (const p of [generateLongMulPartials(s), generateLongMulLong(s, 2), generateLongMulLong(s, 3), generateLongMulLongStory(s, 3), generateLongMulLongEstimate(s)]) {
+			for (const p of [
+				generateLongMulPartials(s),
+				generateLongMulLong(s, 2),
+				generateLongMulLong(s, 3),
+				generateLongMulLongStory(s, 3),
+				generateLongMulLongEstimate(s)
+			]) {
 				expect(p.b).toBeGreaterThanOrEqual(12);
 				expect(p.b).toBeLessThanOrEqual(99);
 				expect(p.b % 10).toBeGreaterThanOrEqual(2);
@@ -148,6 +155,7 @@ describe('X8 generators', () => {
 	});
 	it('makes the units of the first row always carry', () => {
 		for (let s = 0; s < 100; s++)
-			for (const { a, b } of [generateLongMulLong(s, 2), generateLongMulLong(s, 3), generateLongMulPartials(s)]) expect((a % 10) * (b % 10)).toBeGreaterThanOrEqual(10);
+			for (const { a, b } of [generateLongMulLong(s, 2), generateLongMulLong(s, 3), generateLongMulPartials(s)])
+				expect((a % 10) * (b % 10)).toBeGreaterThanOrEqual(10);
 	});
 });

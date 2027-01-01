@@ -82,7 +82,11 @@ export function unitG5(seed = Date.now()): Unit<SymmetryProblem, SymmetryDemo> {
 						figure: { kind: 'icon', id: 'mariposa' },
 						axis: 90
 					}),
-					explore('La letra F no tiene eje por el medio: al doblarla, las mitades no coinciden.', { type: 'fold', figure: { kind: 'icon', id: 'letra-f' }, axis: 90 }),
+					explore('La letra F no tiene eje por el medio: al doblarla, las mitades no coinciden.', {
+						type: 'fold',
+						figure: { kind: 'icon', id: 'letra-f' },
+						axis: 90
+					}),
 					explore('Cuidado con el rectángulo: si lo doblas por la diagonal, las mitades no coinciden. La diagonal no es un eje de simetría.', {
 						type: 'fold',
 						figure: { kind: 'shape', id: 'rectangulo' },
@@ -104,7 +108,10 @@ export function unitG5(seed = Date.now()): Unit<SymmetryProblem, SymmetryDemo> {
 				steps: [
 					explore('El cuadrado se puede doblar de 4 maneras: tiene 4 ejes de simetría.', { type: 'axes', shape: 'cuadrado' }),
 					explore('El rectángulo solo tiene 2: por la mitad, a lo largo y a lo ancho. Sus diagonales no son ejes.', { type: 'axes', shape: 'rectangulo' }),
-					explore('El romboide no tiene ningún eje de simetría: lo dobles por donde lo dobles, las mitades no coinciden.', { type: 'axes', shape: 'paralelogramo' }),
+					explore('El romboide no tiene ningún eje de simetría: lo dobles por donde lo dobles, las mitades no coinciden.', {
+						type: 'axes',
+						shape: 'paralelogramo'
+					}),
 					step(COUNT_TEXT.guided, 'guided', { type: 'count', shape: 'rectangulo' }),
 					count(seed + 10, 'guided', ['cuadrado', 'equilatero', 'isosceles']),
 					count(seed + 11, 'guided'),
@@ -118,7 +125,10 @@ export function unitG5(seed = Date.now()): Unit<SymmetryProblem, SymmetryDemo> {
 				id: 'g5-l3',
 				title: 'Completa la figura simétrica',
 				steps: [
-					explore('La raya es como un espejo. Cada cuadro pintado tiene su pareja al otro lado, a la misma distancia de la raya.', { type: 'mirror', half: HALF }),
+					explore('La raya es como un espejo. Cada cuadro pintado tiene su pareja al otro lado, a la misma distancia de la raya.', {
+						type: 'mirror',
+						half: HALF
+					}),
 					explore('Ojo: no se copia tal cual. Lo que está pegado a la raya queda pegado a la raya también al otro lado.'),
 					complete(seed + 20, 'guided'),
 					complete(seed + 21, 'guided'),

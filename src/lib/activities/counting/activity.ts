@@ -2,10 +2,7 @@ import { answerOf, COUNT_MISTAKES, diagnoseCount, type CountMistake, type CountP
 import type { Activity, Step, Support } from '$lib/engine/types';
 
 /** Demo Widgets: objects to tap and count, the hundred chart (optionally hopping by `step`), objects in pairs. */
-export type CountDemo =
-	| { type: 'count'; count: number; thing: Thing }
-	| { type: 'chart'; step?: 2 | 5 | 10 }
-	| { type: 'pairs'; n: number };
+export type CountDemo = { type: 'count'; count: number; thing: Thing } | { type: 'chart'; step?: 2 | 5 | 10 } | { type: 'pairs'; n: number };
 
 export type CountStep = Step<CountProblem, CountDemo>;
 
@@ -95,7 +92,12 @@ export const counting: Activity<CountProblem, CountDemo, null> = {
 	worked: workedCount,
 	demoNeedsDone: (w) => w.type === 'count',
 	refuerzo(p) {
-		if (p.type === 'parity') return { kind: 'explore', text: `Vamos a hacer parejas con ${p.n} ${p.n === 1 ? 'canica' : 'canicas'}. ¿Sobra alguna?`, widget: { type: 'pairs', n: p.n } };
+		if (p.type === 'parity')
+			return {
+				kind: 'explore',
+				text: `Vamos a hacer parejas con ${p.n} ${p.n === 1 ? 'canica' : 'canicas'}. ¿Sobra alguna?`,
+				widget: { type: 'pairs', n: p.n }
+			};
 		if (p.type === 'skip')
 			return { kind: 'explore', text: `Mira la tabla del 100. Saltamos de ${p.step} en ${p.step}.`, widget: { type: 'chart', step: p.step } };
 		const n = answerOf(p);

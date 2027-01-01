@@ -65,7 +65,12 @@ describe('unitX2', () => {
 		expect(asks[2]).toEqual(new Set(['turn', 'turned', 'times']));
 		expect(asks[3]).toEqual(new Set(['missing', 'word', 'table']));
 		// The missing factor only comes after every table is known.
-		expect(unit.lessons.slice(0, 3).flatMap((l) => l.steps).some((s) => s.kind === 'practice' && s.problem.type === 'missing')).toBe(false);
+		expect(
+			unit.lessons
+				.slice(0, 3)
+				.flatMap((l) => l.steps)
+				.some((s) => s.kind === 'practice' && s.problem.type === 'missing')
+		).toBe(false);
 	});
 
 	it('asks only the 2, 5 and 10, from ×1 to ×10, with products up to 100, and never asks ×0', () => {

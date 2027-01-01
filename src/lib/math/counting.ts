@@ -33,7 +33,6 @@ export const COUNT_MISTAKES = [
 
 export type CountMistake = (typeof COUNT_MISTAKES)[number];
 
-
 export function answerOf(p: CountProblem): number {
 	switch (p.type) {
 		case 'objects':

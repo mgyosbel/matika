@@ -85,8 +85,7 @@ export type SolidsMistake = (typeof SOLIDS_MISTAKES)[number];
 /** Flat shapes are coded after the solids, so a name answer is never ambiguous. */
 const SHAPE_OFFSET = 10;
 export const nameCode = (k: SolidKind) => SOLIDS.indexOf(k);
-export const optionCode = (o: NameOption) =>
-	(SOLIDS as readonly string[]).includes(o) ? nameCode(o as SolidKind) : SHAPE_OFFSET + shapeCode(o as ShapeKind);
+export const optionCode = (o: NameOption) => ((SOLIDS as readonly string[]).includes(o) ? nameCode(o as SolidKind) : SHAPE_OFFSET + shapeCode(o as ShapeKind));
 const optionOf = (code: number): NameOption | undefined => (code >= SHAPE_OFFSET ? SHAPES[code - SHAPE_OFFSET] : SOLIDS[code]);
 
 export const surfacesOf = (k: SolidKind) => SOLID_INFO[k].surfaces;

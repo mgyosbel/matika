@@ -1,10 +1,5 @@
 <script lang="ts">
-	import {
-		formatDecimalMulDivExpression,
-		resultOfDecimalMulDiv,
-		scaleFactorForDivisor,
-		shiftPlacesForPower10
-	} from '$lib/math/decimal-mul-div';
+	import { formatDecimalMulDivExpression, resultOfDecimalMulDiv, scaleFactorForDivisor, shiftPlacesForPower10 } from '$lib/math/decimal-mul-div';
 	import { formatDecimal } from '$lib/math/decimals';
 	import type { DecimalMulDivDemo } from './activity';
 

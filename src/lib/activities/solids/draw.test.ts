@@ -33,8 +33,7 @@ describe('solidParts', () => {
 			for (const lying of [false, true])
 				for (const mirror of [false, true]) {
 					const ps = solidParts({ kind, size: 1, ratio: 1.6, mirror, lying, base: 'triangulo', down: lying });
-					for (const p of ps)
-						if (p.type === 'line') for (const q of [p.a, p.b]) for (const n of q) expect(Math.abs(n)).toBeLessThanOrEqual(100.01);
+					for (const p of ps) if (p.type === 'line') for (const q of [p.a, p.b]) for (const n of q) expect(Math.abs(n)).toBeLessThanOrEqual(100.01);
 				}
 	});
 });

@@ -8,8 +8,7 @@ import type { LongThing, TallThing, MeasuringUnit } from '$lib/math/measure';
 
 const INK = 'var(--ink)';
 const rect = (x: number, y: number, w: number, h: number) => `M${x} ${y} L${x + w} ${y} L${x + w} ${y + h} L${x} ${y + h} Z`;
-const oval = (cx: number, cy: number, rx: number, ry: number) =>
-	`M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0 Z`;
+const oval = (cx: number, cy: number, rx: number, ry: number) => `M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0 Z`;
 /** A rounded box (capsule ends when r = h/2). */
 const rounded = (x: number, y: number, w: number, h: number, r: number) =>
 	`M${x + r} ${y} L${x + w - r} ${y} Q${x + w} ${y} ${x + w} ${y + r} L${x + w} ${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} L${x + r} ${y + h} Q${x} ${y + h} ${x} ${y + h - r} L${x} ${y + r} Q${x} ${y} ${x + r} ${y} Z`;
@@ -35,7 +34,10 @@ export function longThing(t: LongThing, x: number, y: number, w: number, h: numb
 			];
 		case 'serpiente':
 			return [
-				{ d: `M${x} ${y + h / 2} L${x + h} ${y + h * 0.2} L${x + w - h} ${y + h * 0.2} L${x + w - h} ${y + h * 0.8} L${x + h} ${y + h * 0.8} Z`, fill: '#2e9e48' },
+				{
+					d: `M${x} ${y + h / 2} L${x + h} ${y + h * 0.2} L${x + w - h} ${y + h * 0.2} L${x + w - h} ${y + h * 0.8} L${x + h} ${y + h * 0.8} Z`,
+					fill: '#2e9e48'
+				},
 				{ d: oval(x + w - h / 2, y + h / 2, h / 2, h / 2), fill: '#2e9e48' },
 				{ d: oval(x + w - h * 0.35, y + h * 0.35, 1.8, 1.8), fill: INK, solid: true }
 			];
@@ -94,10 +96,7 @@ export function unitPart(u: MeasuringUnit, x: number, y: number, w: number, h: n
 			return [{ d: rect(x + 0.5, y, w - 1, h), fill: '#9fd4a8' }];
 		case 'clip': {
 			const m = h * 0.18;
-			return [
-				{ d: rounded(x + 1, y + m, w - 2, h - 2 * m, (h - 2 * m) / 2) },
-				{ d: `M${x + w * 0.25} ${y + h / 2} L${x + w - (h - 2 * m) / 2} ${y + h / 2}` }
-			];
+			return [{ d: rounded(x + 1, y + m, w - 2, h - 2 * m, (h - 2 * m) / 2) }, { d: `M${x + w * 0.25} ${y + h / 2} L${x + w - (h - 2 * m) / 2} ${y + h / 2}` }];
 		}
 		case 'palmo': {
 			const cy = y + h * 0.65;
@@ -105,7 +104,10 @@ export function unitPart(u: MeasuringUnit, x: number, y: number, w: number, h: n
 			return [
 				{ d: oval(x + w * 0.14, cy - h * 0.05, w * 0.13, f), fill: '#f4c7a1' },
 				{ d: oval(x + w * 0.86, cy - h * 0.05, w * 0.13, f), fill: '#f4c7a1' },
-				{ d: `${oval(x + w * 0.38, y + h * 0.3, f, h * 0.28)} ${oval(x + w * 0.5, y + h * 0.26, f, h * 0.3)} ${oval(x + w * 0.62, y + h * 0.3, f, h * 0.28)}`, fill: '#f4c7a1' },
+				{
+					d: `${oval(x + w * 0.38, y + h * 0.3, f, h * 0.28)} ${oval(x + w * 0.5, y + h * 0.26, f, h * 0.3)} ${oval(x + w * 0.62, y + h * 0.3, f, h * 0.28)}`,
+					fill: '#f4c7a1'
+				},
 				{ d: oval(x + w / 2, cy, w * 0.24, h * 0.32), fill: '#f4c7a1' }
 			];
 		}

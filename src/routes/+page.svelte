@@ -75,7 +75,8 @@
 		</div>
 	{:else}
 		<button class="who btn" onclick={() => choose(null)} aria-label="cambiar de jugador">
-			{current.avatar} {current.name}
+			{current.avatar}
+			{current.name}
 		</button>
 		{#if map?.next?.kind === 'check-in'}
 			<a class="continue btn primary" href="{base}{checkInPath(map.next.unitId)}">▶ Seguir: ¡Reto!</a>

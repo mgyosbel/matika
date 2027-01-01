@@ -14,14 +14,7 @@ export type RoundProblem =
 	/** Estimate a + b or a − b by rounding both numbers to `to` first. */
 	| { type: 'estimate'; a: number; b: number; op: Op; to: Place };
 
-export const ROUND_MISTAKES = [
-	'round:half-down',
-	'round:wrong-side',
-	'round:wrong-place',
-	'round:exact',
-	'round:estimate-rounding',
-	'round:unknown'
-] as const;
+export const ROUND_MISTAKES = ['round:half-down', 'round:wrong-side', 'round:wrong-place', 'round:exact', 'round:estimate-rounding', 'round:unknown'] as const;
 
 export type RoundMistake = (typeof ROUND_MISTAKES)[number];
 
@@ -63,8 +56,7 @@ export function diagnoseRound(p: RoundProblem, answer: number): RoundMistake {
 }
 
 /** The two neighbours to choose from on a Guided rounding Step. */
-export const roundOptions = (p: Extract<RoundProblem, { type: 'round' }>) =>
-	neighbours(p.n, p.to).map((v) => ({ label: String(v), value: v }));
+export const roundOptions = (p: Extract<RoundProblem, { type: 'round' }>) => neighbours(p.n, p.to).map((v) => ({ label: String(v), value: v }));
 
 /**
  * A number to round. `half`: the deciding digit is 5. `trap` (hundreds only): the units digit

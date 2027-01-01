@@ -101,12 +101,15 @@ export function unitG6(seed = Date.now()): Unit<PerimeterProblem, PerimeterDemo>
 				id: 'g6-l3',
 				title: 'En papel de cuadritos',
 				steps: [
-					explore(`En papel de cuadritos, cada lado de cuadrito mide 1\u00a0cm. El perímetro se cuenta por los lados de cuadrito del borde, no por los cuadritos de dentro.`, {
-						panels: [
-							{ pts: rect(4, 3), unit: 'cm', show: 'grid' },
-							{ pts: rect(4, 3), unit: 'cm', show: 'cells' }
-						]
-					}),
+					explore(
+						`En papel de cuadritos, cada lado de cuadrito mide 1\u00a0cm. El perímetro se cuenta por los lados de cuadrito del borde, no por los cuadritos de dentro.`,
+						{
+							panels: [
+								{ pts: rect(4, 3), unit: 'cm', show: 'grid' },
+								{ pts: rect(4, 3), unit: 'cm', show: 'cells' }
+							]
+						}
+					),
 					explore('En una figura con esquinas hacia dentro también se cuentan todos los lados de cuadrito del borde.', {
 						panels: [{ pts: lShape(5, 4, 2, 2), unit: 'cm', show: 'grid' }]
 					}),
@@ -126,7 +129,9 @@ export function unitG6(seed = Date.now()): Unit<PerimeterProblem, PerimeterDemo>
 					explore('Si sabes el perímetro y todos los lados menos uno, resta: el lado que falta es lo que queda. Aquí, 4 + 6 + 4 = 14 y 20 − 14 = 6.', {
 						panels: [{ pts: rect(6, 4), unit: 'cm', show: 'sides' }]
 					}),
-					explore('Una valla alrededor de un huerto, un marco para un dibujo o una cinta por el borde de una tarjeta miden el perímetro. Si los lados miden en metros, el perímetro también.'),
+					explore(
+						'Una valla alrededor de un huerto, un marco para un dibujo o una cinta por el borde de una tarjeta miden el perímetro. Si los lados miden en metros, el perímetro también.'
+					),
 					missing(seed + 30, 'guided', false),
 					missing(seed + 31, 'guided', true),
 					word(seed + 32, 'guided', 'valla'),

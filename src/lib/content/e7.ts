@@ -25,14 +25,20 @@ export function unitE7(seed = Date.now()): Unit<CombinationsProblem, Combination
 				id: 'e7-l1',
 				title: 'Hacer listas',
 				steps: [
-					explore(
-						'Tenemos 2 camisetas y 3 pantalones. Podemos hacer todos los conjuntos probando cada camiseta con cada pantalón.',
-						{ kind: 'list', scenario: 'ropa', a: 2, b: 3 }
-					),
-					explore(
-						'Al contar una lista, fíjate en que no falte ningún conjunto y en no contar ninguno dos veces.',
-						{ kind: 'list', scenario: 'ropa', a: 2, b: 2, dupIndex: 1, seed: seed + 1 }
-					),
+					explore('Tenemos 2 camisetas y 3 pantalones. Podemos hacer todos los conjuntos probando cada camiseta con cada pantalón.', {
+						kind: 'list',
+						scenario: 'ropa',
+						a: 2,
+						b: 3
+					}),
+					explore('Al contar una lista, fíjate en que no falte ningún conjunto y en no contar ninguno dos veces.', {
+						kind: 'list',
+						scenario: 'ropa',
+						a: 2,
+						b: 2,
+						dupIndex: 1,
+						seed: seed + 1
+					}),
 					step('Construye todos los conjuntos posibles. Toca una camiseta y un pantalón cada vez.', 'guided', {
 						type: 'build',
 						scenario: 'ropa',
@@ -85,14 +91,13 @@ export function unitE7(seed = Date.now()): Unit<CombinationsProblem, Combination
 				id: 'e7-l2',
 				title: 'Tablas de posibilidades',
 				steps: [
-					explore(
-						'Podemos ordenar la lista en una tabla. Son 2 filas de 3 conjuntos, como los grupos iguales: 3 + 3 = 6.',
-						{ kind: 'table', scenario: 'ropa', a: 2, b: 3 }
-					),
-					explore(
-						'Aquí hay 3 primeros platos y 2 postres: son 3 grupos de 2 menús, igual que 2 + 2 + 2 = 6.',
-						{ kind: 'table', scenario: 'menu', a: 3, b: 2 }
-					),
+					explore('Podemos ordenar la lista en una tabla. Son 2 filas de 3 conjuntos, como los grupos iguales: 3 + 3 = 6.', {
+						kind: 'table',
+						scenario: 'ropa',
+						a: 2,
+						b: 3
+					}),
+					explore('Aquí hay 3 primeros platos y 2 postres: son 3 grupos de 2 menús, igual que 2 + 2 + 2 = 6.', { kind: 'table', scenario: 'menu', a: 3, b: 2 }),
 					step('Mira las filas y las columnas. Cada fila es un grupo igual.', 'guided', {
 						type: 'table',
 						scenario: 'ropa',
@@ -141,14 +146,18 @@ export function unitE7(seed = Date.now()): Unit<CombinationsProblem, Combination
 				id: 'e7-l3',
 				title: 'Diagrama de árbol',
 				steps: [
-					explore(
-						'En un diagrama de árbol, de cada camiseta salen 3 ramas, una por pantalón. Cuenta las hojas de todas las ramas: 3 + 3 = 6.',
-						{ kind: 'tree', scenario: 'ropa', a: 2, b: 3 }
-					),
-					explore(
-						'Cada primer plato abre 2 ramas de postre. Hay 3 ramas grandes con 2 hojas cada una: 6 menús.',
-						{ kind: 'tree', scenario: 'menu', a: 3, b: 2 }
-					),
+					explore('En un diagrama de árbol, de cada camiseta salen 3 ramas, una por pantalón. Cuenta las hojas de todas las ramas: 3 + 3 = 6.', {
+						kind: 'tree',
+						scenario: 'ropa',
+						a: 2,
+						b: 3
+					}),
+					explore('Cada primer plato abre 2 ramas de postre. Hay 3 ramas grandes con 2 hojas cada una: 6 menús.', {
+						kind: 'tree',
+						scenario: 'menu',
+						a: 3,
+						b: 2
+					}),
 					step('Sigue cada rama hasta las hojas y cuéntalas todas.', 'guided', {
 						type: 'tree',
 						scenario: 'ropa',
@@ -197,10 +206,12 @@ export function unitE7(seed = Date.now()): Unit<CombinationsProblem, Combination
 				id: 'e7-l4',
 				title: 'Multiplicar, menús y helados',
 				steps: [
-					explore(
-						'Para no dibujar todas las parejas, multiplicamos: 3 primeros platos por 4 postres son 3 × 4 = 12 menús.',
-						{ kind: 'multiply', scenario: 'menu', a: 3, b: 4 }
-					),
+					explore('Para no dibujar todas las parejas, multiplicamos: 3 primeros platos por 4 postres son 3 × 4 = 12 menús.', {
+						kind: 'multiply',
+						scenario: 'menu',
+						a: 3,
+						b: 4
+					}),
 					explore(
 						'En un cucurucho de dos bolas importa el orden: fresa abajo y chocolate arriba es distinto de chocolate abajo y fresa arriba. Además, se puede repetir sabor.',
 						{ kind: 'table', scenario: 'helado', a: 2, b: 2, highlightSwap: true }

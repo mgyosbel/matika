@@ -34,10 +34,7 @@ const read = (seed: number, support: Support, max?: number) => step(READ_TEXT[su
 const ESTIMATE_TEXT = 'Primero estima, sin regla: mira el trocito de 1 cm y piensa cuántos cabrían. No hace falta acertar justo.';
 const MEASURE_TEXT = 'Ahora mídelo con la regla. Empieza en el 0. ¿Te has acercado?';
 /** An estimate, then the same thing measured on the ruler from 0. */
-const estimate = (seed: number, support: Support) => [
-	step(ESTIMATE_TEXT, support, generateEstimate(seed)),
-	step(MEASURE_TEXT, support, generateRead(seed))
-];
+const estimate = (seed: number, support: Support) => [step(ESTIMATE_TEXT, support, generateEstimate(seed)), step(MEASURE_TEXT, support, generateRead(seed))];
 
 const SHIFTED_TEXT: Record<Support, string> = {
 	guided: '¡Más difícil! No empieza en el 0. Mira los dos números rojos: donde empieza y donde acaba. Cuenta los centímetros de en medio.',

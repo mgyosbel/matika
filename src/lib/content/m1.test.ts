@@ -39,9 +39,7 @@ describe('unitM1', () => {
 
 	it('covers every problem kind and the unaligned trap', () => {
 		const ps = practiceOf(42).map((s) => s.problem);
-		expect(new Set(ps.map((p) => p.type))).toEqual(
-			new Set(['compare', 'order', 'count', 'which-right', 'unit-size', 'weigh', 'capacity', 'capacity-count'])
-		);
+		expect(new Set(ps.map((p) => p.type))).toEqual(new Set(['compare', 'order', 'count', 'which-right', 'unit-size', 'weigh', 'capacity', 'capacity-count']));
 		expect(ps.some((p) => p.type === 'compare' && p.starts[0] !== p.starts[1])).toBe(true);
 	});
 

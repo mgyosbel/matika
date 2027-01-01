@@ -107,7 +107,11 @@ function refuerzoFor(p: ChanceProblem): ChanceStep {
 		case 'bag':
 			return { kind: 'explore', text: `En esta bolsa hay ${bagText(p.balls)}. ${workedChance(p)}`, widget: { balls: p.balls } };
 		case 'compare':
-			return { kind: 'explore', text: `Cuenta las bolas de cada color. Cuantas más bolas hay de un color, más probable es sacarlo.`, widget: { balls: p.balls } };
+			return {
+				kind: 'explore',
+				text: `Cuenta las bolas de cada color. Cuantas más bolas hay de un color, más probable es sacarlo.`,
+				widget: { balls: p.balls }
+			};
 		case 'design': {
 			const other = COLOURS.find((x) => x !== p.target)!;
 			const balls = { roja: 0, azul: 0, verde: 0, [p.want === 'imposible' ? other : p.target]: p.size } as Balls;

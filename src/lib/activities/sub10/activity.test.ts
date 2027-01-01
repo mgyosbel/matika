@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { feedbackFor } from '$lib/engine/feedback';
-import { generateBack, generateCompare, generateDiff, generateFamily, generateMissing, generateStory, generateTake, type SubProblem } from '$lib/math/subtraction10';
+import {
+	generateBack,
+	generateCompare,
+	generateDiff,
+	generateFamily,
+	generateMissing,
+	generateStory,
+	generateTake,
+	type SubProblem
+} from '$lib/math/subtraction10';
 import { subtraction10 } from './activity';
 
-const at = (p: SubProblem, answer: number, attempt = 1) =>
-	feedbackFor(subtraction10, p, { answer, attempt, support: 'independent', work: null });
+const at = (p: SubProblem, answer: number, attempt = 1) => feedbackFor(subtraction10, p, { answer, attempt, support: 'independent', work: null });
 
 const hintOf = (p: SubProblem, answer: number) => {
 	const f = at(p, answer);
@@ -106,8 +114,7 @@ describe('subtraction10 to 20 (S3)', () => {
 
 	it('goes down to 10 first in every hint about the ten, at every support level', () => {
 		for (const s of SUPPORTS) {
-			for (const m of ['sub10:ignored-ten', 'sub10:off-by-one', 'sub10:unknown'] as const)
-				expect(subtraction10.hint(cross, m, s)).toContain('13 − 3 = 10');
+			for (const m of ['sub10:ignored-ten', 'sub10:off-by-one', 'sub10:unknown'] as const) expect(subtraction10.hint(cross, m, s)).toContain('13 − 3 = 10');
 			expect(subtraction10.hint(cross, 'sub10:wrong-split', s)).toContain('3 del 5');
 			for (const m of subtraction10.mistakes) expect(subtraction10.hint(cross, m, s)).not.toMatch(/Toca|Mira|tachad|\p{Extended_Pictographic}/u);
 		}
@@ -123,9 +130,7 @@ describe('subtraction10 to 20 (S3)', () => {
 	});
 
 	it('says «quitar el resto» with the right number when one is left to take', () => {
-		expect(subtraction10.worked({ type: 'cross', a: 11, b: 2 })).toBe(
-			'Bajamos al 10: 11 − 1 = 10. Del 2 queda 1 por quitar: 10 − 1 = 9. Así que 11 − 2 = 9.'
-		);
+		expect(subtraction10.worked({ type: 'cross', a: 11, b: 2 })).toBe('Bajamos al 10: 11 − 1 = 10. Del 2 queda 1 por quitar: 10 − 1 = 9. Así que 11 − 2 = 9.');
 	});
 });
 

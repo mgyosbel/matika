@@ -8,5 +8,9 @@ import { expect } from 'vitest';
  */
 export function expectNoMatch(texts: Iterable<string>, ...patterns: RegExp[]): void {
 	const unique = [...new Set(texts)];
-	for (const re of patterns) expect(unique.filter((t) => re.test(t)), String(re)).toEqual([]);
+	for (const re of patterns)
+		expect(
+			unique.filter((t) => re.test(t)),
+			String(re)
+		).toEqual([]);
 }

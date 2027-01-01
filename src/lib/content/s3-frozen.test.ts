@@ -25,9 +25,7 @@ describe('S3 stays unchanged', () => {
 			p,
 			key: to20.key(p),
 			diagnose: Array.from({ length: 21 }, (_, a) => to20.diagnose(p, { answer: a, support: 'independent', work: null })).join(','),
-			hints: (p.op === 'add' ? ADD_MISTAKES : SUB10_MISTAKES).map((m) =>
-				(['guided', 'independent', 'paper'] as const).map((s) => to20.hint(p, m, s))
-			),
+			hints: (p.op === 'add' ? ADD_MISTAKES : SUB10_MISTAKES).map((m) => (['guided', 'independent', 'paper'] as const).map((s) => to20.hint(p, m, s))),
 			worked: to20.worked(p),
 			refuerzo: to20.refuerzo!(p)
 		}));

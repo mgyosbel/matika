@@ -13,9 +13,7 @@
 
 	const dates = $derived(
 		widget.type === 'grid-count'
-			? Array.from({ length: daysInMonth(widget.year, widget.month) }, (_, i) => i + 1).filter(
-					(d) => weekday(widget.year, widget.month, d) === widget.day
-				)
+			? Array.from({ length: daysInMonth(widget.year, widget.month) }, (_, i) => i + 1).filter((d) => weekday(widget.year, widget.month, d) === widget.day)
 			: []
 	);
 	const total = $derived.by(() => {

@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	answerOf,
-	diagnoseMental,
-	generateMental,
-	jumpsOf,
-	MENTAL_KINDS,
-	MENTAL_MISTAKES,
-	type MentalProblem
-} from './mental';
+import { answerOf, diagnoseMental, generateMental, jumpsOf, MENTAL_KINDS, MENTAL_MISTAKES, type MentalProblem } from './mental';
 
 const p = (q: MentalProblem) => q;
 

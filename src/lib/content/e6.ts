@@ -126,6 +126,5 @@ const GENERATORS: Array<(seed: number) => GraphProblem> = [
 export const e6 = defineUnit({
 	activity: graphs,
 	unit: unitE6,
-	checkIn: (seed = Date.now()) =>
-		checkInProblems(graphs, (s, i) => GENERATORS[i % GENERATORS.length](s + i * 17), seed, 10)
+	checkIn: (seed = Date.now()) => checkInProblems(graphs, (s, i) => GENERATORS[i % GENERATORS.length](s + i * 17), seed, 10)
 });

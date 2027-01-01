@@ -243,7 +243,8 @@ export function diagnoseAngles(p: AnglesProblem, answer: number): AnglesMistake 
 const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
 
 /** An opening clearly of the kind (agudo 25–65°, obtuso 115–155°). */
-const degFor = (r: () => number, kind: AngleKind) => (kind === 'recto' ? 90 : kind === 'llano' ? 180 : kind === 'agudo' ? between(r, 25, 65) : between(r, 115, 155));
+const degFor = (r: () => number, kind: AngleKind) =>
+	kind === 'recto' ? 90 : kind === 'llano' ? 180 : kind === 'agudo' ? between(r, 25, 65) : between(r, 115, 155);
 
 export type Arms = 'short' | 'long' | 'any';
 const armLen = (r: () => number, arms: Arms) => (arms === 'short' ? between(r, 42, 55) : arms === 'long' ? between(r, 78, 92) : between(r, 50, 85));
@@ -274,7 +275,8 @@ export function randomAngleDeg(r: () => number, deg: number, arms: Arms = 'any',
 	return { deg, rot: 30, a: 50, b: 50 };
 }
 
-export const randomAngle = (r: () => number, kind: AngleKind, arms: Arms = 'any', opts: { tilted?: boolean; axis?: boolean } = {}) => randomAngleDeg(r, degFor(r, kind), arms, opts);
+export const randomAngle = (r: () => number, kind: AngleKind, arms: Arms = 'any', opts: { tilted?: boolean; axis?: boolean } = {}) =>
+	randomAngleDeg(r, degFor(r, kind), arms, opts);
 
 export function generateClassify(seed: number, kinds: readonly AngleKind[] = ANGLE_KINDS): Extract<AnglesProblem, { type: 'classify' }> {
 	const r = rng(seed);
@@ -319,7 +321,10 @@ export function generatePick(seed: number, target?: AngleKind): Extract<AnglesPr
 	const others = ANGLE_KINDS.filter((k) => k !== t && (t === 'llano' || k !== 'llano' || r() < 0.3))
 		.sort(() => r() - 0.5)
 		.slice(0, 2);
-	const angles = [randomAngle(r, t, 'any', { tilted: t === 'recto' }), ...others.map((k, i) => randomAngle(r, k, 'any', { axis: t === 'recto' && i === 0 }))].sort(() => r() - 0.5);
+	const angles = [
+		randomAngle(r, t, 'any', { tilted: t === 'recto' }),
+		...others.map((k, i) => randomAngle(r, k, 'any', { axis: t === 'recto' && i === 0 }))
+	].sort(() => r() - 0.5);
 	return { type: 'pick', target: t, angles };
 }
 

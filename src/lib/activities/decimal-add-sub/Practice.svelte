@@ -27,9 +27,7 @@
 		answer?: DecimalAddSubAnswer | null;
 	} = $props();
 
-	const hasHundredths = $derived(
-		problem.a100 % 10 !== 0 || problem.b100 % 10 !== 0 || resultOfDecimalAddSub(problem) % 10 !== 0
-	);
+	const hasHundredths = $derived(problem.a100 % 10 !== 0 || problem.b100 % 10 !== 0 || resultOfDecimalAddSub(problem) % 10 !== 0);
 	const showColumn = $derived(Boolean(problem.showGrid) || support === 'guided');
 	const a = $derived(toColumnDigits(problem.a100, hasHundredths));
 	const b = $derived(toColumnDigits(problem.b100, hasHundredths));

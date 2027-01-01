@@ -162,7 +162,7 @@ export function workedClock(p: ClockProblem): string {
 
 /** The quarter hours from the last en punto up to the time, so the hands are watched moving to it. */
 export function walkTo(t: ClockTime): ClockTime[] {
-	if (t.m === 0) return [0, 15, 30, 45].map((m) => ({ h: (t.h + 10) % 12 + 1, m })).concat([t]);
+	if (t.m === 0) return [0, 15, 30, 45].map((m) => ({ h: ((t.h + 10) % 12) + 1, m })).concat([t]);
 	return Array.from({ length: t.m / 15 + 1 }, (_, i) => ({ h: t.h, m: i * 15 }));
 }
 

@@ -3,8 +3,7 @@ export type StoredPin = { salt: string; hash: string };
 
 export const isValidPin = (pin: string) => /^\d{4}$/.test(pin);
 
-const hex = (bytes: ArrayBuffer | Uint8Array) =>
-	[...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const hex = (bytes: ArrayBuffer | Uint8Array) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 async function hashPin(pin: string, salt: string): Promise<string> {
 	return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}:${pin}`)));

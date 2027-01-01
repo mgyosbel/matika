@@ -28,9 +28,15 @@
 </script>
 
 <div class="sum" role="img" aria-label="{c.top} menos {c.bottom} euros">
-	<div class="row">{#each pad(c.top) as ch, i (i)}<span>{ch}</span>{/each}<span class="unit">€</span></div>
-	<div class="row">{#each bottom as ch, i (i)}<span>{ch}</span>{/each}<span class="unit">€</span></div>
-	<div class="row line">{#each result as ch, i (i)}<span>{ch}</span>{/each}<span class="unit">{shown ? '€' : ''}</span></div>
+	<div class="row">
+		{#each pad(c.top) as ch, i (i)}<span>{ch}</span>{/each}<span class="unit">€</span>
+	</div>
+	<div class="row">
+		{#each bottom as ch, i (i)}<span>{ch}</span>{/each}<span class="unit">€</span>
+	</div>
+	<div class="row line">
+		{#each result as ch, i (i)}<span>{ch}</span>{/each}<span class="unit">{shown ? '€' : ''}</span>
+	</div>
 </div>
 
 <style>

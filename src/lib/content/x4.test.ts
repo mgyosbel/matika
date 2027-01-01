@@ -2,7 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { entryText, guideCaption, pictureOf, questionOf, tables, verdictOf } from '$lib/activities/tables/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
-import { answerOf, crossedOf, inTable, planOf, splitOf, startOf, TABLES_MISTAKES, TABLES_X3_MISTAKES, TABLES_X4_MISTAKES, valueOf, X4_TABLES, type TablesProblem } from '$lib/math/tables';
+import {
+	answerOf,
+	crossedOf,
+	inTable,
+	planOf,
+	splitOf,
+	startOf,
+	TABLES_MISTAKES,
+	TABLES_X3_MISTAKES,
+	TABLES_X4_MISTAKES,
+	valueOf,
+	X4_TABLES,
+	type TablesProblem
+} from '$lib/math/tables';
 import type { UnitMastery } from '$lib/progress/mastery';
 import { expectNoMatch } from '$lib/testing/texts';
 import { BUILT } from './built';
@@ -89,7 +102,13 @@ describe('unitX4', () => {
 		expect(explores.some((t) => /cifras/.test(t) && /1 × 9/.test(t) && /10 × 9/.test(t))).toBe(true);
 		for (let seed = 0; seed < 50; seed++)
 			for (const p of problems(seed))
-				if (p.type === 'pattern') for (const o of p.options) expect(inTable(9, o)).toBe(String(o).split('').reduce((a, d) => a + Number(d), 0) === 9);
+				if (p.type === 'pattern')
+					for (const o of p.options)
+						expect(inTable(9, o)).toBe(
+							String(o)
+								.split('')
+								.reduce((a, d) => a + Number(d), 0) === 9
+						);
 	});
 
 	it('shows each strategy honestly: the picture splits every group as the words say', () => {

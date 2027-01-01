@@ -94,10 +94,7 @@
 		<ul class="legend">
 			{#each chart.sectors as s, i (s.label + i)}
 				<li class={['legend-item', { highlighted: highlightIndex === i }]}>
-					<span
-						class={['swatch', `pat-${FILL_STYLES[i % FILL_STYLES.length]}`]}
-						style:--swatch-color={s.color}
-					></span>
+					<span class={['swatch', `pat-${FILL_STYLES[i % FILL_STYLES.length]}`]} style:--swatch-color={s.color}></span>
 					<span class="legend-text">
 						{s.label}
 						{#if hiddenIndex === i}
@@ -185,38 +182,14 @@
 		background-color: var(--swatch-color);
 	}
 	.swatch.pat-hachure {
-		background-image: repeating-linear-gradient(
-			-45deg,
-			var(--swatch-color),
-			var(--swatch-color) 2.5px,
-			transparent 2.5px,
-			transparent 5.5px
-		);
+		background-image: repeating-linear-gradient(-45deg, var(--swatch-color), var(--swatch-color) 2.5px, transparent 2.5px, transparent 5.5px);
 	}
 	.swatch.pat-cross-hatch {
 		background-image:
-			repeating-linear-gradient(
-				-45deg,
-				var(--swatch-color),
-				var(--swatch-color) 2px,
-				transparent 2px,
-				transparent 5.5px
-			),
-			repeating-linear-gradient(
-				45deg,
-				var(--swatch-color),
-				var(--swatch-color) 2px,
-				transparent 2px,
-				transparent 5.5px
-			);
+			repeating-linear-gradient(-45deg, var(--swatch-color), var(--swatch-color) 2px, transparent 2px, transparent 5.5px),
+			repeating-linear-gradient(45deg, var(--swatch-color), var(--swatch-color) 2px, transparent 2px, transparent 5.5px);
 	}
 	.swatch.pat-zigzag {
-		background-image: repeating-linear-gradient(
-			90deg,
-			var(--swatch-color),
-			var(--swatch-color) 2.5px,
-			transparent 2.5px,
-			transparent 5px
-		);
+		background-image: repeating-linear-gradient(90deg, var(--swatch-color), var(--swatch-color) 2.5px, transparent 2.5px, transparent 5px);
 	}
 </style>

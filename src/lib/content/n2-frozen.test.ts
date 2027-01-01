@@ -37,7 +37,15 @@ describe('N2 stays unchanged', () => {
 	it('keeps the same words and options to 99', () => {
 		expect(Array.from({ length: 100 }, (_, n) => numberWord(n))).toMatchSnapshot();
 		expect(Array.from({ length: 90 }, (_, i) => nameOptions(i + 10))).toMatchSnapshot();
-		expect([[7, 4], [0, 3], [1, 1], [5, 0], [0, 0]].map(placesText)).toMatchSnapshot();
+		expect(
+			[
+				[7, 4],
+				[0, 3],
+				[1, 1],
+				[5, 0],
+				[0, 0]
+			].map(placesText)
+		).toMatchSnapshot();
 	});
 
 	it('keeps the same diagnosis, hints, worked examples and Refuerzos', () => {

@@ -95,10 +95,7 @@ describe('visual-pick problems', () => {
 				.map((o, i) => (i === gen.right ? null : diagnoseEquivalent(gen, i)))
 				.filter((m) => m !== null)
 				.sort();
-			expect(wrongMistakes).toEqual([
-				'equivalent-fractions:added-instead',
-				'equivalent-fractions:only-one-term'
-			]);
+			expect(wrongMistakes).toEqual(['equivalent-fractions:added-instead', 'equivalent-fractions:only-one-term']);
 		}
 	});
 });

@@ -70,7 +70,11 @@ describe('unitX8', () => {
 	it('is tracked, registered and locked until X7 is Mastered and N5 Completed', () => {
 		expect(BUILT.x8.checkIn).toBeDefined();
 		expect(checkInX8(1)).toHaveLength(CHECK_IN_SIZE);
-		expect(prerequisites('x8').map((p) => `${p.unit}${p.mastered ? '★' : ''}`).sort()).toEqual(['n5', 'x7★']);
+		expect(
+			prerequisites('x8')
+				.map((p) => `${p.unit}${p.mastered ? '★' : ''}`)
+				.sort()
+		).toEqual(['n5', 'x7★']);
 		const m = (status: UnitMastery['status']): UnitMastery => ({ status, checkInReady: false, checkInAt: null });
 		const built = new Set(['x7', 'n5', 'x8']);
 		expect(unitStatuses(built, { x7: m('completed'), n5: m('completed') }).x8).toBe('locked');
@@ -83,7 +87,8 @@ describe('unitX8', () => {
 			for (const p of problems(seed)) {
 				const a = String(answerOf(p));
 				const hints = new Set<string>();
-				for (const w of wrongAnswers(p)) for (const sup of SUPPORTS) hints.add(longMultiplication.hint(p, longMultiplication.diagnose(p, { support: sup, work: null, answer: w }), sup));
+				for (const w of wrongAnswers(p))
+					for (const sup of SUPPORTS) hints.add(longMultiplication.hint(p, longMultiplication.diagnose(p, { support: sup, work: null, answer: w }), sup));
 				for (const h of hints) {
 					expect(h.length).toBeGreaterThan(20);
 					expect(h).not.toMatch(new RegExp(`(^|[^\\d\\u202f])${a}([^\\d\\u202f]|$)`));
@@ -113,7 +118,9 @@ describe('unitX8', () => {
 		])
 			expect(seen).toContain(m);
 		const p: LongMulProblem = { type: 'long', a: 57, b: 48 };
-		const ids = LONG_MUL_MISTAKES.filter((m) => m === 'long-multiplication:unknown' || faultyProducts(p)[m as Exclude<typeof m, 'long-multiplication:unknown'>].length > 0);
+		const ids = LONG_MUL_MISTAKES.filter(
+			(m) => m === 'long-multiplication:unknown' || faultyProducts(p)[m as Exclude<typeof m, 'long-multiplication:unknown'>].length > 0
+		);
 		const hints = ids.map((m) => hintFor(p, m));
 		expect(new Set(hints).size).toBe(hints.length);
 	});

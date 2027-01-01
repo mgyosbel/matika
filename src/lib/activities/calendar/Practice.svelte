@@ -24,15 +24,15 @@
 		<Picture problem={p} {guided} />
 	</div>
 	<div class="main">
-	<p class="ask">{question(p)}</p>
-	{#if choices}
-		<div class="answers">
-			{#if note}<p class="note">{note}</p>{/if}
-			<MultipleChoice options={choices} bind:answer {locked} />
-		</div>
-	{:else}
-		<NumberEntry {note} text={entryText(p)} maxLength={2} bind:answer {locked} />
-	{/if}
+		<p class="ask">{question(p)}</p>
+		{#if choices}
+			<div class="answers">
+				{#if note}<p class="note">{note}</p>{/if}
+				<MultipleChoice options={choices} bind:answer {locked} />
+			</div>
+		{:else}
+			<NumberEntry {note} text={entryText(p)} maxLength={2} bind:answer {locked} />
+		{/if}
 	</div>
 </div>
 

@@ -30,8 +30,7 @@ const TALLY_TEXT: Record<Support, string> = {
 	paper: 'Copia estos palotes en tu cuaderno, en grupos de 5, y cuéntalos.'
 };
 /** Guided tallies have at least one full group, so there is a running count to read. */
-const tally = (seed: number, support: Support, max: number) =>
-	step(TALLY_TEXT[support], support, generateTallyRead(seed, max, support === 'guided' ? 6 : 3));
+const tally = (seed: number, support: Support, max: number) => step(TALLY_TEXT[support], support, generateTallyRead(seed, max, support === 'guided' ? 6 : 3));
 
 const READ_TEXT: Record<Support, string> = {
 	guided: 'Busca la fila y cuenta sus palotes. Debajo de cada grupo de 5, si lo hay, ves cuántos llevas.',
@@ -90,7 +89,10 @@ export function unitE1(seed = Date.now()): Unit<DataProblem, DataDemo> {
 				id: 'e1-l2',
 				title: 'Palotes',
 				steps: [
-					explore('Contamos con palotes. Toca «Otro palote». El quinto palote cruza a los otros cuatro: así hacemos grupos de 5.', { type: 'tally', total: 12 }),
+					explore('Contamos con palotes. Toca «Otro palote». El quinto palote cruza a los otros cuatro: así hacemos grupos de 5.', {
+						type: 'tally',
+						total: 12
+					}),
 					tally(seed + 10, 'guided', 9),
 					tally(seed + 11, 'guided', 14),
 					tally(seed + 12, 'guided', 20),

@@ -89,8 +89,7 @@ describe('unitM2', () => {
 	});
 
 	it('demos measure from 0', () => {
-		for (const l of unit.lessons)
-			for (const s of l.steps) if (s.kind === 'explore' && s.widget?.type === 'ruler') expect(s.widget.length).toBeGreaterThan(0);
+		for (const l of unit.lessons) for (const s of l.steps) if (s.kind === 'explore' && s.widget?.type === 'ruler') expect(s.widget.length).toBeGreaterThan(0);
 	});
 
 	it('asks, explains and hints every problem truthfully, for many seeds', () => {

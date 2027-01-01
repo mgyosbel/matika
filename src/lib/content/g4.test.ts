@@ -12,7 +12,13 @@ const SUPPORTS = ['guided', 'independent', 'paper'] as const;
 const offered = (p: LinesProblem): number[] =>
 	p.type === 'draw'
 		? drawOptions(p)
-		: p.type === 'kind' ? LINE_KINDS.map((_, i) => i) : p.type === 'closure' ? CLOSURES.map((_, i) => i) : p.type === 'pick' ? p.pairs.map((_, i) => i) : RELATIONS.map((_, i) => i);
+		: p.type === 'kind'
+			? LINE_KINDS.map((_, i) => i)
+			: p.type === 'closure'
+				? CLOSURES.map((_, i) => i)
+				: p.type === 'pick'
+					? p.pairs.map((_, i) => i)
+					: RELATIONS.map((_, i) => i);
 
 describe('unitG4', () => {
 	const unit = unitG4(42);

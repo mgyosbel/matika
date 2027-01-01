@@ -33,8 +33,7 @@ const MISSING_TEXT: Record<Support, string> = {
 	independent: 'Busca el trozo que se repite.',
 	paper: 'Busca el trozo que se repite.'
 };
-const missing = (seed: number, support: Support, core: Core, mode: TileMode) =>
-	step(MISSING_TEXT[support], support, generateShapeMissing(seed, core, mode));
+const missing = (seed: number, support: Support, core: Core, mode: TileMode) => step(MISSING_TEXT[support], support, generateShapeMissing(seed, core, mode));
 
 const draw = (seed: number, core: Core, mode: TileMode) => {
 	const p = generateShapeCount(seed, core, mode);
