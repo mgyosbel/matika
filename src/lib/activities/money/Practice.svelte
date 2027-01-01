@@ -93,7 +93,7 @@
 			</div>
 		{:else if choices}
 			<div class="choices" role="radiogroup">
-				{#each choices as o, i (o.value)}
+				{#each choices as o, i (o.label)}
 					<button
 						class="btn choice"
 						class:picked={answer === o.value}

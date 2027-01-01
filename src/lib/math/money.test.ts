@@ -8,6 +8,7 @@ import {
 	makeExample,
 	moneyWords,
 	NOTES,
+	pickOptions,
 	pieceName,
 	total,
 	type MoneyProblem
@@ -100,6 +101,23 @@ describe('count', () => {
 			if (q.type !== 'count') throw new Error();
 			expect(total(q.pieces)).toBe(100);
 		}
+	});
+
+	it('throws when no handful can fit within the limit', () => {
+		expect(() => generateMoney(1, { type: 'count', pieces: [500], count: [3, 3], max: 100 })).toThrow(/No handful/);
+		expect(() => generateMoney(1, { type: 'count', pieces: [20], count: [2, 2], max: 100, exact: 50 })).toThrow(/No handful/);
+	});
+});
+
+describe('pickOptions', () => {
+	it('returns two distinct options when only one distinct wrong value exists', () => {
+		const out = pickOptions(() => 0.5, 100, [50, 50, 100, 0, -10]);
+		expect(out).toHaveLength(2);
+		expect(new Set(out)).toEqual(new Set([50, 100]));
+	});
+
+	it('returns only the right value when no valid wrong values exist', () => {
+		expect(pickOptions(() => 0.5, 100, [100, 0, -5])).toEqual([100]);
 	});
 });
 
