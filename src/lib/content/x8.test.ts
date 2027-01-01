@@ -125,7 +125,8 @@ describe('unitX8', () => {
 		);
 		expect(hintFor(p, 'long-multiplication:carries-reused')).toContain('4 × 7 = 28');
 		expect(hintFor(p, 'long-multiplication:partials-added-wrong')).toContain('456 + 2280');
-		expect(hintFor(p, 'long-multiplication:forgot-carry')).toMatch(/^En la fila del 8: .*En la fila del 4: /);
+		expect(hintFor(p, 'long-multiplication:forgot-carry')).toMatch(/^En la fila de las unidades: .*En la fila de las decenas: /);
+		expect(hintFor({ type: 'long', a: 27, b: 22 }, 'long-multiplication:forgot-carry')).toMatch(/^En la fila de las unidades: .*En la fila de las decenas: /);
 		expect(hintFor({ type: 'long', a: 23, b: 14 }, 'long-multiplication:not-shifted')).toContain('El 1 del 14 es 1 decena');
 	});
 
