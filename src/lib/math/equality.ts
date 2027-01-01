@@ -39,7 +39,21 @@ export function sideValue(s: Side, x = 0): number {
 	return s.op === '+' ? a + b : a - b;
 }
 
-const hasBlank = (s: Side) => s.a === null || (s.op !== undefined && s.b === null);
+/** True when a side holds the blank (?). */
+export const hasBlank = (s: Side) => s.a === null || (s.op !== undefined && s.b === null);
+
+/** How a blank side relates to the other side's value. */
+export type BlankKind = 'solo' | 'add' | 'sub-start' | 'sub-change';
+
+/** Split a blank or story problem into the blank side, the other side, its kind, and the known number on the blank side. */
+export function blankPart(p: EqProblem): { blank: Side; other: Side; kind: BlankKind; known: number } {
+	const [l, r] = sides(p);
+	const [blank, other] = hasBlank(l) ? [l, r] : [r, l];
+	if (!blank.op) return { blank, other, kind: 'solo', known: 0 };
+	if (blank.op === '+') return { blank, other, kind: 'add', known: (blank.a ?? blank.b) as number };
+	if (blank.a === null) return { blank, other, kind: 'sub-start', known: blank.b as number };
+	return { blank, other, kind: 'sub-change', known: blank.a as number };
+}
 
 /** A side as written, with `hole` in the blank: «7 + ?», «13 − 7». */
 export function sideText(s: Side, hole = '?'): string {
@@ -55,9 +69,12 @@ export const isTrue = (p: EqProblem) => sideValue(sides(p)[0]) === sideValue(sid
 /** 1 or 0 for true or false; otherwise the number that makes both sides worth the same. */
 export function answerOf(p: EqProblem): number {
 	if (p.type === 'true-false') return isTrue(p) ? 1 : 0;
-	const [l, r] = sides(p);
-	for (let x = 0; x <= 40; x++) if (sideValue(l, x) === sideValue(r, x)) return x;
-	throw new Error(`No answer for ${equationText(p)}`);
+	const { other, kind, known: k } = blankPart(p);
+	const n = sideValue(other);
+	if (kind === 'solo') return n;
+	if (kind === 'add') return n - k;
+	if (kind === 'sub-start') return n + k;
+	return k - n;
 }
 
 /** The known numbers of a side. */
@@ -72,16 +89,15 @@ export function diagnoseEquality(p: EqProblem, answer: number): EqualityMistake 
 		if (c === 1) return r.op || !l.op ? 'equality:answer-is' : 'equality:unknown';
 		return l.op && r.op && sideValue(l) === r.a ? 'equality:answer-is' : 'equality:unknown';
 	}
-	const [withBlank, other] = hasBlank(l) ? [l, r] : [r, l];
+	const { other, kind, known: k } = blankPart(p);
 	if (other.op) {
 		if (answer === sideValue(other)) return 'equality:answer-is';
-		if (answer === [...known(other), ...known(withBlank)].reduce((s, n) => s + n, 0)) return 'equality:add-all';
+		if (answer === [...known(other), k].reduce((s, n) => s + n, 0)) return 'equality:add-all';
 	} else {
 		const n = other.a as number;
-		const k = known(withBlank)[0];
-		if (withBlank.op === '+' && answer === k + n) return 'equality:answer-is';
-		if (withBlank.op === '-' && withBlank.a === null && answer === Math.abs(n - k)) return 'equality:wrong-way';
-		if (withBlank.op === '-' && withBlank.b === null && answer === k + n) return 'equality:wrong-way';
+		if (kind === 'add' && answer === k + n) return 'equality:answer-is';
+		if (kind === 'sub-start' && answer === Math.abs(n - k)) return 'equality:wrong-way';
+		if (kind === 'sub-change' && answer === k + n) return 'equality:wrong-way';
 	}
 	if (Math.abs(answer - c) === 1) return 'equality:off-by-one';
 	return 'equality:unknown';
