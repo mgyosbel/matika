@@ -22,7 +22,7 @@ export type DataDemo = { type: 'build'; survey: SurveyId; items: number[] } | { 
 export type DataOrChartProblem = DataProblem | ChartProblem;
 
 export type DataStep = Step<DataProblem, DataDemo>;
-export type ChartStep = Step<DataOrChartProblem, DataDemo>;
+export type DataOrChartStep = Step<DataOrChartProblem, DataDemo>;
 
 const cat = (survey: SurveyId, i: number): Category => SURVEYS[survey].categories[i];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);

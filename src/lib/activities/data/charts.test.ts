@@ -29,6 +29,9 @@ describe('data Activity on charts', () => {
 		expect(data.worked({ type: 'chart', chart: pict2, question: { type: 'how-many', table: fruit, row: 2 } })).toBe(
 			'En la fila de naranjas hay 5 dibujos enteros. Cada dibujo vale 2: 2, 4, 6, 8 y 10. Hay 10 naranjas.'
 		);
+		expect(data.worked({ type: 'chart', chart: pict2, question: { type: 'how-many', table: { survey: 'granja', rows: [{ category: 0, count: 2 }] }, row: 0 } })).toBe(
+			'En la fila de vacas hay 1 dibujo entero. Cada dibujo vale 2. Hay 2 vacas.'
+		);
 		expect(data.worked({ type: 'chart', chart: pict1, question: { type: 'how-many', table: days, row: 0 } })).toBe(
 			'En la fila de días de sol hay 1 dibujo. Cada dibujo es 1. Hubo 1 día de sol.'
 		);
@@ -55,6 +58,9 @@ describe('data Activity on charts', () => {
 		);
 		expect(data.worked({ type: 'build-pictogram', scale: 2, table: { survey: 'granja', rows: [{ category: 0, count: 6 }] }, row: 0 })).toBe(
 			'En la tabla hay 6 vacas. Cada dibujo vale 2: 2, 4, 6. Van 3 dibujos.'
+		);
+		expect(data.worked({ type: 'build-pictogram', scale: 2, table: { survey: 'granja', rows: [{ category: 0, count: 2 }] }, row: 0 })).toBe(
+			'En la tabla hay 2 vacas. Cada dibujo vale 2, así que va 1 dibujo.'
 		);
 		expect(data.worked({ type: 'build-pictogram', scale: 1, table: days, row: 0 })).toBe('En la tabla hay 1 día de sol. Cada dibujo es 1: va 1 dibujo.');
 		expect(data.worked({ type: 'build-bar', table: fruit, row: 1 })).toBe('En la tabla hay 4 plátanos. La barra empieza en el 0 y sube hasta la línea del 4.');

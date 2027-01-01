@@ -74,6 +74,8 @@ export function diagnoseChart(p: ChartProblem, answer: number): DataMistake {
 				if (Math.abs(answer - c) === 1) return 'data:wrong-gridline';
 			}
 			const m = diagnoseData(q, answer);
+			if (p.chart.kind === 'bars' && COUNTS.includes(q.type) && (m === 'data:off-by-one' || (m === 'data:miscount-five' && Math.abs(answer - c) === 1)))
+				return 'data:wrong-gridline';
 			if (m !== 'data:miscount-five') return m;
 			return Math.abs(answer - c) === 1 ? 'data:off-by-one' : 'data:unknown';
 		}
