@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { askOf, caption, len, lados, optionLabels, perimeterActivity as act, workedPerimeter, type PerimeterDemo } from '$lib/activities/perimeter/activity';
+import { askOf, caption, len, lados, optionLabels, perimeterActivity as act, sideLabel, workedPerimeter, type PerimeterDemo } from '$lib/activities/perimeter/activity';
 import { prerequisites } from '$lib/curriculum/catalogue';
 import { unitStatuses } from '$lib/curriculum/status';
 import type { UnitMastery } from '$lib/progress/mastery';
@@ -124,6 +124,7 @@ describe('unitG6', () => {
 					if (m === 'perimeter:side-missed') expect(ls.some((l) => n === total - l)).toBe(true);
 					if (m === 'perimeter:side-twice') expect(ls.some((l) => n === total + l)).toBe(true);
 					if (m === 'perimeter:half') expect(ls.length === 4 && n === ls[0] + ls[1]).toBe(true);
+					if (m === 'perimeter:half-and-mixed-units') expect(p.type === 'word' && ls.length === 4 && n === ls[0] + ls[1] && wordOf(a).unit !== p.unit).toBe(true);
 					if (m === 'perimeter:one-side') expect(ls).toContain(n);
 					if (m === 'perimeter:mixed-units') expect(p.type === 'word' && n === total && wordOf(a).unit !== p.unit).toBe(true);
 					if (m === 'perimeter:missing-sum') expect(p.type === 'missing' && n === total - ls[p.hide]).toBe(true);
@@ -169,6 +170,13 @@ describe('unitG6', () => {
 		const p: PerimeterProblem = { type: 'walk', pts: rect(4, 2), unit: 'm' };
 		expect(act.guide?.(p, { support: 'guided', work: [] })).toMatch(/Toca/);
 		expect(act.guide?.(p, { support: 'independent', work: [] })).toBeNull();
+	});
+
+	it('names opposite sides of a rectangle uniquely', () => {
+		const r = rect(5, 3);
+		const labels = [0, 1, 2, 3].map((i) => sideLabel(r, i, 'cm'));
+		expect(new Set(labels).size).toBe(4);
+		expect(labels).toEqual(['arriba 5\u00a0cm', 'derecha 3\u00a0cm', 'abajo 5\u00a0cm', 'izquierda 3\u00a0cm']);
 	});
 });
 

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Support } from '$lib/engine/types';
-	import { isCorrectPerimeter, shapeOf, sides, unitOf, type PerimeterProblem } from '$lib/math/perimeter';
+	import { isCorrectPerimeter, shapeOf, shapeSeed, sides, unitOf, type PerimeterProblem } from '$lib/math/perimeter';
 	import NumberEntry from '$lib/widgets/NumberEntry.svelte';
-	import { askOf, len, optionLabels, walkSum, type PerimeterWork } from './activity';
+	import { askOf, MARK, optionLabels, sideLabel, walkSum, type PerimeterWork } from './activity';
 	import Picture from './Picture.svelte';
 
 	let {
@@ -33,7 +33,7 @@
 	const walking = $derived(p.type === 'walk' && support === 'guided');
 	const ticked = $derived(work ?? []);
 	const labels = $derived(p.type === 'missing' ? p.hide : p.type === 'equal' ? 'first' : p.type === 'grid' || p.type === 'ruler' ? 'none' : 'all');
-	const seed = $derived(JSON.stringify(p).length);
+	const seed = $derived(shapeSeed(pts));
 
 	function tick(i: number) {
 		if (locked) return;
@@ -41,14 +41,14 @@
 	}
 </script>
 
-<div class={['practice', { compact, walking }]}>
+<div class={['practice', { compact, walking }]} style:--mark={MARK}>
 	<div class="side">
 		<Picture {pts} {unit} {labels} grid={p.type === 'grid'} edges={p.type === 'grid' && reveal} ruler={p.type === 'ruler'} ticked={walking ? ticked : []} {seed} size="var(--wide)" tall="var(--tall)" />
 		{#if walking}
 			<div class="sides" role="group" aria-label="Lados">
 				{#each ls as l, i (i)}
 					<button class={['btn side-btn', { on: ticked.includes(i) }]} aria-pressed={ticked.includes(i)} disabled={locked} onclick={() => tick(i)}
-						>{len(l, unit)}{#if ticked.includes(i)}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
+						>{sideLabel(pts, i, unit)}{#if ticked.includes(i)}<span class="tick" aria-hidden="true">&#x2713;&#xFE0E;</span>{/if}</button
 					>
 				{/each}
 			</div>
@@ -145,7 +145,7 @@
 		padding: 0.2rem 0.6rem;
 	}
 	.on {
-		border-color: #d0402b;
+		border-color: var(--mark);
 		border-width: 3px;
 		font-weight: 700;
 	}

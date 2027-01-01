@@ -3,6 +3,8 @@ import {
 	cellsOf,
 	diagnosePerimeter,
 	isCorrectPerimeter,
+	isRect,
+	isSquare,
 	offered,
 	PERIMETER_MISTAKES,
 	perimeter,
@@ -32,6 +34,16 @@ export type PerimeterWork = number[];
 
 export type PerimeterStep = Step<PerimeterProblem, PerimeterDemo>;
 
+export const MARK = '#d0402b';
+
+const RECT_SIDES = ['arriba', 'derecha', 'abajo', 'izquierda'] as const;
+
+/** Label for a side-tick button; rectangles name each side so opposite sides are distinct. */
+export function sideLabel(pts: Pt[], i: number, unit: LengthUnit): string {
+	const value = len(sides(pts)[i], unit);
+	return isRect(pts) ? `${RECT_SIDES[i]} ${value}` : value;
+}
+
 const NB = '\u00a0';
 /** A length with its unit: «5 cm», «1 m». */
 export const len = (n: number, u: LengthUnit) => `${n}${NB}${u}`;
@@ -60,15 +72,10 @@ export const STORY: Record<Story, { what: string; ask: string; done: string }> =
 	}
 };
 
-function isSquare(pts: Pt[]) {
-	const s = sides(pts);
-	return s.length === 4 && s.every((x) => x === s[0]);
-}
-
 /** «el cuadrado», «el rectángulo» or «la figura». */
 function theShape(pts: Pt[]) {
 	if (isSquare(pts)) return 'el cuadrado';
-	return pts.length === 4 ? 'el rectángulo' : 'la figura';
+	return isRect(pts) ? 'el rectángulo' : 'la figura';
 }
 
 /** A demo panel's caption, from its shape. */
@@ -118,7 +125,9 @@ function hintFor(p: PerimeterProblem, mistake: PerimeterMistake): string {
 		case 'perimeter:mixed-units':
 			return `Los lados miden en ${u}, así que el perímetro también se mide en ${u}.`;
 		case 'perimeter:half':
-			return `${theShape(pts) === 'el cuadrado' ? 'El cuadrado' : 'El rectángulo'} tiene 4 lados, y solo has sumado 2. Suma también los otros 2: los lados de enfrente miden lo mismo.`;
+			return `${isSquare(pts) ? 'El cuadrado' : 'El rectángulo'} tiene 4 lados, y solo has sumado 2. Suma también los otros 2: los lados de enfrente miden lo mismo.`;
+		case 'perimeter:half-and-mixed-units':
+			return `Has sumado solo 2 de los 4 lados, y además en otra unidad. Suma también los otros 2 lados, y recuerda que se mide en ${u}.`;
 		case 'perimeter:one-side':
 			return `Eso mide un solo lado. ${PERIMETER}`;
 		case 'perimeter:side-missed':
