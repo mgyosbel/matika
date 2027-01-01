@@ -23,8 +23,8 @@
 	const grid = a < 100 ? Array.from({ length: Math.floor((a - 1) / 10) }, (_, i) => (i + 1) * 10 * S) : [];
 	const rows = Array.from({ length: Math.floor(tens / 10) - 1 }, (_, i) => (i + 1) * 10 * S);
 	const paths = [
-		...sketchRect(L, L, w, ht, { seed: 1, stroke: 'var(--tens)', fill: '#f6c9c5', fillStyle: 'solid', roughness: 0.7 }),
-		...sketchRect(L, L + ht, w, hu, { seed: 2, stroke: 'var(--units)', fill: '#cfe0fb', fillStyle: 'solid', roughness: 0.7 }),
+		...sketchRect(L, L, w, ht, { seed: 1, stroke: 'var(--tens)', fill: 'color-mix(in srgb, var(--tens) 22%, var(--paper))', fillStyle: 'solid', roughness: 0.7 }),
+		...sketchRect(L, L + ht, w, hu, { seed: 2, stroke: 'var(--units)', fill: 'color-mix(in srgb, var(--units) 22%, var(--paper))', fillStyle: 'solid', roughness: 0.7 }),
 		...grid.flatMap((x, i) => sketchLine(L + x, L, L + x, L + ht + hu, { seed: 10 + i, stroke: 'var(--pencil)', roughness: 0.4 })),
 		...rows.flatMap((y, i) => sketchLine(L, L + y, L + w, L + y, { seed: 40 + i, stroke: 'var(--pencil)', roughness: 0.4 }))
 	];
@@ -73,7 +73,7 @@
 	}
 	.part {
 		paint-order: stroke;
-		stroke: white;
+		stroke: var(--paper);
 		stroke-width: 4px;
 	}
 </style>

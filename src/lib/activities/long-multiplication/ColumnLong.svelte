@@ -65,12 +65,18 @@
 
 		<span></span>
 		{#each places as p (p)}
+			{@const old = active > 0 ? typed[carryCell(0, p)] : ''}
 			{#if order.includes(carryCell(active, p))}
-				<button
-					class={['cell', 'carried', PLACE[p], { cursor: !locked && cursor === carryCell(active, p) }]}
-					aria-label="lo que te llevas a las {NAME[p]} {ROW[active]}"
-					onclick={() => go(carryCell(active, p))}>{typed[carryCell(active, p)]}</button
-				>
+				<span class="carry-slot">
+					{#if old}<span class="old-carry" aria-hidden="true">{old}</span>{/if}
+					<button
+						class={['cell', 'carried', PLACE[p], { cursor: !locked && cursor === carryCell(active, p) }]}
+						aria-label="lo que te llevas a las {NAME[p]} {ROW[active]}"
+						onclick={() => go(carryCell(active, p))}>{typed[carryCell(active, p)]}</button
+					>
+				</span>
+			{:else if old}
+				<span class="carry-slot"><span class="old-carry" aria-hidden="true">{old}</span></span>
 			{:else}
 				<span></span>
 			{/if}
@@ -126,6 +132,23 @@
 		border: none;
 		padding: 0;
 		font-family: var(--digits);
+	}
+	.carry-slot {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.old-carry {
+		position: absolute;
+		top: 0;
+		right: 2px;
+		font-size: calc(var(--c) * 0.34);
+		font-weight: 700;
+		color: var(--pencil);
+		opacity: 0.5;
+		text-decoration: line-through;
+		pointer-events: none;
 	}
 	.cell.carried {
 		font-size: calc(var(--c) * 0.45);

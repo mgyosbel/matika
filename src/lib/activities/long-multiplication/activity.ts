@@ -34,8 +34,11 @@ export type LongMulStep = Step<LongMulProblem, LongMulDemo>;
 
 const n = formatNumber;
 
+const isEstimate = (p: LongMulProblem) => p.type === 'estimate' || p.type === 'long-estimate';
+const isStory = (p: LongMulProblem) => p.type === 'story' || p.type === 'long-story';
+
 /** The question in a line: «3 × 27 =», or for an estimate «3 × 212 es más o menos». */
-export const questionOf = (p: LongMulProblem) => (p.type === 'estimate' || p.type === 'long-estimate' ? `${p.b} × ${n(p.a)} es más o menos` : `${p.b} × ${n(p.a)} =`);
+export const questionOf = (p: LongMulProblem) => (isEstimate(p) ? `${p.b} × ${n(p.a)} es más o menos` : `${p.b} × ${n(p.a)} =`);
 
 /** The first step of the algorithm, true for any problem. */
 function startHint(a: number, b: number): string {
@@ -66,30 +69,27 @@ function generalHint(p: Exclude<LongMulProblem, LongMulX8Problem>): string {
 	}
 }
 
-/** Hints never refer to a picture or the column sheet, so they hold at every support level. */
-export function hintFor(p: LongMulProblem, mistake: LongMulMistake): string {
-	if (isX8(p)) return hintX8(p, mistake);
-	const b = p.b;
-	const x = factorOf(p);
+/** The hint text for a single-digit column mistake, without a lead-in. */
+function columnHint(x: number, b: number, mistake: LongMulMistake): string | null {
 	const steps = columnSteps(x, b);
 	const carry = steps.find((s) => s.carryOut > 0 && s.place < steps.length - 1);
 	const carried = steps.find((s) => s.carryIn > 0);
 	switch (mistake) {
 		case 'long-multiplication:forgot-carry':
-			if (!carry) break;
-			return `Casi. En las ${PLACE_NAMES[carry.place]}, ${b} × ${carry.digit} = ${carry.fact}: escribes el ${carry.write} y te llevas ${carry.carryOut}. No olvides sumar ${carry.carryOut} después de multiplicar las ${PLACE_NAMES[carry.place + 1]}.`;
+			if (!carry) return null;
+			return `En las ${PLACE_NAMES[carry.place]}, ${b} × ${carry.digit} = ${carry.fact}: escribes el ${carry.write} y te llevas ${carry.carryOut}. No olvides sumar ${carry.carryOut} después de multiplicar las ${PLACE_NAMES[carry.place + 1]}.`;
 		case 'long-multiplication:carry-before-multiply':
-			if (!carried) break;
+			if (!carried) return null;
 			return `Primero se multiplica y después se suma lo que te llevas. En las ${PLACE_NAMES[carried.place]}: ${b} × ${carried.digit} = ${carried.fact}, y luego más ${carried.carryIn}.`;
 		case 'long-multiplication:carry-written':
-			if (!carry) break;
+			if (!carry) return null;
 			return `En cada columna se escribe una sola cifra. ${b} × ${carry.digit} = ${carry.fact}: escribes el ${carry.write} y te llevas ${carry.carryOut}: escríbelo pequeño encima de la columna siguiente.`;
 		case 'long-multiplication:units-only':
-			if (steps.length < 2) break;
+			if (steps.length < 2) return null;
 			return `Hay que multiplicar por ${b} todas las cifras del ${n(x)}, no solo las unidades: también ${steps.length > 2 ? 'las decenas y las centenas' : 'las decenas'}.`;
 		case 'long-multiplication:lost-zeros': {
 			const w = wholePlace(x);
-			if (!w) break;
+			if (!w) return null;
 			return `Cuidado con los ceros: ${n(x)} ${w.k === 1 ? 'es' : 'son'} ${placeCount(w.k, w.place)}. ${b} veces ${placeCount(w.k, w.place)} son ${b * w.k} ${PLACE_NAMES[w.place]}, ¿cuántas unidades son?`;
 		}
 		case 'long-multiplication:table-fact-units':
@@ -97,12 +97,20 @@ export function hintFor(p: LongMulProblem, mistake: LongMulMistake): string {
 		case 'long-multiplication:table-fact-hundreds': {
 			const place = TABLE_FACT.indexOf(mistake);
 			const s = steps[place];
-			if (!s) break;
+			if (!s) return null;
 			return `Revisa la tabla en las ${PLACE_NAMES[place]}: ${b} × ${s.digit} = ${s.fact}.`;
 		}
 		case 'long-multiplication:wrong-op':
 			return `El signo × significa «veces»: ${b} × ${n(x)} son ${b} veces ${n(x)}, no ${n(x)} + ${b}.`;
 	}
+	return null;
+}
+
+/** Hints never refer to a picture or the column sheet, so they hold at every support level. */
+export function hintFor(p: LongMulProblem, mistake: LongMulMistake): string {
+	if (isX8(p)) return hintX8(p, mistake);
+	const body = columnHint(factorOf(p), p.b, mistake);
+	if (body) return mistake === 'long-multiplication:forgot-carry' ? `Casi. ${body}` : body;
 	return generalHint(p);
 }
 
@@ -209,9 +217,12 @@ function hintX8(p: LongMulX8Problem, mistake: LongMulMistake): string {
 		case 'long-multiplication:unknown':
 			break;
 		default: {
-			const rows = [units, tens].filter((d) => faultyProducts({ type: 'column', a, b: d })[mistake].length > 0);
+			const rows = [
+				{ name: PLACE_NAMES[0], d: units },
+				{ name: PLACE_NAMES[1], d: tens }
+			].filter(({ d }) => faultyProducts({ type: 'column', a, b: d })[mistake].length > 0);
 			if (rows.length === 0) break;
-			return rows.map((d) => `En la fila del ${d}: ${hintFor({ type: 'column', a, b: d }, mistake).replace(/^Casi\. /, '')}`).join(' ');
+			return rows.map(({ name, d }) => `En la fila de las ${name}: ${columnHint(a, d, mistake) ?? ''}`).join(' ');
 		}
 	}
 	return generalX8(p);
@@ -253,7 +264,7 @@ export const longMultiplication: Activity<LongMulProblem, LongMulDemo, null> = {
 	id: 'long-multiplication',
 	mistakes: LONG_MUL_MISTAKES,
 	initialWork: () => null,
-	key: (p) => `${p.type}:${p.b}x${p.a}${p.type === 'story' || p.type === 'long-story' ? `:${p.story}` : ''}`,
+	key: (p) => `${p.type}:${p.b}x${p.a}${isStory(p) ? `:${p.story}` : ''}`,
 	isCorrect: (p, answer) => answer === answerOf(p),
 	diagnose: (p, { answer }) => diagnoseLongMul(p, answer),
 	hint: (p, mistake) => hintFor(p, mistake as LongMulMistake),

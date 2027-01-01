@@ -8,6 +8,7 @@ import { BUILT } from './built';
 import { checkInX7, CHECK_IN_SIZE, unitX7 } from './x7';
 
 const SUPPORTS = ['guided', 'independent', 'paper'] as const;
+const X7_MISTAKES = LONG_MUL_MISTAKES.slice(0, LONG_MUL_MISTAKES.indexOf('long-multiplication:unknown') + 1);
 const practice = (seed: number) => unitX7(seed).lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'practice' ? [s] : [])));
 const problems = (seed: number) => [...practice(seed).map((s) => s.problem), ...checkInX7(seed)];
 const EMOJI = /\p{Extended_Pictographic}/u;
@@ -101,9 +102,9 @@ describe('unitX7', () => {
 		for (let seed = 0; seed < 20; seed++)
 			for (const p of problems(seed))
 				for (const w of wrongAnswers(p)) seen.add(longMultiplication.diagnose(p, { support: 'independent', work: null, answer: w }));
-		for (const m of LONG_MUL_MISTAKES.slice(0, 10)) expect(seen).toContain(m);
+		for (const m of X7_MISTAKES) expect(seen).toContain(m);
 		const p: LongMulProblem = { type: 'column', a: 27, b: 3 };
-		const hints = LONG_MUL_MISTAKES.slice(0, 10).filter((m) => m !== 'long-multiplication:lost-zeros' && m !== 'long-multiplication:table-fact-hundreds').map((m) => hintFor(p, m));
+		const hints = X7_MISTAKES.filter((m) => m !== 'long-multiplication:lost-zeros' && m !== 'long-multiplication:table-fact-hundreds').map((m) => hintFor(p, m));
 		expect(new Set(hints).size).toBe(hints.length);
 	});
 
