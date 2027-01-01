@@ -38,7 +38,7 @@ export const LONG_MUL_MISTAKES = [
 	'long-multiplication:carry-before-multiply',
 	/** Each column's whole product written down instead of carrying (3 × 27 → 6 | 21 → 621). */
 	'long-multiplication:carry-written',
-	/** Only the units multiplied; the other digits copied down (3 × 27 → 41, or just 21). */
+	/** Only the units multiplied; the other digits copied down with any carry added (3 × 27 → 41, or just 21). */
 	'long-multiplication:units-only',
 	/** The zeros of whole tens or hundreds dropped (3 × 40 → 12). */
 	'long-multiplication:lost-zeros',
@@ -82,6 +82,16 @@ export const estimateOf = (a: number) => Math.round(a / 100) * 100;
 /** b rounded to the nearest ten. */
 export const roundTens = (b: number) => Math.round(b / 10) * 10;
 
+/** The factor the child multiplies: a itself, or a rounded to the hundred when estimating. */
+export const factorOf = (p: LongMulProblem) => (p.type === 'estimate' || p.type === 'long-estimate' ? estimateOf(p.a) : p.a);
+
+/** Whole tens or hundreds: its place (1 or 2) and how many; null for any other number. */
+export function wholePlace(x: number): { place: 1 | 2; k: number } | null {
+	if (x % 100 === 0 && x < 1000) return { place: 2, k: x / 100 };
+	if (x % 10 === 0 && x < 100) return { place: 1, k: x / 10 };
+	return null;
+}
+
 export function answerOf(p: LongMulProblem): number {
 	if (p.type === 'long-estimate') return roundTens(p.b) * estimateOf(p.a);
 	return p.type === 'estimate' ? p.b * estimateOf(p.a) : p.b * p.a;
@@ -112,21 +122,21 @@ export function columnSteps(a: number, b: number): ColumnStep[] {
 }
 
 /** Builds a product from each column's value, units first: one digit per column, the last column whole. */
-function written(values: number[]): number {
+function joinColumns(values: number[]): number {
 	let out = '';
 	values.forEach((v, i) => (out = (i === values.length - 1 ? String(v) : String(v % 10)) + out));
 	return Number(out);
 }
 
 /** Runs a column algorithm whose next carry is floor(value / 10): `col` gives a column's value from its digit and carry. */
-function run(digits: number[], col: (d: number, carry: number, place: number) => number): number {
+function runColumns(digits: number[], col: (d: number, carry: number, place: number) => number): number {
 	let carry = 0;
 	const values = digits.map((d, i) => {
 		const v = col(d, carry, i);
 		carry = Math.floor(v / 10);
 		return v;
 	});
-	return written(values);
+	return joinColumns(values);
 }
 
 /** Adds column by column, units first, dropping every carry; the last column written whole. */
@@ -134,31 +144,31 @@ function addWithoutCarry(x: number, y: number): number {
 	const xs = digitsOf(x);
 	const ys = digitsOf(y);
 	const n = Math.max(xs.length, ys.length);
-	return written(Array.from({ length: n }, (_, i) => (xs[i] ?? 0) + (ys[i] ?? 0)));
+	return joinColumns(Array.from({ length: n }, (_, i) => (xs[i] ?? 0) + (ys[i] ?? 0)));
 }
 
 /** X8's faulty algorithms, over each row of b × a and their sum. */
 function faultyX8(p: LongMulX8Problem): Record<Known, number[]> {
 	const { a, b } = p;
 	const right = answerOf(p);
-	const keep = (xs: number[]) => [...new Set(xs)].filter((x) => x !== right && x >= 0);
+	const wrongOnly = (xs: number[]) => [...new Set(xs)].filter((x) => x !== right && x >= 0);
 	const out = Object.fromEntries(PRECEDENCE.map((m) => [m, [] as number[]])) as Record<Known, number[]>;
 	if (p.type === 'long-estimate') {
-		out['long-multiplication:lost-zeros'] = keep([10, 100].filter((k) => right % k === 0).map((k) => right / k));
+		out['long-multiplication:lost-zeros'] = wrongOnly([10, 100].filter((k) => right % k === 0).map((k) => right / k));
 		return out;
 	}
 	const { units, tens, first, second } = partialProducts(a, b);
 	const ds = digitsOf(a);
 	const carriesIn = columnSteps(a, units).map((s) => s.carryIn);
-	out['long-multiplication:not-shifted'] = keep([first + second]);
-	out['long-multiplication:units-twice'] = keep([first + 10 * first]);
-	out['long-multiplication:carries-reused'] = keep(carriesIn.some((c) => c > 0) ? [first + 10 * run(ds, (d, c, i) => d * tens + c + carriesIn[i])] : []);
-	out['long-multiplication:partials-added-wrong'] = keep([addWithoutCarry(first, 10 * second)]);
+	out['long-multiplication:not-shifted'] = wrongOnly([first + second]);
+	out['long-multiplication:units-twice'] = wrongOnly([first + 10 * first]);
+	out['long-multiplication:carries-reused'] = wrongOnly(carriesIn.some((c) => c > 0) ? [first + 10 * runColumns(ds, (d, c, i) => d * tens + c + carriesIn[i])] : []);
+	out['long-multiplication:partials-added-wrong'] = wrongOnly([addWithoutCarry(first, 10 * second)]);
 	const perRow = PRECEDENCE.filter((m) => !X8_MISTAKES.includes(m) && m !== 'long-multiplication:wrong-op' && m !== 'long-multiplication:lost-zeros');
 	const rowUnits = faultyProducts({ type: 'column', a, b: units });
 	const rowTens = faultyProducts({ type: 'column', a, b: tens });
-	for (const m of perRow) out[m] = keep([...rowUnits[m].map((v) => v + 10 * second), ...rowTens[m].map((v) => first + 10 * v)]);
-	out['long-multiplication:wrong-op'] = keep([a + b]);
+	for (const m of perRow) out[m] = wrongOnly([...rowUnits[m].map((v) => v + 10 * second), ...rowTens[m].map((v) => first + 10 * v)]);
+	out['long-multiplication:wrong-op'] = wrongOnly([a + b]);
 	return out;
 }
 
@@ -167,27 +177,27 @@ export function faultyProducts(p: LongMulProblem): Record<Known, number[]> {
 	if (isX8(p)) return faultyX8(p);
 	const { a, b } = p;
 	const right = answerOf(p);
-	const factor = p.type === 'estimate' ? estimateOf(a) : a;
+	const factor = factorOf(p);
 	const ds = digitsOf(factor);
-	const keep = (xs: number[]) => [...new Set(xs)].filter((x) => x !== right && x >= 0);
+	const wrongOnly = (xs: number[]) => [...new Set(xs)].filter((x) => x !== right && x >= 0);
 
 	const tableFact = (place: number) => {
 		if (place >= ds.length) return [];
 		const d = ds[place];
 		const facts = [(d - 1) * b, (d + 1) * b, d * (b - 1), d * (b + 1)].filter((f) => f >= 0 && f !== d * b);
-		return facts.map((f) => run(ds, (x, c, i) => (i === place ? f : x * b) + c));
+		return facts.map((f) => runColumns(ds, (x, c, i) => (i === place ? f : x * b) + c));
 	};
 	const zeros = [10, 100].filter((k) => right % k === 0 && right > 0).map((k) => right / k);
 	return {
-		'long-multiplication:forgot-carry': keep([run(ds, (d) => d * b)]),
-		'long-multiplication:carry-before-multiply': keep([run(ds, (d, c) => (d + c) * b)]),
-		'long-multiplication:carry-written': keep([Number(ds.map((d) => d * b).reverse().join(''))]),
-		'long-multiplication:units-only': keep([run(ds, (d, c, i) => (i === 0 ? d * b : d + c)), ds[0] * b]),
-		'long-multiplication:lost-zeros': keep(p.type === 'tens' || p.type === 'estimate' ? zeros : []),
-		'long-multiplication:table-fact-units': keep(tableFact(0)),
-		'long-multiplication:table-fact-tens': keep(tableFact(1)),
-		'long-multiplication:table-fact-hundreds': keep(tableFact(2)),
-		'long-multiplication:wrong-op': keep([factor + b]),
+		'long-multiplication:forgot-carry': wrongOnly([runColumns(ds, (d) => d * b)]),
+		'long-multiplication:carry-before-multiply': wrongOnly([runColumns(ds, (d, c) => (d + c) * b)]),
+		'long-multiplication:carry-written': wrongOnly([Number(ds.map((d) => d * b).reverse().join(''))]),
+		'long-multiplication:units-only': wrongOnly([runColumns(ds, (d, c, i) => (i === 0 ? d * b : d + c)), ds[0] * b]),
+		'long-multiplication:lost-zeros': wrongOnly(p.type === 'tens' || p.type === 'estimate' ? zeros : []),
+		'long-multiplication:table-fact-units': wrongOnly(tableFact(0)),
+		'long-multiplication:table-fact-tens': wrongOnly(tableFact(1)),
+		'long-multiplication:table-fact-hundreds': wrongOnly(tableFact(2)),
+		'long-multiplication:wrong-op': wrongOnly([factor + b]),
 		'long-multiplication:not-shifted': [],
 		'long-multiplication:units-twice': [],
 		'long-multiplication:carries-reused': [],

@@ -124,7 +124,7 @@
 		border: 2px dashed var(--pencil);
 		border-radius: 6px;
 		margin: 0 auto;
-		width: 44px;
+		width: max(44px, calc(var(--c) * 0.6));
 		min-height: 44px;
 	}
 	.head {

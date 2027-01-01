@@ -140,7 +140,7 @@ export function unitX7(seed = Date.now()): Unit<LongMulProblem, LongMulDemo> {
 
 export const CHECK_IN_SIZE = 8;
 
-const MIX: ((seed: number) => LongMulProblem)[] = [
+const CHECK_IN_GENERATORS: ((seed: number) => LongMulProblem)[] = [
 	(s) => generateLongMulColumn(s, 2),
 	(s) => generateLongMulColumn(s, 3),
 	(s) => generateLongMulTens(s, 1),
@@ -153,7 +153,7 @@ const MIX: ((seed: number) => LongMulProblem)[] = [
 
 /** Fresh problems for the X7 Unit Check-in (UI: Reto): whole tens, splitting, columns, estimating and stories. */
 export function checkInX7(seed = Date.now()): LongMulProblem[] {
-	return checkInProblems(longMultiplication, (s, i) => MIX[i % MIX.length](s), seed, CHECK_IN_SIZE);
+	return checkInProblems(longMultiplication, (s, i) => CHECK_IN_GENERATORS[i % CHECK_IN_GENERATORS.length](s), seed, CHECK_IN_SIZE);
 }
 
 export const x7 = defineUnit({ activity: longMultiplication, unit: unitX7, checkIn: checkInX7 });

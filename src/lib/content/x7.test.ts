@@ -117,6 +117,7 @@ describe('unitX7', () => {
 	it('uses the singular for one hundred', () => {
 		const h = hintFor({ type: 'estimate', a: 112, b: 3 }, 'long-multiplication:lost-zeros');
 		expect(h).toContain('100 es 1 centena');
+		expect(h).toMatch(/¿cuántas unidades son\?$/);
 		expect(h).not.toMatch(/\b1 centenas\b|\b1 decenas\b/);
 	});
 
