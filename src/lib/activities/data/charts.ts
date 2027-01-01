@@ -1,6 +1,6 @@
 import type { Chart, ChartProblem, TableQuestion } from '$lib/math/charts';
 import { answerOfChart, iconsOf } from '$lib/math/charts';
-import { SURVEYS, type DataMistake, type DataTable, type SurveyId } from '$lib/math/data';
+import { SURVEYS, type DataMistake, type DataTable } from '$lib/math/data';
 
 /** Questions, hints and worked examples for pictograms and bar charts (E2). */
 
@@ -32,6 +32,7 @@ function readRow(t: DataTable, row: number, chart: Chart): string {
 	if (whole === 0) return `En la fila de ${many} hay medio dibujo. El medio dibujo vale 1.`;
 	const drawn = `${whole === 1 ? '1 dibujo entero' : `${whole} dibujos enteros`}${half ? ' y medio dibujo' : ''}`;
 	const seq = evens(2 * whole);
+	if (whole === 1 && !half) return `En la fila de ${many} hay ${drawn}. Cada dibujo vale 2.`;
 	if (!half) return `En la fila de ${many} hay ${drawn}. Cada dibujo vale 2: ${list(seq.map(String))}.`;
 	return `En la fila de ${many} hay ${drawn}. Cada dibujo vale 2 y el medio vale 1: ${list([...seq, n].map(String))}.`;
 }
@@ -68,7 +69,9 @@ export function workedChart(p: ChartProblem): string {
 	if (p.type === 'build-bar') return `En la tabla hay ${count(p.table, p.row)}. La barra empieza en el 0 y sube hasta la línea del ${n}.`;
 	const c = answerOfChart(p);
 	if (p.scale === 1) return `En la tabla hay ${count(p.table, p.row)}. Cada dibujo es 1: ${c === 1 ? 'va' : 'van'} ${icons(c)}.`;
-	return `En la tabla hay ${count(p.table, p.row)}. Cada dibujo vale 2: ${evens(n).join(', ')}. ${c === 1 ? 'Va' : 'Van'} ${icons(c)}.`;
+	return c === 1
+		? `En la tabla hay ${count(p.table, p.row)}. Cada dibujo vale 2, así que va 1 dibujo.`
+		: `En la tabla hay ${count(p.table, p.row)}. Cada dibujo vale 2: ${evens(n).join(', ')}. Van ${icons(c)}.`;
 }
 
 /** A hint for `mistake` that is true at every Support level: it only names what every level shows (the chart, its key, its axis, the tally table). */
@@ -168,5 +171,3 @@ export function refuerzoChart(p: ChartProblem): { kind: 'explore'; text: string;
 				: 'Toca «Otro» y mira cómo se llena cada fila: un dibujo por cada uno.';
 	return { kind: 'explore', text, widget: { type: 'chart', chart, table, byRow: true } };
 }
-
-export const surveyOf = (p: ChartProblem): SurveyId => (p.type === 'chart' ? p.question.table.survey : p.table.survey);

@@ -1,12 +1,12 @@
-import { data, type ChartStep, type DataDemo, type DataOrChartProblem } from '$lib/activities/data/activity';
+import { data, type DataDemo, type DataOrChartProblem, type DataOrChartStep } from '$lib/activities/data/activity';
 import { checkInProblems } from '$lib/engine/check-in';
 import type { Support, Unit } from '$lib/engine/types';
 import { generateBuildBar, generateBuildPictogram, generateChartQuestion, type Chart, type TableQuestionType } from '$lib/math/charts';
 import { SURVEY_IDS, type SurveyId } from '$lib/math/data';
 import { defineUnit } from './unit';
 
-const step = (text: string, support: Support, problem: DataOrChartProblem): ChartStep => ({ kind: 'practice', text, support, problem });
-const explore = (text: string, widget?: DataDemo): ChartStep => ({ kind: 'explore', text, widget });
+const step = (text: string, support: Support, problem: DataOrChartProblem): DataOrChartStep => ({ kind: 'practice', text, support, problem });
+const explore = (text: string, widget?: DataDemo): DataOrChartStep => ({ kind: 'explore', text, widget });
 
 const PICT1: Chart = { kind: 'pictogram', scale: 1 };
 const PICT2: Chart = { kind: 'pictogram', scale: 2 };

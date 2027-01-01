@@ -77,6 +77,10 @@ describe('diagnoseChart', () => {
 		expect(diagnoseChart(p, 6)).toBe('data:wrong-gridline');
 		expect(diagnoseChart(p, 4)).toBe('data:wrong-row');
 		expect(diagnoseChart({ type: 'build-bar', table: fruit, row: 0 }, 6)).toBe('data:wrong-gridline');
+		expect(diagnoseChart({ type: 'chart', chart: bars, question: { type: 'difference', table: fruit, a: 2, b: 1 } }, 5)).toBe('data:wrong-gridline');
+		expect(diagnoseChart({ type: 'chart', chart: bars, question: { type: 'difference', table: fruit, a: 2, b: 1 } }, 7)).toBe('data:wrong-gridline');
+		expect(diagnoseChart({ type: 'chart', chart: bars, question: { type: 'total', table: fruit } }, 20)).toBe('data:wrong-gridline');
+		expect(diagnoseChart({ type: 'chart', chart: bars, question: { type: 'total', table: fruit } }, 22)).toBe('data:wrong-gridline');
 	});
 	it('keeps the table mistakes: más/menos swapped, total vs difference', () => {
 		expect(diagnoseChart({ type: 'chart', chart: bars, question: { type: 'most', table: fruit } }, 1)).toBe('data:more-less-swapped');

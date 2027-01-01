@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { axisTicks, axisTop } from '$lib/math/charts';
+	import { axisTop } from '$lib/math/charts';
 	import { SURVEYS, type DataTable } from '$lib/math/data';
 	import { sketchLine, sketchPath, sketchRect } from '$lib/theme/rough';
 	import Sketch from '$lib/theme/Sketch.svelte';
